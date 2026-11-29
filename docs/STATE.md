@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-11-28, evening (D-171: the map's second round is on the development copy, reviewed; vcore.co.nz keeps the afternoon's build, whose brand tables hold a period D-171 drops)
+Last updated by claude on 2026-11-29 (D-172: the preview's Areas map shows one place at a time, and the vehicles with no postcode are explained as far as the register allows, both on the development copy; vcore.co.nz keeps the build of 28 November afternoon)
 
 A snapshot of now. History is in git and `docs/DECISIONS.md`; the queue and the Lanes table are in
 `docs/CHECKPOINT.md`. The direction: `docs/brief/UI_DIRECTION.md` (2026-11-27) over `WORK_ORDER.md` and its additions.
@@ -41,10 +41,10 @@ vehicles and motorcycles on pages of their own. Lane F's rebuild in `src/` waits
 - **On vcore.co.nz and the development copy since 28 November (D-166, D-168; the user: "yes"):** the controls rebuilt after an
   Impeccable critique (33 controls at rest on the overview, from 77; one filter set for the visit; three sections
   in place of the Vehicles choice), and Areas pages: maps of regions, districts and postcodes, a page for each
-  area, and a market-area box. Both have the narrower location rule and top-five brand lists (D-169, D-170). **The development copy also has the map's second round and the fixes to the rest (D-171)**; vcore.co.nz keeps the afternoon's build until the user's word, and its brand tables still hold the 12-month period D-171 drops.
-- Its checks on 28 November, evening: the engine against the published slices (55,125 comparisons, none differ); 195
-  questions compared cell by cell through the controls; axe clean in 128 scans; the location tables under their
-  privacy tests (140,181 and 222,691 checks); a reviewer's own decoder against about 85,000 brand-share cells.
+  area, and a market-area box. Both have the narrower location rule and top-five brand lists (D-169, D-170). **The development copy also has the map's second round (D-171) and, since 29 November, the map by one place at a time: the country by region, a region by its districts, a district by its postcodes, with a section on vehicles with no postcode (D-172)**; vcore.co.nz keeps the 28 November afternoon build until the user's word, and its brand tables still hold the 12-month period D-171 drops.
+- Its checks on 29 November: the engine against the published slices (55,125 comparisons, none differ); 195
+  questions compared cell by cell through the controls; axe clean in 168 scans; the location tables under their
+  privacy tests (140,181 and 222,691 checks); taps by touch at two widths; the development copy read live.
 - **Why the dashboard is below the MIA** (D-164, D-167): a month is largest when first read; October 2026 as first read is 15,117 against the MIA's 15,118.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**, D-102), `nzta-segments` (D-103), `nzta-notes`.
 - Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study; the location plan.
@@ -82,8 +82,8 @@ vehicles and motorcycles on pages of their own. Lane F's rebuild in `src/` waits
 
 ## Blocked or waiting on the user
 
-Waiting on the user (CHECKPOINT): what the experts say; the word to put the evening's build on the domain (D-171);
-lane B's questions (D-167); whether October is built again; D-158's questions; the NZTA
+Waiting on the user (CHECKPOINT): what the experts say; the word to put the 29 November build on the domain; whether
+what the usage field shows for vehicles with no postcode is published (D-172); lane B's questions (D-167); D-158's questions; the NZTA
 email; the Existing fleet licence line. `www.vcore.co.nz` still showed the registrar's parking page on 28 November.
 
 ## How to run
