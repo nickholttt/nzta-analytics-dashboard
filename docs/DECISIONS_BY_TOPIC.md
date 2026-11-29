@@ -38,7 +38,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 - [D-149](decisions/D-149.md) 2026-11-23 — The accuracy guard: published figures in two files, a reconciliation step, `reconciliation.json`. Later: [D-150](decisions/D-150.md), [D-151](decisions/D-151.md)
 - [D-146](decisions/D-146.md) 2026-11-18 — The deploy finds the newest cube past the first hundred releases, and fails before upload past host limits
 - [D-134](decisions/D-134.md) 2026-11-18 — The user's answers of 18 November: October rebuilt, first owner table is the fleet by usage as it is today
-- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md)
+- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md), [D-176](decisions/D-176.md)
 - [D-120](decisions/D-120.md) 2026-11-17 — The user's answers of 17 November: trade lists a private check, class labels supplied, hybrid line stands. Later: [D-121](decisions/D-121.md), [D-126](decisions/D-126.md), [D-127](decisions/D-127.md)
 - [D-113](decisions/D-113.md) 2026-11-17 — True registrations on the wider scope: a second dataset, passenger-or-commercial, seven brand rows. Later: [D-118](decisions/D-118.md), [D-149](decisions/D-149.md), [D-158](decisions/D-158.md)
 - [D-112](decisions/D-112.md) 2026-11-17 — A build's warnings reach someone: the Monthly build's summary page lists them worst first
@@ -49,7 +49,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 - [D-092](decisions/D-092.md) 2026-11-14 — `registrations_flow` is built: a `supply` command, a local store, run through the register's own code. Later: [D-097](decisions/D-097.md)
 - [D-088](decisions/D-088.md) 2026-11-14 — The pipeline's small follow-ups: clearer aborts and three workflow hardenings
 - [D-084](decisions/D-084.md) 2026-11-14 — NZTA's registrations dashboard becomes a source: true registrations from January 2021, from hand exports. Later: [D-158](decisions/D-158.md)
-- [D-076](decisions/D-076.md) 2026-11-13 — `VIN11` and `POSTCODE` are kept in the private archive only and neither is published
+- [D-076](decisions/D-076.md) 2026-11-13 — `VIN11` and `POSTCODE` are kept in the private archive only and neither is published. Later: [D-176](decisions/D-176.md)
 - [D-073](decisions/D-073.md) 2026-11-13 — The user's word on the merges: #37, #38 and #39 into main, the site stack into ui/explore
 - [D-071](decisions/D-071.md) 2026-11-13 — D-063 as built: the archive job pulls for itself; the file, its name, and what happens when it fails. Later: [D-076](decisions/D-076.md)
 - [D-070](decisions/D-070.md) 2026-11-13 — D-064 as built: what the daily run decides, and the choices D-064 left open
@@ -112,7 +112,7 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 - [D-135](decisions/D-135.md) 2026-11-18 — The vehicles registered today: a stock dataset (`fleet`) of usage by vehicle type, and a pair rule. Later: [D-141](decisions/D-141.md)
 - [D-133](decisions/D-133.md) 2026-11-18 — Two follow-ups to D-130: the reserved-value test must compare, and a ratio's second dataset is checked. Later: [D-139](decisions/D-139.md)
 - [D-128](decisions/D-128.md) 2026-11-17 — Power in bands and the gearbox in four groups: two fields recorded for NZ-new vehicles only
-- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md)
+- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md), [D-176](decisions/D-176.md)
 - [D-124](decisions/D-124.md) 2026-11-17 — Hybrids, full or mild, as one figure: the powertrain group as a roll-up dimension
 - [D-116](decisions/D-116.md) 2026-11-17 — Three register fields bound on the wide fact table: the assembly flag, NZTA's class code, and seats in bands. Later: [D-121](decisions/D-121.md), [D-122](decisions/D-122.md), [D-144](decisions/D-144.md)
 - [D-094](decisions/D-094.md) 2026-11-15 — `registrations_cars_long_run` is built: Stats NZ's series as a second supplied source, from January 1961. Later: [D-097](decisions/D-097.md)
@@ -190,8 +190,9 @@ What a measure or a field means, its coverage and what it may be used for.
 
 Owner fields, buyer type and usage, small counts, what is never published or pulled.
 
-- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed
-- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md)
+- [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
+- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
+- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md), [D-176](decisions/D-176.md)
 - [D-171](decisions/D-171.md) 2026-11-28 — The map's second round, reviewed: a 12-month brand period that broke "by calendar year only" is dropped
 - [D-170](decisions/D-170.md) 2026-11-28 — The user confirms the narrower form of the location rule by putting that build on vcore.co.nz
 - [D-169](decisions/D-169.md) 2026-11-28 — On the development copy the location tables use the narrower form of the rule; brands open on the top five. Later: [D-170](decisions/D-170.md)
@@ -208,7 +209,7 @@ Owner fields, buyer type and usage, small counts, what is never published or pul
 - [D-133](decisions/D-133.md) 2026-11-18 — Two follow-ups to D-130: the reserved-value test must compare, and a ratio's second dataset is checked. Later: [D-139](decisions/D-139.md)
 - [D-131](decisions/D-131.md) 2026-11-17 — A pinned link reads its own snapshot's figures where the deploy has kept that snapshot's cube. Later: [D-146](decisions/D-146.md)
 - [D-130](decisions/D-130.md) 2026-11-18 — The site never turns a hidden count into a number: a slice with a hidden cell is refused, questions blocked. Later: [D-133](decisions/D-133.md), [D-139](decisions/D-139.md)
-- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md)
+- [D-127](decisions/D-127.md) 2026-11-17 — The small-cell rule: the `region` slice hides cells under 10 vehicles, with a second rule for totals. Later: [D-130](decisions/D-130.md), [D-134](decisions/D-134.md), [D-135](decisions/D-135.md), [D-176](decisions/D-176.md)
 - [D-126](decisions/D-126.md) 2026-11-17 — Region slice takes the small-cell rule now; pinned link loads its snapshot's cube; axles field checked first. Later: [D-127](decisions/D-127.md), [D-131](decisions/D-131.md), [D-134](decisions/D-134.md)
 - [D-120](decisions/D-120.md) 2026-11-17 — The user's answers of 17 November: trade lists a private check, class labels supplied, hybrid line stands. Later: [D-121](decisions/D-121.md), [D-126](decisions/D-126.md), [D-127](decisions/D-127.md)
 - [D-097](decisions/D-097.md) 2026-11-16 — The two supplied stores are committed to the repository, so GitHub's builds make both datasets. Later: [D-108](decisions/D-108.md)
@@ -219,7 +220,7 @@ Owner fields, buyer type and usage, small counts, what is never published or pul
 - [D-079](decisions/D-079.md) 2026-11-13 — VIN11 checked: no model year for used imports, one for about four in ten NZ-new; nothing derived
 - [D-078](decisions/D-078.md) 2026-11-13 — Fact table leaves out the owner's region until the Stage 2 privacy review; #42 and #36 merge; D-058 corrected
 - [D-077](decisions/D-077.md) 2026-11-13 — The user's answers on the dashboard, the ui/explore merges and the queue; the fact table held for a question
-- [D-076](decisions/D-076.md) 2026-11-13 — `VIN11` and `POSTCODE` are kept in the private archive only and neither is published
+- [D-076](decisions/D-076.md) 2026-11-13 — `VIN11` and `POSTCODE` are kept in the private archive only and neither is published. Later: [D-176](decisions/D-176.md)
 - [D-075](decisions/D-075.md) 2026-11-13 — NZTA's registrations dashboard, read from one hand export: whether it becomes a source (proposed). Later: [D-084](decisions/D-084.md)
 - [D-071](decisions/D-071.md) 2026-11-13 — D-063 as built: the archive job pulls for itself; the file, its name, and what happens when it fails. Later: [D-076](decisions/D-076.md)
 - [D-067](decisions/D-067.md) 2026-11-13 — The archive's repository, token and secret: the names the setup steps use. Later: [D-069](decisions/D-069.md), [D-071](decisions/D-071.md)
@@ -231,8 +232,9 @@ Owner fields, buyer type and usage, small counts, what is never published or pul
 
 Figures by where the owner lives, boundaries, market areas.
 
-- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed
-- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md)
+- [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
+- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
+- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md), [D-176](decisions/D-176.md)
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)
 - [D-171](decisions/D-171.md) 2026-11-28 — The map's second round, reviewed: a 12-month brand period that broke "by calendar year only" is dropped
 - [D-170](decisions/D-170.md) 2026-11-28 — The user confirms the narrower form of the location rule by putting that build on vcore.co.nz
@@ -249,7 +251,7 @@ The MIA, the MTA's vstat and Stats NZ beside ours, reconciliation, known gaps, o
 
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
-- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md)
+- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md), [D-176](decisions/D-176.md)
 - [D-155](decisions/D-155.md) 2026-11-25 — Market type: the owner's answers to D-154 (motor caravans, special purpose, "Not yet classified"). Later: [D-161](decisions/D-161.md)
 - [D-154](decisions/D-154.md) 2026-11-25 — Market type: an ordered rule table for Passenger, SUV, Light commercial, Heavy commercial and Other, not built. Later: [D-155](decisions/D-155.md)
 - [D-153](decisions/D-153.md) 2026-11-24 — A source restating its own figure by 5% or more warns and does not stop the build; a gap to ours still does
@@ -279,6 +281,7 @@ The MIA, the MTA's vstat and Stats NZ beside ours, reconciliation, known gaps, o
 
 Pages in `src/`, presets, the six shapes, chart rules, design tokens, accessibility, page speed.
 
+- [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
 - [D-163](decisions/D-163.md) 2026-11-27 — The user accepts the new UI's design and structure, for building
 - [D-162](decisions/D-162.md) 2026-11-27 — The public site's UI is designed again, as pages the visitor can re-ask; Impeccable joins the repository. Later: [D-163](decisions/D-163.md)
 - [D-160](decisions/D-160.md) 2026-11-26 — A canvas chart broken down by buyer type starts on new vehicles
@@ -406,8 +409,8 @@ Cloudflare Pages, releases, vcore.co.nz, search indexing, licence and attributio
 
 The preview built outside the repository: what it shows, its rules, what went to vcore.co.nz.
 
-- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed
-- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md)
+- [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
+- [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md), [D-176](decisions/D-176.md)
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)
 - [D-171](decisions/D-171.md) 2026-11-28 — The map's second round, reviewed: a 12-month brand period that broke "by calendar year only" is dropped
 - [D-170](decisions/D-170.md) 2026-11-28 — The user confirms the narrower form of the location rule by putting that build on vcore.co.nz
@@ -415,14 +418,14 @@ The preview built outside the repository: what it shows, its rules, what went to
 - [D-168](decisions/D-168.md) 2026-11-28 — Location figures are shown in the preview: regions, districts and postcodes, with brands by year. Later: [D-169](decisions/D-169.md), [D-171](decisions/D-171.md), [D-172](decisions/D-172.md), [D-173](decisions/D-173.md)
 - [D-166](decisions/D-166.md) 2026-11-27 — vcore.co.nz shows the preview to the experts from a Pages project of its own; open, and not for search results. Later: [D-173](decisions/D-173.md)
 - [D-165](decisions/D-165.md) 2026-11-27 — The user confirms GWM as one brand; the stakeholder preview goes to a Cloudflare Pages project of its own. Later: [D-166](decisions/D-166.md)
-- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md)
+- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md), [D-176](decisions/D-176.md)
 
 ## How the work is done
 
 Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the docs themselves.
 
 - [D-175](decisions/D-175.md) 2026-11-30 — Every decision record is a file of its own, with an index by number and an index by topic
-- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md)
+- [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md), [D-176](decisions/D-176.md)
 - [D-162](decisions/D-162.md) 2026-11-27 — The public site's UI is designed again, as pages the visitor can re-ask; Impeccable joins the repository. Later: [D-163](decisions/D-163.md)
 - [D-156](decisions/D-156.md) 2026-11-25 — The canvas's first chart is held to 3.0 s: a byte limit and a timed check that both fail a pull request
 - [D-148](decisions/D-148.md) 2026-11-23 — Work order 3: four lanes worked in parallel, the accuracy guard, and Build folded into the canvas
@@ -462,6 +465,11 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-176](decisions/D-176.md) confirms [D-174](decisions/D-174.md): its two open questions: single vehicles stay at every level, every count on the use card
+- [D-176](decisions/D-176.md) extends [D-173](decisions/D-173.md): the brief no longer states that a kind of owner is never beside a place
+- [D-176](decisions/D-176.md) supersedes [D-164](decisions/D-164.md): the form of its third rule: light vehicles the default becomes sections for new and used
+- [D-176](decisions/D-176.md) lifts a rule of [D-127](decisions/D-127.md): hiding counts under 10: to be removed from the code in a pull request of its own
+- [D-176](decisions/D-176.md) narrows [D-076](decisions/D-076.md): POSTCODE rows stay unpublished; counts by postcode and calendar year are published
 - [D-175](decisions/D-175.md) supersedes [D-147](decisions/D-147.md): its point 4 only: the archive of D-001 to D-140 and the index of them
 - [D-175](decisions/D-175.md) supersedes [D-026](decisions/D-026.md): its choice to keep every decision in one file; the other parts of D-026 stand
 - [D-174](decisions/D-174.md) extends [D-173](decisions/D-173.md): the spread test is judged per brand-year, so a brand shows its true figure under All

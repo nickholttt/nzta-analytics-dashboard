@@ -101,6 +101,9 @@ Setup, **not re-run this session** (the environment already existed):
 - `pipeline/privacy.py` and `pipeline/small_cells.py` (D-127): which dimensions read an owner field is worked out from
   `config/data_map.json`, and the slice of such a dimension (today the owner's region) is written with small counts hidden;
   the build reads the written file back and aborts, publishing nothing, if a hidden count could be worked out.
+  The same hiding covers the fleet's Current use slice and its table of two fields (`pipeline/pair_cells.py`, D-135).
+  The user's rule of 2026-11-30 is that no count is left out for being small (D-176): this hiding is to be
+  removed, in a pull request of its own with a privacy record. Until that merges the code hides as described.
 - `pipeline/build.py`: saved pages → DuckDB → `normalise.py` (sentinels, scope, brand overrides) →
   `derive.py` (dimensions per `config/dimensions.json`) → `metrics.py` → `guardrails.py` (compares
   with `data/state/last_good.json`) → `outputs.py`. It writes to `data/staging/` and promotes to
@@ -260,6 +263,14 @@ hard rules 7 and 8 below carry the merge rule and the steps that go with them.
      replacing an archived file); publishing an owner field beyond the "Current use" table,
      postcode, or anything derived from `VIN11`; changing CLAUDE.md's invariants beyond what
      the order's §5 approves.
+     Since the order was written the user has been asked, and has approved by name: buyer type
+     on New registrations (D-159); counts by region, district and postcode, with brands by
+     calendar year, shown in the preview (2026-11-26 and 2026-11-27; D-166, D-168); the kind
+     of owner beside a place (2026-11-29, D-173); and that no count is left out for being
+     small (2026-11-30, D-176). Still asked for each time: a field, or a crossing of fields,
+     not yet shown beside a place (a model beside a place is one); anything derived from
+     `VIN11`; and putting any of the above, beyond buyer type, into the published cube, which
+     is a pull request of its own with a privacy record. A vehicle row is never published (invariant 6).
 8. **Don't build ahead of the current step.** The user works in gated steps; the current step is
    in `docs/STATE.md`. Under work order 3 the steps are its four lanes, worked in parallel, each
    on a branch and worktree of its own: A, finish the canvas; B, the accuracy guard; C, public

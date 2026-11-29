@@ -227,4 +227,5 @@ Every entry states its **basis**:
 - [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place; vcore.co.nz gets the map by one place at a time and an explanation of the vehicles with no postcode by use, month, district and vehicle type
 - [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: a brand is shown with its true figure when All is chosen, a card of the use recorded on an area's vehicles, and the old uploads removed; brand figures by area and brand against brand go to vcore.co.nz; a page of brand share by area against the country is designed
 - [D-175](decisions/D-175.md) 2026-11-30 — Every decision record is a file of its own, with an index by number and an index by topic
+- [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: the site is divided the way the trade divides it, a place on the map shows its own makeup, and no count is left out for being small; the brief and the agent rules say so
 <!-- end of the index by number -->

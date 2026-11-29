@@ -66,7 +66,11 @@ work order 2 §5; D-138, D-147):
   never drawn.
 - These still hold:
   - the browser never sees a vehicle row;
-  - the small-cell rules;
+  - no count is left out for being small: a long list may fold its small
+    rows away, and every folded row stays reachable (the user, 2026-11-30,
+    D-176; this line read "the small-cell rules" until then, and the
+    pipeline still hides counts under 10 on the owner's region and on
+    Current use until its own pull request changes that, D-127, D-135);
   - every sentence about the data comes from a template;
   - every figure is one step from its definition, source and snapshot;
   - a flow series never shares a chart with survivors.
@@ -76,6 +80,35 @@ charts, each with its zones, the chart-type picker and one generated
 sentence; canvases are saved and pinned in the browser; Explore lists the
 starter canvases; Build is folded in. Where it has got to is in
 `docs/STATE.md`.)
+
+### How the site is divided
+
+The user's rules, in the user's words (2026-11-30, D-176):
+
+- "how vstat segments the data as that is the industry way": "New
+  vehicles, passenger and commercial, used imports, passenger and
+  commecial, then other vehicle types".
+- "I should be able to look at a area on a map and see what the makeup of
+  the sales are in the selected area region, distric, post code or
+  selected postcode".
+
+Claude's reading of those words, unreviewed (D-176):
+
+- **New vehicles**: Overview, Passenger, Commercial. **Used imports**: the
+  same three. **Other vehicle types**: Heavy vehicles and Motorcycles.
+- New or used is a section, not a switch. A figure of new and used added
+  together is not a default.
+- The lines between the classes are Market type's rules (D-154, D-155,
+  D-161): light is 3,500 kg or less.
+- A field a section's source does not hold is not offered there, with one
+  line saying why. A page does not fill with refusals.
+- On a map, choosing a place (a region, a district, a postcode, or a
+  market area of chosen postcodes) shows that place's makeup beside the
+  map.
+
+(Planned: nothing is built this way yet. The preview counts light vehicles
+on one page with a switch for new and used; the sections are built there
+first, and the site in `src/` follows, D-176.)
 
 ---
 
@@ -402,9 +435,13 @@ writes its line before it starts.
 - Matching MIA's published figures (different basis — say so, don't chase it)
 - Vehicle-level lookup or VIN search. `VIN11` is kept in the private
   archive only and is never published itself; a field derived from it may
-  be published once it has been checked against the data. `POSTCODE` is
-  kept in the private archive only; postcode figures wait for the Stage 2
-  privacy review, and then only as area totals above a minimum count.
+  be published once it has been checked against the data. A `POSTCODE`
+  row is kept in the private archive only and is never published. Counts
+  by postcode may be published, with no count left out for being small
+  (the user, 2026-11-26, 2026-11-27 and 2026-11-30; D-166, D-176); by
+  calendar year and never by month (Claude's reading, unreviewed; D-168,
+  D-173): first in the preview, and on the site through pull requests of
+  their own.
   `CHASSIS7` and `ENGINE_NUMBER` are never pulled (D-076)
 - Predicting or forecasting
 - Any interpretation of *why* an inflection happened beyond placing a
