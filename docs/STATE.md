@@ -1,9 +1,10 @@
 # State
 
-Last updated by claude on 2026-11-30 (D-174: brand figures on each area's page and brand against brand are on vcore.co.nz and the development copy; the user's answers of 29 November, a brand shown with its true figure under All and a card of the use recorded on an area's vehicles, are being built on the computer, with the page "Brands by area")
+Last updated by claude on 2026-11-30 (D-175, D-176: every decision record is a file of its own; the user's rules of 30 November are in the brief; the preview's page "Brands by area" is on the development copy; vcore.co.nz is unchanged since the morning's promote)
 
-A snapshot of now. History is in git and `docs/DECISIONS.md`; the queue and the Lanes table are in
-`docs/CHECKPOINT.md`. The direction: `docs/brief/UI_DIRECTION.md` (2026-11-27) over `WORK_ORDER.md` and its additions.
+A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
+`docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
+direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30 November) over `WORK_ORDER.md`.
 
 ## Live now
 
@@ -13,41 +14,50 @@ A snapshot of now. History is in git and `docs/DECISIONS.md`; the queue and the 
 - **Datasets**: `registrations_surviving` (five vehicle types, D-157: 4,615,306 vehicles); `fleet`;
   `new_registrations` (first registrations from January 2021, new and used, D-158); `registrations_cars_long_run`.
 - **Buyer type is published** (#167, D-159) on `new_registrations`: a slice, a pair with new or used, a narrow
-  fact table with brand and model. It is never beside where an owner lives; the store drops the district.
+  fact table with brand and model. The store drops the district beside it.
 - **The accuracy guard** (D-149 to D-153): every build sets 389 published figures beside ours; a figure
   past its tolerance warns, and the hard limits stop the build. The rebuilt October: 388 pass, 1 warns.
 - **Market type is built on `main`** (#173, D-161) for the register datasets; the cube gains it at the next build.
 - **The site's code is on `main`; nothing is deployed** (`CLOUDFLARE_PAGES_PROJECT` is unset). Pages:
   Explore, Canvas, Method, Caveats, About (a draft), Feedback, Differences, a not-found page, and script-free
-  pages for 64 brands, 265 models and 6 powertrains. The home page opens with the latest month: new and used
-  apart, four periods, buyer type. The canvas is the only builder (#132); it reads the narrow fact tables
-  (#172), and its first chart is held to 3.0 s on the phone profile (D-156).
+  pages for 64 brands, 265 models and 6 powertrains. The canvas is the only builder (#132); it reads the
+  narrow fact tables (#172), and its first chart is held to 3.0 s on the phone profile (D-156).
 
 ## Current step
 
 The user's direction of 27 November (`docs/brief/UI_DIRECTION.md`): the site built so far is the engine's proof
 and is not published; vcore.co.nz gets a new UI in which every page is a canvas the visitor can re-ask (D-162,
-the design accepted in D-163). **Re-scoped the same day (D-164): first a working preview for the user and a few
-automotive experts, on 28 or 29 November**, and three standing rules: set and forget (no monthly hand work, no
-monthly check against the MIA); every brand apart, as NZTA registers it; light vehicles by default, with heavy
-vehicles and motorcycles on pages of their own. Lane F's rebuild in `src/` waits for the experts' feedback.
+D-163). Re-scoped the same day (D-164): first a working preview for the user and a few automotive experts, with
+two standing rules that still hold: set and forget; every brand apart, as NZTA registers it.
 
-## In progress (all claude; nothing by gemini)
+**The user's rules of 30 November (D-176), now in `CLAUDE.md`:** the site is divided into New vehicles
+(passenger, commercial), Used imports (passenger, commercial) and Other vehicle types; a place chosen on a map
+shows the makeup of what was registered there, for a region, a district, a postcode or chosen postcodes; no
+count is left out for being small. None of the three is built yet. Lane F's rebuild in `src/` waits.
 
-- **The stakeholder preview** (D-164) is built, outside the repository. **vcore.co.nz shows it** from a Cloudflare
-  Pages project of its own, attached by the user on 27 November and checked live; a second project is the
-  development copy (D-166). Open to anyone; every response says it is not for search results. It is also a
-  private hosted page. Its pages are in D-164. Nothing in `src/` or the pipeline changed.
-- **On vcore.co.nz and the development copy since 28 November (D-166, D-168; the user: "yes"):** the controls rebuilt after an
-  Impeccable critique (33 controls at rest on the overview, from 77; one filter set for the visit; three sections
-  in place of the Vehicles choice), and Areas pages: maps of regions, districts and postcodes, a page for each
-  area, and a market-area box. Both have the narrower location rule and top-five brand lists (D-169, D-170). **Since 29 November both serve one build (the user: "promote", "move it to real site"; D-171 to D-173): the map by one place at a time (the country by region, a region by its districts, a district by its postcodes), and "How this is counted" explains the vehicles with no postcode by use, month, district and vehicle type.** **Since 30 November (the user: "promote when stage 2 finishes"; D-174): the location tables without the buyer test, brand figures on each area's page (share here, share of the country, the gap, rank), a comparison of up to four brands in an area, and one brand against another on the map.** Each Pages project holds its newest two uploads (the user: "remove old"). **Being built on the computer, for the development copy first (D-174):** a brand shown with its true figure under All, a card of the use recorded on a district's or region's vehicles, the page "Brands by area" (designed), and brand logos.
-- Its checks on 30 November: the engine against the published slices (55,125 comparisons, none differ); 195
-  questions compared cell by cell through the controls; axe clean in 168 scans; the location tables under their
-  privacy tests (141,248 and 223,916 checks); 18 suites in all; 82 live checks on each address.
+## In progress (all claude; nothing by gemini; nothing is running)
+
+- **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare
+  Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response
+  says it is not for search results. Nothing in `src/` or the pipeline changed for it.
+- **On vcore.co.nz (unchanged since the user's "promote when stage 2 finishes", D-174):** the rebuilt controls;
+  Areas with maps by one place at a time, a page for each area and a market-area box; "How this is counted"
+  with the vehicles that have no postcode; brand figures on each area's page, a comparison of up to four
+  brands in an area, and one brand against another on the map.
+- **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when
+  All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's
+  owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each
+  cell the brand's share there less its share of the country, with a view for one area and one for one brand.
+- Its checks on 30 November: 34 suites on a fresh build, every one passing; an independent recount of Brands
+  by area from the data file (22,234 figures, none differ); 122 live checks on the development copy. Each
+  Pages project holds its newest two uploads.
+- **Next in the preview, not started:** the sections of D-176 (a mock first); the map's makeup view, with two
+  more postcode tables; rare brands named in place of "Other makes"; brand logos.
 - **Why the dashboard is below the MIA** (D-164, D-167): a month is largest when first read; October 2026 as first read is 15,117 against the MIA's 15,118.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**, D-102), `nzta-segments` (D-103), `nzta-notes`.
-- Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study; the location plan.
+- Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study;
+  the location plan; and, since 30 November, a notes vault on how things are built (36 pages from 16 of the
+  project's documents, each statement traced to its source).
 
 ## Raw files on this computer (gitignored)
 
@@ -71,25 +81,32 @@ vehicles and motorcycles on pages of their own. Lane F's rebuild in `src/` waits
 7. What D-164 found is answered in the preview only: the published data still counts light and heavy together,
    splits Haval, Ora and Tank out of GWM (D-165), records Honda CR-V two ways, hides 36 of October's new vehicles
    under an unmatched make and has no MIA powertrain grouping. `new_registrations` is a hand export (D-167).
+8. In the preview a buyer type filter on a light-vehicles page makes every card refuse: buyer type is on the
+   dashboard, which has no weight, and light commercial is from the register, which has no buyer type. The
+   sections of D-176 remove the page that mixes the two.
 
 ## Where docs and code disagree (noted, not changed)
 
-- `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. Work order 3's 12 December date: see UI_DIRECTION.
-  `docs/DATA_MAP.md` lists ten disagreements, fixed as each field is touched. The stub dataset `ownership_changes`
-  says "vehicles"; it counts changes. D-144, D-159 and D-160 say the site does not read the narrow tables: true
-  when written; #172 reads them. The go-public playbook's command for making a Pages project failed with the
-  pinned upload tool; the playbook now gives the one that ran (D-165).
+- **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides
+  counts under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
+  `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
+- `README.md` (status of 15 November) still gives the canvas one chart, and `docs/playbooks/run-checks.md`
+  expects 38 pipeline tests in about 3 minutes where `AGENTS.md` records 1,267 in 27 minutes: both are stale.
+- `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. `docs/DATA_MAP.md` lists ten disagreements,
+  fixed as each field is touched. The stub dataset `ownership_changes` says "vehicles"; it counts changes.
+  D-144, D-159 and D-160 say the site does not read the narrow tables: true when written; #172 reads them.
 
 ## Blocked or waiting on the user
 
-Waiting on the user (CHECKPOINT): what the experts say; whether single vehicles by postcode and counts under 10 on
-the use card may go to vcore.co.nz (D-174); lane B's questions (D-167); D-158's questions; the NZTA
-email; the Existing fleet licence line. `www.vcore.co.nz` still showed the registrar's parking page on 28 November.
+Waiting on the user (CHECKPOINT): "merge 183"; "promote" for the development copy's build; what the experts
+say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing fleet licence line.
+`www.vcore.co.nz` still showed the registrar's parking page on 28 November.
 
 ## How to run
 
 `AGENTS.md` §Commands has the verified commands. On 2026-11-26: the site's tests on #172's branch, with
 the site built on the rebuilt cube, 933 passed; the pipeline suite on #173's branch, 3,618 passed.
+`node scripts/decisions-index.mjs --check` says whether the decision indexes and the records agree.
 
 - Claude Code refuses a merge into `main` without the user's word in that session's own messages. It is
   asked for, never worked around. Before a merge, wait for `Checks` on the newest commit in a command of its
