@@ -15,8 +15,9 @@ more of each than the next step touches (work order 2, §2 rule 7, kept by work 
 4. `CLAUDE.md`: the project brief (design invariants, the six chart shapes, the canvas page's
    rules, how the work is done, field traps). It is named for Claude but is **the brief for
    every agent**.
-5. `docs/DECISIONS.md`: its index. Open a record of D-001 to D-140, in
-   `docs/decisions/archive-001-140.md`, only when the work touches it (search for `## D-NNN`).
+5. `docs/DECISIONS.md`: the index of decision records by number;
+   `docs/DECISIONS_BY_TOPIC.md` lists the same records by topic. Each record is a file,
+   `docs/decisions/D-NNN.md`: open one only when the work touches it (D-175).
    `docs/playbooks/` for how to do things.
 
 Everything below was checked on 2026-09-13 unless marked "inferred — confirm".

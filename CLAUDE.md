@@ -256,7 +256,7 @@ docs/
   DATA_MAP.md         # every source field: meaning, coverage, uses, privacy class, relations (D-090)
   brief/MASTER_BRIEF.md  # direction and order of work for the current stage
   brief/WORK_ORDER.md  # the user's standing work order (work order 3, D-148); earlier ones in brief/archive/
-  DECISIONS.md        # an index of D-001 to D-140 and every record since; decisions/ holds the archive
+  DECISIONS.md        # the index of decision records by number; DECISIONS_BY_TOPIC.md lists them by topic; decisions/ holds one file per record (D-175)
 data/snapshots/        # committed: one small aggregate per snapshot, never raw rows
 data/state/            # committed: last_good.json, what the next run's guardrails compare against
 data/supplied/         # committed: counts from the maintainer's hand exports (NZTA's dashboard, Stats NZ), each with a ledger (D-097)
@@ -369,9 +369,10 @@ writes its line before it starts.
    `docs/CHECKPOINT.md` (under 80) are updated at the end of a session
    only, never after each pull request. The session report is the summary;
    there are no stage report files.
-5. **The decisions file** opens with an index of D-001 to D-140, whose
-   records are in `docs/decisions/archive-001-140.md`. A session reads the
-   index, and opens an archived record only when the work touches it.
+5. **The decisions file** is an index: `docs/DECISIONS.md` lists every
+   record by number, and `docs/DECISIONS_BY_TOPIC.md` lists them by topic.
+   Each record is a file of its own, `docs/decisions/D-NNN.md` (D-175). A
+   session reads an index, and opens a record only when the work touches it.
 6. **Models.** The lead runs on Opus at high effort. Sub-agents default to
    sonnet; haiku for bulk, rule-like work; opus only for the high-risk
    reviews and the canvas's interaction design. At most three sub-agents at

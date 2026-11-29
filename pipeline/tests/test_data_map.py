@@ -22,7 +22,7 @@ from pipeline.privacy import dashboard_columns, fields_read, resolve as _resolve
 ROOT = Path(__file__).resolve().parent.parent.parent
 DATA_MAP = ROOT / "config" / "data_map.json"
 DECISIONS = ROOT / "docs" / "DECISIONS.md"
-# Records D-001 to D-140 were moved, unchanged, out of DECISIONS.md into a file under this folder (D-147).
+# Every record is a file of its own under this folder, and DECISIONS.md is an index of them (D-175).
 DECISION_ARCHIVES = ROOT / "docs" / "decisions"
 
 REGISTER = "register"
@@ -45,8 +45,9 @@ def load_map() -> dict:
 
 
 def recorded_decisions(files: list[Path] | None = None) -> set[str]:
-    """The decisions that have a record: a heading of their own in DECISIONS.md or in an archive beside it. A line of
-    the index in DECISIONS.md is a list item, not a heading, so a number that is only indexed does not count."""
+    """The decisions that have a record: a heading of their own in a file under docs/decisions/ (or in DECISIONS.md,
+    where records lived before D-175). A line of an index is a list item, not a heading, so a number that is only
+    indexed does not count."""
     files = [DECISIONS, *sorted(DECISION_ARCHIVES.glob("*.md"))] if files is None else files
     return {d for f in files for d in re.findall(r"^## (D-\d{3})\b", f.read_text(encoding="utf-8"), flags=re.MULTILINE)}
 
@@ -323,8 +324,8 @@ def test_every_exception_names_a_decision_record_and_a_real_dimension():
 
 
 def test_a_decision_counts_only_where_it_has_a_record(tmp_path: Path):
-    """D-147: the records up to D-140 live in an archive and DECISIONS.md lists them in an index. A number counts as
-    recorded where it heads a record, in either file, and not where it is only a line of the index."""
+    """D-147, D-175: records live in files of their own and DECISIONS.md lists them in an index. A number counts as
+    recorded where it heads a record, in any file read, and not where it is only a line of the index."""
     current, archive = tmp_path / "DECISIONS.md", tmp_path / "archive.md"
     current.write_text("# Decisions\n\n- D-001 2026-01-01 — indexed only\n\n## D-150 2026-01-02 — a record\n", encoding="utf-8", newline="\n")
     archive.write_text("# Archive\n\n## D-002 2026-01-01 — an archived record\n", encoding="utf-8", newline="\n")
