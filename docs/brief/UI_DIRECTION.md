@@ -152,6 +152,39 @@ Claude's reading (D-166; each line can be reversed by the user):
   a model registered partly as a passenger vehicle, partly as light commercial and partly as heavy changes its
   figure with the Vehicles choice, so a model's whole figure and its split must both be plain.
 
+## Sections, the map and small counts (2026-11-30, the user's words)
+
+With a picture of the side menu of the MTA's vstat (New Vehicles: Overview, Passenger cars, Commercial,
+Buyer mix, Brand competition; Used Imports: Overview, Passenger cars, Commercial, Age at import; Other
+Vehicle Types: Heavy, Motorcycles):
+
+> WE need a better classification between light, heavy and motorcycles
+>
+> how vstat segments the data as that is the industry way
+
+And then:
+
+> New vehicles, passenger and commercial, used imports, passenger and commecial, then other vehicle types
+
+On the map:
+
+> Just so the agent is aligned, I should be able to look at a area on a map and see what the makeup of the
+> sales are in the selected area region, distric, post code or selected postcode
+
+On small counts, answering whether single vehicles of a brand stay shown in one postcode and whether counts
+under 10 stay on the card of the use recorded in an area:
+
+> No vehicles under 10 should not be recorded, only hidden visually if the list is long but always
+> accessable to see if needed.
+
+Claude's reading (D-176; each line can be reversed by the user). The first division of the site is New
+vehicles, Used imports and Other vehicle types; inside the first two, Overview, Passenger and Commercial.
+New or used is a section, not a switch, and passenger or commercial is a page, not a filter. This replaces
+the form of "light vehicles are the default" above; the lines between the classes stay where they are.
+Choosing a place on the map shows that place's makeup beside the map, at every level. A count is never
+left out for being small; a long list folds its small rows away and every row stays reachable. `CLAUDE.md`
+now carries these ("How the site is divided", the canvas page's list, the non-goal on `POSTCODE`).
+
 ## Where it has got to (2026-11-27, end of day)
 
 - **Nothing in `src/` has changed.** The design is accepted (D-163, over D-162); lane F builds it.

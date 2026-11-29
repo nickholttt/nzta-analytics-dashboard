@@ -6,7 +6,7 @@
 // The outlines are simplified for a chart a few hundred pixels wide: the service drops points within OFFSET degrees,
 // coordinates keep 3 decimals (about 100 m), and islands smaller than MIN_AREA are dropped unless they are a region's
 // largest piece. Every region must match data/reference/tla_region.csv by code and name, or nothing is written.
-// See docs/DECISIONS.md, D-054.
+// See docs/decisions/D-054.md.
 import fs from "node:fs";
 import path from "node:path";
 

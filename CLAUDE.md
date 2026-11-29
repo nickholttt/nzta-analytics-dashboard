@@ -66,7 +66,11 @@ work order 2 §5; D-138, D-147):
   never drawn.
 - These still hold:
   - the browser never sees a vehicle row;
-  - the small-cell rules;
+  - no count is left out for being small: a long list may fold its small
+    rows away, and every folded row stays reachable (the user, 2026-11-30,
+    D-176; this line read "the small-cell rules" until then, and the
+    pipeline still hides counts under 10 on the owner's region and on
+    Current use until its own pull request changes that, D-127, D-135);
   - every sentence about the data comes from a template;
   - every figure is one step from its definition, source and snapshot;
   - a flow series never shares a chart with survivors.
@@ -76,6 +80,35 @@ charts, each with its zones, the chart-type picker and one generated
 sentence; canvases are saved and pinned in the browser; Explore lists the
 starter canvases; Build is folded in. Where it has got to is in
 `docs/STATE.md`.)
+
+### How the site is divided
+
+The user's rules, in the user's words (2026-11-30, D-176):
+
+- "how vstat segments the data as that is the industry way": "New
+  vehicles, passenger and commercial, used imports, passenger and
+  commecial, then other vehicle types".
+- "I should be able to look at a area on a map and see what the makeup of
+  the sales are in the selected area region, distric, post code or
+  selected postcode".
+
+Claude's reading of those words, unreviewed (D-176):
+
+- **New vehicles**: Overview, Passenger, Commercial. **Used imports**: the
+  same three. **Other vehicle types**: Heavy vehicles and Motorcycles.
+- New or used is a section, not a switch. A figure of new and used added
+  together is not a default.
+- The lines between the classes are Market type's rules (D-154, D-155,
+  D-161): light is 3,500 kg or less.
+- A field a section's source does not hold is not offered there, with one
+  line saying why. A page does not fill with refusals.
+- On a map, choosing a place (a region, a district, a postcode, or a
+  market area of chosen postcodes) shows that place's makeup beside the
+  map.
+
+(Planned: nothing is built this way yet. The preview counts light vehicles
+on one page with a switch for new and used; the sections are built there
+first, and the site in `src/` follows, D-176.)
 
 ---
 
@@ -256,7 +289,7 @@ docs/
   DATA_MAP.md         # every source field: meaning, coverage, uses, privacy class, relations (D-090)
   brief/MASTER_BRIEF.md  # direction and order of work for the current stage
   brief/WORK_ORDER.md  # the user's standing work order (work order 3, D-148); earlier ones in brief/archive/
-  DECISIONS.md        # an index of D-001 to D-140 and every record since; decisions/ holds the archive
+  DECISIONS.md        # the index of decision records by number; DECISIONS_BY_TOPIC.md lists them by topic; decisions/ holds one file per record (D-175)
 data/snapshots/        # committed: one small aggregate per snapshot, never raw rows
 data/state/            # committed: last_good.json, what the next run's guardrails compare against
 data/supplied/         # committed: counts from the maintainer's hand exports (NZTA's dashboard, Stats NZ), each with a ledger (D-097)
@@ -369,9 +402,10 @@ writes its line before it starts.
    `docs/CHECKPOINT.md` (under 80) are updated at the end of a session
    only, never after each pull request. The session report is the summary;
    there are no stage report files.
-5. **The decisions file** opens with an index of D-001 to D-140, whose
-   records are in `docs/decisions/archive-001-140.md`. A session reads the
-   index, and opens an archived record only when the work touches it.
+5. **The decisions file** is an index: `docs/DECISIONS.md` lists every
+   record by number, and `docs/DECISIONS_BY_TOPIC.md` lists them by topic.
+   Each record is a file of its own, `docs/decisions/D-NNN.md` (D-175). A
+   session reads an index, and opens a record only when the work touches it.
 6. **Models.** The lead runs on Opus at high effort. Sub-agents default to
    sonnet; haiku for bulk, rule-like work; opus only for the high-risk
    reviews and the canvas's interaction design. At most three sub-agents at
@@ -401,9 +435,13 @@ writes its line before it starts.
 - Matching MIA's published figures (different basis — say so, don't chase it)
 - Vehicle-level lookup or VIN search. `VIN11` is kept in the private
   archive only and is never published itself; a field derived from it may
-  be published once it has been checked against the data. `POSTCODE` is
-  kept in the private archive only; postcode figures wait for the Stage 2
-  privacy review, and then only as area totals above a minimum count.
+  be published once it has been checked against the data. A `POSTCODE`
+  row is kept in the private archive only and is never published. Counts
+  by postcode may be published, with no count left out for being small
+  (the user, 2026-11-26, 2026-11-27 and 2026-11-30; D-166, D-176); by
+  calendar year and never by month (Claude's reading, unreviewed; D-168,
+  D-173): first in the preview, and on the site through pull requests of
+  their own.
   `CHASSIS7` and `ENGINE_NUMBER` are never pulled (D-076)
 - Predicting or forecasting
 - Any interpretation of *why* an inflection happened beyond placing a
