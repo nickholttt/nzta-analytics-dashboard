@@ -37,64 +37,37 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## In progress (all claude; nothing by gemini; nothing is running)
 
-- **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare
-  Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response
-  says it is not for search results. Nothing in `src/` or the pipeline changed for it.
-- **On vcore.co.nz (unchanged since the user's "promote when stage 2 finishes", D-174):** the rebuilt controls;
-  Areas with maps by one place at a time, a page for each area and a market-area box; "How this is counted"
-  with the vehicles that have no postcode; brand figures on each area's page, a comparison of up to four
-  brands in an area, and one brand against another on the map.
-- **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when
-  All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's
-  owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each
-  cell the brand's share there less its share of the country, with a view for one area and one for one brand.
-- Its checks on 30 November: 34 suites on a fresh build, every one passing; an independent recount of Brands
-  by area from the data file (22,234 figures, none differ); 122 live checks on the development copy. Each
-  Pages project holds its newest two uploads.
-- **Next in the preview, not started:** the sections of D-176 (a mock first); the map's makeup view, with two
-  more postcode tables; rare brands named in place of "Other makes"; brand logos.
+- **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response says it is not for search results. Nothing in `src/` or the pipeline changed for it.
+- **On vcore.co.nz (unchanged since the user's "promote when stage 2 finishes", D-174):** the rebuilt controls; Areas with maps by one place at a time, a page for each area and a market-area box; "How this is counted" with the vehicles that have no postcode; brand figures on each area's page, a comparison of up to four brands in an area, and one brand against another on the map.
+- **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each cell the brand's share there less its share of the country, with a view for one area and one for one brand.
+- Its checks on 30 November: 34 suites on a fresh build, every one passing; an independent recount of Brands by area from the data file (22,234 figures, none differ); 122 live checks on the development copy. Each Pages project holds its newest two uploads.
+- **Next in the preview, not started:** the sections of D-176 (a mock first); the map's makeup view, with two more postcode tables; rare brands named in place of "Other makes"; brand logos.
 - **Why the dashboard is below the MIA** (D-164, D-167): a month is largest when first read; October 2026 as first read is 15,117 against the MIA's 15,118.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**, D-102), `nzta-segments` (D-103), `nzta-notes`.
-- Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study;
-  the location plan; and, since 30 November, a notes vault on how things are built (36 pages from 16 of the
-  project's documents, each statement traced to its source).
+- Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study; the location plan; and, since 30 November, a notes vault on how things are built (36 pages from 16 of the project's documents, each statement traced to its source).
 
 ## Raw files on this computer (gitignored)
 
-- `data/raw/2026-08/`, `data/raw/2026-10/20261113T045017Z` (5,926,990 rows, 36 fields), the dashboard
-  exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. The main folder's `public/data` is the
-  release `cube-2026-10` as rebuilt on 26 November (with buyer type).
+- `data/raw/2026-08/`, `data/raw/2026-10/20261113T045017Z` (5,926,990 rows, 36 fields), the dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. The main folder's `public/data` is the release `cube-2026-10` as rebuilt on 26 November (with buyer type).
 - `data/raw/geo/`: two map sources no build reads yet. The dashboard history's yearly totals are with the exports.
-- `data/staging/build` is a dry run of the October pull made on 27 November (exit 0), with Market type on the
-  register datasets. It was not copied over `public/data`; the preview reads Market type from it (D-164).
+- `data/staging/build` is a dry run of the October pull made on 27 November (exit 0), with Market type on the register datasets. It was not copied over `public/data`; the preview reads Market type from it (D-164).
 
 ## Known issues
 
 1. A link that reads the fact table is bound by its data (6.5 s first chart). No link draws a map today.
 2. A page left open across a monthly refresh draws new figures under the old snapshot date.
-3. `/method`, `/caveats` and `/differences` are hand-written and fall behind at each refresh. Nothing checks
-   a `restated_from` figure (D-153). The site's tests that read built data are skipped in `Checks`.
-4. Not tested: Safari, a real screen reader, a browser without `:has()`. A chosen period is not kept in the
-   address. The latest month's powertrain table at 12 months is 11 px too wide at 390 px, with a cue (#171).
+3. `/method`, `/caveats` and `/differences` are hand-written and fall behind at each refresh. Nothing checks a `restated_from` figure (D-153). The site's tests that read built data are skipped in `Checks`.
+4. Not tested: Safari, a real screen reader, a browser without `:has()`. A chosen period is not kept in the address. The latest month's powertrain table at 12 months is 11 px too wide at 390 px, with a cue (#171).
 5. The canvas has no year to date and no "New entry"; a buyer-type chart does not say it counts new vehicles.
 6. With #173, a chart of SUV or Passenger over many years shows the nameplate list's coverage too (D-161).
-7. What D-164 found is answered in the preview only: the published data still counts light and heavy together,
-   splits Haval, Ora and Tank out of GWM (D-165), records Honda CR-V two ways, hides 36 of October's new vehicles
-   under an unmatched make and has no MIA powertrain grouping. `new_registrations` is a hand export (D-167).
-8. In the preview a buyer type filter on a light-vehicles page makes every card refuse: buyer type is on the
-   dashboard, which has no weight, and light commercial is from the register, which has no buyer type. The
-   sections of D-176 remove the page that mixes the two.
+7. What D-164 found is answered in the preview only: the published data still counts light and heavy together, splits Haval, Ora and Tank out of GWM (D-165), records Honda CR-V two ways, hides 36 of October's new vehicles under an unmatched make and has no MIA powertrain grouping. `new_registrations` is a hand export (D-167).
+8. In the preview a buyer type filter on a light-vehicles page makes every card refuse: buyer type is on the dashboard, which has no weight, and light commercial is from the register, which has no buyer type. The sections of D-176 remove the page that mixes the two.
 
 ## Where docs and code disagree (noted, not changed)
 
-- **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides
-  counts under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
-  `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
-- `README.md` (status of 15 November) still gives the canvas one chart, and `docs/playbooks/run-checks.md`
-  expects 38 pipeline tests in about 3 minutes where `AGENTS.md` records 1,267 in 27 minutes: both are stale.
-- `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. `docs/DATA_MAP.md` lists ten disagreements,
-  fixed as each field is touched. The stub dataset `ownership_changes` says "vehicles"; it counts changes.
-  D-144, D-159 and D-160 say the site does not read the narrow tables: true when written; #172 reads them.
+- **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides counts under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
+- `README.md` (status of 15 November) still gives the canvas one chart, and `docs/playbooks/run-checks.md` expects 38 pipeline tests in about 3 minutes where `AGENTS.md` records 1,267 in 27 minutes: both are stale.
+- `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. `docs/DATA_MAP.md` lists ten disagreements, fixed as each field is touched. The stub dataset `ownership_changes` says "vehicles"; it counts changes. D-144, D-159 and D-160 say the site does not read the narrow tables: true when written; #172 reads them.
 
 ## Blocked or waiting on the user
 
@@ -108,9 +81,6 @@ say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing
 the site built on the rebuilt cube, 933 passed; the pipeline suite on #173's branch, 3,618 passed.
 `node scripts/decisions-index.mjs --check` says whether the decision indexes and the records agree.
 
-- Claude Code refuses a merge into `main` without the user's word in that session's own messages. It is
-  asked for, never worked around. Before a merge, wait for `Checks` on the newest commit in a command of its
-  own; never merge during a Monthly build. Before a high-risk pull request, run every test that builds a cube.
-- A cube is published only from a Monthly build on `main` (D-158). A forced build of the month already built
-  needs no asking only after the counts in `data/supplied/` changed on `main` (D-120).
+- Claude Code refuses a merge into `main` without the user's word in that session's own messages. It is asked for, never worked around. Before a merge, wait for `Checks` on the newest commit in a command of its own; never merge during a Monthly build. Before a high-risk pull request, run every test that builds a cube.
+- A cube is published only from a Monthly build on `main` (D-158). A forced build of the month already built needs no asking only after the counts in `data/supplied/` changed on `main` (D-120).
 - NZTA's sites block automated readers: they are read only from files the user supplies.

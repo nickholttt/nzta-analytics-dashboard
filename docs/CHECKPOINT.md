@@ -60,20 +60,15 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 ## Questions for the user (none stops the work)
 
 1. **"merge 183"**, and **"promote"** when the development copy's build should go to vcore.co.nz.
-2. **Lane B, before the piece that needs each is built (D-167):** one series from two sources, the seam marked;
-   rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all
-   value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
-3. **The dashboard export**: still the only source of private against business buyers; nothing is fetched.
-   Standing: Market type's coverage levels; D-158's two; the NZTA email.
+2. **Lane B, before the piece that needs each is built (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
+3. **The dashboard export**: still the only source of private against business buyers; nothing is fetched. Standing: Market type's coverage levels; D-158's two; the NZTA email.
 
 ## Decided for the user (unreviewed; each is in its pull request or record)
 
 - D-148 to D-163; the choices listed in #142 to #176; #152's five low-confidence judgements; the location plan's three.
 - D-164 to D-174: as listed in those records (the preview's counting, hosting, location rules and pages).
 - D-175: a record's file is named by its number alone; the extra index is by topic, kept by hand, with a script's check.
-- D-176: new or used is a section, not a switch; a field a section's source does not hold is not offered there; the
-  makeup sits beside the map; a postcode figure stays by year; the rule on small counts also ends "Other makes" for
-  rare brands. The reading of the user's sentence on small counts is Claude's, and the record says so.
+- D-176: new or used is a section, not a switch; a field a section's source does not hold is not offered there; the makeup sits beside the map; a postcode figure stays by year; the rule on small counts also ends "Other makes" for rare brands. The reading of the user's sentence on small counts is Claude's, and the record says so.
 - The preview: "Brands by area" gives the gap in points, in neutral words; a grid that scrolls inside its box says so.
 
 ## Prompt for the next session
