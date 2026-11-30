@@ -1445,13 +1445,16 @@ rules of "When a build reads the file" above. The dimension `section_segment` re
   was read (`date_read`), and may not say the call is the agent's own knowledge; `low` with no page must say its basis is that knowledge
   or a recorded judgement. An address never ends in the punctuation of the sentence it was copied from. A large count never raises a row's
   confidence. `pipeline/tests/test_passenger_segment.py` holds the form.
-- **Measured** on the file as committed: 293 rows naming 402 nameplates (218 SUV, 117 Passenger car, 38 Sports, 29 People mover);
-  by nameplate 138 at high confidence, 105 at medium and 159 at low, of which 95 are calls of the agent's own knowledge (23 replace a
-  `car` row of the older file by a finer class and 72 are nameplates the older file had no row for) and the rest are the older file's
-  low rows and the calls above whose page text was not read; 133 nameplates have no address and no date. On 2026-11-30 the maker's
-  page was read for 44 nameplates that had none: a New Zealand page is `high`, an Australian, British or global one `medium`; three
-  rows whose nameplates were only partly read were split; the XPENG L03 moved from Passenger car to SUV, the maker's NZ page calling
-  it an "AI SUV Coupe" (9 new vehicles in October 2026, which the register records as hatchbacks). 71 nameplates of the review were
+- **Measured** on the file as committed: 294 rows naming 402 nameplates (218 SUV, 117 Passenger car, 38 Sports, 29 People mover);
+  by nameplate 126 at high confidence, 114 at medium and 162 at low, of which 98 are calls of the agent's own knowledge (23 replace a
+  `car` row of the older file by a finer class and 75 are nameplates the older file had no row for) and the rest are the older file's
+  low rows and the calls above whose page text was not read; 136 nameplates have no address and no date. On 2026-11-30 the maker's
+  page was read for 41 nameplates that had none, at `high` only where a New Zealand page covers most of the nameplate's
+  passenger-registered vehicles (each row's note gives the share, November 2025 to October 2026); five rows whose nameplates were
+  only partly read were split; the XPENG L03 moved from Passenger car to SUV, the maker's NZ page calling it an "AI SUV Coupe"
+  (9 new vehicles in October 2026, which the register records as hatchbacks, so the October figures below move by 9 at the next
+  build). Pages were read but left unchanged where the wording did not decide the class: the Fiat Scudo and Toyota Hiace (listed as
+  vans), the Polestar 5 (a "sports car" and a "Grand Tourer") and the Lotus Emeya ("hyper-GT"). 71 nameplates of the review were
   left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
 
 **Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
