@@ -1411,7 +1411,8 @@ which this split was built to meet:
 Placing special purpose vehicles over 3,500 kg in Heavy gives 480 new and 67 used, which is what Market type's Heavy commercial
 holds for the month (480 and 67) and is further from vstat's 474 and 64, so they are Other here. The whole register: Passenger
 3,703,985; Commercial 831,040; Heavy 196,146; Other 1,195,819, of which 1,192,359 are the nine out-of-scope types and 3,384 are
-special purpose vehicles. The vehicles still registered: Passenger 3,617,900; Commercial 804,972; Heavy 189,293; Other 3,329. A vehicle
+special purpose vehicles. The vehicles still registered, as the published slice counts them: Passenger 3,617,895; Commercial 804,970; Heavy
+189,112; Other 3,329 (4,615,306 together; 188 vehicles with no month of first registration are in no month). A vehicle
 is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by a rule, and a type or an import status the file lacks
 stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
 
@@ -1440,6 +1441,46 @@ rules of "When a build reads the file" above. The dimension `section_segment` re
   110 at high confidence, 151 at medium and 141 at low, of which 136 are calls of the agent's own knowledge: 24 replace a `car` row of
   the older file by a finer class and 112 are nameplates the older file had no row for. 71 nameplates of the review were left out
   because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
+
+**Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
+read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
+registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
+`passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
+gives one dimension and the passenger rows must sit in it.
+- **Passenger-registered** (rules 1 to 6): a three-wheeler (body motorcycle) is Other, with no list asked; otherwise the class of the
+  nameplate, in its own words (Passenger car, SUV, People mover or Sports), and **Unknown** for a nameplate with no row, or whose
+  vehicle year or mass is outside the bounds of its row. A passenger-registered ute is placed by its nameplate like any other.
+- **Goods vehicles** (rules 7 to 12): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
+  line or with no recorded GVM (as Market type's rule 3), is a Ute; a light or heavy van body is a Van (NZTA's heavy van body also holds
+  some box-bodied light trucks the register cannot tell apart); a truck, flat-deck or articulated body is a Truck, whatever its weight;
+  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 12: the section does not look at the body above
+  that line, so this does not either; no vehicle of the 2026-10 register reaches it). A goods vehicle of a body no rule names at 3,500 kg or less
+  reads `__UNMAPPED__` and stops the build, however few.
+- **Bus, Motor caravan, Special purpose** (rules 13 to 15): by type, whatever the body and weight.
+- **The nine other types** (rules 16 to 18, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
+  Trailer, and Machinery.
+- **The guard.** The coverage block of the dimension is `market_type`'s with the same numbers (warn below 75%, not live below 70%, a build
+  aborts if it was live), over a different pool: every passenger-registered new vehicle (NZ New, in the trailing 12 months, in the five
+  types and fleet entries) is in it, and the share that is not Unknown is published with every build as `dimension_coverage`.
+
+**Measured** on the dry run of 2026-11-30 of the 2026-10 pull (exit 0, 107 staged files): of 110,611 new passenger vehicles first
+registered in the 12 months to 2026-10 and still registered, 329 are Unknown, so **99.70% are placed** (the manifest publishes 0.997; 24.7
+points above the warning). Over every month's new passenger vehicles the figure is 69.53% (599,438 of 1,967,225 Unknown): the list marks
+far fewer older vehicles, so a chart of the segment over many years shows the list's coverage as well as the market. Among used imports
+first registered in the same 12 months 8,194 of 89,733 (9.1%) are Unknown (not what the guard judges). The 43 passenger-registered
+three-wheelers of the window are Other and outside the pool. No vehicle of the register of 5,926,990 is unmapped.
+
+| October 2026, first registered and still registered | New | Used imports |
+|---|---|---|
+| Passenger: Passenger car, SUV, People mover, Sports, Unknown | 1,460, 10,048, 182, 41, 101 | 4,828, 1,868, 818, 67, 704 |
+| Commercial: Ute, Van, Bus, Motor caravan, Truck, Other | 2,448, 326, 24, 7, 0, 0 | 57, 235, 29, 39, 11, 3 |
+| Heavy: Truck, Motor caravan, Bus, Van, Ute | 262, 122, 47, 35, 9 | 48, 2, 3, 9, 2 |
+| Other: Special purpose | 5 | 3 |
+
+The vehicles registered today (the fleet, 5,926,990): Passenger car 1,227,361; Unknown 1,207,487; SUV 1,123,307; Trailer 884,271; Ute
+590,038; Motorcycle 231,107; Van 174,295; Truck 164,269; People mover 118,783; Machinery 76,981; Motor caravan 56,956; Bus 37,646;
+Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger section (32.6%) is Unknown there, because the list marks
+few of the older vehicles.
 
 ## Buyer type
 

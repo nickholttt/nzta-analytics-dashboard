@@ -219,7 +219,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   first pass read 1890 to 2027 on W).
 - **Uses.** Break down banded: as vehicle age (`vehicle_year_band`) and as age at first registration
   (`age_at_registration_band`). Filter. Count only; age measures are derived and scoped to used
-  imports (`docs/METRICS.md`). Read by the dimension `market_type` (`market_type_map.csv`, D-161) for the year bounds of a nameplate's class.
+  imports (`docs/METRICS.md`). Read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) for the year bounds of a nameplate's class.
 - **Coverage.** Every vehicle but one.
 - **Not recorded.** Zero, on 1 vehicle (W and S), covered by `sentinels.csv`.
 - **Traps.** 3,756 S vehicles have a vehicle year after their registration year, 20 of them by more
@@ -246,7 +246,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 - **Kind and values.** Category. 5 values on S since D-157 (passenger car/van 3,617,895; goods van, truck or
   utility 902,409; bus 37,053; motor caravan 54,693; special purpose vehicle 3,256; before D-157, 2 values:
   3,617,900 and 902,576 as measured then), 14 on W (trailers and caravans 883,184, motorcycles 192,024 and others).
-- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161), which tests it in every rule, and `section` (`section_map.csv`, D-177). Offered as the dimension `vehicle_type` (labelled "Registered as",
+- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161), which tests it in every rule, `section` (`section_map.csv`, D-177) and `section_segment` (`section_segment_map.csv`, D-177). Offered as the dimension `vehicle_type` (labelled "Registered as",
   for visitors too, so it cannot be read as the site's "Vehicle type"; Build offers it as a
   condition as soon as a cube carries it) on `registrations_surviving` and `new_registrations`, which both carry it, with its pairs and
   fact-table columns listed in `docs/CUBE_SCHEMA.md`. It holds the types the dataset's scope counts
@@ -270,7 +270,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   from them (`segment_map.csv`; D-003).
 - **Kind and values.** Category. 13 values on S, 27 on W. S: station wagon 1,692,157; hatchback
   1,210,348; saloon 587,739; utility 556,953.
-- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section` (`section_map.csv`, D-177, for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM).
+- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) `section` (`section_map.csv`, D-177, for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM) and `section_segment` (`section_segment_map.csv`, D-177).
 - **Coverage.** Every vehicle.
 - **Not recorded.** No form seen.
 - **Traps.** **It does not roll up to vehicle type.** 4 of the 13 S body types sit under both vehicle
@@ -363,7 +363,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   algorithmically; the site maps it to a brand through `brand_registry.csv` and `model_registry.csv`.
 - **Kind and values.** Category. 371 values on S, 1,030 on W; 73 appear once on S. S: Toyota
   1,135,722; Nissan 429,546; Mazda 386,990.
-- **Uses.** Break down (a ranking), filter. Count only. With the model, read by the dimension `market_type` (`market_type_map.csv`, D-161) to find the nameplate's class.
+- **Uses.** Break down (a ranking), filter. Count only. With the model, read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) to find the nameplate's class.
 - **Coverage.** Every vehicle.
 - **Not recorded.** No form seen.
 - **Traps.** Sub-brands and bare words persist (`model_registry.csv`). `TRAILER` is a make on W
@@ -381,7 +381,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 - **Kind and values.** Category. 28,000 values on S (16,696 appear once), 175,398 on W (123,251 once).
   S: Corolla 173,420; Hilux 161,092; Ranger 134,798.
 - **Uses.** Break down within a make (the `model` dimension keeps the 300 with most volume over the
-  trailing 12 months), filter. Count only. With the make, read by the dimension `market_type` (`market_type_map.csv`, D-161) to find the nameplate's class.
+  trailing 12 months), filter. Count only. With the make, read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) to find the nameplate's class.
 - **Coverage.** S 99.9%; before 1990, 96.6%. W 99.6%.
 - **Not recorded.** NULL (W 24,971; S 4,108), covered. Words that mean nothing, not yet in
   `sentinels.csv`: `UNKNOWN` (W 24), `NOT KNOWN` (1), `UNK` (1), `N/A` (7), `-` (7), `.` (1), `0`
@@ -708,7 +708,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 
 - **Meaning.** The vehicle's maximum laden mass, in kilograms, as recorded. Not its empty weight.
 - **Kind and values.** Number. 5,372 values on S, 9,398 on W. Median on S 1,970.
-- **Uses.** Used by the segment (`segment_map.csv`) and by the dimensions `market_type` (`market_type_map.csv`, D-161) (the 3,500 kg line and the nameplate class's mass bounds) and `section` (`section_map.csv`, D-177: the same line, inclusive on the light side). Break down banded, filter; average and median
+- **Uses.** Used by the segment (`segment_map.csv`) and by the dimensions `market_type` (`market_type_map.csv`, D-161) (the 3,500 kg line and the nameplate class's mass bounds) `section` (`section_map.csv`, D-177: the same line, inclusive on the light side) and `section_segment` (`section_segment_map.csv`, D-177: a cab-chassis over the line is a truck). Break down banded, filter; average and median
   inside the guard, split by vehicle type; never a total. Bands, S share inside the range: 300-1,199
   (0.9%), 1,200-1,599 (21.3%), 1,600-1,999 (29.3%), 2,000-2,499 (20.9%), 2,500-3,499 (23.7%),
   3,500-7,499 (1.6%), 7,500 and over (2.2%).
@@ -1255,6 +1255,7 @@ is derived from, read from its `derive` block:
 | `segment`, `segment_group` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS` | `segment_map.csv` |
 | `market_type` | `VEHICLE_TYPE`, `BODY_TYPE`, `CLASS`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-161) | `market_type_map.csv`, `model_segment.csv` |
 | `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; `registrations_surviving` and `fleet` only (D-177) | `section_map.csv` |
+| `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
 | `vehicle_type` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `label` column) |
 | `trade_group` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `trade_group` column; `new_registrations` only) |
 | `import_status` | `IMPORT_STATUS` | `import_status_map.csv` |

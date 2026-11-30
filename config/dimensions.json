@@ -328,6 +328,37 @@
       "$comment": "Read from section_map.csv, ordered rules of which the first that a vehicle meets wins (D-177), by the generic ordered_rules kind of D-161. It reads register fields only, no nameplate list. A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to the datasets that carry market_type and, as it, not to new_registrations, whose source has no gross vehicle mass."
     },
     {
+      "id": "section_segment",
+      "label": "Segment",
+      "public_line": "Within each section, a vehicle is placed in a segment from a list of nameplates where its registered type calls for one, and from its type and body everywhere else; a nameplate the list has no row for is left unplaced, not guessed.",
+      "public_note": "The kind of vehicle within its section. For a passenger-registered vehicle it is Passenger car, SUV, People mover or Sports, read from a list of nameplates (canonical make and model, with the year or weight bounds a row states where a name changed kind) in which, for car or SUV, the maker's own New Zealand classification decides; a nameplate with no row is Unknown, and the list's rows for models with no source read are marked as a judgement of low confidence. For goods vehicles it is Ute, Van or Truck by body (a cab-chassis is a Truck over 3,500 kg and a Ute otherwise), and a goods-rated station wagon is Other; buses are Bus, motor caravans Motor caravan and special purpose vehicles Special purpose; in the dataset that counts every vehicle on the register, motorcycles, mopeds and all-terrain vehicles are Motorcycle, trailers Trailer and tractors and machines Machinery. The share of new passenger vehicles first registered in the last 12 months that the list places is published with every build. The list marks far fewer older vehicles than recent ones, so a chart over many years shows the list's coverage as well as the market.",
+      "source": "nzta:vehicle_type + nzta:body_type + nzta:gross_vehicle_mass + nzta:make + nzta:model + nzta:vehicle_year + reference:passenger_segment + reference:section_segment_map",
+      "derive": {
+        "kind": "ordered_rules",
+        "reference": "section_segment_map.csv",
+        "order": "rule_order",
+        "value": "segment",
+        "tests": [
+          { "column": "vehicle_types", "field": "vehicle_type", "test": "any_of", "separator": "|", "values_from": { "reference": "vehicle_scope.csv", "column": "vehicle_type" } },
+          { "column": "body_types", "field": "body_type", "test": "any_of", "separator": "|" },
+          { "column": "gvm_min_kg", "field": "gvm", "test": "at_least" },
+          { "column": "passenger_class", "field": "passenger_class", "test": "equals", "values_from": { "reference": "passenger_segment.csv", "column": "class" } }
+        ]
+      },
+      "kind": "category",
+      "cardinality": "low",
+      "coverage": {
+        "$comment": "The coverage guard of a lookup on make and model (invariant 4, D-177), as market_type's (D-161): the share of the vehicles in `pool` that the dimension places, that is, that are not `not_known`, counted over the vehicles `over` describes first registered in the trailing window. Here the pool is every passenger-registered vehicle, since each takes a value from the nameplate list or is Unknown. Below warn_below a build warns; below live_at the dimension is not live, or the build aborts if it was live in the last good build. The numbers are market_type's (0.75 and 0.70), and are the owner's to confirm.",
+        "not_known": "Unknown",
+        "pool": ["Passenger car", "SUV", "People mover", "Sports", "Unknown"],
+        "over": { "require": ["in_trade_scope", "fleet_entry"], "status_labels": ["NZ New"] },
+        "warn_below": 0.75,
+        "live_at": 0.70
+      },
+      "help": "What kind of vehicle it is within its section: a passenger car, SUV, people mover or sports car from a list of nameplates, or a ute, van, truck, bus or motor caravan from the type and body.",
+      "$comment": "Read from section_segment_map.csv, ordered rules (D-177), of which the first that a vehicle meets wins; the passenger rules read the column passenger_class, which the build joins onto every vehicle from passenger_segment.csv (pipeline.json, more_model_classes). A vehicle no rule takes reads __UNMAPPED__ and stops the build. Not offered to new_registrations (no gross vehicle mass)."
+    },
+    {
       "id": "vehicle_type",
       "label": "Registered as",
       "public_line": "The type NZTA registers each vehicle under, which is a different thing from a split that also reads the body and the weight.",

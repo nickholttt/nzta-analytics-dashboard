@@ -429,6 +429,11 @@ the build. The dataset's manifest entry publishes how much of the passenger vehi
 `new_registrations` (`not_live`: "the source does not carry GROSS_VEHICLE_MASS") nor for `registrations_cars_long_run`. It reads register
 fields only and no nameplate list, so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
 
+`section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover, Sports or Unknown for a passenger-registered
+vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
+D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
+and `not_known` is Unknown, the value for a nameplate the list has no row for.
+
 `nz_assembled` (NZTA's flag for a vehicle assembled or built in New Zealand or imported built up,
 under the labels in `nz_assembled_map.csv`; D-116) is a column of `registrations_surviving`'s table and has a
 slice of its own. The dashboard export and the Stats NZ table carry no such field, so the dimension is not live for the
@@ -1047,15 +1052,16 @@ no other count moves, and the build adds a warning. The site must say so
 instead of drawing a Mild hybrid line. It is judged for each dataset on its own
 figure; the label rule above is unchanged.
 `dimension_coverage` (D-161) is on each dataset built from vehicle rows (`{}` when none of its dimensions has a `coverage` block in
-`config/dimensions.json`), and holds one entry for each dimension that has one, keyed by its id (today `market_type`, on
+`config/dimensions.json`), and holds one entry for each dimension that has one, keyed by its id (today `market_type` and `section_segment`, on
 `registrations_surviving` and `fleet`). It is the guard
 that invariant 4 asks of a lookup on make and model: how much of a pool of vehicles the dimension places. `pool` lists the values
 the dimension gives to the vehicles it is judged on, `not_known` the one of them that says it could not place a vehicle, and
 `coverage` is the share of the pool that is not that value, so `vehicles` is the pool and `not_known` the part of it left unplaced.
 `status_labels` says which vehicles are counted (the import statuses) and `trailing` is over the trailing `window_months` to the
 snapshot month, `all_time` over every month; both are over the same register vehicles whichever dataset carries the entry, so the
-two datasets' entries agree. It is the share of new passenger cars and vans first registered in the last 12 months that the SUV file
-places, on both: on `fleet`, whose slice counts every vehicle of every age and type, it is not the share of that slice that is placed
+two datasets' entries agree. For `market_type` it is the share of new passenger cars and vans first registered in the last 12 months that the SUV file
+places, and for `section_segment` (D-177) the share of the new passenger-registered vehicles of the same window that the list `passenger_segment.csv`
+places (99.70% on the 2026-10 pull), on both datasets: on `fleet`, whose slice counts every vehicle of every age and type, it is not the share of that slice that is placed
 (on the 2026-10 pull 1,253,954 of the fleet's 5,926,990 vehicles, 21.2%, are Not yet classified). `coverage` is null where the pool is empty. `warn_below_coverage` and `live_at_coverage` are the
 thresholds, shares of the pool, judged on the whole counts and not on the rounded `coverage`, and `live` says whether the dimension
 was built: below the first a build warns, below the second the dimension is not live (its `not_live` says why), unless it was live in
@@ -1151,14 +1157,14 @@ How a stock passes through the build:
 
 **The dataset `fleet`** ("Vehicles registered today", D-135) is the one stock today: every vehicle in the register at the
 snapshot, of every vehicle type and every import status, counted as at the snapshot date (`docs/METRICS.md`). It is offered
-four dimensions and no others: `vehicle_usage`, labelled "Current use" (the register's usage value through
+five dimensions and no others: `vehicle_usage`, labelled "Current use" (the register's usage value through
 `data/reference/vehicle_usage_map.csv`), `vehicle_type` (the type NZTA registers the vehicle under, every type rather than
 the two of the default scope), and `market_type` (D-161; every vehicle is placed, the nine types outside the five by the rules
-that name them, as the value Other vehicle types), and `section` (D-177; Other holds the nine types outside the five). Its files are `cube/fleet/vehicle_usage.parquet`, written under the small-cell rule and read back
+that name them, as the value Other vehicle types), `section` and `section_segment` (D-177; Other holds the nine types outside the five, and the segment names each kind of them). Its files are `cube/fleet/vehicle_usage.parquet`, written under the small-cell rule and read back
 (*Slices of owner dimensions*); `cube/fleet/vehicle_type.parquet`, which reads no owner field and is written as counted, but for the fuel columns;
 and `pairs/fleet/vehicle_usage__vehicle_type.parquet`, written under the rule for a table of two fields (*Pairs with an owner
 dimension*). Those two slices carry no fuel figure on any row, since the pair stands on them (*Pairs with an owner dimension*);
-`cube/fleet/market_type.parquet` and `cube/fleet/section.parquet` read no owner field, are in no pair, and are written as counted, fuel columns included. It has
+`cube/fleet/market_type.parquet`, `cube/fleet/section.parquet` and `cube/fleet/section_segment.parquet` read no owner field, are in no pair, and are written as counted, fuel columns included. It has
 no fact table. Its manifest block has `small_cells` for the usage and `small_cell_pairs` for the pair, no
 mild hybrid block, and `facts: null`. `month` in every file is the snapshot's month, the first day, and nothing in any file says
 when a vehicle was first registered. A period that cannot be broken down is one reserved row (in the pair, with the reserved
@@ -1430,18 +1436,18 @@ Mapping:
 - Unmapped `nz_assembled`, `nzta_class`, `transmission` or `powertrain_group` above 2% of in-scope rows, on the same two bases (every dimension in
   `abort_on_unmapped` in `config/pipeline.json` is guarded so, D-116).
 - Any unmapped row at all of a dimension in `abort_on_any_unmapped` (`buyer_type`, D-159: it is published for every vehicle, so a
-  buyer type of `__UNMAPPED__` is never published; `market_type`, D-161, and `section`, D-177: a vehicle no rule takes is a type, body or class the rule
+  buyer type of `__UNMAPPED__` is never published; `market_type`, D-161, and `section` and `section_segment`, D-177: a vehicle no rule takes is a type, body or class the rule
   file does not know, and is added to the file, not left to read as unmapped). A dimension in that list that is not also in `abort_on_unmapped` aborts too.
 - A dimension that was live in the last good run exceeds its unmapped
   threshold or loses a reference file.
-- A dimension with a `coverage` block (`market_type`) places less of its pool than `live_at` (70%) and was live in the last good run.
+- A dimension with a `coverage` block (`market_type`, `section_segment`) places less of its pool than `live_at` (70%) and was live in the last good run.
   One that was not live is left not live, with a warning. A block that names a value the dimension never produces, a flag of `rows`
   or an import status that does not exist, or thresholds out of order aborts before anything is counted.
-- A rule file read in order (`market_type_map.csv`, `section_map.csv`) is malformed: rule numbers that do not rise down the file, a result that is blank
+- A rule file read in order (`market_type_map.csv`, `section_map.csv`, `section_segment_map.csv`) is malformed: rule numbers that do not rise down the file, a result that is blank
   or one of the cube's reserved values, a list that names a thing twice or a vehicle type, NZTA class or model class its reference
   file does not hold, a bound that is not a whole number or whose lower end is above its upper, a field bounded and also said not to
   be recorded, or a row longer or shorter than the header.
-- `model_segment.csv`, which the build joins onto every vehicle (`model_classes`), has a make the brand registry does not hold, a row
+- `model_segment.csv` and `passenger_segment.csv`, which the build joins onto every vehicle (`model_classes`, `more_model_classes`; the second also stops on a class its block does not list), have a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
   model that overlap in both the vehicle year and the gross vehicle mass; and a build whose joined vehicles meet two rows stops too.
 
@@ -1591,7 +1597,7 @@ is worse than one that is visibly stale.
   in-scope rows: notice well before the 2% abort.
 - A vehicle's final powertrain contradicts its `mild_hybrid_models.csv`
   classification.
-- A dimension with a `coverage` block (`market_type`) places less of its pool than `warn_below` (75%) over the trailing 12 months, or
+- A dimension with a `coverage` block (`market_type`, `section_segment`) places less of its pool than `warn_below` (75%) over the trailing 12 months, or
   less than `live_at` (70%) and is therefore not live; or its pool is empty in the window, so its coverage cannot be judged (the dimension
   then stays as it was in the last good build: live if it was live, not live if it was not, a first build included).
 - A dataset's mild hybrid split is published now and was withheld in the last
@@ -1717,3 +1723,12 @@ code before it (98 files): the wide table of `registrations_surviving` is 846,35
 and `reconciliation.json`; the 23 that differ are the 21 fact-table files, `associations/registrations_surviving.json` and
 `manifest.json`. Summed over month and each of its values, every one of the 19 columns that was in the table gives the same counts as
 before: the counts did not move, the rows were split and reordered.
+
+With `section` and `section_segment` (D-177), measured on a dry run of 2026-11-30 on the 2026-10 pull (exit 0, 107 staged files): the wide
+table of `registrations_surviving` is 847,562 rows (D-161's run: 846,355) in 3,109,955 bytes over 24 files (2,878,025 over 22). The two new
+columns are 76,774 bytes (`section`) and 150,693 (`section_segment`), and the four new slices are 31,080 and 74,114 bytes
+(`registrations_surviving`) and 1,064 and 1,486 (`fleet`). The whole payload is 6,655,214 bytes (D-161's run: 6,300,036), 83.2% of the 8,000,000
+byte budget. The two dimensions add 335,211 bytes in new files; the other 19,967 bytes of the difference from D-161's figure are in files
+that were there (the fact table has 1,207 more rows, and the associations file and the manifest hold the new dimensions). That is arithmetic
+against an earlier run of `main`, not a byte comparison with a build of `main` today. The run's two warnings are the two of D-161's run:
+the Stats NZ store ending a month before the register, and one vstat row of 2025-11 past its tolerance.
