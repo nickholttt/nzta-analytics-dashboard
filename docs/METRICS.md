@@ -1426,21 +1426,30 @@ rules of "When a build reads the file" above. The dimension `section_segment` re
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
   bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which
   that file keeps inside its basis, are columns of their own here (`evidence_url`, `date_read`).
-- **Refined to People mover and Sports**, which the older file keeps inside `car`. A people mover is a passenger-registered van or wagon for
-  carrying people; a sports car is a coupe, convertible or roadster, and a faster hatchback stays a Passenger car. These calls, and
-  every nameplate of a new vehicle the older file had no row for, come from a private draft review of the model classes written on
-  2026-11-30 (not in the repository) whose calls were the agent's own knowledge: their basis says "Claude's knowledge, not checked against a
-  source", their confidence is `low`, and they carry no address and no date, since none was read. An SUV the older file reads from a maker's
-  page at high or medium confidence is not changed by them. Where that review's call split one name by vehicle year, weight or body, no row
-  is written and the older file's row, or none, stands. Five passenger-registered van nameplates (Ford Transit, Toyota Hiace, Mercedes-Benz
-  Sprinter, Fiat Scudo, Volkswagen Crafter) are People movers by my own inference, marked as such in their note.
-- **Confidence.** `high` and `medium` need the page the call rests on (`evidence_url`) and the day it was read (`date_read`), and may not
-  say the call is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a recorded judgement. A large
-  count never raises a row's confidence. `pipeline/tests/test_passenger_segment.py` holds the form.
-- **Measured** on the file as committed: 286 rows naming 402 nameplates (216 SUV, 119 Passenger car, 38 Sports, 29 People mover);
-  110 at high confidence, 151 at medium and 141 at low, of which 136 are calls of the agent's own knowledge: 24 replace a `car` row of
-  the older file by a finer class and 112 are nameplates the older file had no row for. 71 nameplates of the review were left out
-  because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
+- **Refined to People mover and Sports**, which the older file keeps inside `car`. A people mover is a wagon or van body with more than five
+  seats (a five-seat tall wagon such as the Spade, Porte or Solio is a Passenger car); a sports car is a coupe, convertible or roadster, and
+  a faster hatchback stays a Passenger car. These calls, and every nameplate of a new vehicle the older file had no row for, come from a
+  private draft review of the model classes written on 2026-11-30 (not in the repository) whose calls were the agent's own knowledge:
+  their basis says "Claude's knowledge, not checked against a source" and their confidence is `low`. A nameplate refined from a `car` row
+  keeps the older row's page, date and basis, which show it is not an SUV, and its basis adds that the finer class is the agent's knowledge;
+  a new nameplate carries no address and no date, since none was read. An SUV the older file reads from a maker's page at high or medium
+  confidence is not changed by them. Where that review's call split one name by vehicle year, weight or body, no row is written and the
+  older file's row, or none, stands. Five passenger-registered van nameplates (Ford Transit, Toyota Hiace, Mercedes-Benz Sprinter, Fiat
+  Scudo, Volkswagen Crafter) are People movers by my own inference, marked as such in their note. The Toyota Sienta, which Toyota's
+  Japanese page calls a seven-seat minivan, is a People mover on the same rule, and the Kia Carnival, which Kia New Zealand lists under
+  its SUVs, is an SUV: the maker's own classification decides car or SUV.
+- **Confidence and evidence.** An address and a date read are given only where the page text itself was read. A call that rests on a
+  page the site refused to a reader, on a search result or its summary alone, on a page that names no body, or on the register's body or
+  class, has no address and no date, is `low`, and its basis says so ("the maker's page text was not read" or "no maker page text that
+  places this nameplate was read", with the reason). `high` and `medium` need the page the call rests on (`evidence_url`) and the day it
+  was read (`date_read`), and may not say the call is the agent's own knowledge; `low` with no page must say its basis is that knowledge
+  or a recorded judgement. An address never ends in the punctuation of the sentence it was copied from. A large count never raises a row's
+  confidence. `pipeline/tests/test_passenger_segment.py` holds the form.
+- **Measured** on the file as committed: 289 rows naming 402 nameplates (217 SUV, 118 Passenger car, 38 Sports, 29 People mover);
+  by nameplate 107 at high confidence, 92 at medium and 203 at low, of which 135 are calls of the agent's own knowledge (23 replace a
+  `car` row of the older file by a finer class and 112 are nameplates the older file had no row for) and the rest are the older file's
+  low rows and the calls above whose page text was not read; 177 nameplates have no address and no date. 71 nameplates of the review were
+  left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
 
 **Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
@@ -1472,7 +1481,7 @@ three-wheelers of the window are Other and outside the pool. No vehicle of the r
 
 | October 2026, first registered and still registered | New | Used imports |
 |---|---|---|
-| Passenger: Passenger car, SUV, People mover, Sports, Unknown | 1,460, 10,048, 182, 41, 101 | 4,828, 1,868, 818, 67, 704 |
+| Passenger: Passenger car, SUV, People mover, Sports, Unknown | 1,460, 10,190, 40, 41, 101 | 4,753, 1,869, 892, 67, 704 |
 | Commercial: Ute, Van, Bus, Motor caravan, Truck, Other | 2,448, 326, 24, 7, 0, 0 | 57, 235, 29, 39, 11, 3 |
 | Heavy: Truck, Motor caravan, Bus, Van, Ute | 262, 122, 47, 35, 9 | 48, 2, 3, 9, 2 |
 | Other: Special purpose | 5 | 3 |
@@ -1480,7 +1489,9 @@ three-wheelers of the window are Other and outside the pool. No vehicle of the r
 The vehicles registered today (the fleet, 5,926,990): Passenger car 1,227,361; Unknown 1,207,487; SUV 1,123,307; Trailer 884,271; Ute
 590,038; Motorcycle 231,107; Van 174,295; Truck 164,269; People mover 118,783; Machinery 76,981; Motor caravan 56,956; Bus 37,646;
 Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger section (32.6%) is Unknown there, because the list marks
-few of the older vehicles.
+few of the older vehicles. This list was measured before the Kia Carnival moved from People mover to SUV (5,745 vehicles still registered:
+5,650 new, 95 used) and the Toyota Sienta from Passenger car to People mover (2,913: 1 new, 2,912 used); the October table above
+is corrected for both, from the published fact table (142 new and 1 used Carnivals, 75 used Sienta), and the guard's figures do not move.
 
 ## Buyer type
 

@@ -30,7 +30,8 @@ FILE = "passenger_segment.csv"
 HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "confidence", "basis",
           "evidence_url", "date_read", "note"]
 CONFIDENCE = {"high", "medium", "low"}
-URL = re.compile(r"https?://[^\s;,)]+")
+# An address is whole: it may not end in the punctuation of the sentence it was copied from.
+URL = re.compile(r"https?://[^\s;,)]*[^\s;,).:]")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # What a row says when nothing was read: the call is the agent's own knowledge, and it is low confidence.
 KNOWLEDGE = "Claude's knowledge, not checked against a source"
@@ -79,6 +80,8 @@ def problems(text: str, makes: set[str], classes: set[str]) -> list[str]:
             found.append(f"{label}: date_read {r['date_read']!r} is not a date (YYYY-MM-DD)")
         if r["confidence"] in ("high", "medium") and not (r["evidence_url"] and r["date_read"]):
             found.append(f"{label}: a {r['confidence']} row needs the page it rests on (evidence_url) and the date it was read (date_read)")
+        if "page text was not read" in r["basis"] and (r["evidence_url"] or r["date_read"] or r["confidence"] != "low"):
+            found.append(f"{label}: the basis says the page text was not read, so there is no address and no date, and the confidence is low")
         if r["confidence"] in ("high", "medium") and KNOWLEDGE in r["basis"]:
             found.append(f"{label}: a call from the agent's own knowledge cannot be {r['confidence']} confidence")
         if r["confidence"] == "low" and not r["evidence_url"] and not (KNOWLEDGE in r["basis"] or "judgement" in r["basis"]):
@@ -149,7 +152,8 @@ def test_the_nameplates_it_seeds_from_the_car_or_suv_file_keep_that_file_s_evide
     carried = [(k, older[k], here[k]) for k in older if k in here and here[k]["confidence"] == older[k]["confidence"] and KNOWLEDGE not in here[k]["basis"]]
     assert carried
     for key, was, now in carried:
-        assert now["basis"] == was["basis"], key
+        # The older basis is kept; a call the maker's own listing later settled may add a sentence after it.
+        assert now["basis"].startswith(was["basis"].rstrip().rstrip(".")), key
     refined = [k for k in older if k in here and KNOWLEDGE in here[k]["basis"]]
     assert all(here[k]["confidence"] == "low" for k in refined)
     # A refinement of a car row (a finer class, from the agent's own knowledge) keeps the older row's page and the day it was read: they
@@ -194,9 +198,16 @@ def with_(row: list[str], **changes: str) -> list[str]:
     (build(with_(SUV, date_read="")), "go together"),
     (build(with_(SUV, evidence_url="")), "go together"),
     (build(with_(SUV, evidence_url="example.org/a")), "is not a web address"),
+    (build(with_(SUV, evidence_url="https://example.org/a:")), "is not a web address"),
+    (build(with_(SUV, evidence_url="https://example.org/a.")), "is not a web address"),
+    (build(with_(SUV, evidence_url="https://example.org/a;")), "is not a web address"),
+    (build(with_(SUV, evidence_url="https://example.org/a,")), "is not a web address"),
+    (build(with_(SUV, evidence_url="https://example.org/a)")), "is not a web address"),
     (build(with_(SUV, date_read="1 January 2026")), "is not a date"),
     (build(with_(CAR, evidence_url="", date_read="")), "needs the page it rests on"),
     (build(with_(CAR, basis="")), "every row needs a basis"),
+    (build(with_(CAR, basis="the maker's page text was not read; a judgement")), "the page text was not read"),
+    (build(with_(LATER, basis="the maker's page text was not read; a judgement")), None),
     (build(with_(CAR, confidence="medium", basis=KNOWLEDGE)), "cannot be medium confidence"),
     (build(with_(LATER, confidence="high")), "needs the page it rests on"),
     (build(with_(LATER, basis="a guess")), "must say its basis is"),

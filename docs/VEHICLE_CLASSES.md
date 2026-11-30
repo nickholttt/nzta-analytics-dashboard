@@ -26,14 +26,16 @@ is offered to New registrations, whose export has no GVM. Every rule is a row of
 | Other | Special purpose vehicles; a goods van, bus or motor caravan with no recorded GVM; and, where every vehicle is counted (the fleet), the types outside scope: motorcycles, mopeds, all-terrain vehicles, trailers, tractors and machines. |
 
 No recorded GVM (NZTA writes 0) follows Market type: a ute, cab-chassis or flat-deck goods vehicle is Commercial by its body;
-any other of the three types is Other, since neither side of the line can be applied. Motorcycles are outside the registrations
+any other of the three types is Other, since neither side of the line can be applied (so a goods van with no recorded weight is section
+Other but segment Van: the segment looks at the body, not the weight). Motorcycles are outside the registrations
 datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts them, in Other.
 
 ## Segment
 
 - **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year
   and GVM bounds where one name changed kind): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
-  never guessed. A three-wheeler registered as a passenger vehicle is Other.
+  never guessed. A three-wheeler registered as a passenger vehicle is Other. **A people mover is a wagon or van body with more than five
+  seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars).
 - **Commercial, Heavy and Other.** From type and body (`section_segment_map.csv`): Ute (utility body, or a cab-chassis up to the
   line), Van, Truck (truck bodies, and a cab-chassis over the line), Bus, Motor caravan; in Other, Special purpose, and for the
   fleet Motorcycle, Trailer and Machinery.
