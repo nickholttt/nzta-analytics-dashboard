@@ -5,11 +5,13 @@ from __future__ import annotations
 import atexit
 import copy
 import json
+import os
 import shutil
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import duckdb
 import pytest
 
 from pipeline import config, derive, reference
@@ -18,6 +20,23 @@ HERE = Path(__file__).parent
 FIXTURES = HERE / "fixtures"
 GOLDEN = HERE / "golden"
 NOW = datetime(2026, 9, 11, tzinfo=timezone.utc)
+
+
+def pytest_configure(config):
+    """Under pytest-xdist (D-178) every worker is its own process, and DuckDB starts a thread for every core in each of them, so
+    twelve workers on twelve logical cores run 144 threads. Each worker's connections are given its share of the cores instead.
+    A run in one process is unchanged."""
+    workers = int(os.environ.get("PYTEST_XDIST_WORKER_COUNT", "1"))
+    if workers > 1:
+        share = max(1, (os.cpu_count() or 1) // workers)
+        real_connect = duckdb.connect
+
+        def connect(*args, **kwargs):
+            connection = real_connect(*args, **kwargs)
+            connection.execute(f"SET threads TO {share}")
+            return connection
+
+        duckdb.connect = connect
 
 
 def load_rows() -> list[dict]:
