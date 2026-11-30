@@ -1371,6 +1371,50 @@ Market type is not the split of `segment_group` (Vehicle class): that reads the 
 a car, and puts buses, motor caravans and special purpose vehicles in Other. The two are different questions and are not
 reconciled here.
 
+## Section and segment (D-177)
+
+The trade divides the market the way the MTA's vstat does: passenger vehicles, commercial vehicles, heavy vehicles, and the rest.
+The owner asked for that split on 2026-11-30, kept simple, beside Market type and not instead of it: nothing about `market_type` or its
+files changed. `docs/VEHICLE_CLASSES.md` is the short reading of it; this is the definition.
+
+**Section** is the dimension `section`, four values from `data/reference/section_map.csv`, seven ordered rules read by the generic
+`ordered_rules` kind (D-161) from register fields only (the type NZTA registers the vehicle under, its body and its gross vehicle
+mass, GVM). The first rule a vehicle meets wins.
+- **Passenger**: registered as a passenger car or van, any body, any weight. A ute or a three-wheeler registered that way is Passenger
+  here (Market type calls the ute Light commercial by its body); the section follows the registered type.
+- **Commercial**: registered as a goods van, truck or ute, a bus or a motor caravan, with a GVM of 3,500 kg or less. The line is
+  inclusive: a vehicle of exactly 3,500 kg is Commercial, and 3,501 is Heavy.
+- **Heavy**: the same three types over 3,500 kg.
+- **Other**: special purpose vehicles, whatever their weight; the three commercial types with no recorded GVM (below); and, in the
+  dataset that counts every vehicle on the register (`fleet`), the nine types outside the scope of the others (`vehicle_scope.csv`
+  marks none of them in `trade_scope`): motorcycles, mopeds, all-terrain vehicles, trailers, tractors and machines. The vehicles
+  still registered never hold those types, so **motorcycles are not in that dataset at all**; the fleet counts them, in Other.
+
+**No recorded GVM** (NZTA writes 0, which the build reads as not recorded) follows Market type. A goods ute, cab-chassis or
+flat-deck vehicle with none is Commercial, by its body (Market type's rules 2 and 3 place it Light commercial); a goods van, truck,
+station wagon, bus or motor caravan with none is Other, because neither side of the line can be applied (Market type's rules 12 and
+15 put them in Other too). Measured on the 2026-10 pull: 75 goods utes with no GVM (Commercial) and 76 vehicles of the other kinds
+(26 goods station wagons, 21 motor caravans, 15 goods vans, 9 minibuses and 5 trucks; Other), of 5,926,990 vehicles. None is among
+the new vehicles of the last 12 months, so no month's count moves on this rule.
+
+**Measured** (snapshot 2026-10, from the pull of 2026-11-13, 5,926,990 vehicles; vehicles first registered in October 2026 and still
+registered, in the five types the vehicles-still-registered dataset counts). Our figures, then the MTA's vstat as read on 2026-11-25,
+which this split was built to meet:
+
+| October 2026 | New (ours) | vstat | Used imports (ours) | vstat |
+|---|---|---|---|---|
+| Passenger | 11,832 | 11,824 | 8,285 | 8,285 |
+| Commercial | 2,805 | 2,806 | 374 | 374 |
+| Heavy | 475 | 474 | 64 | 64 |
+| Other (special purpose) | 5 | | 3 | |
+
+Placing special purpose vehicles over 3,500 kg in Heavy gives 480 new and 67 used, which is what Market type's Heavy commercial
+holds for the month (480 and 67) and is further from vstat's 474 and 64, so they are Other here. The whole register: Passenger
+3,703,985; Commercial 831,040; Heavy 196,146; Other 1,195,819, of which 1,192,359 are the nine out-of-scope types and 3,384 are
+special purpose vehicles. The vehicles still registered: Passenger 3,617,900; Commercial 804,972; Heavy 189,293; Other 3,329. A vehicle
+is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by a rule, and a type or an import status the file lacks
+stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
+
 ## Buyer type
 
 A vehicle's buyer type says who registered it, in the four values of `data/reference/buyer_type_map.csv`: **Private**

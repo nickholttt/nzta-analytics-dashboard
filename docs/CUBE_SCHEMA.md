@@ -423,6 +423,12 @@ the build. The dataset's manifest entry publishes how much of the passenger vehi
 (`dimension_coverage`, *manifest.json*). It was added as a column of the wide table, not as a narrow table, because it adds under
 10% to that table's bytes (D-144's test; measured under *Size budget*).
 
+`section` (which part of the market a vehicle belongs to: Passenger, Commercial, Heavy or Other, by the first of the rules of
+`section_map.csv` that it meets; `docs/METRICS.md`, "Section and segment"; D-177) is built exactly as `market_type` is: a column of
+`registrations_surviving`'s table, a slice of its own there and on `fleet`, which has no fact table, and not live for
+`new_registrations` (`not_live`: "the source does not carry GROSS_VEHICLE_MASS") nor for `registrations_cars_long_run`. It reads register
+fields only and no nameplate list, so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
+
 `nz_assembled` (NZTA's flag for a vehicle assembled or built in New Zealand or imported built up,
 under the labels in `nz_assembled_map.csv`; D-116) is a column of `registrations_surviving`'s table and has a
 slice of its own. The dashboard export and the Stats NZ table carry no such field, so the dimension is not live for the
@@ -1145,14 +1151,14 @@ How a stock passes through the build:
 
 **The dataset `fleet`** ("Vehicles registered today", D-135) is the one stock today: every vehicle in the register at the
 snapshot, of every vehicle type and every import status, counted as at the snapshot date (`docs/METRICS.md`). It is offered
-three dimensions and no others: `vehicle_usage`, labelled "Current use" (the register's usage value through
+four dimensions and no others: `vehicle_usage`, labelled "Current use" (the register's usage value through
 `data/reference/vehicle_usage_map.csv`), `vehicle_type` (the type NZTA registers the vehicle under, every type rather than
 the two of the default scope), and `market_type` (D-161; every vehicle is placed, the nine types outside the five by the rules
-that name them, as the value Other vehicle types). Its files are `cube/fleet/vehicle_usage.parquet`, written under the small-cell rule and read back
+that name them, as the value Other vehicle types), and `section` (D-177; Other holds the nine types outside the five). Its files are `cube/fleet/vehicle_usage.parquet`, written under the small-cell rule and read back
 (*Slices of owner dimensions*); `cube/fleet/vehicle_type.parquet`, which reads no owner field and is written as counted, but for the fuel columns;
 and `pairs/fleet/vehicle_usage__vehicle_type.parquet`, written under the rule for a table of two fields (*Pairs with an owner
 dimension*). Those two slices carry no fuel figure on any row, since the pair stands on them (*Pairs with an owner dimension*);
-`cube/fleet/market_type.parquet` reads no owner field, is in no pair, and is written as counted, fuel columns included. It has
+`cube/fleet/market_type.parquet` and `cube/fleet/section.parquet` read no owner field, are in no pair, and are written as counted, fuel columns included. It has
 no fact table. Its manifest block has `small_cells` for the usage and `small_cell_pairs` for the pair, no
 mild hybrid block, and `facts: null`. `month` in every file is the snapshot's month, the first day, and nothing in any file says
 when a vehicle was first registered. A period that cannot be broken down is one reserved row (in the pair, with the reserved
@@ -1424,14 +1430,14 @@ Mapping:
 - Unmapped `nz_assembled`, `nzta_class`, `transmission` or `powertrain_group` above 2% of in-scope rows, on the same two bases (every dimension in
   `abort_on_unmapped` in `config/pipeline.json` is guarded so, D-116).
 - Any unmapped row at all of a dimension in `abort_on_any_unmapped` (`buyer_type`, D-159: it is published for every vehicle, so a
-  buyer type of `__UNMAPPED__` is never published; `market_type`, D-161: a vehicle no rule takes is a type, body or class the rule
+  buyer type of `__UNMAPPED__` is never published; `market_type`, D-161, and `section`, D-177: a vehicle no rule takes is a type, body or class the rule
   file does not know, and is added to the file, not left to read as unmapped). A dimension in that list that is not also in `abort_on_unmapped` aborts too.
 - A dimension that was live in the last good run exceeds its unmapped
   threshold or loses a reference file.
 - A dimension with a `coverage` block (`market_type`) places less of its pool than `live_at` (70%) and was live in the last good run.
   One that was not live is left not live, with a warning. A block that names a value the dimension never produces, a flag of `rows`
   or an import status that does not exist, or thresholds out of order aborts before anything is counted.
-- A rule file read in order (`market_type_map.csv`) is malformed: rule numbers that do not rise down the file, a result that is blank
+- A rule file read in order (`market_type_map.csv`, `section_map.csv`) is malformed: rule numbers that do not rise down the file, a result that is blank
   or one of the cube's reserved values, a list that names a thing twice or a vehicle type, NZTA class or model class its reference
   file does not hold, a bound that is not a whole number or whose lower end is above its upper, a field bounded and also said not to
   be recorded, or a row longer or shorter than the header.

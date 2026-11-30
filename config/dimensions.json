@@ -304,6 +304,30 @@
       "$comment": "Read from market_type_map.csv, ordered rules of which the first that a vehicle meets wins (D-154, D-155, D-161). The derive block says which column asks what of which field: any_of is a list of names separated by `separator`, at_least and at_most are bounds in kilograms (a vehicle with no recorded mass meets none), recorded says the field is (true) or is not (false) recorded, equals compares with the model's class, the column `model_class` that the build joins onto every vehicle from model_segment.csv (pipeline.json, model_classes). values_from names the file and column the names must come from. A vehicle no rule takes reads __UNMAPPED__ and stops the build."
     },
     {
+      "id": "section",
+      "label": "Section",
+      "public_line": "Each vehicle is placed in a section by the type NZTA registers it under and its weight, not by its body or by a list of nameplates.",
+      "public_note": "Which part of the market a vehicle belongs to, in the way the motor trade divides it, in four values. Passenger is every vehicle NZTA registers as a passenger car or van, whatever its weight. Commercial is a goods van, truck or ute, a bus or a motor caravan of 3,500 kg or less, and Heavy is the same three types over 3,500 kg; a weight of exactly 3,500 kg is Commercial. A goods ute, cab-chassis or flat-deck vehicle with no recorded weight is Commercial, as Market type has it, and any other goods vehicle, bus or motor caravan with no recorded weight is Other, since neither side of the line can be applied. Other also holds special purpose vehicles and, in the dataset that counts every vehicle on the register, the types outside the five. A passenger-registered ute is Passenger here and Light commercial in Market type, so the two splits differ.",
+      "source": "nzta:vehicle_type + nzta:body_type + nzta:gross_vehicle_mass + reference:section_map",
+      "derive": {
+        "kind": "ordered_rules",
+        "reference": "section_map.csv",
+        "order": "rule_order",
+        "value": "section",
+        "tests": [
+          { "column": "vehicle_types", "field": "vehicle_type", "test": "any_of", "separator": "|", "values_from": { "reference": "vehicle_scope.csv", "column": "vehicle_type" } },
+          { "column": "body_types", "field": "body_type", "test": "any_of", "separator": "|" },
+          { "column": "gvm_min_kg", "field": "gvm", "test": "at_least" },
+          { "column": "gvm_max_kg", "field": "gvm", "test": "at_most" },
+          { "column": "gvm_recorded", "field": "gvm", "test": "recorded" }
+        ]
+      },
+      "kind": "category",
+      "cardinality": "low",
+      "help": "Passenger, Commercial (up to 3,500 kg), Heavy (over 3,500 kg) or Other, from the type NZTA registers the vehicle under and its weight. Not the same split as Market type.",
+      "$comment": "Read from section_map.csv, ordered rules of which the first that a vehicle meets wins (D-177), by the generic ordered_rules kind of D-161. It reads register fields only, no nameplate list. A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to the datasets that carry market_type and, as it, not to new_registrations, whose source has no gross vehicle mass."
+    },
+    {
       "id": "vehicle_type",
       "label": "Registered as",
       "public_line": "The type NZTA registers each vehicle under, which is a different thing from a split that also reads the body and the weight.",
