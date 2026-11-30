@@ -333,13 +333,28 @@ def ranges_disjoint(a: tuple[int | None, int | None], b: tuple[int | None, int |
     return bool(lows and highs and max(lows) > min(highs))
 
 
-def model_class_tables(con, cfg) -> None:
-    """ref_model_class from model_segment.csv (pipeline.json, model_classes): one row for each make and model name a row
-    lists, with the row's class and the vehicle-year and gross-vehicle-mass bounds it states. The build joins it to every
-    vehicle on its canonical make and model, so a vehicle that met two rows would be counted twice: no two rows for one make
-    and model may overlap in both bounds, and the build stops on a file where some vehicle could meet two. A make the brand
-    registry does not hold is an error, as in the hybrid file."""
-    m, b = cfg.pipeline["model_classes"], cfg.pipeline["brand"]
+def model_class_blocks(cfg) -> list[dict]:
+    """The model class files the build reads (pipeline.json): `model_classes`, then each block of `more_model_classes`, every one
+    of the same shape and with a column of its own in `rows`."""
+    return [cfg.pipeline["model_classes"], *cfg.pipeline.get("more_model_classes", [])]
+
+
+def model_class_table(block: dict) -> str:
+    """The name of the table a model class block is registered under, from the column it fills in `rows`."""
+    return f"ref_{block['column']}"
+
+
+def model_class_tables(con, cfg, block: dict | None = None) -> None:
+    """ref_<column> from a model class file (pipeline.json, model_classes; model_segment.csv for the first): one row for each make
+    and model name a row lists, with the row's class and the vehicle-year and gross-vehicle-mass bounds it states. The build joins
+    it to every vehicle on its canonical make and model, so a vehicle that met two rows would be counted twice: no two rows for
+    one make and model may overlap in both bounds, and the build stops on a file where some vehicle could meet two. A make the
+    brand registry does not hold is an error, as in the hybrid file. Without `block`, every file of model_class_blocks is read."""
+    if block is None:
+        for each in model_class_blocks(cfg):
+            model_class_tables(con, cfg, each)
+        return
+    m, b = block, cfg.pipeline["brand"]
     makes = {r[b["canonical"]] for r in read(cfg.reference(b["registry"]))}
     columns = {k: m[k] for k in ("year_min", "year_max", "gvm_min", "gvm_max")}
     rows, seen = [], {}
@@ -350,6 +365,8 @@ def model_class_tables(con, cfg) -> None:
             raise GuardrailError("reference", f"{label}: {make!r} is not a make in {b['registry']}")
         if not names or not row[m["class"]]:
             raise GuardrailError("reference", f"{label}: every row needs {m['models']} and a {m['class']}")
+        if "classes" in m and row[m["class"]] not in m["classes"]:
+            raise GuardrailError("reference", f"{label}: {m['class']} {row[m['class']]!r} is not one of {m['classes']}")
         y_min, y_max, g_min, g_max = bound_problems(row, columns, label)
         for model in names:
             for other_line, other_years, other_mass in seen.get((make, model), []):
@@ -357,4 +374,4 @@ def model_class_tables(con, cfg) -> None:
                     raise GuardrailError("reference", f"{label}: {model} is also matched by line {other_line}, and some vehicle could meet both")
             seen.setdefault((make, model), []).append((line, (y_min, y_max), (g_min, g_max)))
             rows.append((make, model, row[m["class"]], *(None if v is None else str(v) for v in (y_min, y_max, g_min, g_max))))
-    register(con, "ref_model_class", ["make", "model_key", "value", "year_min", "year_max", "gvm_min", "gvm_max"], rows)
+    register(con, model_class_table(m), ["make", "model_key", "value", "year_min", "year_max", "gvm_min", "gvm_max"], rows)
