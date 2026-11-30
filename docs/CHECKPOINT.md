@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-11-30 (#185 merged; `claude/maker-pages`: the maker's page read for 44 passenger nameplates, in review)
+Last updated by claude on 2026-11-30 (#185 merged; `claude/maker-pages`: the maker's page read for 41 passenger nameplates, in review)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -9,7 +9,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | No further polish of the current screens: what is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | `claude/maker-pages` | claude | D-177 merged (#184), D-178 merged (#185). Maker pages read for 44 of the 177 nameplates with no address; 133 left, their sites refusing automated readers. Next: the site and preview reading `section` |
+| B: the accuracy guard and the datasets | `claude/maker-pages` | claude | D-177 merged (#184), D-178 merged (#185). Maker pages read for 41 of the 177 nameplates with no address; 136 left. Next: the site and preview reading `section` |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166): open, not for search results. The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | waiting on NZTA: the daily runs to 25 November built nothing new |
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
@@ -17,11 +17,11 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**`claude/maker-pages`**: `passenger_segment.csv` gains the maker's page for 44 nameplates (a New Zealand page high, any other medium); three partly read rows split; the XPENG L03 moves from Passenger car to SUV on the maker's NZ page ("AI SUV Coupe"; 9 new vehicles in October 2026). The build does not read this file's confidence, so the L03 is the only change to a figure. The segment tests pass (79). One independent review (reference data, a published figure); then it waits for the user's "merge".
+**`claude/maker-pages`**: `passenger_segment.csv` gains the maker's page for 41 nameplates (high only where a New Zealand page covers most of the vehicles); five partly read rows split; the XPENG L03 moves from Passenger car to SUV on the maker's NZ page ("AI SUV Coupe"; 9 new vehicles in October 2026). The build does not read this file's confidence, so the L03 is the only change to a figure. The segment tests pass (79). Reviewed once (reference data, a published figure); its findings fixed in a second commit, which gets a narrow re-check; then it waits for the user's "merge".
 
 Merged on 30 November on the user's word: #183 (notes); #184 (D-177); #185 (D-178: the pipeline tests in parallel).
 
-**Queue additions (30 November):** the 133 passenger nameplates still with no address: Mercedes-Benz, Audi, BMW, MINI, Ford, Honda, Tesla, Peugeot, MG, Volvo and Bentley refuse automated readers, so they wait for pages the user saves or a reader that gets through; offer `section` on the site and in the preview (the UX review in the preview folder's `review/ux/`); optionally a monthly scheduled agent that drafts rows for new passenger nameplates (asked, not answered).
+**Queue additions (30 November):** the 136 passenger nameplates still with no address: Mercedes-Benz, Audi, MINI, Ford, Honda, Tesla, Peugeot, MG, Volvo and Bentley refuse automated readers and BMW's model pages time out (two BMW rows were read through its newsroom), so they wait for pages the user saves or a reader that gets through; offer `section` on the site and in the preview (the UX review in the preview folder's `review/ux/`); optionally a monthly scheduled agent that drafts rows for new passenger nameplates (asked, not answered).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 

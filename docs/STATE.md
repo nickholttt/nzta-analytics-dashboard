@@ -37,7 +37,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## In progress (all claude; nothing by gemini)
 
-- **`claude/maker-pages` (pull request, in review):** the maker's page read for 44 passenger nameplates in `passenger_segment.csv`; the XPENG L03 becomes an SUV. D-178 (the pipeline tests in parallel) merged in #185.
+- **`claude/maker-pages` (pull request, in review):** the maker's page read for 41 passenger nameplates in `passenger_segment.csv`; the XPENG L03 becomes an SUV. D-178 (the pipeline tests in parallel) merged in #185.
 - **D-177, merged in #184 on 30 November (the cube gains it at the next build):** the user's word "build it if you are confident and its reversable". Sections per vehicle (Passenger, Commercial up to 3,500 kg, Heavy, Other) from register fields only, which reproduces vstat's October section totals to within 8 vehicles; segments within them (car, SUV, people mover, sports from `passenger_segment.csv`; ute, van, bus, motor caravan, truck from body). Additive: Market type is untouched. The private review tables behind it (our classes, vstat's, the VFACTS check, kept private on the user's word) are in the preview folder's `review/classes/`.
 
 - **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response says it is not for search results. Nothing in `src/` or the pipeline changed for it.
