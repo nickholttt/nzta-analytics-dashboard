@@ -1415,6 +1415,32 @@ special purpose vehicles. The vehicles still registered: Passenger 3,617,900; Co
 is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by a rule, and a type or an import status the file lacks
 stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
 
+**The passenger segment list** is `data/reference/passenger_segment.csv` (D-177), a second nameplate list beside `model_segment.csv`.
+It says which segment a passenger-registered nameplate belongs to, in four classes: **Passenger car**, **SUV**, **People mover** and
+**Sports**. It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
+build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
+rules of "When a build reads the file" above. The dimension `section_segment` reads that column (below).
+- **The owner's ruling: for car or SUV, the maker's own New Zealand classification decides** (the rule of "SUV or car, by nameplate"). The
+  file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
+- **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
+  bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which
+  that file keeps inside its basis, are columns of their own here (`evidence_url`, `date_read`).
+- **Refined to People mover and Sports**, which the older file keeps inside `car`. A people mover is a passenger-registered van or wagon for
+  carrying people; a sports car is a coupe, convertible or roadster, and a faster hatchback stays a Passenger car. These calls, and
+  every nameplate of a new vehicle the older file had no row for, come from a private draft review of the model classes written on
+  2026-11-30 (not in the repository) whose calls were the agent's own knowledge: their basis says "Claude's knowledge, not checked against a
+  source", their confidence is `low`, and they carry no address and no date, since none was read. An SUV the older file reads from a maker's
+  page at high or medium confidence is not changed by them. Where that review's call split one name by vehicle year, weight or body, no row
+  is written and the older file's row, or none, stands. Five passenger-registered van nameplates (Ford Transit, Toyota Hiace, Mercedes-Benz
+  Sprinter, Fiat Scudo, Volkswagen Crafter) are People movers by my own inference, marked as such in their note.
+- **Confidence.** `high` and `medium` need the page the call rests on (`evidence_url`) and the day it was read (`date_read`), and may not
+  say the call is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a recorded judgement. A large
+  count never raises a row's confidence. `pipeline/tests/test_passenger_segment.py` holds the form.
+- **Measured** on the file as committed: 286 rows naming 402 nameplates (216 SUV, 119 Passenger car, 38 Sports, 29 People mover);
+  110 at high confidence, 151 at medium and 141 at low, of which 136 are calls of the agent's own knowledge: 24 replace a `car` row of
+  the older file by a finer class and 112 are nameplates the older file had no row for. 71 nameplates of the review were left out
+  because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
+
 ## Buyer type
 
 A vehicle's buyer type says who registered it, in the four values of `data/reference/buyer_type_map.csv`: **Private**

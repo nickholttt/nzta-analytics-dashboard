@@ -1273,7 +1273,10 @@ separates them, so the class comes from `model_segment.csv`, a lookup on canonic
 `GROSS_VEHICLE_MASS` where a nameplate changed kind between generations or models under one name). The build joins it onto every vehicle
 as a column of its own (`model_classes` in `config/pipeline.json`, D-161), and the dimension `market_type` reads that column in its rules
 (`docs/METRICS.md`, "Market type"; its rule, coverage and checks are in "SUV or car, by nameplate", D-117). `market_type` reads no owner
-field: every field it reads is public. It is not offered to `new_registrations`, whose source carries no NZTA class or gross
+field: every field it reads is public. A second nameplate list, `passenger_segment.csv` (D-177), is joined the same way into the
+column `passenger_class` (`more_model_classes` in `config/pipeline.json`): it says whether a passenger-registered nameplate is a passenger car,
+an SUV, a people mover or a sports car, and is read by the dimension `section_segment` (`docs/VEHICLE_CLASSES.md`). It adds no field and
+reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR` and `GROSS_VEHICLE_MASS`. It is not offered to `new_registrations`, whose source carries no NZTA class or gross
 vehicle mass (it does carry the body type).
 
 ### Recorded only for
