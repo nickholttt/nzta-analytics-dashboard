@@ -60,7 +60,7 @@ jobs:
         run: pip install --disable-pip-version-check --no-input -r pipeline/requirements.txt
 
       - name: Contract, guardrail and invariant tests
-        run: python -m pytest pipeline/tests -q -p no:cacheprovider
+        run: python -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal
 
       # Unbuffered, so each line in the log is stamped when it was printed and the pull and build times can be told apart.
       - name: Check source; pull and build if it changed

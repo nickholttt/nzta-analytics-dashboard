@@ -9,7 +9,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | No further polish of the current screens: what is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | `claude/vehicle-sections` | claude | D-177 built and reviewed (one reviewer, its findings fixed); its pull request waits for "merge". Next: the maker pages for the 177 nameplates with no address; the site and preview reading `section` |
+| B: the accuracy guard and the datasets | `claude/vehicle-sections` | claude | D-177 merged (#184, 30 November). The pipeline tests in parallel (D-178) are in a pull request of their own. Next: the maker pages for the 177 nameplates with no address; the site and preview reading `section` |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166): open, not for search results. The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | waiting on NZTA: the daily runs to 25 November built nothing new |
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
@@ -17,7 +17,11 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**`claude/vehicle-sections`** (D-177): `section` and `section_segment` beside Market type, on `registrations_surviving` and `fleet`. October 2026 sections equal vstat's for used imports and are within 8 for new. Pipeline suite 3,699 passed before the review fixes; the files those fixes touch, 66 passed. Waits for the user's "merge". #183 was merged on 30 November.
+**`claude/parallel-tests`** (D-178): the pipeline tests run with pytest-xdist (`-n auto --dist worksteal`) on CI and in the monthly build. Locally 3,706 passed, 27 skipped, in 18 min 6 s on 12 workers; the CI time is measured by its own checks. The limit stays 30 minutes until that run is timed. Waits for the user's "merge".
+
+Merged on 30 November on the user's word: #183 (notes); #184 (D-177: `section` and `section_segment` beside Market type; October 2026 sections equal vstat's for used imports and are within 8 for new; the CI limit raised to 30 minutes because the suite ran past 20).
+
+**Queue additions (30 November):** read the maker pages for the 177 passenger nameplates with no address; offer `section` on the site and in the preview (the UX review in the preview folder's `review/ux/`); optionally a monthly scheduled agent that drafts rows for new passenger nameplates (asked, not answered).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -59,7 +63,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Questions for the user (none stops the work)
 
-1. **"merge 183"**, and **"promote"** when the development copy's build should go to vcore.co.nz.
+1. **"merge"** for `claude/parallel-tests` (D-178) once its checks are green. #183 merged and the development copy promoted on 30 November.
 2. **Lane B, before the piece that needs each is built (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
 3. **The dashboard export**: still the only source of private against business buyers; nothing is fetched. Standing: Market type's coverage levels; D-158's two; the NZTA email.
 
@@ -69,9 +73,9 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 - D-164 to D-174: as listed in those records (the preview's counting, hosting, location rules and pages).
 - D-175: a record's file is named by its number alone; the extra index is by topic, kept by hand, with a script's check.
 - D-176: new or used is a section, not a switch; a field a section's source does not hold is not offered there; the makeup sits beside the map; a postcode figure stays by year; the rule on small counts also ends "Other makes" for rare brands. The reading of the user's sentence on small counts is Claude's, and the record says so.
-- The preview: "Brands by area" gives the gap in points, in neutral words; a grid that scrolls inside its box says so.
+- D-177 (the user's rulings in it: the maker decides car or SUV; VFACTS used privately only) and D-178: as listed in those records.
 
 ## Prompt for the next session
 
-/start. Read D-176 and the last part of `docs/brief/UI_DIRECTION.md`. The user gives direct instructions: do what
-is asked, in the lean form above. If nothing is asked, carry on with item 1 of "Now", beginning with the mock.
+/start. Read D-177 and `docs/VEHICLE_CLASSES.md`. The user wants sub-agents on Sonnet or Haiku and tests only where needed. Carry on with
+the maker pages for the passenger nameplates with no address, then `section` in the preview with the UX review's controls.

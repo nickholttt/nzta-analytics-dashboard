@@ -21,7 +21,7 @@ covers `data/reference/*.csv`, `config/dimensions.json`, `config/measures.json` 
 
 ```bash
 # 1. Edit the one file, then run the full suite
-.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider
+.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal
 
 # 2. Only if test_golden fails AND the change to the contract is intended:
 UPDATE_GOLDEN=1 .venv/Scripts/python.exe -m pytest pipeline/tests/test_golden.py -q -p no:cacheprovider

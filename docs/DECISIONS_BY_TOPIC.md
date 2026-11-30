@@ -427,6 +427,7 @@ The preview built outside the repository: what it shows, its rules, what went to
 
 Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the docs themselves.
 
+- [D-178](decisions/D-178.md) 2026-11-30 — The pipeline tests run in parallel with pytest-xdist, and DuckDB's threads are shared between the workers
 - [D-175](decisions/D-175.md) 2026-11-30 — Every decision record is a file of its own, with an index by number and an index by topic
 - [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md), [D-176](decisions/D-176.md)
 - [D-162](decisions/D-162.md) 2026-11-27 — The public site's UI is designed again, as pages the visitor can re-ask; Impeccable joins the repository. Later: [D-163](decisions/D-163.md)

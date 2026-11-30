@@ -26,7 +26,7 @@ as AGENTS.md hard rule 7 allows.
 # count rows and verified rows (54 and 50 on 2026-09-13)
 .venv/Scripts/python.exe -c "import csv;r=list(csv.DictReader(open('data/reference/events.csv',encoding='utf-8')));print(len(r),sum(x['verified']=='true' for x in r))"
 
-.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider
+.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal
 # build-time scope checks run in the real build, so exercise them on the saved pull:
 .venv/Scripts/python.exe -m pipeline build data/raw/2026-08/20260911T093818Z --dry-run
 
