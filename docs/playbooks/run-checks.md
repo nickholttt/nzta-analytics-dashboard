@@ -7,7 +7,7 @@ Run them from the repo root in Git Bash on Windows (on Linux or macOS, use `.ven
 ## 1. Pipeline tests (golden contract, guardrails, invariant #1 scan, workflow)
 
 ```bash
-.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider
+.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal
 ```
 
 - Same flags as CI (`.github/workflows/monthly-build.yml`).

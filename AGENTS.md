@@ -52,7 +52,7 @@ Run from the repo root.
 
 | Purpose | Command | Verified result 2026-09-13 |
 |---|---|---|
-| Pipeline tests (as CI) | `.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider` | 1,267 passed in 27 min 12 s (2026-11-18, on the small-cell branch before it and the power and gearbox branch merged; not run locally on `main` since); `Checks` runs it on every pull request in about five minutes |
+| Pipeline tests (as CI, in parallel; D-178) | `.venv/Scripts/python.exe -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal` | 3,706 passed, 27 skipped in 18 min 6 s (2026-11-30, 6 cores and 12 logical processors, `claude/parallel-tests`; 25 min 27 s with xdist's default scheduling). Run the suite with `-n auto`, never as hand-made groups or with wait loops. `Checks` and the monthly build run the same line; the suite took about 23 minutes in one process on CI before it |
 | Typecheck site | `npx -y -p typescript tsc --noEmit` | exit 0. TypeScript isn't a dependency, so plain `npx tsc` fails |
 | Site tests | `node --test "tests/site/*.test.ts"` | 653 passed (2026-11-25; about 9 s); also run on every pull request (D-101) |
 | Build site | `npx astro build` | 11 pages built to `dist/`, `/canvas` among them (2026-11-20). No npm `build` script exists |
