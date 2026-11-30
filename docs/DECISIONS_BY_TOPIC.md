@@ -32,7 +32,7 @@ Topics:
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
-- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard
+- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-153](decisions/D-153.md) 2026-11-24 — A source restating its own figure by 5% or more warns and does not stop the build; a gap to ours still does
 - [D-150](decisions/D-150.md) 2026-11-24 — A passenger, commercial or total figure 5% or more from ours stops a build; two labels added. Later: [D-153](decisions/D-153.md)
 - [D-149](decisions/D-149.md) 2026-11-23 — The accuracy guard: published figures in two files, a reconciliation step, `reconciliation.json`. Later: [D-150](decisions/D-150.md), [D-151](decisions/D-151.md)
@@ -102,6 +102,7 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
 - [D-158](decisions/D-158.md) 2026-11-25 — One dataset, "New registrations": five vehicle types, new and used; both older datasets retired
 - [D-157](decisions/D-157.md) 2026-11-25 — The vehicles still registered count the five vehicle types of the wider scope
@@ -130,8 +131,9 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-165](decisions/D-165.md) 2026-11-27 — The user confirms GWM as one brand; the stakeholder preview goes to a Cloudflare Pages project of its own. Later: [D-166](decisions/D-166.md)
-- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard
+- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-157](decisions/D-157.md) 2026-11-25 — The vehicles still registered count the five vehicle types of the wider scope
 - [D-155](decisions/D-155.md) 2026-11-25 — Market type: the owner's answers to D-154 (motor caravans, special purpose, "Not yet classified"). Later: [D-161](decisions/D-161.md)
 - [D-154](decisions/D-154.md) 2026-11-25 — Market type: an ordered rule table for Passenger, SUV, Light commercial, Heavy commercial and Other, not built. Later: [D-155](decisions/D-155.md)
@@ -161,7 +163,8 @@ Brands and their owners, models, powertrains and mild hybrids, segments, market 
 
 What a measure or a field means, its coverage and what it may be used for.
 
-- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
+- [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-144](decisions/D-144.md) 2026-11-18 — Colour is bound, and it sits in a second, narrower fact table of its own, not in the wide one
 - [D-140](decisions/D-140.md) 2026-11-18 — Vehicle use in two forms: "Current use" over today's register, and "Registered as", use at first registration
 - [D-136](decisions/D-136.md) 2026-11-18 — Each build writes how strongly every pair of a dataset's dimensions moves together, and marks non-findings
@@ -465,6 +468,7 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-177](decisions/D-177.md) extends [D-161](decisions/D-161.md): a second model class file and two dimensions built the same way; Market type unchanged
 - [D-176](decisions/D-176.md) confirms [D-174](decisions/D-174.md): its two open questions: single vehicles stay at every level, every count on the use card
 - [D-176](decisions/D-176.md) extends [D-173](decisions/D-173.md): the brief no longer states that a kind of owner is never beside a place
 - [D-176](decisions/D-176.md) supersedes [D-164](decisions/D-164.md): the form of its third rule: light vehicles the default becomes sections for new and used

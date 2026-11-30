@@ -9,7 +9,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | No further polish of the current screens: what is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | none | free (the computer for anything needing raw data) | Next: set and forget in the form D-167 leaves, the queue's B1. One pipeline pull request at a time |
+| B: the accuracy guard and the datasets | `claude/vehicle-sections` | claude | D-177 built and reviewed (one reviewer, its findings fixed); its pull request waits for "merge". Next: the maker pages for the 177 nameplates with no address; the site and preview reading `section` |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166): open, not for search results. The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | waiting on NZTA: the daily runs to 25 November built nothing new |
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**#183** (`claude/notes-2026-11-29`): these notes, D-173 to D-176, the decision records split into a file each, and the brief and the agent rules brought into line with the user's rulings. Docs only (one test and one script have comments changed). Checks green. Waits for the user's "merge 183".
+**`claude/vehicle-sections`** (D-177): `section` and `section_segment` beside Market type, on `registrations_surviving` and `fleet`. October 2026 sections equal vstat's for used imports and are within 8 for new. Pipeline suite 3,699 passed before the review fixes; the files those fixes touch, 66 passed. Waits for the user's "merge". #183 was merged on 30 November.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 

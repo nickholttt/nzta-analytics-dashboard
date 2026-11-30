@@ -12,11 +12,12 @@ row for every published figure, so building from the live files would make each 
 live rows name months, models and datasets this small cube does not have. The live files are still read and validated by every
 other test's build, and test_reconcile.py holds the step's own behaviour.
 
-The same holds for the model class file (model_segment.csv, D-161). The golden locks the market type counts and the coverage figure, which
-read it, and the file grows by a batch of nameplates every time the classification is extended: building from the live file would make
-each such batch, a pure data edit, a contract change. The build reads a frozen copy (fixtures/model_segment.csv, byte for byte the
-file as it was when the dimension was built), whose name is the one config gives (pipeline.json, model_classes). The live file is
-still read and checked by every other test's build and by test_model_segment.py. market_type_map.csv is not frozen: it is the
+The same holds for the model class files (model_segment.csv, D-161, and passenger_segment.csv, D-177). The golden locks the counts and the
+coverage figures that read them, and each file grows by a batch of nameplates every time the classification is extended: building from a live file would make
+each such batch, a pure data edit, a contract change. The build reads a frozen copy of each (fixtures/model_segment.csv, byte for byte the
+file as it was when the dimension was built, and fixtures/passenger_segment.csv likewise), whose names are the ones config gives (pipeline.json,
+model_classes and more_model_classes). The live files are still read and checked by every other test's build and by test_model_segment.py
+and test_passenger_segment.py. market_type_map.csv is not frozen: it is the
 definition of the dimension, so a change to a rule is a change to what the cube says, and the golden should change with it, as it
 does for segment_map.csv.
 
@@ -35,6 +36,7 @@ import shutil
 import duckdb
 
 from pipeline import build, config
+from pipeline import reference as reference_module
 from pipeline.contract import (ASSOCIATIONS_DIR, FACT_COUNT, FACT_DIMENSION_TYPE, FACT_MONTH, FACTS_DIR, NARROW_DIR, NOT_BROKEN_DOWN, PAIR_COLUMNS,
                                PAIR_SEPARATOR, SLICE_COLUMNS)
 
@@ -49,7 +51,8 @@ def frozen_reference(tmp_path):
     reference = tmp_path / "reference"
     shutil.copytree(live.reference("x").parent, reference)
     shutil.copyfile(FIXTURES / "events.csv", reference / live.pipeline["events"]["file"])
-    shutil.copyfile(FIXTURES / live.pipeline["model_classes"]["file"], reference / live.pipeline["model_classes"]["file"])
+    for block in reference_module.model_class_blocks(live):
+        shutil.copyfile(FIXTURES / block["file"], reference / block["file"])
     for key in ("figures_file", "sources_file"):
         shutil.copyfile(FIXTURES / live.pipeline["reconciliation"][key], reference / live.pipeline["reconciliation"][key])
     return reference
@@ -105,11 +108,14 @@ def test_cube_matches_golden(tmp_path, workspace):
     assert {r["reason_kind"] for r in rows if r["status"] == "not_compared"} >= {"month_not_held", "dataset_not_built", "value_not_held"}
 
 
-def test_the_golden_builds_from_the_frozen_model_class_file_and_not_the_live_one(tmp_path):
-    """A nameplate row added to the live file (a classification batch) must not move the golden: the reference folder the golden builds
-    from holds the fixture's bytes under the name config gives."""
-    name = config.load().pipeline["model_classes"]["file"]
-    assert (frozen_reference(tmp_path) / name).read_bytes() == (FIXTURES / name).read_bytes()
+def test_the_golden_builds_from_the_frozen_model_class_files_and_not_the_live_ones(tmp_path):
+    """A nameplate row added to a live file (a classification batch) must not move the golden: the reference folder the golden builds
+    from holds the fixture's bytes under the name config gives, for every model class file the build reads."""
+    blocks = reference_module.model_class_blocks(config.load())
+    assert len(blocks) >= 2
+    frozen = frozen_reference(tmp_path)
+    for block in blocks:
+        assert (frozen / block["file"]).read_bytes() == (FIXTURES / block["file"]).read_bytes()
 
 
 def test_every_slice_has_the_contract_schema_and_order(tmp_path, workspace):

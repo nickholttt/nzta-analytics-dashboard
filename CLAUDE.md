@@ -275,7 +275,10 @@ data/reference/
   buyer_type_map.csv  # NZTA dashboard owner type + usage at registration -> Private, Company, Rental or Other; read by the dimension buyer_type of new_registrations (D-159)
   statsnz_series.csv  # Stats NZ's table headers -> series, group and role (D-094)
   model_segment.csv   # canonical make + model -> SUV or car, with basis and confidence: four slices, with vehicle-year and gross-vehicle-mass bounds where a name changed kind, read by the build into a column of the rows, `model_class`, which Market type's rules read (D-117, D-123, D-145, D-161, and the classification review's first batch)
+  passenger_segment.csv  # canonical make + model -> Passenger car, SUV, People mover or Sports, with basis, evidence address, date read and confidence; read by the build into a column of the rows, `passenger_class`, which the `section_segment` dimension reads; for car or SUV the maker's own New Zealand classification decides (D-177)
   market_type_map.csv  # ordered rules: NZTA vehicle type + body + NZTA class + GVM (+ the SUV file) -> Passenger, SUV, Not yet classified, Light commercial, Heavy commercial, Other or Other vehicle types (the nine types outside the five, D-161); read by the `market_type` dimension of `registrations_surviving` and `fleet`, with a coverage guard on the SUV file (D-154, D-155, D-161)
+  section_map.csv  # ordered rules: NZTA vehicle type + body + GVM -> Passenger, Commercial (3,500 kg or less), Heavy (over) or Other; read by the `section` dimension of `registrations_surviving` and `fleet`, from register fields only (D-177)
+  section_segment_map.csv  # ordered rules: NZTA vehicle type + body + GVM + the nameplate list's class -> the segment within a section (Passenger car, SUV, People mover, Sports, Unknown for a passenger vehicle; Ute, Van, Truck, Bus, Motor caravan and the like for the rest); read by the `section_segment` dimension (D-177)
   published_sources.csv  # the organisations whose published figures every build is set beside: name, address, what each says it counts (D-149)
   published_figures.csv  # one row per published figure: source, month, measure as published, the figure, our matching query (dataset and filters), tolerance (D-149)
   display_names.csv   # how a make, the two import statuses and each powertrain cut are shown to a reader (ordinary case; initialisms kept; a name and a phrase for a sentence): a make without a row is title-cased by rule; read only when the site is built
@@ -285,6 +288,7 @@ docs/
   CUBE_SCHEMA.md      # the precomputed output contract
   EVENTS_LAYER.md     # annotation, mechanism classes, pull-forward design
   MODEL_AND_AGE.md    # age-at-registration + derived model launch dates
+  VEHICLE_CLASSES.md  # sections and segments: how a vehicle is placed in passenger, commercial, heavy or other, and in a segment within it; how a passenger model is added (D-177)
   NARRATIVE.md        # planned (D-062): facts, phrase sets, neutrality rules, tests
   DATA_MAP.md         # every source field: meaning, coverage, uses, privacy class, relations (D-090)
   brief/MASTER_BRIEF.md  # direction and order of work for the current stage

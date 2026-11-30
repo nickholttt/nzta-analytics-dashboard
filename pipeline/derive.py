@@ -77,11 +77,12 @@ def references_for(cfg, spec: dict) -> list[str]:
 
 
 def row_column_reads(cfg, column: str) -> set[str]:
-    """The logical fields a column the build adds to `rows` is made from. The only one is the model class (pipeline.json,
-    model_classes): the canonical make and model, matched inside the bounds of the vehicle year and the gross vehicle mass."""
-    b, m = cfg.pipeline["brand"], cfg.pipeline.get("model_classes")
-    if m and column == m["column"]:
-        return {b["make_field"], b["model_field"], m["year_field"], m["gvm_field"]}
+    """The logical fields a column the build adds to `rows` is made from. They are the model classes (pipeline.json, model_classes
+    and more_model_classes): the canonical make and model, matched inside the bounds of the vehicle year and the gross vehicle mass."""
+    b = cfg.pipeline["brand"]
+    for m in reference.model_class_blocks(cfg):
+        if column == m["column"]:
+            return {b["make_field"], b["model_field"], m["year_field"], m["gvm_field"]}
     raise ValueError(f"{column!r} is neither a field of config/pipeline.json nor a column the build adds to rows")
 
 
