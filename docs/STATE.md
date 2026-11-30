@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-11-30 (D-175, D-176: every decision record is a file of its own; the user's rules of 30 November are in the brief; the preview's page "Brands by area" is on the development copy; vcore.co.nz is unchanged since the morning's promote)
+Last updated by claude on 2026-11-30 (#185 merged; `claude/maker-pages` in review; vcore.co.nz unchanged since the morning's promote)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -37,7 +37,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## In progress (all claude; nothing by gemini)
 
-- **`claude/parallel-tests` (D-178, pull request open):** the pipeline tests run in parallel with pytest-xdist.
+- **`claude/maker-pages` (pull request, in review):** the maker's page read for 44 passenger nameplates in `passenger_segment.csv`; the XPENG L03 becomes an SUV. D-178 (the pipeline tests in parallel) merged in #185.
 - **D-177, merged in #184 on 30 November (the cube gains it at the next build):** the user's word "build it if you are confident and its reversable". Sections per vehicle (Passenger, Commercial up to 3,500 kg, Heavy, Other) from register fields only, which reproduces vstat's October section totals to within 8 vehicles; segments within them (car, SUV, people mover, sports from `passenger_segment.csv`; ute, van, bus, motor caravan, truck from body). Additive: Market type is untouched. The private review tables behind it (our classes, vstat's, the VFACTS check, kept private on the user's word) are in the preview folder's `review/classes/`.
 
 - **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response says it is not for search results. Nothing in `src/` or the pipeline changed for it.
@@ -74,7 +74,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## Blocked or waiting on the user
 
-Waiting on the user (CHECKPOINT): "merge 183"; "promote" for the development copy's build; what the experts
+Waiting on the user (CHECKPOINT): "merge" for `claude/maker-pages`; "promote" for the development copy's build; what the experts
 say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing fleet licence line.
 `www.vcore.co.nz` still showed the registrar's parking page on 28 November.
 
