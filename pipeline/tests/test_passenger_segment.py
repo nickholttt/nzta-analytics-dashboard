@@ -152,6 +152,13 @@ def test_the_nameplates_it_seeds_from_the_car_or_suv_file_keep_that_file_s_evide
         assert now["basis"] == was["basis"], key
     refined = [k for k in older if k in here and KNOWLEDGE in here[k]["basis"]]
     assert all(here[k]["confidence"] == "low" for k in refined)
+    # A refinement of a car row (a finer class, from the agent's own knowledge) keeps the older row's page and the day it was read: they
+    # prove the nameplate is not an SUV. Only the finer class is the agent's knowledge, and the basis says so.
+    finer = [k for k in refined if here[k]["note"].startswith("was ")]
+    assert finer
+    for key in finer:
+        assert here[key]["basis"].startswith(older[key]["basis"].rstrip().rstrip(".")), key
+        assert here[key]["evidence_url"] in older[key]["basis"] and f"read {here[key]['date_read']}" in older[key]["basis"], key
 
 
 PAGE = "a page https://example.org/a"

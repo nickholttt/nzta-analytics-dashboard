@@ -218,21 +218,21 @@ FERRARI,12CILINDRI|296|812|849|AMALFI|F80|ROMA|SF90,Sports,,,,,low,"Claude's kno
 FERRARI,PUROSANGUE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 FIAT,500,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 FIAT,SCUDO,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"my own inference, not in the plan's file: the passenger-registered vehicles of a van nameplate (its goods-registered ones are vans)"
-FORD,MUSTANG,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+FORD,MUSTANG,Sports,,,,,low,"a Ford New Zealand search listing (https://www.ford.co.nz/all-vehicles/, refused automated readers) groups the Mustang under Performance; read 2026-11-17. Sports is Claude's knowledge, not checked against a source.",https://www.ford.co.nz/all-vehicles/,2026-11-17,was Passenger car in model_segment.csv (medium)
 FORD,TRANSIT,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"my own inference, not in the plan's file: the passenger-registered vehicles of a van nameplate (its goods-registered ones are vans)"
-GAC,M8 PHEV,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
+GAC,M8 PHEV,People mover,,,,,low,"GAC New Zealand's M8 page (https://gacnz.co.nz/m-8), titled 'GAC M8 | Luxury Hybrid MPV & Family People Mover NZ', says 'Next Generation Flagship MPV'; read 2026-11-25. People mover is Claude's knowledge, not checked against a source.",https://gacnz.co.nz/m-8,2026-11-25,was Passenger car in model_segment.csv (high)
 GMC,YUKON,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 HOLDEN,TRAX,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-HONDA,FREED|ODYSSEY,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
-HONDA,PRELUDE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+HONDA,FREED|ODYSSEY,People mover,,,,,low,"Wikipedia article https://en.wikipedia.org/wiki/Honda_Freed: 'a mini MPV'; infobox '5-door minivan'; read 2026-11-17; Wikipedia's List of Honda automobiles (https://en.wikipedia.org/wiki/List_of_Honda_automobiles) lists Odyssey under 'MPV/minivan/station wagon'; read 2026-11-17. People mover is Claude's knowledge, not checked against a source.",https://en.wikipedia.org/wiki/Honda_Freed:,2026-11-17,was Passenger car in model_segment.csv (medium)
+HONDA,PRELUDE,Sports,,,,,low,"a search result for Honda New Zealand's pages (https://www.honda.co.nz/hybrid-cars/, https://www.honda.co.nz/compare/prelude/; both refused automated readers, HTTP 403) that the search tool summarised as describing the Prelude as a 'hybrid coupe'; read 2026-11-25. Sports is Claude's knowledge, not checked against a source.",https://www.honda.co.nz/hybrid-cars/,2026-11-25,was Passenger car in model_segment.csv (medium)
 HYUNDAI,ELEXIO|I20,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 HYUNDAI,INSTER|IONIQ 5,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-HYUNDAI,STARIA,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
+HYUNDAI,STARIA,People mover,,,,,low,"Hyundai New Zealand's release (https://www.hyundai.co.nz/-refreshed-hyundai-staria-range-introduces-new-hybrid-option-and-flagship-lounge), titled 'Refreshed Hyundai STARIA Range Introduces New Hybrid Option and Flagship Lounge', says 'The STARIA people mover is offered as an eight-seater.'; read 2026-11-25. People mover is Claude's knowledge, not checked against a source.",https://www.hyundai.co.nz/-refreshed-hyundai-staria-range-introduces-new-hybrid-option-and-flagship-lounge,2026-11-25,was Passenger car in model_segment.csv (high)
 INEOS,GRENADIER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 JAGUAR,E-PACE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 JEEP,AVENGER|RENEGADE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 KGM,G4 REXTON,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-KIA,CARNIVAL,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+KIA,CARNIVAL,People mover,,,,,low,"Kia New Zealand's Carnival page (https://www.kia.co.nz/vehicles/carnival), titled 'Carnival · Movement that inspires', says 'A character evolution for our flagship MPV.' and 'SUV-inspired forms and surfaces' without calling it an SUV; its vehicles page (https://www.kia.co.nz/vehicles) lists Carnival under its 'SUVs' and 'Hybrid (HEV)' headings; read 2026-11-25. People mover is Claude's knowledge, not checked against a source.",https://www.kia.co.nz/vehicles/carnival,2026-11-25,was Passenger car in model_segment.csv (medium)
 KIA,EV9,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 LAMBORGHINI,REVUELTO|TEMERARIO,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
 LAMBORGHINI,URUS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
@@ -247,18 +247,19 @@ MASERATI,GRANCABRIO|GRANTURISMO|MC20,Sports,,,,,low,"Claude's knowledge, not che
 MASERATI,GRECALE|LEVANTE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 MASERATI,QUATTROPORTE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 MAZDA,CX-6E,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-MAZDA,MX-5,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
-MAZDA,PREMACY,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+MAZDA,MX-5,Sports,,,,,low,"Mazda New Zealand's range page (https://www.mazda.co.nz/cars/) gives the MX-5 'Roadster | RF | Petrol'; read 2026-11-25. Sports is Claude's knowledge, not checked against a source.",https://www.mazda.co.nz/cars/,2026-11-25,was Passenger car in model_segment.csv (high)
+MAZDA,PREMACY,People mover,,,,,low,"Wikipedia article https://en.wikipedia.org/wiki/Mazda_Premacy: 'a passenger minivan'; infobox '5-door minivan'; read 2026-11-17. People mover is Claude's knowledge, not checked against a source.",https://en.wikipedia.org/wiki/Mazda_Premacy:,2026-11-17,was Passenger car in model_segment.csv (medium)
 MCLAREN,750S|ARTURA,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
-MERCEDES-BENZ,CLE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+MERCEDES-BENZ,CLE,Sports,,,,,low,"a search result for Mercedes-Benz New Zealand's CLE page (https://www.mercedes-benz.co.nz/passengercars/models/coupe/cle/overview.html), titled 'CLE Coupé', under the maker's coupés; Mercedes-Benz New Zealand's site (https://www.mercedes-benz.co.nz/) refused automated readers (HTTP 403); read 2026-11-25. Sports is Claude's knowledge, not checked against a source.",https://www.mercedes-benz.co.nz/passengercars/models/coupe/cle/overview.html,2026-11-25,was Passenger car in model_segment.csv (medium)
 MERCEDES-BENZ,EQA|EQB|EQS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 MERCEDES-BENZ,MERCEDES AMG GT|SL-CLASS,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
 MERCEDES-BENZ,S|S-CLASS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 MERCEDES-BENZ,SPRINTER,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"my own inference, not in the plan's file: the passenger-registered vehicles of a van nameplate (its goods-registered ones are vans)"
 MERCEDES-BENZ,V-CLASS,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,
 MG,CYBERSTER,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
-MITSUBISHI,DELICA,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
-NISSAN,ELGRAND|LAFESTA|SERENA,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+MITSUBISHI,DELICA,People mover,,,,,low,"Wikipedia's List of Mitsubishi vehicles (https://en.wikipedia.org/wiki/List_of_Mitsubishi_vehicles) lists Delica D:5 under 'MPV/minivan', and the Delica D:2 as a Suzuki Solio rebadge is noted in mild_hybrid_models.csv; read 2026-11-17. People mover is Claude's knowledge, not checked against a source.",https://en.wikipedia.org/wiki/List_of_Mitsubishi_vehicles,2026-11-17,was Passenger car in model_segment.csv (medium)
+NISSAN,ELGRAND|SERENA,People mover,,,,,low,"Wikipedia's List of Nissan vehicles (https://en.wikipedia.org/wiki/List_of_Nissan_vehicles) lists Serena and Elgrand under 'MPV/minivan'; read 2026-11-17. People mover is Claude's knowledge, not checked against a source.",https://en.wikipedia.org/wiki/List_of_Nissan_vehicles,2026-11-17,was Passenger car in model_segment.csv (medium)
+NISSAN,LAFESTA,People mover,,,,,low,"Wikipedia article https://en.wikipedia.org/wiki/Nissan_Lafesta: 'a compact MPV'; infobox '5-door minivan'; read 2026-11-17. People mover is Claude's knowledge, not checked against a source.",https://en.wikipedia.org/wiki/Nissan_Lafesta:,2026-11-17,was Passenger car in model_segment.csv (medium)
 NISSAN,Z,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
 OMODA,C9,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 OPEL,ASTRA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
@@ -266,15 +267,17 @@ OPEL,MOKKA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 PEUGEOT,408,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 POLESTAR,5|POLESTAR 2,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 PORSCHE,718,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
-PORSCHE,911,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (medium)
+PORSCHE,911,Sports,,,,,low,"Porsche's international model page (https://www.porsche.com/international/models/911/), titled 'All 911 Models | Porsche International', calls the Carrera 'the global epitome of the sports car'; Porsche New Zealand's model pages returned HTTP 404; read 2026-11-25. Sports is Claude's knowledge, not checked against a source.",https://www.porsche.com/international/models/911/,2026-11-25,was Passenger car in model_segment.csv (medium)
 PORSCHE,PANAMERA|TAYCAN,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 ROLLS-ROYCE,CULLINAN,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 ROLLS-ROYCE,GHOST|SPECTRE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 SMART,#1|#3|#5,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-SUBARU,BRZ,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
+SUBARU,BRZ,Sports,,,,,low,"Subaru New Zealand's home page (https://www.subaru.co.nz/) gives BRZ 'Compact' / 'Car'; read 2026-11-17; Subaru Japan's lineup page (https://www.subaru.jp/carlineup/) lists SUBARU BRZ under 'スポーツ/セダン'; read 2026-11-17. Sports is Claude's knowledge, not checked against a source.",https://www.subaru.co.nz/,2026-11-17,was Passenger car in model_segment.csv (high)
 SUBARU,TRAILSEEKER|UNCHARTED,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
-TOYOTA,86,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
-TOYOTA,ALPHARD|ESQUIRE|ESTIMA|NOAH|VELLFIRE|VOXY,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
+TOYOTA,86,Sports,,,,,low,"Toyota's Japanese site, its catalogue of current and past models (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-86/): '従来のスポーツカーとは別次元の走りの楽しさを追求。' (2012 to 2014 model years) and '日常生活の中で走りを楽しむスポーツカーとして' (2018); one generation listed, 2012 to 2021; read 2026-11-17. Sports is Claude's knowledge, not checked against a source.",https://toyota.jp/ucar/catalog/brand-TOYOTA/car-86/,2026-11-17,was Passenger car in model_segment.csv (high)
+TOYOTA,ALPHARD|VELLFIRE,People mover,,,,,low,"Toyota's Japanese site, its catalogue of current and past models (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/): 'トヨタフラッグシップミニバン「アルファード」／「ヴェルファイア」。' in every model-year section from 2015 to 2026; read 2026-11-17; re-read 2026-11-18: the same words, or 'トヨタのフラッグシップミニバン', open every section from 2009 to 2014, and the two 2008 sections open 'フルモデルチェンジしたフラッグシップミニバン「アルファード」は、'. People mover is Claude's knowledge, not checked against a source.",https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ALPHARD/,2026-11-17,was Passenger car in model_segment.csv (high)
+TOYOTA,ESQUIRE|NOAH|VOXY,People mover,,,,,low,"Toyota's Japanese site, its catalogue of current and past models: Noah (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/) 'トヨタミディアムクラスのミニバン、「ノア」（NOAH：カローラ店）／「ヴォクシー」（VOXY：ネッツ店）' (2016 to 2022 model years) and 'トヨタミディアムクラスのミニバン、4代目「ノア」' (2025, 2026); Voxy (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-VOXY/) 'トヨタミディアムクラスのミニバン、4代目「ヴォクシー」'; Esquire (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ESQUIRE/) '5ナンバークラスミニバンにワンランク上の高級感を付与した、新上級コンパクトキャブワゴン「エスクァイア」' (2014 to 2020); read 2026-11-17; re-read 2026-11-18: the Noah page's sections from 2008 to 2016 open 'トヨタミディアムクラスのミニバン' or (2008, 2009) 'ミディアムミニバン', and the Voxy page's from 2005 to 2014 the same, with (August 2005) '5ナンバーサイズのミニバンがヴォクシー&ノア'. People mover is Claude's knowledge, not checked against a source.",https://toyota.jp/ucar/catalog/brand-TOYOTA/car-NOAH/,2026-11-17,was Passenger car in model_segment.csv (high)
+TOYOTA,ESTIMA,People mover,,,,,low,"Toyota's Japanese site, its catalogue of current and past models (https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ESTIMA/): 'トヨタのミニバンを代表する「エスティマ（ESTIMA）」。' in each model year from 2008 to 2019; read 2026-11-17; re-read 2026-11-18: the 2006 sections '「スタイリッシュな高級ミニバン」というジャンルを拓き', and the 1997 to 1999 sections 'ミニバンのスタイリングながら' and (September 1997) 'タマゴ型のボディを載せたような独特のフォルムを持つミニバン、エスティマ。'. People mover is Claude's knowledge, not checked against a source.",https://toyota.jp/ucar/catalog/brand-TOYOTA/car-ESTIMA/,2026-11-17,was Passenger car in model_segment.csv (high)
 TOYOTA,GR86|SUPRA,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,
 TOYOTA,HIACE,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"my own inference, not in the plan's file: the passenger-registered vehicles of a van nameplate (its goods-registered ones are vans)"
 TOYOTA,URBAN CRUISER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
@@ -283,5 +286,5 @@ VOLKSWAGEN,ID.5,SUV,,,,,low,"Claude's knowledge, not checked against a source",,
 VOLKSWAGEN,ID.BUZZ|T7,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,
 VOLVO,EX40,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 XPENG,L03,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
-XPENG,X9,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,was Passenger car in model_segment.csv (high)
+XPENG,X9,People mover,,,,,low,"XPENG's New Zealand page (https://www.xpeng.com/nz/model/X9), titled 'XPENG X9 Electric Seven-Seater MPV | Range and Space', says 'Ultra Intelligent Seven-Seater Electric MPV for New Zealand' and 'Futuristic coupe style MPV'; read 2026-11-25. People mover is Claude's knowledge, not checked against a source.",https://www.xpeng.com/nz/model/X9,2026-11-25,was Passenger car in model_segment.csv (high)
 ZEEKR,009,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,
