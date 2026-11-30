@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-11-30 (D-175, D-176: one file per decision record; the user's rules of 30 November in the brief; the preview's page "Brands by area" is on the development copy; nothing in `src/`, the pipeline or the published cube changed)
+Last updated by claude on 2026-11-30 (#185 merged; `claude/maker-pages`: the maker's page read for 41 passenger nameplates, in review)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -9,7 +9,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | No further polish of the current screens: what is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | `claude/vehicle-sections` | claude | D-177 merged (#184, 30 November). The pipeline tests in parallel (D-178) are in a pull request of their own. Next: the maker pages for the 177 nameplates with no address; the site and preview reading `section` |
+| B: the accuracy guard and the datasets | `claude/maker-pages` | claude | D-177 merged (#184), D-178 merged (#185). Maker pages read for 41 of the 177 nameplates with no address; 136 left. Next: the site and preview reading `section` |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166): open, not for search results. The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | waiting on NZTA: the daily runs to 25 November built nothing new |
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
@@ -17,11 +17,11 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**`claude/parallel-tests`** (D-178): the pipeline tests run with pytest-xdist (`-n auto --dist worksteal`) on CI and in the monthly build. Locally 3,706 passed, 27 skipped, in 18 min 6 s on 12 workers; the CI time is measured by its own checks. The limit stays 30 minutes until that run is timed. Waits for the user's "merge".
+**`claude/maker-pages`**: `passenger_segment.csv` gains the maker's page for 41 nameplates (high only where a New Zealand page covers most of the vehicles); five partly read rows split; the XPENG L03 moves from Passenger car to SUV on the maker's NZ page ("AI SUV Coupe"; 9 new vehicles in October 2026). The build does not read this file's confidence, so the L03 is the only change to a figure. The segment tests pass (79). Reviewed once (reference data, a published figure); its findings fixed in a second commit, which gets a narrow re-check; then it waits for the user's "merge".
 
-Merged on 30 November on the user's word: #183 (notes); #184 (D-177: `section` and `section_segment` beside Market type; October 2026 sections equal vstat's for used imports and are within 8 for new; the CI limit raised to 30 minutes because the suite ran past 20).
+Merged on 30 November on the user's word: #183 (notes); #184 (D-177); #185 (D-178: the pipeline tests in parallel).
 
-**Queue additions (30 November):** read the maker pages for the 177 passenger nameplates with no address; offer `section` on the site and in the preview (the UX review in the preview folder's `review/ux/`); optionally a monthly scheduled agent that drafts rows for new passenger nameplates (asked, not answered).
+**Queue additions (30 November):** the 136 passenger nameplates still with no address: Mercedes-Benz, Audi, MINI, Ford, Honda, Tesla, Peugeot, MG, Volvo and Bentley refuse automated readers and BMW's model pages time out (two BMW rows were read through its newsroom), so they wait for pages the user saves or a reader that gets through; offer `section` on the site and in the preview (the UX review in the preview folder's `review/ux/`); optionally a monthly scheduled agent that drafts rows for new passenger nameplates (asked, not answered).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -63,7 +63,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Questions for the user (none stops the work)
 
-1. **"merge"** for `claude/parallel-tests` (D-178) once its checks are green. #183 merged and the development copy promoted on 30 November.
+1. **"merge"** for `claude/maker-pages` once its checks and review are done.
 2. **Lane B, before the piece that needs each is built (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
 3. **The dashboard export**: still the only source of private against business buyers; nothing is fetched. Standing: Market type's coverage levels; D-158's two; the NZTA email.
 
@@ -77,5 +77,5 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. Read D-177 and `docs/VEHICLE_CLASSES.md`. The user wants sub-agents on Sonnet or Haiku and tests only where needed. Carry on with
-the maker pages for the passenger nameplates with no address, then `section` in the preview with the UX review's controls.
+/start. The user wants sub-agents on Sonnet or Haiku and tests only where needed. If `claude/maker-pages` is merged, carry on with
+`section` in the preview with the UX review's controls (the sections of D-176, a mock first).
