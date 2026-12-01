@@ -70,6 +70,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 - D-176: new or used is a section, not a switch; a field a section's source does not hold is not offered there; the makeup sits beside the map; a postcode figure stays by year; the rule on small counts also ends "Other makes" for rare brands. The reading of the user's sentence on small counts is Claude's, and the record says so.
 - 1 December, in the preview (no record: outside the repository): Other vehicle types opens on New; an old "All" link opens on New with a notice (the canvas keeps All); "older months read low" moved to How this is counted; the controls check allows 36 controls (one more, for Vehicles); buyer type and the MIA's groups pause unless Passenger is chosen; a Motorcycles question by buyer type or the MIA's groups is refused (it answered with the whole dashboard's figure).
 - D-177 (the user's rulings in it: the maker decides car or SUV; VFACTS used privately only) and D-178: as listed in those records.
+- D-181 (`claude/monthly-check-window`, its pull request waits on its review and checks): the monthly run checks first and runs the tests only before a build; tried on the 1st to the 20th, not every day (the user: "a daily run from nzta is unnessasary"); the window, not one fixed day, is Claude's.
 
 ## Prompt for the next session
 
