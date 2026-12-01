@@ -87,512 +87,575 @@
       ]
     ]
   },
-  "store_sha256": "641fe32f6f47b120f5e04036acfbe1f78eedee29b732a4b2cf82ade100b737d7",
+  "store_sha256": "7b0b1ed94a814d9eb4ecbf2e2334d3086e9b0ab6deef389945cf34a14374a597",
   "files": {
-    "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "taken": "2026-11-14",
+    "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9": {
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "taken": "2026-12-01",
       "totals_checked": {
-        "2021": 370014,
-        "2021-01": 30011,
-        "2022": 355210,
-        "2023": 332105,
-        "2024": 290504,
-        "2025": 282525,
-        "2026": 253428
+        "2021-01": 30012,
+        "2021-02": 27980,
+        "2021-03": 34055,
+        "2021-04": 29178,
+        "2021-05": 32077,
+        "2021-06": 32574,
+        "2021-07": 34770,
+        "2021-08": 17678,
+        "2021-09": 30911,
+        "2021-10": 32540,
+        "2021-11": 36999,
+        "2021-12": 31239,
+        "2022-01": 30641,
+        "2022-02": 30168,
+        "2022-03": 54414,
+        "2022-04": 21845,
+        "2022-05": 26485,
+        "2022-06": 24668,
+        "2022-07": 24696,
+        "2022-08": 28999,
+        "2022-09": 28942,
+        "2022-10": 28669,
+        "2022-11": 29997,
+        "2022-12": 25685,
+        "2023-01": 25338,
+        "2023-02": 22481,
+        "2023-03": 31863,
+        "2023-04": 22783,
+        "2023-05": 28662,
+        "2023-06": 45864,
+        "2023-07": 17344,
+        "2023-08": 24183,
+        "2023-09": 25674,
+        "2023-10": 28764,
+        "2023-11": 30622,
+        "2023-12": 28527,
+        "2024-01": 27498,
+        "2024-02": 24289,
+        "2024-03": 25740,
+        "2024-04": 22718,
+        "2024-05": 24188,
+        "2024-06": 21282,
+        "2024-07": 23196,
+        "2024-08": 23203,
+        "2024-09": 24034,
+        "2024-10": 25743,
+        "2024-11": 25176,
+        "2024-12": 23435,
+        "2025-01": 23829,
+        "2025-02": 21506,
+        "2025-03": 24159,
+        "2025-04": 19371,
+        "2025-05": 21938,
+        "2025-06": 22566,
+        "2025-07": 24312,
+        "2025-08": 23952,
+        "2025-09": 26178,
+        "2025-10": 26817,
+        "2025-11": 26135,
+        "2025-12": 21757,
+        "2026-01": 24643,
+        "2026-02": 22029,
+        "2026-03": 28613,
+        "2026-04": 20908,
+        "2026-05": 23063,
+        "2026-06": 25707,
+        "2026-07": 24368,
+        "2026-08": 24941,
+        "2026-09": 30250,
+        "2026-10": 28839
       }
     }
   },
   "months": {
     "2021-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7034,
-      "vehicles": 30011
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 9801,
+      "vehicles": 30012
     },
     "2021-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 6817,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 9425,
       "vehicles": 27980
     },
     "2021-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7773,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 11033,
       "vehicles": 34055
     },
     "2021-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7084,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 9978,
       "vehicles": 29178
     },
     "2021-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7416,
-      "vehicles": 32076
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10673,
+      "vehicles": 32077
     },
     "2021-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7339,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10647,
       "vehicles": 32574
     },
     "2021-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7828,
-      "vehicles": 34771
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 11421,
+      "vehicles": 34770
     },
     "2021-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5198,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7235,
       "vehicles": 17678
     },
     "2021-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 6459,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 9071,
       "vehicles": 30911
     },
     "2021-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7653,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10875,
       "vehicles": 32540
     },
     "2021-11": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 8001,
-      "vehicles": 37001
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 11383,
+      "vehicles": 36999
     },
     "2021-12": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7643,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10650,
       "vehicles": 31239
     },
     "2022-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7126,
-      "vehicles": 30640
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10057,
+      "vehicles": 30641
     },
     "2022-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7643,
-      "vehicles": 30169
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 10823,
+      "vehicles": 30168
     },
     "2022-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 10905,
-      "vehicles": 54413
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 17517,
+      "vehicles": 54414
     },
     "2022-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4684,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6461,
       "vehicles": 21845
     },
     "2022-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5397,
-      "vehicles": 26486
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7333,
+      "vehicles": 26485
     },
     "2022-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5128,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7174,
       "vehicles": 24668
     },
     "2022-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5384,
-      "vehicles": 24698
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7500,
+      "vehicles": 24696
     },
     "2022-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5691,
-      "vehicles": 28998
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7882,
+      "vehicles": 28999
     },
     "2022-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5711,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7943,
       "vehicles": 28942
     },
     "2022-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5668,
-      "vehicles": 28670
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7765,
+      "vehicles": 28669
     },
     "2022-11": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5760,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7901,
       "vehicles": 29997
     },
     "2022-12": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5543,
-      "vehicles": 25684
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7466,
+      "vehicles": 25685
     },
     "2023-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5238,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7168,
       "vehicles": 25338
     },
     "2023-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5116,
-      "vehicles": 22482
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7087,
+      "vehicles": 22481
     },
     "2023-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5785,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 8169,
       "vehicles": 31863
     },
     "2023-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4843,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6811,
       "vehicles": 22783
     },
     "2023-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5818,
-      "vehicles": 28663
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 8175,
+      "vehicles": 28662
     },
     "2023-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 7326,
-      "vehicles": 45865
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 11065,
+      "vehicles": 45864
     },
     "2023-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4295,
-      "vehicles": 17343
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 5918,
+      "vehicles": 17344
     },
     "2023-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5172,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7255,
       "vehicles": 24183
     },
     "2023-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5290,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7459,
       "vehicles": 25674
     },
     "2023-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5416,
-      "vehicles": 28762
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7626,
+      "vehicles": 28764
     },
     "2023-11": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5442,
-      "vehicles": 30621
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7851,
+      "vehicles": 30622
     },
     "2023-12": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5126,
-      "vehicles": 28528
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7371,
+      "vehicles": 28527
     },
     "2024-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5682,
-      "vehicles": 27497
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 8155,
+      "vehicles": 27498
     },
     "2024-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5581,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7964,
       "vehicles": 24289
     },
     "2024-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5464,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7815,
       "vehicles": 25740
     },
     "2024-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5259,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7564,
       "vehicles": 22718
     },
     "2024-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5511,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7952,
       "vehicles": 24188
     },
     "2024-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4927,
-      "vehicles": 21283
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7090,
+      "vehicles": 21282
     },
     "2024-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5339,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7622,
       "vehicles": 23196
     },
     "2024-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5224,
-      "vehicles": 23204
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7447,
+      "vehicles": 23203
     },
     "2024-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5165,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7239,
       "vehicles": 24034
     },
     "2024-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5224,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7435,
       "vehicles": 25743
     },
     "2024-11": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5241,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7341,
       "vehicles": 25176
     },
     "2024-12": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5189,
-      "vehicles": 23436
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7251,
+      "vehicles": 23435
     },
     "2025-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5145,
-      "vehicles": 23830
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7225,
+      "vehicles": 23829
     },
     "2025-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4727,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6575,
       "vehicles": 21506
     },
     "2025-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4908,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6988,
       "vehicles": 24159
     },
     "2025-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4370,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6182,
       "vehicles": 19371
     },
     "2025-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4615,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6531,
       "vehicles": 21938
     },
     "2025-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4285,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6096,
       "vehicles": 22566
     },
     "2025-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4762,
-      "vehicles": 24313
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6885,
+      "vehicles": 24312
     },
     "2025-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4706,
-      "vehicles": 23954
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6657,
+      "vehicles": 23952
     },
     "2025-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4822,
-      "vehicles": 26179
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6861,
+      "vehicles": 26178
     },
     "2025-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4907,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6909,
       "vehicles": 26817
     },
     "2025-11": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4887,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6837,
       "vehicles": 26135
     },
     "2025-12": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4703,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6595,
       "vehicles": 21757
     },
     "2026-01": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5070,
-      "vehicles": 24644
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7102,
+      "vehicles": 24643
     },
     "2026-02": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4795,
-      "vehicles": 22030
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6705,
+      "vehicles": 22029
     },
     "2026-03": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5141,
-      "vehicles": 28612
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7332,
+      "vehicles": 28613
     },
     "2026-04": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4531,
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6327,
       "vehicles": 20908
     },
     "2026-05": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4745,
-      "vehicles": 23066
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6781,
+      "vehicles": 23063
     },
     "2026-06": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4804,
-      "vehicles": 25708
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 6969,
+      "vehicles": 25707
     },
     "2026-07": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4881,
-      "vehicles": 24369
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7055,
+      "vehicles": 24368
     },
     "2026-08": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4849,
-      "vehicles": 24943
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7041,
+      "vehicles": 24941
     },
     "2026-09": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 5002,
-      "vehicles": 30252
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7291,
+      "vehicles": 30250
     },
     "2026-10": {
-      "source_file": "nzta-first-registrations-2021-01_to_2026-10.csv",
-      "sha256": "ee371ed643cd82d8e7ce5d7fd8a56c2cae34104f2a3057c626e17e4a773f4d54",
-      "taken": "2026-11-14",
-      "rows": 4986,
-      "vehicles": 28896
+      "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
+      "sha256": "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9",
+      "taken": "2026-12-01",
+      "rows": 7218,
+      "vehicles": 28839
     }
   },
   "replaced": []
