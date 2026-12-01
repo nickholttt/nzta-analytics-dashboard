@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#188 to #192 merged; these notes in #193)
+Last updated by claude on 2026-12-01 (#188 to #192 merged; notes in #193; November's store month on `claude/store-2026-11`)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -15,14 +15,14 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz holds the build of D-174. The development copy is ahead of it (uploaded 1 December): a brand's true figure under All, the use card, Brands by area, and the refined sections and controls. Waiting for the user's "promote". The rebuild in `src/` starts after the experts' session |
 
-## Open pull request
+## Open pull requests
 
-**#193 `claude/notes-2026-12-01c`**: these notes only. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash), #191, #192 (39 passenger rows to high from makers' NZ pages read in the owner's browser; MINI Convertible to Sports; 15 VIN-series rows).
+**#193 `claude/notes-2026-12-01c`**: the notes only. **`claude/store-2026-11`** (built on #193): November 2026 into the store, 27,206 vehicles, equal to the engine's own total; no earlier month moved; these notes. Merge #193 first. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash), #191, #192 (39 passenger rows to high from makers' NZ pages read in the owner's browser; MINI Convertible to Sports; 15 VIN-series rows).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
 **Next, first: the dashboard export by saved script (the user's "1, yes", 1 December).** A read-only check of NZTA's dashboard (a Claude session in the user's browser) found GVM group splits at 3,500 kg, and owner type sits on the same rows: October 2026 new light commercial 2,800 (ours 2,805, vstat 2,806), heavy 479 (ours 480), its buyers Company 2,210, Individual 510, Other 80. Limits: 12 fields; month, import status, vehicle type and GVM group are filters that use no field; no cell limit stated; E1 is 6,614 rows a month. Months held: January 2021 to November 2026 (a rolling five years). Steps, with the user present, never on a timer:
-1. **Done, in its pull request** (`claude/dashboard-export`, D-179). The script's October `store` file passed `pipeline supply`. Next in this item: November 2026's `store` month into the store (`docs/playbooks/dashboard-export.md`, then the supply playbook; a pull request of two files); then the history retaken as E1 with GVM group in the store (a data-contract pull request with one review). The dashboard drops an idle session: reload and paste again.
+1. **Done, in its pull request** (`claude/dashboard-export`, D-179). The script's October `store` file passed `pipeline supply`. November 2026's `store` month is supplied (`claude/store-2026-11`; the daily run of 30 November found the register still at 2026-10-31, so the month waits for the register's November build). Next in this item: the history retaken as E1 with GVM group in the store (a data-contract pull request with one review). The dashboard drops an idle session: reload and paste again.
 2. E1 for October 2026, checked against the figures above; then November 2026.
 3. The backfill from January 2021 before old months leave the dashboard.
 The exports: **E1 market** (import status, vehicle type, body, make, model, motive power, GVM group, owner type, vehicle usage, vehicle year, country of origin, vehicle status); **E2 classification**, light only (adds submodel and MVMA model code for car or SUV, CC group, power); **E3 places** (region, district, postcode; no owner field, no model; postcode asked before use); **E4 heavy** (GVM group breakdown, axle type and code); **E5 used imports** (country of previous registration, vehicle year). Motive power category is not used (3,689 "Unknown" in October).
@@ -73,4 +73,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. Next: November 2026's store month from the file already exported (gitignored `data/raw/nzta-dashboard/2026-11/script-2026-12-01/`; a two-file pull request before the register's November build). Then classification: the VIN-series proposals still held back (siblings low or mixed; re-run `scripts/vin_series.py` on the private register file), the #192 review's follow-ups (coupé and cabriolet bodies under C, E and S variant names; seats of passenger-registered Vitos; Golf rows that may hold Tourans), and makers' pages not yet read (Bentley, Audi A3 and RS models, Mercedes-Benz EQ, Honda e:N1) in the owner's browser when they are present. Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; one reviewer for a change to published figures.
+/start. First, if `claude/store-2026-11` is not merged: its checks, then the user's word (merge #193 before it). Then classification: the VIN-series proposals still held back (siblings low or mixed; re-run `scripts/vin_series.py` on the private register file), the #192 review's follow-ups (coupé and cabriolet bodies under C, E and S variant names; seats of passenger-registered Vitos; Golf rows that may hold Tourans), and makers' pages not yet read (Bentley, Audi A3 and RS models, Mercedes-Benz EQ, Honda e:N1) in the owner's browser when they are present. Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; one reviewer for a change to published figures.
