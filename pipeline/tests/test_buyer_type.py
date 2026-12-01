@@ -16,7 +16,7 @@ import duckdb
 import pytest
 
 from pipeline import build, config, privacy, reference, supplied
-from pipeline.contract import FACT_COUNT, FACT_MONTH, FACTS_DIR, NARROW_DIR, PAIR_SEPARATOR
+from pipeline.contract import FACT_COUNT, FACT_MONTH, FACTS_DIR, NARROW_DIR, PAIR_SEPARATOR, UNMAPPED
 from pipeline.errors import GuardrailError
 
 from .conftest import FIXTURES, NOW, load_rows, make_cfg, source_for, write_pages
@@ -136,6 +136,29 @@ def test_the_pair_with_new_or_used_and_the_narrow_table_give_the_same_counts_as_
         f"(SELECT row_number() OVER () AS i, n FROM read_parquet('{n}')) USING (i) GROUP BY 1").fetchall())
     assert got == slice_
     assert DIMENSION not in entry["facts"]["dimensions"], "it is not a column of the wide table, which it would make heavier for every question"
+
+
+def test_the_narrow_table_counts_each_section_and_segment_as_the_wide_table_does(built):
+    """The narrow table carries section and segment so buyer type can be crossed with them: by month, each value must count the
+    vehicles the wide fact table gives it, and every vehicle of the narrow table has a section."""
+    public, manifest = built["public"], built["manifest"]
+    con = duckdb.connect()
+    entry = manifest["datasets"][DATASET]
+    name, table = next(iter(entry["facts"]["narrow"].items()))
+    crossed = [d for d in ("section", "section_segment") if d in table["dimensions"]]
+    assert crossed == ["section", "section_segment"], "the narrow table carries both"
+    wide, narrow = public / FACTS_DIR / DATASET, public / FACTS_DIR / DATASET / NARROW_DIR / name
+
+    def counts(folder, dim):
+        cols = [FACT_MONTH[0], FACT_COUNT[0], dim]
+        reads = " POSITIONAL JOIN ".join(f"read_parquet('{(folder / f'{c}.parquet').as_posix()}')" for c in cols)
+        return dict(((str(m), v), int(n)) for m, v, n in con.execute(f"SELECT {FACT_MONTH[0]}, {dim}, sum({FACT_COUNT[0]}) FROM {reads} GROUP BY 1, 2").fetchall())
+
+    for dim in crossed:
+        got, want = counts(narrow, dim), counts(wide, dim)
+        assert all(v is not None and v != UNMAPPED for _, v in got), f"a vehicle of the narrow table has no {dim}"
+        assert len({v for _, v in want}) >= 2, f"the fixture holds several values of {dim}, so the test does not pass by one value being everything"
+        assert got == want, dim
 
 
 def test_a_pair_the_map_has_no_row_for_stops_the_build(tmp_path, workspace):
