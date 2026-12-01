@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 waits on the user's merge; classification batch 1 in #198; both on the development copy)
+Last updated by claude on 2026-12-02 (#197 and #198 merged on the user's word; classification batch 2, used imports, on `claude/classify-batch-2`)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -23,7 +23,7 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 
 ## In progress (all claude; nothing by gemini)
 
-- **#197 `claude/buyer-by-segment`, D-182** (the user, 2 December: "build the functionality to make tables like
+- **Merged 2 December on the user's word: #197 `claude/buyer-by-segment`, D-182** (the user, 2 December: "build the functionality to make tables like
   these in the canvas area", with the MIA's "new vehicle sales by buyer type" table): the narrow `buyer` table of
   New registrations gains `section` and `section_segment` (config only; a test that each counts as the wide table
   does and none is missing). On a dry run of the 2026-10 pull only that table (82,454 to 89,362 rows, 177,167 to
@@ -36,7 +36,7 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   the MIA's table. Only the buyer table comes from the newer build (`build/splice_buyer.py`, from the worktree
   `nzta-wt-buyer`: keep it until the preview is rebuilt), so October stays as first published. Checks: verify 53,384,
   interact 1,007, probe 52, live 20, all passing; axe clean. Backups end `.2026-12-02.bak` or `.2026-12-02b.bak`.
-- **#198 `claude/classify-batch-1`, classification batch 1 (the user's go, 2 December):** 94 rows in `passenger_segment.csv` for
+- **Merged 2 December: #198 `claude/classify-batch-1`, classification batch 1 (the user's go, 2 December):** 94 rows in `passenger_segment.csv` for
   the largest new nameplates with none (1 high, 1 medium, 92 low: makers' NZ sites refused automated reads and the Wayback
   Machine could not be reached, so most rows carry the documented low basis). Unknown new passenger vehicles 2021 to 2026 fall
   from about 4.8% to 0.18% (0.10% to 0.34% a year); the dry run changes only the segment column, every total equal. One review
@@ -44,6 +44,11 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
   merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
   62,814/63,029 and 59,907/59,215. The preview was built before the 8 Series fix (26 vehicles still Sports there).
+- **`claude/classify-batch-2`, batch 2 (used imports):** 71,026 of 610,480 used-import passenger vehicles 2021 to 2026 have
+  no row (11.6%); the top 200 nameplates cover 64,868. Two Sonnet researchers draft rows from the Japanese makers' own
+  catalogues; every row is checked before commit.
+- **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
+  fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
   in place of "Other makes"; brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
   and plant 40 of `review/round3/brand-areas-plant.mjs` no longer applies.

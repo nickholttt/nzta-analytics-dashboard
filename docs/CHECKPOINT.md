@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (#197 waits on the user's merge; batch 1 in #198)
+Last updated by claude on 2026-12-02 (#197 and #198 merged; batch 2 on `claude/classify-batch-2`)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -9,19 +9,19 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | What is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | `claude/buyer-by-segment` | claude | #197: the buyer table gains section and segment (D-182). Next: the month as first read, frozen |
+| B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/classify-batch-1` | claude | #198, batch 1 (94 rows): unknown new passenger vehicles 4.8% to 0.18%. Next: batch 2, used imports |
+| E: classification, the latest month, findability | `claude/classify-batch-2` | claude | batch 1 merged (#198). Batch 2: the top 200 used-import nameplates with no row |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | the development copy is ahead of vcore.co.nz (sections, Brands by area, the cross table); waiting for "promote" |
 
 ## Open pull requests
 
-**#197 `claude/buyer-by-segment`** (D-182; the user said on 2 December to merge it once its checks pass; they passed on 6349049, and the merge was refused by the permission check, so it waits for the user's merge): the buyer table of New registrations gains `section` and `section_segment`; one review, nothing to fix. #196 (notes only) is merged into it and closes with it. Merged on 1 and 2 December on the user's word: #188 to #195.
+None. Merged on 2 December on the user's word ("1, merge"): #197 (D-182; #196 with it) and #198 (batch 1).
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
 
-**Next, first: #198 (batch 1) waits on its checks and the user's word; then batch 2 (lane E).** Batch 1 is done: 94 rows, one review,
+**Next, first: batch 2 (lane E), on `claude/classify-batch-2`.** Batch 1 is merged (#198): 94 rows, one review,
 Unknown new passenger vehicles 2021 to 2026 down to 0.18%. Most rows are low confidence: when the owner's browser is available,
 read the makers' NZ pages for the largest (Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30) and raise their confidence.
 - **Batch 2**: the top 200 used-import nameplates (about 85% of 80,600 vehicles, Japanese-market models such as Wish, Vanguard,
@@ -29,8 +29,10 @@ read the makers' NZ pages for the largest (Ioniq, Mirage, CX-9, Baleno, MINI Hat
   with `scripts/segment_coverage.py new_registrations --focus SUV --group passenger --file passenger_segment.csv
   --import-status "Used Import" --all-time --top 200`.
 - Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); the Caddy (five or seven seats).
-- **Changes of ownership (the user's question, 2 December, on vstat's private and dealer sale charts):** find whether NZTA publishes
-  changes of registered person with a dealer or private split, read-only, before anything is built (Need you, below).
+- **Changes of ownership (the user's "2, yes check", 2 December):** NZTA's "Existing fleet" extract (motor vehicle register
+  statistics) counts vehicles with a change of registered person each month by vehicle type and sales type; the current edition
+  is "Existing fleet 2017-2025". It is not on NZTA's open data portal; its pages return nothing to automated readers, so its
+  sales-type values, format and licence are unread. Waits for the user to save the file and page into `data/raw/`.
 
 **The preview, waiting:** "promote" for the development copy's build. When the register refreshes for November: check the Monthly build, rebuild the preview's data with November (the buyer table then comes from the same build again; retire `build/splice_buyer.py` and `nzta-wt-buyer`), and run its checks. Fix `test/artifact.mjs` (it looks for the old Motorcycles tab) and plant 40 of `review/round3/brand-areas-plant.mjs`. Then the map's makeup view with two postcode tables, rare brands named in place of "Other makes", brand logos. **Testing the preview:** only the suites that cover a change; the full run once per round; one heavy job at a time.
 
@@ -56,7 +58,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Questions for the user (none stops the work)
 
-0. **Merge #197, then #198** (the merges were refused by the permission check in the session). **Changes of ownership:** look into NZTA's data for vstat's private and dealer sale split; recommended yes, read-only.
+0. **Existing fleet:** save NZTA's "Existing fleet 2017-2025" file and its page (for the licence) into `data/raw/`; nothing is built until the user has seen its sales types and licence.
 1. **"promote"** for the development copy's build (sections and controls, Brands by area, the cross table). **Web Analytics** on the development copy: keep or turn off (tracking, the user's). **Old uploads:** deleting the two oldest on the development copy was refused in the session; the user's word to delete, or leave them.
 2. **Lane B (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
 3. Standing: Market type's coverage levels; D-158's two; the NZTA email.
@@ -69,4 +71,8 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. If #197 is not merged: its checks, then the user's word. Then classification batch 1 (the queue, "Next, first") on `claude/classify-batch-1`: the top 100 new passenger nameplates with no row in `passenger_segment.csv`, each from the maker's NZ classification with its address. If the register has refreshed to November, check the Monthly build and rebuild the preview with November first. Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; one reviewer for a change to published figures.
+/start. Check the Monthly build ran from 2 December (#195's schedule). Then classification batch 2 (the queue, "Next, first") on
+`claude/classify-batch-2`: the top 200 used-import nameplates with no row in `passenger_segment.csv`, from the Japanese makers'
+own pages; every row checked; one reviewer. If the register has refreshed to November, rebuild the preview with November first.
+If the user has saved the Existing fleet file, report its sales types, months and licence before building anything. Do not raise
+the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku.
