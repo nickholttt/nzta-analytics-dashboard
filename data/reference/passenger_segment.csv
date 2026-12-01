@@ -335,3 +335,97 @@ MG,ZST,SUV,,,,,medium,"Variant names that share a model series in the maker's VI
 MERCEDES-BENZ,CLA-CLASS|CLA180|CLA45,Passenger car,,,,,medium,"Variant names that share a model series in the maker's VIN with CLA, which this file classes as Passenger car (high confidence: Mercedes-Benz New Zealand's model overview (https://www.mercedes-benz.co.nz/passengercars/models.html) lists CLA under 'Sedans' and 'Coupés'; no SUV; read 2026-12-01 in the owner's browser)",https://www.mercedes-benz.co.nz/passengercars/models.html,2026-12-01,Proposed by scripts/vin_series.py on the 2026-10 register (agreement at least 99%); 3 Unknown passenger vehicles in the 12 months to 2026-10.
 AUDI,SQ8,SUV,,,,,medium,"Variant names that share a model series in the maker's VIN with Q8, which this file classes as SUV (high confidence: Audi New Zealand's model range filtered to body type SUV (https://www.audi.co.nz/en/models/?bybodytype=suv) lists Q8; read 2026-12-01 in the owner's browser)",https://www.audi.co.nz/en/models/?bybodytype=suv,2026-12-01,Proposed by scripts/vin_series.py on the 2026-10 register (agreement at least 99%); 2 Unknown passenger vehicles in the 12 months to 2026-10.
 MG,MG3,Passenger car,,,,,medium,"Variant names that share a model series in the maker's VIN with 4, 3, which this file classes as Passenger car (high confidence: MG Motor New Zealand's model menu (https://mgmotor.co.nz/) labels MG4 and MG3 'HATCHBACK'; read 2026-12-01 in the owner's browser)",https://mgmotor.co.nz/,2026-12-01,Proposed by scripts/vin_series.py on the 2026-10 register (agreement at least 99%); 1 Unknown passenger vehicles in the 12 months to 2026-10.
+HYUNDAI,IONIQ,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-door hatchback (2016 to 2022 Ioniq). Hyundai NZ blocked the reader (hyundai.co.nz returned a verification page; hyundai.com/nz 404); Wayback Machine not fetchable here.
+SUZUKI,BALENO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Hatchback. Suzuki NZ page suzuki.co.nz/cars returned 404; Wayback not fetchable. The 2016 on Baleno is a hatch.
+HYUNDAI,I30,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Hatchback (also wagon and N performance hatch). Hyundai NZ blocked the reader; Wayback not fetchable.
+FORD,FOCUS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Hatchback or wagon. ford.co.nz returned 403; Wayback not fetchable.
+KGM,KORANDO,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Maker calls it a compact SUV. kgm.co.nz was read 2026-12-02 but lists only Torres 'Hybrid SUV' Rexton 'Diesel SUV' and Musso Grand 'Diesel ute'; no Korando page read. Every KGM car in that range is an SUV so a Korando is very likely SUV.
+MAZDA,MX-30,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Not listed on mazda.co.nz/cars/ on 2026-12-02 (model no longer sold new). Mazda calls it a compact crossover SUV; Wayback not fetchable.
+LEXUS,RX450H|RX350|RX450HL|RX350L,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"Same nameplate family as the existing LEXUS RX row (SUV). lexus.co.nz home page read 2026-12-02 gave no category label for RX; /models returned 404. RX450HL and RX350L are the three-row long-wheelbase versions, still SUV."
+LEXUS,LX570,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Full-size SUV. lexus.co.nz did not mention LX on its home page read 2026-12-02.
+LEXUS,IS350,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Sedan. lexus.co.nz did not mention IS on its home page read 2026-12-02.
+MERCEDES-BENZ,EQC,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Electric mid-size SUV. mercedes-benz.co.nz returned 403.
+VOLKSWAGEN,PASSAT,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Sedan or wagon (Variant). volkswagen.co.nz home page read 2026-12-02 gave no label for Passat; the new-cars sub-page was not read.
+FORD,TRANSIT COURIER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Small van with five seats or fewer registered as a passenger vehicle; fits none of the four classes cleanly. Passenger car taken as nearest (not a people mover: five seats or fewer). Needs a human judgement.
+PEUGEOT,308,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Hatchback or wagon (SW). peugeot.co.nz returned 403.
+PEUGEOT,508,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Liftback sedan or SW wagon. peugeot.co.nz returned 403.
+MINI,CLUBMAN,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Small estate or wagon with five seats. mini.co.nz timed out.
+JAGUAR,I-PACE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Electric SUV. jaguar.co.nz redirected to jaguar.com/en-nz which was not fetched.
+VOLKSWAGEN,CADDY,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Passenger-registered van. Caddy Life is five seats and Caddy Maxi has seven; with no seat data in the row the class depends on the version. Needs a human judgement; People mover chosen as the 7-seat Maxi wagon is the usual passenger-registered form. volkswagen.co.nz home page gave no Caddy label.
+RENAULT,DUSTER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Compact SUV. renault.co.nz blocked the reader with a verification page.
+CUPRA,ARONA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Recorded as a CUPRA make but Arona is a SEAT small SUV; check the register for an odd make match. cupra.co.nz page read 2026-12-02 gave no model labels.
+OPEL,GRANDLAND,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Compact SUV. Opel NZ page not read.
+RENAULT,MEGANE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Hatchback (older Megane) but the 2023 on Megane E-Tech is a crossover that Renault may call an SUV; needs a year split by a human after reading the Renault NZ page (blocked, verification page)."
+RENAULT,ZOE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Electric hatchback. renault.co.nz blocked the reader.
+MASERATI,GHIBLI,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Four-door sedan. Maserati NZ page not read.
+TOYOTA,MIRAI,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Hydrogen fuel-cell sedan. toyota.co.nz/showroom/ returned 404.
+JAGUAR,XE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Compact sedan. jaguar.co.nz redirected and was not fetched.
+FERRARI,F8 TRIBUTO,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door mid-engine coupe. Ferrari NZ page not read.
+AUDI,RS7,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Four-door Sportback performance liftback; not a two-door coupe so not Sports under the rule. Audi NZ page not read.
+BMW,Z4,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door roadster. BMW NZ page not read.
+MCLAREN,GT,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door mid-engine grand tourer coupe. McLaren NZ page not read.
+MAZDA,MAZDA6E,Passenger car,,,,,high,Mazda New Zealand's range page (https://www.mazda.co.nz/cars/) gives MAZDA 6e 'Electric | 5 Seats | Hatchback'; read 2026-12-02,https://www.mazda.co.nz/cars/,2026-12-02,Page reached by the fetch tool through its page summary; label as returned. Written MAZDA 6e on the page.
+MITSUBISHI,MIRAGE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"A small hatchback (a sedan variant overseas). Batch 1, 2 December: researchers' reads of maker sites were mostly refused"
+MINI,HATCH,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,MINI's three- and five-door hatch
+KIA,RIO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A light hatchback
+KIA,CERATO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A small hatch and sedan
+LEXUS,UX250H,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Lexus's smallest crossover; the UX300E and UX200 rows of the same batch are SUV
+HAVAL,H2,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A small crossover
+RENAULT,KOLEOS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium SUV
+TOYOTA,GR COROLLA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A performance five-door hatch: a hatch is a Passenger car unless the maker says otherwise (VEHICLE_CLASSES.md)
+KIA,NIRO PLUS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"A taller, longer Niro built for taxi use; the Niro is a small SUV"
+AUDI,RS4,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A performance station wagon (RS4 Avant)
+CUPRA,ATECA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium SUV
+CITROEN,C3 AIRCROSS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A small SUV
+RENAULT,ARKANA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A coupe-styled small SUV
+CUPRA,TARRACO,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A large SUV
+OPEL,CORSA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A light hatchback
+BMW,X4,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A coupe-styled medium SUV
+VOLVO,C40,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A coupe-styled small electric SUV (later named EC40)
+SUBARU,SOLTERRA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium electric SUV
+AUDI,Q8 E-TRON,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A large electric SUV
+FORD,FIESTA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A light hatchback
+LEXUS,NX300,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium SUV
+LAMBORGHINI,HURACAN,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,A two-door supercar
+LEXUS,LX450D,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A large four-wheel-drive SUV
+RENAULT,CAPTUR,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A small SUV
+VOLKSWAGEN,TOURAN,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,A compact wagon with seven seats: more than five seats makes a people mover (VEHICLE_CLASSES.md)
+JAGUAR,F-TYPE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,A two-door coupe and convertible
+BMW,8 SERIES,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Mostly the two-door coupe and convertible; the four-door Gran Coupe is counted with them under one name
+HYUNDAI,VELOSTER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A three-door hatch
+LOTUS,ELISE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,A two-seat roadster
+RENAULT,KADJAR,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium SUV
+JAGUAR,XF,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A sedan and wagon
+MERCEDES-BENZ,CLS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A four-door coupe-styled sedan
+MAZDA,CX-9,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Mazda NZ's home page (mazda.co.nz) read 2026-12-02 no longer lists the CX-9 (it shows the CX-90 as 'Large SUV'); archived copy not readable. Seven-seat large SUV.
+TOYOTA,FORTUNER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Toyota NZ's SUV Range page read 2026-12-02 does not list the Fortuner; showroom page address tried returned 404. Archive not readable. Maker sells it as an SUV.
+VOLKSWAGEN,T-CROSS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Volkswagen NZ's home page read 2026-12-02 labels T-Roc 'Compact SUV' but does not list the T-Cross; archive not readable.
+JEEP,COMPASS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"Jeep NZ's home page read 2026-12-02 lists Wrangler, Gladiator and Grand Cherokee only, not the Compass."
+KGM,TIVOLI,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"KGM NZ's home page read 2026-12-02 lists Torres ('Hybrid SUV'), Rexton and Musso Grand, not the Tivoli. Small SUV in the maker's range elsewhere."
+LEXUS,UX300E,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Lexus NZ's home page read 2026-12-02 gives no body style for the UX; 'UX 300e' was the electric UX crossover.
+KIA,STINGER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Kia NZ's home page read 2026-12-02 does not list the Stinger (no longer sold). Five-door liftback grand tourer, 5 seats, not an SUV; an estimate of the maker's own label."
+ABARTH,ABARTH 595,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Small performance hatch, so Passenger car by the rule; no Abarth NZ page read."
+CITROEN,C3,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Citroen NZ's site returned 403. C3 hatch; the C3 Aircross (SUV) is a separate nameplate. A 2025 C3 may be an SUV-styled hatch in the maker's labelling: human check.
+VOLKSWAGEN,T6,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Covers the Transporter/Caravelle/Multivan family; a T6 registered as a passenger vehicle is mostly a 7 to 8 seat Caravelle or Multivan. Panel-van versions with fewer seats do not fit the four classes cleanly. Human check.
+HYUNDAI,IONIQ 6,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Hyundai NZ site returned a bot-check page 2026-12-02. Four-door electric sedan (streamliner), 5 seats."
+MITSUBISHI,OUTLANDER SPORT,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Mitsubishi NZ site address tried did not resolve. Name used in NZ for the ASX compact SUV.
+CUPRA,BORN,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Cupra NZ's site (cupraofficial.co.nz) read 2026-12-02 lists Terramar ('SUV'), Tavascan ('SUV coupé'), Formentor, Leon but not the Born. Born is an electric five-door hatch."
+ALFA ROMEO,TONALE,SUV,,,,,medium,"Alfa Romeo NZ's home page (http://alfaromeo.co.nz/) names its Tonale image 'alfa-romeo-tonale-hybrid-suv' (an image file name, not a page label); read 2026-12-02",http://alfaromeo.co.nz/,2026-12-02,Medium: the only NZ wording read is an image file name on the maker's NZ page.
+HOLDEN,EQUINOX,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Holden NZ no longer exists; Equinox was a mid-size SUV.
+HYUNDAI,IMAX,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Hyundai NZ site returned a bot-check page. iMax is the 8-seat people mover wagon version of the iLoad van; later also sold as a van.
+LEXUS,IS300,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Lexus NZ's home page read 2026-12-02 did not mention the IS. Mid-size sports sedan.
+MERCEDES-BENZ,B-CLASS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Compact five-seat hatch-style tourer; Mercedes calls it a 'Sports Tourer', not an SUV or people mover. Human check on the label."
+VOLKSWAGEN,SHARAN,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Volkswagen NZ's home page read 2026-12-02 does not list the Sharan (no longer sold). Seven-seat MPV.
+HYUNDAI,STARIA LOAD,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"Staria Load is the panel-van version (2 to 3 seats, no rear seats); if registered as a passenger vehicle it does not fit the four classes cleanly. Human judgement; People mover is the closest, since the Staria people mover (existing row STARIA) shares the body."
+LDV,G10,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,LDV NZ site address tried did not resolve. G10 is a van sold as a 7 to 9 seat people mover and as a panel van; mixed. Human check.
+HAVAL,H9,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Haval NZ site address tried did not resolve. Large body-on-frame SUV.
+VOLVO,V60 CROSS COUNTRY,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Raised-height estate wagon, five seats. Volvo labels the Cross Country models 'estate'; not read."
+SUZUKI,CELERIO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Small five-door hatch.
+MG,5,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,MG NZ site returned 403. MG5 is a sedan or estate (5 seats).
+ASTON MARTIN,DB12,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door grand tourer coupe; Aston Martin NZ page tried returned 404. The existing row for DB2|DBS may or may not match DB12 by name: check.
+ASTON MARTIN,DB11,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door grand tourer coupe or volante.
+VOLVO,S60,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Four-door sedan.
+ALFA ROMEO,GIULIETTA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Alfa Romeo NZ's home page read 2026-12-02 does not list the Giulietta (no longer sold). Five-door hatch.
+LEXUS,UX200,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Lexus NZ's home page read 2026-12-02 gives no body style for the UX. Compact crossover; the existing row for UX covers the later models.
+LOTUS,EXIGE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-seat mid-engine performance coupe/roadster.
+FERRARI,SF90 STRADALE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,The SF90 Stradale is the coupe the SF90 row names; NZTA records it under its full name
