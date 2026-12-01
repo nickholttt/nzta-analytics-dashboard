@@ -164,11 +164,13 @@ D-113, D-158).
   `Passenger`; every other type it counts is `Commercial` (goods vehicles,
   buses, motor caravans, special purpose vehicles). It follows
   `vehicle_scope.csv`'s `trade_group` column. A ute registered as a
-  passenger vehicle is a passenger vehicle here; light and heavy commercial
-  cannot be told apart (the export has no gross vehicle mass).
-- **Dimensions.** Every field the dashboard carries for the five types, and `trade_group`. `segment`, `segment_group`,
-  `engine_size_band`, `region` and the vehicle-age band need fields the
-  dashboard lacks and are not live.
+  passenger vehicle is a passenger vehicle here. Since D-180 the store holds
+  the gross vehicle mass, so `section` tells light commercial (3,500 kg or
+  less) from heavy, by the register's rules.
+- **Dimensions.** Every field the dashboard carries for the five types, and `trade_group`. Since D-180 `segment`, `segment_group`,
+  `section` and `section_segment` are live too (they read the gross vehicle
+  mass). `engine_size_band`, `region` and the vehicle-age band need fields the
+  store does not keep and are not live.
 - **Where it is on the site (D-118, D-158).** The canvas offers it as "New registrations" under
   Counting, with every field its fact table carries as a condition and `trade_group` ("passenger or commercial") as a
   breakdown. Explore's New registrations group draws it: the monthly count of new and used vehicles, the count and the
@@ -1144,7 +1146,7 @@ of "When a build reads the file" below, and a build whose vehicles meet two rows
   `VEHICLE_YEAR` is the registration year; for used imports it is a year from the vehicle's life overseas, so a bound on it is a
   bound on when the generation could have been first registered anywhere). A vehicle with no vehicle year matches no row that
   bounds the year, as for `model_registry.csv`; a vehicle with no recorded gross vehicle mass (missing, or NZTA's placeholder
-  0) matches no row that bounds the mass, and a dataset with no gross vehicle mass (the dashboard's) matches none. Two rows for
+  0) matches no row that bounds the mass, and a dataset with no gross vehicle mass (the dashboard's, before D-180) matches none. Two rows for
   one nameplate may not overlap: the test treats the year range and the mass range together, and two rows conflict only when
   both ranges overlap, an open bound being open. The nameplates that use them are Corolla (below) and Leaf (the third
   generation, a crossover, is 2025 on; the years from there are `unresolved`).
@@ -1337,9 +1339,9 @@ of the file's pool it places (below) and publishes the figure with every build.
 kind from `data/reference/market_type_map.csv` and, for the rules that read the nameplate's class, from `model_segment.csv`, which
 the build joins onto every vehicle on its canonical make and model (`config/pipeline.json`, `model_classes`; the file's rules are
 in "SUV or car, by nameplate" above). It is live on `registrations_surviving` (a slice, and a column of the fact table) and on
-`fleet` (a slice), and not on `new_registrations`: the rules need NZTA's class and the gross vehicle mass, which the
-dashboard's export does not carry (it does carry the body type), so that dataset's manifest says "the source does not carry" them and it
-gets a market type when the history is retaken with them. A vehicle no rule takes stops the build, however few (`abort_on_unmapped` and `abort_on_any_unmapped`): the
+`fleet` (a slice), and not on `new_registrations`: the rules need NZTA's class, which the dashboard's export does not carry (it carries the body
+type and, since D-180, the gross vehicle mass), so that dataset's manifest says "the source does not carry" it and it
+gets a market type if the export gains the class. A vehicle no rule takes stops the build, however few (`abort_on_unmapped` and `abort_on_any_unmapped`): the
 five types of the vehicle scope file and the nine others are each named by a rule, and none of the 5,926,990 vehicles of the 2026-10
 register is unmapped. Counts are of the vehicles each dataset counts, so the vehicles still registered count the five types in the
 months they were first registered, and the fleet counts every vehicle on the register at the snapshot.

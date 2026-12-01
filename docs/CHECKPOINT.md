@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#187 merged; the dashboard export script on `claude/dashboard-export`, D-179, in review)
+Last updated by claude on 2026-12-01 (#187 merged; #188, #189 and #190 open and reviewed)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-`claude/dashboard-export` (D-179): the export script, config, privacy test and playbook; reviewed, findings fixed. Waits on the user's "merge". #187 merged on 1 December.
+Merge in this order, on the user's word: **#188** (the export script, D-179); **#189** by squash (the store with GVM, D-180; built on #188, and its first commit alone would break `main`); **#190** by squash (the VIN series, 26 passenger rows; its first data commit held VIN-derived keys, taken out after review). All three reviewed, findings fixed.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -50,6 +50,8 @@ Afterwards: what each expert called out; a wrong figure first.
 
 **D.** November's build and archive; its figures; the usage-column check (D-134).
 
+**Idea, the user's of 1 December (not started): a lookup of VIN and vehicle specifications** for definitions the register and the dashboard do not give directly (body style, drive, the maker's own segment, trim). The likely shape is a reference file keyed on the VIN's maker and model part (the first characters of `VIN11`), joined in the build like the nameplate lists (invariant 4's coverage guard). The limits are already set: `VIN11` stays in the private archive and is never published; a field derived from it may be published once checked against the data (CLAUDE.md, non-goals; D-076). Where the specifications come from (a maker's decoder, a public VIN database, the user's sources) is the user's call before anything is fetched.
+
 ## Parked until the user says otherwise
 
 Detailed segments with price bands; colour's own table (D-144); further hybrid work (D-110, D-119); new segment schemes (D-103); the query service (D-091); the narrative engine (D-102); #140's other findings; the Existing fleet table by make, model and district; industry class and road transport code; the use recorded by postcode.
@@ -71,4 +73,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. If the user said merge, merge the dashboard export pull request (D-179). Then "Next, first" in the queue: November's store month, then the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
+/start. If the user said merge, merge #188, then #189 and #190 by squash. Then: November's store month from the file already exported (a two-file pull request, before the register's November build); the 155 VIN-series proposals whose siblings rest only on low-confidence rows (Mercedes-Benz and BMW pages the user can save); the reviewer's follow-ups on #190 (a row's full reach in the script's output; Golf rows that may hold Tourans). Then "Next, first": the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.

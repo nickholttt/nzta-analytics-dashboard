@@ -8,12 +8,12 @@
   "forbidden_fields": ["VEHICLE_ID", "VIN - First 11", "Physical post code", "Physical town"],
   "exports": {
     "store": {
-      "$comment": "The twelve fields `python -m pipeline supply nzta_dashboard` reads today (config/pipeline.json, supplied.nzta_dashboard), so a month taken this way is supplied exactly as a hand export is.",
-      "fields": ["Body type", "Country of origin", "Import status", "Make", "Model", "Motive power", "Owner Type", "Territorial authority", "Vehicle Status", "Vehicle type", "Vehicle usage", "Vehicle year"],
+      "$comment": "The fields `python -m pipeline supply nzta_dashboard` reads (thirteen since the gross vehicle mass joined, D-180) (config/pipeline.json, supplied.nzta_dashboard), so a month taken this way is supplied exactly as a hand export is.",
+      "fields": ["Body type", "Country of origin", "GVM", "Import status", "Make", "Model", "Motive power", "Owner Type", "Territorial authority", "Vehicle Status", "Vehicle type", "Vehicle usage", "Vehicle year"],
       "filters": []
     },
     "E1": {
-      "$comment": "The market: the store's fields with GVM group in place of the district, so light and heavy, and the buyers of light commercial vehicles, come from one source.",
+      "$comment": "The market: the store's fields without the district, with the dashboard's GVM group (bands) in place of the exact GVM the store keeps (D-180); a smaller file for a quick look at light and heavy.",
       "fields": ["Import status", "Vehicle type", "Body type", "Make", "Model", "Motive power", "GVM group", "Owner Type", "Vehicle usage", "Vehicle year", "Country of origin", "Vehicle Status"],
       "filters": []
     },

@@ -73,6 +73,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 
 Where data comes from and what each dataset counts: the register, NZTA's dashboard, Stats NZ, the fleet, changes of ownership.
 
+- [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
 - [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
@@ -132,6 +133,7 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
+- [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
 - [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-165](decisions/D-165.md) 2026-11-27 — The user confirms GWM as one brand; the stakeholder preview goes to a Cloudflare Pages project of its own. Later: [D-166](decisions/D-166.md)
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
