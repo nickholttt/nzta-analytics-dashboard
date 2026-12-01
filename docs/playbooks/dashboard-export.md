@@ -9,7 +9,7 @@ What the dashboard is and why it is read this way: `docs/DATA_SOURCES.md` sectio
 | Export | Fields | Filter | For |
 |---|---|---|---|
 | `store` | the thirteen that `pipeline supply` reads (the exact `GVM` among them, D-180) | none | a month for the store, as `docs/playbooks/supply-dashboard-month.md` |
-| `E1` | the store's, with GVM group in place of the district | none | light and heavy, and light commercial buyers, from one source (the store gains it in its own pull request) |
+| `E1` | the store's without the district, with GVM group (bands) in place of the exact GVM | none | a smaller file for a quick look at light and heavy; the store itself keeps the exact GVM (D-180) |
 | `E2` | make, model, submodel, MVMA model code, body, engine size group, power | light passenger vehicles | the nameplate list (D-177) |
 | `E3` | region, district, vehicle type, GVM group, body, make, motive power | none | places; no owner field, no model |
 | `E4` | the finer weight groups, axle type and code | over 3,500 kg (every vehicle has a GVM group, so none is dropped) | heavy vehicles |
@@ -48,5 +48,5 @@ store. Its `--totals` check is then against the engine's own total, not a figure
 
 ## Sizes measured (October 2026, 1 December 2026)
 
-`store` 13,409 rows (1.8 MB, 9 s); E1 6,614 rows (0.9 MB); E2 1,913; E3 6,551; E4 556; E5 2,426. The whole
+`store` 13,409 rows (1.8 MB, 9 s) before GVM joined it, 16,000 a month on average after (the history of 2026-12-01: 1,136,025 rows over 71 months, 157 MB); E1 6,614 rows (0.9 MB); E2 1,913; E3 6,551; E4 556; E5 2,426. The whole
 history of E1 (71 months) is about 64 MB in the page's memory, an estimate from October's size.

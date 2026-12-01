@@ -164,11 +164,13 @@ D-113, D-158).
   `Passenger`; every other type it counts is `Commercial` (goods vehicles,
   buses, motor caravans, special purpose vehicles). It follows
   `vehicle_scope.csv`'s `trade_group` column. A ute registered as a
-  passenger vehicle is a passenger vehicle here; light and heavy commercial
-  cannot be told apart (the export has no gross vehicle mass).
-- **Dimensions.** Every field the dashboard carries for the five types, and `trade_group`. `segment`, `segment_group`,
-  `engine_size_band`, `region` and the vehicle-age band need fields the
-  dashboard lacks and are not live.
+  passenger vehicle is a passenger vehicle here. Since D-180 the store holds
+  the gross vehicle mass, so `section` tells light commercial (3,500 kg or
+  less) from heavy, by the register's rules.
+- **Dimensions.** Every field the dashboard carries for the five types, and `trade_group`. Since D-180 `segment`, `segment_group`,
+  `section` and `section_segment` are live too (they read the gross vehicle
+  mass). `engine_size_band`, `region` and the vehicle-age band need fields the
+  store does not keep and are not live.
 - **Where it is on the site (D-118, D-158).** The canvas offers it as "New registrations" under
   Counting, with every field its fact table carries as a condition and `trade_group` ("passenger or commercial") as a
   breakdown. Explore's New registrations group draws it: the monthly count of new and used vehicles, the count and the

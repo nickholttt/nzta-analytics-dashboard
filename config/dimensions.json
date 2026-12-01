@@ -34,7 +34,7 @@
       "grain": "flow",
       "shows_year_change": true,
       "$shows_year_change_comment": "Its counts are every vehicle registered in a month, so the change on the same month a year earlier is a change in registrations and a ranking shows it. A dataset of survivors does not set this: older months are thinned by scrappage.",
-      "source": "NZTA registrations dashboard, supplied by hand (supplied.nzta_dashboard in config/pipeline.json)",
+      "source": "NZTA registrations dashboard, exported in the owner's browser and supplied by a maintainer (supplied.nzta_dashboard in config/pipeline.json)",
       "status": "built only where the supplied store is present",
       "definition": "Vehicles first registered in New Zealand in month M, as NZTA's registrations dashboard held them at its latest monthly update before the export was taken, including vehicles since removed from the register, new and used, of five vehicle types: passenger cars and vans, goods vans, trucks and utes, buses, motor caravans and special purpose vehicles.",
       "public_definition": "Each month counts the vehicles first registered in New Zealand that month, as NZTA's registrations dashboard held them at its latest monthly update before the export was taken. It counts passenger cars and vans, goods vans, trucks and utes, buses, motor caravans and special purpose vehicles, new and used, and it includes vehicles since removed from the register.",

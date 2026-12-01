@@ -81,11 +81,12 @@ months), the new file replaces the old one. Do it in one commit:
 2. Remove both store files (`git rm data/supplied/nzta_dashboard/registrations.parquet data/supplied/nzta_dashboard/ledger.json`).
    `supply` refuses a file with other columns, or a store whose blanked models the dataset would now read, over the old store and says
    so, writing nothing. Keep the raw exports (in `data/raw/`): a widened scope needs them again.
-3. Supply the whole new history in one go, with `--totals` for every year and `--taken` for the day it was exported.
+3. Supply the whole new history in one go, with `--totals` (for every year, or every month as the export script writes them) and `--taken` for the day it was exported.
    Keep the `--totals` file next to the raw export. If it was not kept, the old ledger's `totals_checked` (under
    its `files` entry) holds the same figures: copy them into a two-column CSV before the old ledger is removed
-   (the store was supplied again this way on 2026-11-26, to keep owner type and usage). The new ledger must give
-   every month the vehicles the old one did; compare them before committing.
+   (the store was supplied again this way on 2026-11-26, to keep owner type and usage). Compare every month's vehicles
+   with the old ledger before committing: each must be within the build's `max_month_change` (a month NZTA has restated moves a
+   little; the retake of 2026-12-01 moved October 2026 by -0.197%, D-180), and say in the pull request which months moved.
 4. Run the tests above and a `--dry-run` build. Commit the config, the two new store files and the docs together.
 
 The build compares each month's total with the last good build's and aborts if any moved by more than

@@ -214,7 +214,7 @@
       "publisher": "NZ Transport Agency Waka Kotahi",
       "licence": "CC BY 4.0",
       "attribution": "Motor vehicle registrations dashboard open data, NZ Transport Agency Waka Kotahi, licensed CC BY 4.0. Counts of vehicles first registered in each month, with the kind of owner (owner type and usage at registration); the owner's district is not kept.",
-      "origin": "NZTA's registrations dashboard (the First registration report), exported by hand by the repository's owner and checked by `python -m pipeline supply`.",
+      "origin": "NZTA's registrations dashboard (the First registration report), exported in the owner's browser (by hand until 2026-11-14, by the saved script of D-179 since 2026-12-01) and checked by `python -m pipeline supply`.",
       "store": "data/supplied/nzta_dashboard",
       "registrations_file": "registrations.parquet",
       "ledger_file": "ledger.json",

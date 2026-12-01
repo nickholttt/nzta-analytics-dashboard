@@ -13,8 +13,8 @@ section's vehicle + nameplate (canonical make, model)  ->  segment   (data/refer
                                                                        data/reference/passenger_segment.csv)
 ```
 
-Both are dimensions (`section`, `section_segment`) of the vehicles still registered and of the vehicles registered today. Neither
-is offered to New registrations, whose export has no GVM. Every rule is a row of a file; the code names no type, body or class.
+Both are dimensions (`section`, `section_segment`) of the vehicles still registered, of the vehicles registered today and, since its
+store gained the gross vehicle mass (D-180), of New registrations, by the same rule files. Every rule is a row of a file; the code names no type, body or class.
 
 ## Section: register fields only
 

@@ -1085,7 +1085,7 @@ only and published in no form (D-076, D-084).
 | `Model` | `MODEL` | 58,164 | Finer for some nameplates (below) | `UNKNOWN` (12) | public |
 | `Country of origin` | `ORIGINAL_COUNTRY` | 48 | none | `NOT KNOWN` (720) | public |
 | `Vehicle year` | `VEHICLE_YEAR` | 129 | none | none seen | public |
-| `GVM` | `GROSS_VEHICLE_MASS` | not measured: the committed store is retaken with it after this entry (D-180) | The export's exact field `GVM`, whole kilograms with no thousands separator, 0 where not recorded, as the register writes it (the dashboard's other forms, such as a group of masses, are not this column) | `0`, as the register | public |
+| `GVM` | `GROSS_VEHICLE_MASS` | every row of the store (561,006 rows, January 2021 to October 2026, measured 2026-12-01); 87,974 rows hold 0 | The export's exact field `GVM`, whole kilograms with no thousands separator, 0 where not recorded, as the register writes it (the dashboard's other forms, such as a group of masses, are not this column) | `0`, as the register | public |
 | `Vehicle Status` | none | 2 | A column of the dashboard only (below) | none seen | public |
 | `Owner Type` | none | 3 | A column of the dashboard only (below) | none seen | public, what kind of owner |
 | `Territorial authority` | `TLA` | 70 | Two values the register lacks (below) | `UNKNOWN` (5,141) | owner rule |

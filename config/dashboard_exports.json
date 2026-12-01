@@ -13,7 +13,7 @@
       "filters": []
     },
     "E1": {
-      "$comment": "The market: the store's fields with GVM group in place of the district, so light and heavy, and the buyers of light commercial vehicles, come from one source.",
+      "$comment": "The market: the store's fields without the district, with the dashboard's GVM group (bands) in place of the exact GVM the store keeps (D-180); a smaller file for a quick look at light and heavy.",
       "fields": ["Import status", "Vehicle type", "Body type", "Make", "Model", "Motive power", "GVM group", "Owner Type", "Vehicle usage", "Vehicle year", "Country of origin", "Vehicle Status"],
       "filters": []
     },
