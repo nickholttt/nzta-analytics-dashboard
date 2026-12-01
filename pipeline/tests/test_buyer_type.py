@@ -16,7 +16,7 @@ import duckdb
 import pytest
 
 from pipeline import build, config, privacy, reference, supplied
-from pipeline.contract import FACT_COUNT, FACT_MONTH, FACTS_DIR, NARROW_DIR, PAIR_SEPARATOR
+from pipeline.contract import FACT_COUNT, FACT_MONTH, FACTS_DIR, NARROW_DIR, PAIR_SEPARATOR, UNMAPPED
 from pipeline.errors import GuardrailError
 
 from .conftest import FIXTURES, NOW, load_rows, make_cfg, source_for, write_pages
@@ -156,6 +156,7 @@ def test_the_narrow_table_counts_each_section_and_segment_as_the_wide_table_does
 
     for dim in crossed:
         got, want = counts(narrow, dim), counts(wide, dim)
+        assert all(v is not None and v != UNMAPPED for _, v in got), f"a vehicle of the narrow table has no {dim}"
         assert len({v for _, v in want}) >= 2, f"the fixture holds several values of {dim}, so the test does not pass by one value being everything"
         assert got == want, dim
 
