@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (#197 open, D-182; the cross table on the development copy; classification batch 1 next, on the user's go)
+Last updated by claude on 2026-12-02 (#197 waits on the user's merge; batch 1 in progress)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -12,12 +12,12 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | `claude/buyer-by-segment` | claude | #197: the buyer table gains section and segment (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/classify-batch-1` (to make) | claude | batch 1: the top 100 new passenger nameplates with no row in `passenger_segment.csv` (the user's go, 2 December) |
+| E: classification, the latest month, findability | `claude/classify-batch-1` | claude | batch 1: the top 100 new passenger nameplates with no row in `passenger_segment.csv` (the user's go, 2 December) |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | the development copy is ahead of vcore.co.nz (sections, Brands by area, the cross table); waiting for "promote" |
 
 ## Open pull requests
 
-**#197 `claude/buyer-by-segment`** (D-182; the user said on 2 December to merge it, "then do 1 and 2", once its checks pass): the buyer table of New registrations gains `section` and `section_segment`; one review, nothing to fix. #196 (notes only) is merged into it and closes with it. Merged on 1 and 2 December on the user's word: #188 to #195.
+**#197 `claude/buyer-by-segment`** (D-182; the user said on 2 December to merge it once its checks pass; they passed on 6349049, and the merge was refused by the permission check, so it waits for the user's merge): the buyer table of New registrations gains `section` and `section_segment`; one review, nothing to fix. #196 (notes only) is merged into it and closes with it. Merged on 1 and 2 December on the user's word: #188 to #195.
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
 
@@ -25,6 +25,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 - Scope: the top 100 new-vehicle nameplates with no row, by vehicles 2021 to 2026: about 99% of 41,700 new vehicles. The largest: GWM Haval H6 and Jolion, Hyundai Ioniq and i30, Mitsubishi Mirage, Mazda CX-9, Suzuki Baleno, MINI Hatch, Toyota Fortuner, GWM Tank, Kia Rio, Volkswagen T-Cross.
 - Rule (D-177): the maker's own New Zealand classification decides car or SUV, with its address and date read; for a model the maker no longer lists, its archived NZ page (proposed on 2 December, to go in the batch's record). Rows with weaker evidence carry medium or low confidence.
 - Find the list from the dry run's names (canonical make and model), not the raw store, which over-counts by naming differences. Sub-agents on Sonnet may draft rows; every row is checked before commit.
+- Started 2 December: the list is in STATE; drafts from sub-agents in the session's scratchpad (lost with it: redo the research if they are gone).
 - Done when: the batch's rows are in; a dry run shows new "not yet told apart" falling to under 1% of new passenger vehicles in each year 2021 to 2026; one review; the preview re-spliced and on the development copy.
 - **Batch 2**: the top 200 used-import nameplates (about 85% of 80,600 vehicles), mostly Japanese-market models with no NZ maker page; the evidence is the Japanese maker's own classification or the body.
 
