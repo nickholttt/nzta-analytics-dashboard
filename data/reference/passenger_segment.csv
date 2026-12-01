@@ -353,7 +353,7 @@ MINI,CLUBMAN,Passenger car,,,,,low,"Claude's knowledge, not checked against a so
 JAGUAR,I-PACE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Electric SUV. jaguar.co.nz redirected to jaguar.com/en-nz which was not fetched.
 VOLKSWAGEN,CADDY,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Passenger-registered van. Caddy Life is five seats and Caddy Maxi has seven; with no seat data in the row the class depends on the version. Needs a human judgement; People mover chosen as the 7-seat Maxi wagon is the usual passenger-registered form. volkswagen.co.nz home page gave no Caddy label.
 RENAULT,DUSTER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Compact SUV. renault.co.nz blocked the reader with a verification page.
-CUPRA,ARONA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Recorded as a CUPRA make but Arona is a SEAT small SUV; check the register for an odd make match. cupra.co.nz page read 2026-12-02 gave no model labels.
+CUPRA,ARONA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"A small SUV. The register records 78 new CUPRA ARONA station wagons, 2021 to 2023"
 OPEL,GRANDLAND,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Compact SUV. Opel NZ page not read.
 RENAULT,MEGANE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Hatchback (older Megane) but the 2023 on Megane E-Tech is a crossover that Renault may call an SUV; needs a year split by a human after reading the Renault NZ page (blocked, verification page)."
 RENAULT,ZOE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Electric hatchback. renault.co.nz blocked the reader.
@@ -391,7 +391,7 @@ LEXUS,LX450D,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A 
 RENAULT,CAPTUR,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A small SUV
 VOLKSWAGEN,TOURAN,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,A compact wagon with seven seats: more than five seats makes a people mover (VEHICLE_CLASSES.md)
 JAGUAR,F-TYPE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,A two-door coupe and convertible
-BMW,8 SERIES,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Mostly the two-door coupe and convertible; the four-door Gran Coupe is counted with them under one name
+BMW,8 SERIES,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"On the register 21 of 26 passenger-registered 8 Series (2021 to 2026) have a saloon body: the four-door Gran Coupe. Counted with the coupe and convertible under one name, as the 4 SERIES row is (review, 2 December)"
 HYUNDAI,VELOSTER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,A three-door hatch
 LOTUS,ELISE,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,A two-seat roadster
 RENAULT,KADJAR,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,A medium SUV
@@ -416,13 +416,13 @@ HYUNDAI,IMAX,People mover,,,,,low,"Claude's knowledge, not checked against a sou
 LEXUS,IS300,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Lexus NZ's home page read 2026-12-02 did not mention the IS. Mid-size sports sedan.
 MERCEDES-BENZ,B-CLASS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Compact five-seat hatch-style tourer; Mercedes calls it a 'Sports Tourer', not an SUV or people mover. Human check on the label."
 VOLKSWAGEN,SHARAN,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Volkswagen NZ's home page read 2026-12-02 does not list the Sharan (no longer sold). Seven-seat MPV.
-HYUNDAI,STARIA LOAD,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"Staria Load is the panel-van version (2 to 3 seats, no rear seats); if registered as a passenger vehicle it does not fit the four classes cleanly. Human judgement; People mover is the closest, since the Staria people mover (existing row STARIA) shares the body."
+HYUNDAI,STARIA LOAD,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"The goods-van version of the Staria, two or three seats. Its passenger-registered vehicles (55, all light-van bodies) are counted as a people mover by this file's precedent for passenger-registered vans (TRANSIT, HIACE, STARIA); its goods-registered vehicles are vans and this row does not reach them"
 LDV,G10,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,LDV NZ site address tried did not resolve. G10 is a van sold as a 7 to 9 seat people mover and as a panel van; mixed. Human check.
 HAVAL,H9,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Haval NZ site address tried did not resolve. Large body-on-frame SUV.
 VOLVO,V60 CROSS COUNTRY,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"Raised-height estate wagon, five seats. Volvo labels the Cross Country models 'estate'; not read."
 SUZUKI,CELERIO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Small five-door hatch.
 MG,5,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,MG NZ site returned 403. MG5 is a sedan or estate (5 seats).
-ASTON MARTIN,DB12,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door grand tourer coupe; Aston Martin NZ page tried returned 404. The existing row for DB2|DBS may or may not match DB12 by name: check.
+ASTON MARTIN,DB12,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,"Rows match the canonical name exactly, so the DB2|DBS row does not reach the DB12"
 ASTON MARTIN,DB11,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door grand tourer coupe or volante.
 VOLVO,S60,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Four-door sedan.
 ALFA ROMEO,GIULIETTA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Alfa Romeo NZ's home page read 2026-12-02 does not list the Giulietta (no longer sold). Five-door hatch.
