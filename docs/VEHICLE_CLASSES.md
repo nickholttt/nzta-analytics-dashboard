@@ -48,7 +48,10 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 October 2026, vehicles first registered that month and still registered (snapshot 2026-10), new then used, with vstat's figures as
 read on 2026-11-25 in brackets: Passenger 11,832 (11,824) and 8,285 (8,285); Commercial 2,805 (2,806) and 374 (374); Heavy 475 (474) and
 64 (64). Special purpose vehicles over 3,500 kg are Other here; counted in Heavy they would make 480 and 67. In the last 12 months
-99.70% of new passenger vehicles get a segment from the list (329 of 110,611 are Unknown); for used imports 9.1% do not.
+99.70% of new passenger vehicles get a segment from the list (329 of 110,611 are Unknown); for used imports 9.1% do not. After
+classification batch 1 (2 December, 94 rows for the largest new nameplates with none), `scripts/segment_coverage.py` on the dashboard
+store gives 155 of 111,203 new passenger vehicles Unknown in the 12 months to November 2026 (99.86%), and 1,125 of 626,355 from 2021
+(99.82%, against about 4.8% Unknown before the batch).
 `docs/METRICS.md`, "Section and segment", has the rest.
 
 ## Adding a passenger model each month
