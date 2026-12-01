@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#191 merged; maker pages read in the owner's browser on `claude/maker-pages-mb-bmw`)
+Last updated by claude on 2026-12-01 (#188 to #192 merged; these notes in #193)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**#192 `claude/maker-pages-mb-bmw`**: 39 passenger rows to high from makers' New Zealand pages read in the owner's browser, the MINI Convertible to Sports, and 15 VIN-series rows (64 variant names). Reviewed, findings fixed; waits on the user's word. #188 to #191 merged on 1 December.
+**#193 `claude/notes-2026-12-01c`**: these notes only. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash), #191, #192 (39 passenger rows to high from makers' NZ pages read in the owner's browser; MINI Convertible to Sports; 15 VIN-series rows).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -73,4 +73,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. If the user said merge, merge #192. Then: November's store month from the file already exported (a two-file pull request, before the register's November build); the 155 VIN-series proposals whose siblings rest only on low-confidence rows (Mercedes-Benz and BMW pages the user can save); the reviewer's follow-ups on #190 (a row's full reach in the script's output; Golf rows that may hold Tourans). Then "Next, first": the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
+/start. Next: November 2026's store month from the file already exported (gitignored `data/raw/nzta-dashboard/2026-11/script-2026-12-01/`; a two-file pull request before the register's November build). Then classification: the VIN-series proposals still held back (siblings low or mixed; re-run `scripts/vin_series.py` on the private register file), the #192 review's follow-ups (coupé and cabriolet bodies under C, E and S variant names; seats of passenger-registered Vitos; Golf rows that may hold Tourans), and makers' pages not yet read (Bentley, Audi A3 and RS models, Mercedes-Benz EQ, Honda e:N1) in the owner's browser when they are present. Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; one reviewer for a change to published figures.
