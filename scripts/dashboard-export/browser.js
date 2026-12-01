@@ -4,8 +4,10 @@
 //
 // It asks the page's own Qlik engine for counts, through session objects that are destroyed afterwards. Every
 // expression starts with the set {1<...>}, so whatever a visitor has selected on the page is ignored and nothing
-// on the page changes. A month is accepted only when the rows fetched equal the engine's row count and their sum
-// equals the engine's own total for the same set; otherwise it throws and nothing is returned.
+// on the page changes; if the page's selections still narrowed a cube's rows, the sum check below would fail, so
+// that check, not the set, is the guard. A month is accepted only when it has vehicles, the rows fetched equal the
+// engine's row count, every cell has text, and the rows add to the engine's own total for the same set; otherwise
+// it throws and nothing is returned.
 (function (config) {
   "use strict";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -50,7 +52,8 @@
     const spec = config.exports[id];
     if (!spec) throw new Error(`no export "${id}"; the exports are ${Object.keys(config.exports).join(", ")}`);
     const named = [...spec.fields, ...spec.filters.map((f) => f.field)];
-    const banned = named.filter((f) => config.forbidden_fields.includes(f));
+    const forbidden = config.forbidden_fields.map((f) => f.toLowerCase());
+    const banned = named.filter((f) => forbidden.includes(f.toLowerCase()));
     if (banned.length) throw new Error(`export ${id} names a forbidden field: ${banned.join(", ")}`);
     if (new Set(spec.fields).size !== spec.fields.length) throw new Error(`export ${id} lists a field twice`);
     return spec;
@@ -73,7 +76,7 @@
       const missing = [config.month_field, config.count_field, ...spec.fields, ...spec.filters.map((f) => f.field)].filter((f) => !names.has(f));
       if (missing.length) throw new Error(`the dashboard has no field ${missing.join(", ")}: it has changed, so stop and update config/dashboard_exports.json`);
     } finally {
-      await model.destroySessionObject(list.id);
+      await model.destroySessionObject(list.id).catch(() => {}); // a session object is never saved with the app
     }
   }
 
@@ -99,16 +102,18 @@
         const [page] = await obj.getHyperCubeData("/qHyperCubeDef", [{ qTop: top, qLeft: 0, qWidth: width, qHeight: Math.min(height, rowCount - top) }]);
         rows.push(...page.qMatrix);
       }
-      const total = Number(await model.evaluate(measure));
+      const total = (await model.evaluateEx(measure)).qNumber;
       const sum = rows.reduce((s, r) => s + r[width - 1].qNum, 0);
       if (rows.length !== rowCount) throw new Error(`${ym}: fetched ${rows.length} rows of ${rowCount}`);
+      if (!(total > 0)) throw new Error(`${ym}: the dashboard has no vehicles for this month and these filters; it may not hold the month yet`);
       if (!Number.isFinite(total) || sum !== total) throw new Error(`${ym}: the rows add to ${sum}, the dashboard's total is ${total}`);
       if (rows.some((r) => !Number.isInteger(r[width - 1].qNum))) throw new Error(`${ym}: a count is not a whole number`);
+      if (rows.some((r) => r.slice(0, -1).some((c) => typeof c.qText !== "string"))) throw new Error(`${ym}: a cell came back with no text`);
       const text = monthText(ym);
       const lines = rows.map((r) => [text, ...r.slice(0, -1).map((c) => c.qText), String(r[width - 1].qNum)].map(csvCell).join(","));
       return { lines, rows: rows.length, vehicles: total };
     } finally {
-      await model.destroySessionObject(obj.id);
+      await model.destroySessionObject(obj.id).catch(() => {});
     }
   }
 

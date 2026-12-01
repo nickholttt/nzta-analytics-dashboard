@@ -200,7 +200,7 @@ so the steps marked "inferred - confirm" are to be checked the first time):
 10. The browser saves `TPT052601_<date>_<time>_26.csv` (inferred - confirm the name). Put it in `data/raw/statsnz/<today's date>/` and
     run the command.
 
-## D. Registrations dashboard — a hand export, never automated
+## D. Registrations dashboard — exported in the user's browser, never by the pipeline
 
 The source of true first registrations from January 2021 (the user,
 2026-11-14, D-084, accepting D-075's option 3). vstat and StatsHub take

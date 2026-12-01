@@ -12,7 +12,7 @@ What the dashboard is and why it is read this way: `docs/DATA_SOURCES.md` sectio
 | `E1` | the store's, with GVM group in place of the district | none | light and heavy, and light commercial buyers, from one source (the store gains it in its own pull request) |
 | `E2` | make, model, submodel, MVMA model code, body, engine size group, power | light passenger vehicles | the nameplate list (D-177) |
 | `E3` | region, district, vehicle type, GVM group, body, make, motive power | none | places; no owner field, no model |
-| `E4` | the finer weight groups, axle type and code | over 3,500 kg | heavy vehicles |
+| `E4` | the finer weight groups, axle type and code | over 3,500 kg (every vehicle has a GVM group, so none is dropped) | heavy vehicles |
 | `E5` | country of previous registration, vehicle year | used imports | where used imports came from |
 
 No export may name `VEHICLE_ID`, `VIN - First 11`, `Physical post code` or `Physical town`; the script refuses one
@@ -31,8 +31,10 @@ that does, and `tests/site/dashboard-export.test.ts` fails. Postcode is added on
    r = await vcoreExport.run("store", ["2026-11"])
    r = await vcoreExport.run("E1", vcoreExport.range("2021-01", "2026-11"))
    ```
-   Each month logs its rows and vehicles. A month whose rows do not add to the engine's total stops the run with
-   the month named; a field the dashboard no longer has stops it with the field named (update the config).
+   Each month logs its rows and vehicles. A month with no vehicles (one the dashboard does not hold yet), or whose
+   rows do not add to the engine's total, stops the run with the month named; a field the dashboard no longer has
+   stops it with the field named (update the config). "Not connected" means the dashboard dropped an idle session:
+   reload the page and paste the script again.
 5. Look at `r.manifest` and `r.totals` before saving.
 6. Save: `vcoreExport.download(r)` saves `nzta-dashboard-<export>-<months>.csv` to the browser's downloads (a
    session asks the user first, naming the file and its size: `r.csv.length` characters). `download(r, { all: true })`
@@ -40,7 +42,9 @@ that does, and `tests/site/dashboard-export.test.ts` fails. Postcode is added on
 7. Move the CSV into the gitignored `data/raw/nzta-dashboard/<YYYY-MM>/` (one month) or `history/` (a range), and
    write `r.totals` beside it as `totals.csv`. Neither is ever committed: the files hold owner columns.
 
-For the `store` export, go on with `docs/playbooks/supply-dashboard-month.md` step 3.
+For the `store` export, go on with `docs/playbooks/supply-dashboard-month.md` step 3 with this file, leaving out
+`--month` (the file has a `Registration month` column) and adding `--replace <YYYY-MM>` for a month already in the
+store. Its `--totals` check is then against the engine's own total, not a figure read off the dashboard's report.
 
 ## Sizes measured (October 2026, 1 December 2026)
 

@@ -20,11 +20,12 @@ test("the vehicle's identity and the owner's address are forbidden", () => {
   }
 });
 
-test("no export names a forbidden field, as a column or as a filter", () => {
+const named = (spec: { fields: string[]; filters: { field: string }[] }) => [...spec.fields, ...spec.filters.map((x) => x.field)];
+
+test("no export names a forbidden field, as a column or as a filter, in any case", () => {
+  const forbidden = config.forbidden_fields.map((f) => f.toLowerCase());
   for (const [id, spec] of Object.entries(config.exports)) {
-    for (const f of [...spec.fields, ...spec.filters.map((x) => x.field)]) {
-      assert.ok(!config.forbidden_fields.includes(f), `export ${id} names ${f}`);
-    }
+    for (const f of named(spec)) assert.ok(!forbidden.includes(f.toLowerCase()), `export ${id} names ${f}`);
   }
 });
 
@@ -32,10 +33,29 @@ test("an export that names where the owner lives names no kind of owner beside i
   const where = ["Territorial authority", "Region"];
   const who = ["Owner Type", "Vehicle usage"];
   for (const [id, spec] of Object.entries(config.exports)) {
-    // The store's form carries the district only so `pipeline supply` can check and drop it (private_columns).
+    // The store's form carries the district only so `pipeline supply` can check and drop it (private_columns);
+    // the next test holds that form to exactly what supply reads.
     if (id === "store") continue;
-    if (spec.fields.some((f) => where.includes(f))) {
-      assert.deepEqual(spec.fields.filter((f) => who.includes(f)), [], `export ${id} puts the kind of owner beside a place`);
+    const all = named(spec);
+    if (all.some((f) => where.includes(f))) {
+      assert.deepEqual(all.filter((f) => who.includes(f)), [], `export ${id} puts the kind of owner beside a place, as a column or a filter`);
+    }
+  }
+});
+
+test("the store form is exactly the columns `pipeline supply` reads", () => {
+  const source = JSON.parse(read("config/pipeline.json")).supplied.nzta_dashboard as {
+    fields: Record<string, string>; extra_fields: Record<string, string>; private_columns: string[];
+  };
+  const expected = [...Object.values(source.fields), ...Object.values(source.extra_fields), ...source.private_columns].sort();
+  assert.deepEqual([...config.exports.store!.fields].sort(), expected);
+  assert.deepEqual(config.exports.store!.filters, []);
+});
+
+test("no filter value holds a set-analysis wildcard, which would widen the count unseen", () => {
+  for (const [id, spec] of Object.entries(config.exports)) {
+    for (const f of spec.filters) {
+      for (const v of [...(f.in ?? []), ...(f.not_in ?? [])]) assert.ok(!/[*?]/.test(v), `export ${id}, filter on ${f.field}: ${v}`);
     }
   }
 });
