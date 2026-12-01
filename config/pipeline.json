@@ -211,7 +211,7 @@
       "require": ["in_trade_scope", "fleet_entry"],
       "pairs": [["buyer_type", "import_status"]],
       "facts": ["powertrain", "powertrain_group", "make", "parent_group", "owner_country", "heritage_country", "built_in", "vehicle_type", "trade_group", "section", "section_segment", "import_status", "age_at_registration_band", "model"],
-      "narrow_facts": [{ "id": "buyer", "dimensions": ["buyer_type", "import_status", "vehicle_type", "trade_group", "powertrain_group", "make", "model"] }]
+      "narrow_facts": [{ "id": "buyer", "dimensions": ["buyer_type", "import_status", "vehicle_type", "section", "section_segment", "trade_group", "powertrain_group", "make", "model"] }]
     },
     "registrations_cars_long_run": {
       "$comment": "Read from the supplied source statsnz_tpt, a source of kind series (pipeline/series.py): Stats NZ's monthly count of cars and station wagons registered for the first time, from January 1961. `total` is the series that gives each month's vehicles. Its dimensions (car_origin, car_engine_band in dimensions.json) are Stats NZ's own breakdowns of that total, published separately, so they cannot be crossed with each other or with anything else: there are no pairs and no fact table. Nothing else the table holds (commercial vehicles, buses, motorcycles, power cycles, tractors) is built, because its classes are not lined up with NZTA's vehicle types (D-065).",

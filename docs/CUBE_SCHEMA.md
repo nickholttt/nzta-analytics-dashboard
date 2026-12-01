@@ -507,12 +507,13 @@ and Other; D-159) is a lookup on two of the dashboard's fields together, owner t
 data map's group `kind_of_owner`), so it is live for `new_registrations` and for no other dataset (`applies_to`; the register carries
 neither field): the others list it under `not_live` as "does not apply to this dataset", and the golden gains those two lines. It
 has a slice of its own, one pair (`buyer_type` with `import_status`, `pairs/new_registrations/buyer_type__import_status.parquet`) and
-a narrow fact table, `buyer` (`facts/new_registrations/narrow/buyer/`), of `buyer_type`, `import_status`, `vehicle_type`,
-`trade_group`, `powertrain_group`, `make` and `model`. It is not a column of the wide table. The rule used was: a column of the wide table
+a narrow fact table, `buyer` (`facts/new_registrations/narrow/buyer/`), of `buyer_type`, `import_status`, `vehicle_type`, `section`,
+`section_segment`, `trade_group`, `powertrain_group`, `make` and `model` (section and segment since D-182, so buyer type can be crossed with them). It is not a column of the wide table. The rule used was: a column of the wide table
 only if it adds under 10% to that table's bytes, and otherwise a narrow table (D-144). Both were built on a dry run of the 2026-10 pull and the
 committed store: as a column the wide table's rows went from 136,452 to 195,281 (+43.1%) and its files from 388,759 to 511,307 bytes
 (+122,548, +31.5%, and each of its 14 files changed); as the narrow table the wide table's 14 files are byte for byte what they
-were, and the narrow table is 82,446 rows and 177,433 bytes over nine files. The slice is 2,801 bytes (280 cells, the smallest 152
+were, and the narrow table is 82,446 rows and 177,433 bytes over nine files (D-159's measurement; with section and segment, D-182,
+it is 89,362 rows and 217,083 bytes over eleven files on a dry run of the same pull with the store of 1 December). The slice is 2,801 bytes (280 cells, the smallest 152
 vehicles) and the pair 4,899 (560 cells; 20 of them, all Used Import with Other, hold under 10 vehicles, 147 in all, and are published as they
 are). The payload went from 5,922,555 to 6,107,688 bytes (+185,133), 76.3% of the 8,000,000 byte budget. The site does not read a narrow table
 yet, so on the canvas a chart of buyer type alone, as a count or a share over time, is drawn from the slice (all the dataset's vehicles, new and
