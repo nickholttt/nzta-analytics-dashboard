@@ -44,7 +44,7 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
   merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
   62,814/63,029 and 59,907/59,215. The preview was built before the 8 Series fix (26 vehicles still Sports there).
-- **#199 `claude/classify-batch-2`, batch 2 (used imports):** 164 rows for 190 nameplates (2 medium from Wikipedia, the rest low:
+- **#199 `claude/classify-batch-2`, batch 2 (used imports):** 164 rows for 191 nameplates (2 medium from Wikipedia, the rest low:
   toyota.jp did not resolve from this machine). Unknown used-import passenger vehicles 2021 to 2026: 11.63% to 1.34%. One review
   (opus): Crown bounded to 2021 (must-fix), Charger split, CR-Z and Scirocco to Passenger car, SX4 and RVR bounded, Hustler to SUV.
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
