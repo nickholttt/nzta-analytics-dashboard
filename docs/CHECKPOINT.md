@@ -50,6 +50,8 @@ Afterwards: what each expert called out; a wrong figure first.
 
 **D.** November's build and archive; its figures; the usage-column check (D-134).
 
+**Idea, the user's of 1 December (not started): a lookup of VIN and vehicle specifications** for definitions the register and the dashboard do not give directly (body style, drive, the maker's own segment, trim). The likely shape is a reference file keyed on the VIN's maker and model part (the first characters of `VIN11`), joined in the build like the nameplate lists (invariant 4's coverage guard). The limits are already set: `VIN11` stays in the private archive and is never published; a field derived from it may be published once checked against the data (CLAUDE.md, non-goals; D-076). Where the specifications come from (a maker's decoder, a public VIN database, the user's sources) is the user's call before anything is fetched.
+
 ## Parked until the user says otherwise
 
 Detailed segments with price bands; colour's own table (D-144); further hybrid work (D-110, D-119); new segment schemes (D-103); the query service (D-091); the narrative engine (D-102); #140's other findings; the Existing fleet table by make, model and district; industry class and road transport code; the use recorded by postcode.
