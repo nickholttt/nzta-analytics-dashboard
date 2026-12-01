@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#186 merged; the preview's sections refined, on the development copy; the dashboard export plan accepted; #187 notes)
+Last updated by claude on 2026-12-01 (#187 merged; the dashboard export script on `claude/dashboard-export`, D-179, in review)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -9,7 +9,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | Lane | Branch | Held by | Status |
 |---|---|---|---|
 | A: finish the canvas | none | closed into F | No further polish of the current screens: what is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | none | claude | D-177 (#184), D-178 (#185) and the maker pages (#186) merged. Maker pages read for 41 of the 177 nameplates with no address; 136 left. Next: the site reading `section` |
+| B: the accuracy guard and the datasets | `claude/dashboard-export` | claude | D-177 (#184), D-178 (#185) and the maker pages (#186) merged. Maker pages read for 41 of the 177 nameplates with no address; 136 left. Next: the site reading `section` |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166): open, not for search results. The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the dashboard holds November 2026 (seen 1 December); whether the register has moved on is not checked |
 | E: classification, the latest month, findability | none | free | the next classification batch can start |
@@ -17,12 +17,12 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**#187 `claude/notes-2026-12-01`**: these notes only. Merged on 30 November on the user's word: #183 to #186.
+`claude/dashboard-export` (D-179): the export script, config, privacy test and playbook; reviewed, findings fixed. Waits on the user's "merge". #187 merged on 1 December.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
 **Next, first: the dashboard export by saved script (the user's "1, yes", 1 December).** A read-only check of NZTA's dashboard (a Claude session in the user's browser) found GVM group splits at 3,500 kg, and owner type sits on the same rows: October 2026 new light commercial 2,800 (ours 2,805, vstat 2,806), heavy 479 (ours 480), its buyers Company 2,210, Individual 510, Other 80. Limits: 12 fields; month, import status, vehicle type and GVM group are filters that use no field; no cell limit stated; E1 is 6,614 rows a month. Months held: January 2021 to November 2026 (a rolling five years). Steps, with the user present, never on a timer:
-1. A saved script under `scripts/` that a Claude session in the user's Chrome runs on the dashboard's own Qlik page API, a playbook, and a decision record (the fetch method; GVM group in the store; a data-contract change, so one independent review).
+1. **Done, in its pull request** (`claude/dashboard-export`, D-179). The script's October `store` file passed `pipeline supply`. Next in this item: November 2026's `store` month into the store (`docs/playbooks/dashboard-export.md`, then the supply playbook; a pull request of two files); then the history retaken as E1 with GVM group in the store (a data-contract pull request with one review). The dashboard drops an idle session: reload and paste again.
 2. E1 for October 2026, checked against the figures above; then November 2026.
 3. The backfill from January 2021 before old months leave the dashboard.
 The exports: **E1 market** (import status, vehicle type, body, make, model, motive power, GVM group, owner type, vehicle usage, vehicle year, country of origin, vehicle status); **E2 classification**, light only (adds submodel and MVMA model code for car or SUV, CC group, power); **E3 places** (region, district, postcode; no owner field, no model; postcode asked before use); **E4 heavy** (GVM group breakdown, axle type and code); **E5 used imports** (country of previous registration, vehicle year). Motive power category is not used (3,689 "Unknown" in October).
@@ -71,4 +71,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. The user said yes to the dashboard export by saved script: do "Next, first" in the queue, steps 1 to 3, with the user present in their Chrome (they start the browser session). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
+/start. If the user said merge, merge the dashboard export pull request (D-179). Then "Next, first" in the queue: November's store month, then the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.

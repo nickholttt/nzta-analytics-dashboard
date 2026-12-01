@@ -200,7 +200,7 @@ so the steps marked "inferred - confirm" are to be checked the first time):
 10. The browser saves `TPT052601_<date>_<time>_26.csv` (inferred - confirm the name). Put it in `data/raw/statsnz/<today's date>/` and
     run the command.
 
-## D. Registrations dashboard — a hand export, never automated
+## D. Registrations dashboard — exported in the user's browser, never by the pipeline
 
 The source of true first registrations from January 2021 (the user,
 2026-11-14, D-084, accepting D-075's option 3). vstat and StatsHub take
@@ -219,6 +219,10 @@ first registrations and buyer type from the same dashboard.
   CSV, which the user puts in gitignored `data/raw/nzta-dashboard/`:
   `<YYYY-MM>/` for one month, `history/` for the backfill. Each month the
   same export is taken for the newest month.
+  Since D-179 the session runs a saved script
+  (`scripts/dashboard-export/`, `docs/playbooks/dashboard-export.md`)
+  that asks the engine for counts only and checks each month's rows
+  against the engine's own total.
 - **The file.** A long table: one row per combination, then a `Vehicles`
   count. The history file starts with `Registration month` (text such as
   "Jan 2021"). The twelve dimensions: `Body type`, `Country of origin`,

@@ -1,0 +1,48 @@
+{
+  "$comment": "The exports a maintainer takes from NZTA's registrations dashboard with scripts/dashboard-export/ (D-179). Each export is a count of vehicles first registered in a month, by the listed dashboard fields, optionally narrowed by filters. The script asks the dashboard's own engine for counts only; it never asks for a field listed in forbidden_fields, and the site's tests fail if an export names one. Field names and values are the dashboard's own spelling. What each export is for is in docs/playbooks/dashboard-export.md.",
+  "app_id": "2e5bd26c-5142-485e-a96d-ce0d903b3b5b",
+  "month_field": "Registration MON-YYYY",
+  "month_column": "Registration month",
+  "count_field": "Vehicle count",
+  "count_column": "Vehicles",
+  "forbidden_fields": ["VEHICLE_ID", "VIN - First 11", "Physical post code", "Physical town"],
+  "exports": {
+    "store": {
+      "$comment": "The twelve fields `python -m pipeline supply nzta_dashboard` reads today (config/pipeline.json, supplied.nzta_dashboard), so a month taken this way is supplied exactly as a hand export is.",
+      "fields": ["Body type", "Country of origin", "Import status", "Make", "Model", "Motive power", "Owner Type", "Territorial authority", "Vehicle Status", "Vehicle type", "Vehicle usage", "Vehicle year"],
+      "filters": []
+    },
+    "E1": {
+      "$comment": "The market: the store's fields with GVM group in place of the district, so light and heavy, and the buyers of light commercial vehicles, come from one source.",
+      "fields": ["Import status", "Vehicle type", "Body type", "Make", "Model", "Motive power", "GVM group", "Owner Type", "Vehicle usage", "Vehicle year", "Country of origin", "Vehicle Status"],
+      "filters": []
+    },
+    "E2": {
+      "$comment": "Classification of light passenger vehicles: the maker's model code and submodel beside the model, for the nameplate list (D-177). Submodel is free text and is never a dimension of the site (CLAUDE.md, field trap 3).",
+      "fields": ["Import status", "Make", "Model", "Vehicle submodel", "MVMA model code", "Body type", "CC grouping - vehicle", "Power KW", "Motive power"],
+      "filters": [
+        { "field": "GVM group", "in": ["Up to 3,500kg"] },
+        { "field": "Vehicle type", "in": ["PASSENGER CAR/VAN"] }
+      ]
+    },
+    "E3": {
+      "$comment": "Places: region and district with no owner field and no model beside them (pipeline/privacy.py keeps the kind of owner apart from where the owner lives). Postcode is not in it: it is added only when the user asks, by calendar year (D-168).",
+      "fields": ["Region", "Territorial authority", "Import status", "Vehicle type", "GVM group", "Body type", "Make", "Motive power"],
+      "filters": []
+    },
+    "E4": {
+      "$comment": "Heavy vehicles: everything over 3,500 kg, with the finer weight groups and the axles.",
+      "fields": ["Import status", "Vehicle type", "Body type", "Make", "Model", "Motive power", "GVM Group 1", "Axle Type", "Axle Code", "Owner Type"],
+      "filters": [
+        { "field": "GVM group", "not_in": ["Up to 3,500kg"] }
+      ]
+    },
+    "E5": {
+      "$comment": "Used imports: the country the vehicle was registered in before, beside its year and kind.",
+      "fields": ["Country of prev reg", "Vehicle year", "Vehicle type", "GVM group", "Body type", "Make", "Model", "Motive power"],
+      "filters": [
+        { "field": "Import status", "in": ["USED"] }
+      ]
+    }
+  }
+}
