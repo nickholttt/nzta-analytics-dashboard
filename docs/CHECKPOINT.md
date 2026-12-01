@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-None. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash).
+**#191 `claude/notes-2026-12-01b`**: these notes only. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash).
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
