@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-01 (#186 merged; the preview's sections and controls refined and on the development copy; vcore.co.nz unchanged since 28 November)
+Last updated by claude on 2026-12-01 (#186 merged; the preview's sections refined, on the development copy; a read-only check of NZTA's dashboard; vcore.co.nz unchanged since 28 November)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -45,6 +45,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 - **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each cell the brand's share there less its share of the country, with a view for one area and one for one brand. Since 1 December also the **refined sections and controls** (D-176 in vcore's own look, after the user rejected a side-menu mock): the pills New vehicles, Used imports, Other vehicle types; one Vehicles control (Passenger and commercial, Passenger, Commercial) in place of the Class filter and the New/Used/All tiles; a one-line scope; rare filter fields behind "More fields"; buyer type paused unless Passenger is chosen; a Motorcycles question by buyer type now refused (it gave the whole dashboard's figure). Its checks on 1 December: the ten suites that cover it pass, no figure changed on 22 page states (742 rows), and 100 live checks on the development copy pass.
 - Its checks on 30 November: 34 suites on a fresh build, every one passing; an independent recount of Brands by area from the data file (22,234 figures, none differ); 122 live checks on the development copy. Each Pages project holds its newest two uploads.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named in place of "Other makes"; brand logos. The preview's area figures are built under the `whole` rule (the build's default since 30 November).
+- **NZTA's dashboard, checked read-only on 1 December** (a Claude session in the user's browser; nothing exported): its GVM group splits at 3,500 kg on the same rows as owner type, so light and heavy, and buyers for light commercial, can come from one source. October 2026 new: light commercial 2,800 (ours from the register 2,805), heavy 479 (ours 480); light commercial buyers Company 2,210, Individual 510, Other 80. It now holds January 2021 to November 2026. The user said yes to a saved export script run with them present (CHECKPOINT, "Next, first"); nothing is built yet.
 - **Why the dashboard is below the MIA** (D-164, D-167): a month is largest when first read; October 2026 as first read is 15,117 against the MIA's 15,118.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**, D-102), `nzta-segments` (D-103), `nzta-notes`.
 - Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study; the location plan; and, since 30 November, a notes vault on how things are built (36 pages from 16 of the project's documents, each statement traced to its source).
@@ -64,7 +65,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 5. The canvas has no year to date and no "New entry"; a buyer-type chart does not say it counts new vehicles.
 6. With #173, a chart of SUV or Passenger over many years shows the nameplate list's coverage too (D-161).
 7. What D-164 found is answered in the preview only: the published data still counts light and heavy together, splits Haval, Ora and Tank out of GWM (D-165), records Honda CR-V two ways, hides 36 of October's new vehicles under an unmatched make and has no MIA powertrain grouping. `new_registrations` is a hand export (D-167).
-8. In the preview a buyer type filter on a light-vehicles page makes every card refuse: buyer type is on the dashboard, which has no weight, and light commercial is from the register, which has no buyer type. The sections of D-176 remove the page that mixes the two.
+8. NZTA's licence reads two ways: the data page says CC BY 4.0, the site's terms say personal use under CC BY-NC 4.0. Held for the NZTA email, which waits until the figures are proven (the user, 1 December).
 
 ## Where docs and code disagree (noted, not changed)
 
