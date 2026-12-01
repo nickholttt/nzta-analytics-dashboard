@@ -73,6 +73,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 
 Where data comes from and what each dataset counts: the register, NZTA's dashboard, Stats NZ, the fleet, changes of ownership.
 
+- [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
 - [D-158](decisions/D-158.md) 2026-11-25 — One dataset, "New registrations": five vehicle types, new and used; both older datasets retired
@@ -193,6 +194,7 @@ What a measure or a field means, its coverage and what it may be used for.
 
 Owner fields, buyer type and usage, small counts, what is never published or pulled.
 
+- [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
 - [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
 - [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md), [D-176](decisions/D-176.md)

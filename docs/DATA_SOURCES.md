@@ -219,6 +219,10 @@ first registrations and buyer type from the same dashboard.
   CSV, which the user puts in gitignored `data/raw/nzta-dashboard/`:
   `<YYYY-MM>/` for one month, `history/` for the backfill. Each month the
   same export is taken for the newest month.
+  Since D-179 the session runs a saved script
+  (`scripts/dashboard-export/`, `docs/playbooks/dashboard-export.md`)
+  that asks the engine for counts only and checks each month's rows
+  against the engine's own total.
 - **The file.** A long table: one row per combination, then a `Vehicles`
   count. The history file starts with `Registration month` (text such as
   "Jan 2021"). The twelve dimensions: `Body type`, `Country of origin`,

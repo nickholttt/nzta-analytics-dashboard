@@ -230,4 +230,5 @@ Every entry states its **basis**:
 - [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: the site is divided the way the trade divides it, a place on the map shows its own makeup, and no count is left out for being small; the brief and the agent rules say so
 - [D-177](decisions/D-177.md) 2026-11-30 — Vehicle sections and segments, the industry way: two dimensions beside Market type, a passenger nameplate list, and one short rule file for the rest
 - [D-178](decisions/D-178.md) 2026-11-30 — The pipeline tests run in parallel with pytest-xdist, and DuckDB's threads are shared out between the workers
+- [D-179](decisions/D-179.md) 2026-12-01 — The dashboard export is a saved script run in the user's browser, asking the dashboard's engine for counts only
 <!-- end of the index by number -->
