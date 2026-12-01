@@ -52,6 +52,12 @@ def inside(path: Path, folder: Path) -> bool:
     return path == folder or folder in path.parents
 
 
+def in_a_work_tree(path: Path) -> bool:
+    # Any checkout or worktree, not only this one: a run from one worktree must not write into another.
+    resolved = path.resolve()
+    return any((p / ".git").exists() for p in (resolved, *resolved.parents))
+
+
 def series_key_sql(vin: str, v: dict) -> str:
     """The series key of a VIN column, as config says: NULL where the VIN has no key."""
     def part(p: dict) -> str:
@@ -99,7 +105,7 @@ def main(argv: list[str] | None = None) -> int:
     v = cfg.pipeline["vin_series"]
     register, out = Path(args.register), Path(args.out)
     for label, path in (("the register file", register), ("--out", out)):
-        if inside(path, config.ROOT):
+        if inside(path, config.ROOT) or in_a_work_tree(path):
             sys.exit(f"{label} is inside the repository ({path.name}): the register carries VINs, and nothing derived from them may be kept here. Use a path outside it.")
     if not register.is_file():
         sys.exit(f"{register.name} is not a file")

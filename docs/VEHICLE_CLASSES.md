@@ -87,8 +87,16 @@ counts and the series key only: no VIN, postcode or district is written or print
 may not be inside the repository, and a test checks both.
 
 A proposal is not a row. It becomes a row of `passenger_segment.csv` only after review: `make` and `models` as the register records them,
-`class` the proposed one, `confidence` `medium`, and `basis` "shares the maker's VIN series <key> with <siblings>, classified from
+`class` the proposed one, `confidence` `medium`, and `basis` "share a model series in the maker's VIN with <siblings>, classified from
 <their basis>"; `evidence_url` and `date_read` are those of the sibling row the class rests on (the file's test asks a
 `medium` row for both, and no page was read for the variant itself). Check a mixed or heavily weighted
 series by hand first, and a proposal whose `own_model_known` is not 0 (the same nameplate is classified in other years or masses:
 the new row would need its bounds).
+
+**The series key is never written into the repository**: it is derived from `VIN11`, which stays private (`AGENTS.md`, D-076, D-096),
+so it lives only in the private output. **A row reaches further than its proposal**: the proposal looks at the window's Unknown
+vehicles that carry a key, but a row applies to the make and model in every year, every series and every vehicle with an NZ-assigned
+VIN. Before adding one, check the nameplate's other generations and bodies (the first SX4 was a sedan and a hatch; a MINI Countryman
+can be recorded as `COOPER S`), and bound the row by vehicle year or mass, or leave it out. A key can also be coarser than one model
+for some makers (Nissan writes the same characters for different models), so a series is only as good as its classified siblings'
+agreement.
