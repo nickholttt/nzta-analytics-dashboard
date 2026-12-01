@@ -433,20 +433,20 @@ TOYOTA,WISH,People mover,,,,,medium,"Wikipedia, Toyota Wish (https://en.wikipedi
 TOYOTA,MARKX,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,FUGA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 MAZDA,BIANTE,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Seven-seat minivan. Japanese maker sites could not be read (DNS failure from this machine).
-HONDA,CR-Z,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door sporty hybrid coupe; a judgement between Sports and Passenger car. Japanese maker sites could not be read (DNS failure from this machine).
-MITSUBISHI,RVR,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+HONDA,CR-Z,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"1,358 of 1,662 recorded as hatchback: a faster hatchback stays a Passenger car (METRICS.md, Section and segment; review, 2 December)"
+MITSUBISHI,RVR,SUV,2010,,,,low,"Claude's knowledge, not checked against a source",,,"From 2010, the crossover; the RVR of 1991 to 2002 was a compact MPV and stays Unknown (review, 2 December)"
 NISSAN,SYLPHY,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 LEXUS,HS250H,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,LATIO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,DUALIS,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Sold overseas as the Qashqai. Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,CUBE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat tall wagon. Japanese maker sites could not be read (DNS failure from this machine).
-BMW,120I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+BMW,120I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 MAZDA,MPV,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,WINGROAD,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat wagon. Japanese maker sites could not be read (DNS failure from this machine).
-BMW,118I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+BMW,118I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 MAZDA,3,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,PASSO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-AUDI,TT,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+AUDI,TT,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 SUZUKI,SPLASH,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 HONDA,JADE,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Six-seat three-row wagon. Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,FIELDER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat wagon. Japanese maker sites could not be read (DNS failure from this machine).
@@ -455,82 +455,83 @@ NISSAN,NV200,People mover,,,,,low,"Claude's knowledge, not checked against a sou
 MAZDA,ROADSTER,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 LEXUS,LS460,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,PROBOX,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat wagon version of a light van; needs a human judgement (could follow the van precedent). Japanese maker sites could not be read (DNS failure from this machine).
-BMW,328I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-SUZUKI,SX4,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Needs a human judgement: the first generation was a hatchback-style crossover. Japanese maker sites could not be read (DNS failure from this machine).
+BMW,328I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+SUZUKI,SX4,SUV,2013,,,,low,"Claude's knowledge, not checked against a source",,,"From 2013 only, the S-Cross (the SX4 S-CROSS and S-CROSS rows are SUV); the first generation (hatch, wagon and sedan) stays Unknown (review, 2 December)"
 NISSAN,TIIDA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-HOLDEN,COMMODORE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+HOLDEN,COMMODORE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 HONDA,ELYSION,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Seven-seat minivan. Japanese maker sites could not be read (DNS failure from this machine).
-AUDI,A7,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,135I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-FORD,ECOSPORT,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+AUDI,A7,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+BMW,135I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+FORD,ECOSPORT,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 TOYOTA,CHASER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-CHRYSLER,300C,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-MINI,COOPER S,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+CHRYSLER,300C,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+MINI,COOPER S,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 MAZDA,RX-7,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,FJ CRUISER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,528I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-VOLVO,V50,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Compact wagon. Japanese maker sites could not be read (DNS failure from this machine).
+BMW,528I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+VOLVO,V50,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 HONDA,SPIKE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat tall wagon. Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,NV350,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"A van registered as a passenger vehicle: the file's precedent is People mover (TRANSIT, HIACE, STARIA). Japanese maker sites could not be read (DNS failure from this machine)."
-FORD,FALCON,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-JAGUAR,XJ,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-CHEVROLET,BELAIR,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Classic American car. Japanese maker sites could not be read (DNS failure from this machine).
+FORD,FALCON,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+JAGUAR,XJ,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+CHEVROLET,BELAIR,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 NISSAN,BLUEBIRD,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-FORD,GALAXIE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Classic American car. Japanese maker sites could not be read (DNS failure from this machine).
+FORD,GALAXIE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 LEXUS,LS600H,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,CELSIOR,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,530E,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-JAGUAR,XK,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Grand-touring coupe and convertible. Japanese maker sites could not be read (DNS failure from this machine).
-DODGE,CHARGER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+BMW,530E,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+JAGUAR,XK,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+DODGE,CHARGER,Sports,,1978,,,low,"Claude's knowledge, not checked against a source",,,"The two-door coupes of 1966 to 1978 (review, 2 December)"
+DODGE,CHARGER,Passenger car,2005,,,,low,"Claude's knowledge, not checked against a source",,,"The four-door sedans from 2005; the coupes have a row of their own (review, 2 December)"
 NISSAN,AD,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Needs a human judgement: a five-seat wagon built on a van; if registered as a van it follows the People mover precedent. Japanese maker sites could not be read (DNS failure from this machine).
-SMART,FORTWO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-AUDI,SQ7,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,118D,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-FORD,FAIRLANE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+SMART,FORTWO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+AUDI,SQ7,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+BMW,118D,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+FORD,FAIRLANE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 MAZDA,6,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-VOLVO,C30,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-AUDI,A8,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+VOLVO,C30,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+AUDI,A8,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 TOYOTA,MARK 2,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 NISSAN,E-NV200,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"A van registered as a passenger vehicle: the file's precedent is People mover (TRANSIT, HIACE, STARIA). Japanese maker sites could not be read (DNS failure from this machine)."
-MERCEDES-BENZ,CLS 350,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+MERCEDES-BENZ,CLS 350,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 TOYOTA,SOARER,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Grand-touring coupe. Japanese maker sites could not be read (DNS failure from this machine).
 SUZUKI,XBEE,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 LEXUS,GS430,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-VOLVO,V70,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Wagon. Japanese maker sites could not be read (DNS failure from this machine).
-PEUGEOT,207,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-MERCEDES-BENZ,CLS550,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+VOLVO,V70,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+PEUGEOT,207,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+MERCEDES-BENZ,CLS550,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 TOYOTA,PRADO,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-JAGUAR,XKR,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-TESLA,MODEL X,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+JAGUAR,XKR,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+TESLA,MODEL X,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 DAIHATSU,ALTIS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Camry-based sedan. Japanese maker sites could not be read (DNS failure from this machine).
 LEXUS,IS500,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Sports sedan. Japanese maker sites could not be read (DNS failure from this machine).
-RENAULT,LUTECIA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Spelling as recorded; the Clio's French name is Lutecia. Japanese maker sites could not be read (DNS failure from this machine).
-BMW,M4,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Coupe or convertible. Japanese maker sites could not be read (DNS failure from this machine).
-MINI,ONE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-VOLKSWAGEN,UP,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,MINI ONE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-FORD,ESCORT,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,740E,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+RENAULT,LUTECIA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+BMW,M4,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+MINI,ONE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+VOLKSWAGEN,UP,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+BMW,MINI ONE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+FORD,ESCORT,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
+BMW,740E,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 SUZUKI,ALTO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Kei car. Japanese maker sites could not be read (DNS failure from this machine).
 TOYOTA,TANK,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat tall wagon. Japanese maker sites could not be read (DNS failure from this machine).
-CADILLAC,CTS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+CADILLAC,CTS,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 LEXUS,RC 300H,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Coupe. Japanese maker sites could not be read (DNS failure from this machine).
-CHEVROLET,SONIC,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+CHEVROLET,SONIC,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 TOYOTA,CALDINA,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Five-seat wagon. Japanese maker sites could not be read (DNS failure from this machine).
-BMW,130I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+BMW,130I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 LEXUS,IS200T,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 MAZDA,RX-8,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-TOYOTA,CENTURY,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+TOYOTA,CENTURY,Passenger car,,2022,,,low,"Claude's knowledge, not checked against a source",,,"To 2022: the Century SUV (2023 on) would arrive under this name (review, 2 December)"
 MITSUBISHI,GRANDIS,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Seven-seat minivan. Japanese maker sites could not be read (DNS failure from this machine).
-MERCEDES-BENZ,SLK350,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-seat roadster. Japanese maker sites could not be read (DNS failure from this machine).
+MERCEDES-BENZ,SLK350,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 DAIHATSU,BOON,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
-BMW,550I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
+BMW,550I,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,No maker page was read for this row in batch 2 (2 December); classed from knowledge
 HONDA,S2000,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Japanese maker sites could not be read (DNS failure from this machine).
 MITSUBISHI,ECLIPSE,Sports,,2012,,,low,"Claude's knowledge, not checked against a source",,,Needs a human judgement: the Eclipse coupe (to 2012) is Sports; the Eclipse Cross (2017 on) is an SUV; years between are unlikely. Japanese maker sites could not be read (DNS failure).
 MITSUBISHI,ECLIPSE,SUV,2017,,,,low,"Claude's knowledge, not checked against a source",,,Needs a human judgement: the Eclipse coupe (to 2012) is Sports; the Eclipse Cross (2017 on) is an SUV; years between are unlikely. Japanese maker sites could not be read (DNS failure).
 TOYOTA,VANGUARD,SUV,,,,,medium,Toyota Vanguard: Wikipedia (https://en.wikipedia.org/wiki/Toyota_Vanguard) infobox class 'Compact crossover SUV'; read 2026-12-02,https://en.wikipedia.org/wiki/Toyota_Vanguard,2026-12-02,Medium: Wikipedia only; toyota.jp did not load (DNS failure) on 2026-12-02.
 TOYOTA,BLADE,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
-TOYOTA,CROWN,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
+TOYOTA,CROWN,Passenger car,,2021,,,low,"Claude's knowledge, not checked against a source",,,"To 2021 only: from 2022 the Crown is also sold as the Crossover, a five-door SUV (model_segment.csv marks it unresolved), so those years stay Unknown (review, 2 December)"
 SUBARU,EXIGA,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,Seven-seat wagon in Japan.
 HONDA,INSIGHT,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,The 1999 to 2006 first generation was a two-seat coupe (Sports); used imports are mostly the 2009 or later hatchback.
 LEXUS,IS250,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
@@ -567,9 +568,9 @@ HONDA,CROSSROAD,SUV,,,,,low,"Claude's knowledge, not checked against a source",,
 NISSAN,SILVIA,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Two-door coupe.
 NISSAN,CARAVAN,People mover,,,,,low,"Claude's knowledge, not checked against a source",,,"Van registered as a passenger vehicle: the file's precedent is People mover (TRANSIT, HIACE, STARIA)."
 CHRYSLER,300,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
-VOLKSWAGEN,SCIROCCO,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Sports coupe hatchback; judgement call.
+VOLKSWAGEN,SCIROCCO,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,"81 of 89 recorded as hatchback: a faster hatchback stays a Passenger car (METRICS.md; review, 2 December)"
 NISSAN,LAUREL,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
-SUZUKI,HUSTLER,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,Kei tall wagon; Suzuki styles it crossover; judgement call.
+SUZUKI,HUSTLER,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,"A crossover-styled small car, classed with the XBEE (this batch) and the IGNIS (Suzuki NZ's SUV page) (review, 2 December)"
 DODGE,NITRO,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 HOLDEN,CAPTIVA,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
 JEEP,PATRIOT,SUV,,,,,low,"Claude's knowledge, not checked against a source",,,
