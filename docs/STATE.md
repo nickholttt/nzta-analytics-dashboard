@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 open, its merge refused by the permission check; classification batch 1 in progress on `claude/classify-batch-1`)
+Last updated by claude on 2026-12-02 (#197 waits on the user's merge; classification batch 1 in #198; both on the development copy)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -36,12 +36,14 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   the MIA's table. Only the buyer table comes from the newer build (`build/splice_buyer.py`, from the worktree
   `nzta-wt-buyer`: keep it until the preview is rebuilt), so October stays as first published. Checks: verify 53,384,
   interact 1,007, probe 52, live 20, all passing; axe clean. Backups end `.2026-12-02.bak` or `.2026-12-02b.bak`.
-- **Classification batch 1, `claude/classify-batch-1` (the user's go, 2 December):** `scripts/segment_coverage.py` now takes
-  `--file passenger_segment.csv` and `--all-time`. On canonical names, 30,104 of 626,355 new passenger vehicles 2021 to 2026 have no
-  row (682 in the trailing 12 months); the top 100 nameplates cover 29,732, and ten more have no matched make (`None`). Drafts of
-  rows for two thirds of the 100 are being researched by sub-agents (parts 1 and 3, scratchpad files `b1_rows_part*.csv`); part 2's
-  launch was refused by the permission check and goes to the first that finishes. Every row is checked before it is committed.
-  The branch merges #197's branch, so its notes carry on from #197's.
+- **#198 `claude/classify-batch-1`, classification batch 1 (the user's go, 2 December):** 94 rows in `passenger_segment.csv` for
+  the largest new nameplates with none (1 high, 1 medium, 92 low: makers' NZ sites refused automated reads and the Wayback
+  Machine could not be reached, so most rows carry the documented low basis). Unknown new passenger vehicles 2021 to 2026 fall
+  from about 4.8% to 0.18% (0.10% to 0.34% a year); the dry run changes only the segment column, every total equal. One review
+  (opus): nothing must be fixed; BMW 8 Series moved to Passenger car and four notes rewritten. Left Unknown on purpose: Jeep
+  Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
+  merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
+  62,814/63,029 and 59,907/59,215. The preview was built before the 8 Series fix (26 vehicles still Sports there).
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
   in place of "Other makes"; brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
   and plant 40 of `review/round3/brand-areas-plant.mjs` no longer applies.
