@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#188, #189 and #190 merged on the user's word)
+Last updated by claude on 2026-12-01 (#191 merged; maker pages read in the owner's browser on `claude/maker-pages-mb-bmw`)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**#191 `claude/notes-2026-12-01b`**: these notes only. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash).
+**#192 `claude/maker-pages-mb-bmw`**: 39 passenger rows to high from makers' New Zealand pages read in the owner's browser, the MINI Convertible to Sports, and 15 VIN-series rows (64 variant names). Reviewed, findings fixed; waits on the user's word. #188 to #191 merged on 1 December.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -73,4 +73,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. Next: November's store month from the file already exported (a two-file pull request, before the register's November build); the 155 VIN-series proposals whose siblings rest only on low-confidence rows (Mercedes-Benz and BMW pages the user can save); the reviewer's follow-ups on #190 (a row's full reach in the script's output; Golf rows that may hold Tourans). Then "Next, first": the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
+/start. If the user said merge, merge #192. Then: November's store month from the file already exported (a two-file pull request, before the register's November build); the 155 VIN-series proposals whose siblings rest only on low-confidence rows (Mercedes-Benz and BMW pages the user can save); the reviewer's follow-ups on #190 (a row's full reach in the script's output; Golf rows that may hold Tourans). Then "Next, first": the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
