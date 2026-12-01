@@ -51,7 +51,9 @@ read on 2026-11-25 in brackets: Passenger 11,832 (11,824) and 8,285 (8,285); Com
 99.70% of new passenger vehicles get a segment from the list (329 of 110,611 are Unknown); for used imports 9.1% do not. After
 classification batch 1 (2 December, 94 rows for the largest new nameplates with none), `scripts/segment_coverage.py` on the dashboard
 store gives 155 of 111,203 new passenger vehicles Unknown in the 12 months to November 2026 (99.86%), and 1,125 of 626,355 from 2021
-(99.82%, against about 4.8% Unknown before the batch).
+(99.82%, against about 4.8% Unknown before the batch). After batch 2 (2 December, 164 rows for 190 used-import nameplates),
+8,175 of 610,480 used-import passenger vehicles from 2021 are Unknown (1.34%, against 11.63% before it); 1,406 of 91,177 in the 12
+months to November 2026 (1.54%).
 `docs/METRICS.md`, "Section and segment", has the rest.
 
 ## Adding a passenger model each month
