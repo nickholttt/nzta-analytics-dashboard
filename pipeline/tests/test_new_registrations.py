@@ -225,8 +225,11 @@ def test_its_dimensions_hold_the_group_beside_the_vehicle_type_and_say_why_the_o
     assert live[live.index("vehicle_type") + 1] == "trade_group"
     assert entry["facts"]["dimensions"] == [d for d in built["cfg"].pipeline["datasets"][NEW]["facts"] if d in live]
     # A dimension the source cannot carry is not live, and says so in the source's words.
-    assert entry["not_live"], "the dashboard carries no gross vehicle mass or engine size: some dimensions are not live"
-    assert all(why.startswith(("the source does not carry", "does not apply")) for why in entry["not_live"].values()), entry["not_live"]
+    assert entry["not_live"], "the dashboard carries no engine size or NZTA class: some dimensions are not live"
+    assert all(why.startswith(("the source does not carry", "does not apply", "unmapped rate")) for why in entry["not_live"].values()), entry["not_live"]
+    # The gross vehicle mass is carried since D-180: nothing is held back for want of it, whatever else the unmapped guard decides of a dimension that reads it.
+    assert not [d for d, why in entry["not_live"].items() if why.startswith("the source does not carry") and "GROSS_VEHICLE_MASS" in why]
+    assert {"section", "section_segment"} <= set(live)
     assert entry["supplied"]["months"]["count"] > 0
 
 

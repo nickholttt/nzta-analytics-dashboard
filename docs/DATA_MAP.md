@@ -3,7 +3,7 @@
 **Status: finished (the work order's package E, 2026-11-14). The privacy classes were approved by
 the user on 2026-11-16 (D-096):**
 
-- the 31 register fields and 10 dashboard columns that describe the vehicle are public;
+- the 31 register fields and 11 dashboard columns that describe the vehicle are public;
 - an owner field (district, region, usage, industry class, road transport code) may be
   published only in a table of one or two fields, with any cell counting fewer than 10 vehicles
   hidden. **None is published yet** other than the `region` slice below and the usage tables of the
@@ -119,19 +119,19 @@ and a median). Values are S then W. Privacy is the class the user approved (D-09
 | `ENGINE_NUMBER` | identifier | not measured | none | never pulled | no |
 | `OBJECTID` | identifier | one per row | none | never published | `object_id` |
 
-The dashboard's 13 columns are in "The dashboard's fields" below: each is as its register field
-except where that section says otherwise. Twelve are public, two of them as the
+The dashboard's 14 columns are in "The dashboard's fields" below: each is as its register field
+except where that section says otherwise. Thirteen are public, two of them as the
 group `kind_of_owner` (`Owner Type` and `Vehicle usage`); `Territorial authority` falls under the owner rule.
 
 Counts. Register: 22 bound and 18 not. By kind: 17 category, 12 number, 6 identifier, 2 time,
 2 place, 1 free text. By class: 31 public, 5 under the owner rule, 2 never published,
-2 never pulled. Dashboard: 10 category, 1 time, 1 number, 1 place; 12 public (two as what kind of owner), 1 under the owner rule.
+2 never pulled. Dashboard: 10 category, 1 time, 2 number, 1 place; 13 public (two as what kind of owner), 1 under the owner rule.
 
 ## Privacy classes: approved by the user on 2026-11-16 (D-096)
 
 | Class | Fields | Why |
 |---|---|---|
-| Public | The 31 register fields that describe the vehicle; the dashboard's 10 vehicle columns | They describe the vehicle, not its owner, and NZTA publishes each of them vehicle by vehicle |
+| Public | The 31 register fields that describe the vehicle; the dashboard's 11 vehicle columns | They describe the vehicle, not its owner, and NZTA publishes each of them vehicle by vehicle |
 | Public, as what kind of owner | The dashboard's `Owner Type` and `Vehicle usage` (the group `kind_of_owner`, `kind_of_owner_groups` in `config/data_map.json`) | They say what kind of owner registered the vehicle (a person, a company, a rental firm or neither), not who it is or where it lives. The user's direction of 2026-11-25: NZTA releases them in its open data and would have vetted them, so they are used in full, with no cell hidden. Never in one table with a field of an owner group (the floor, below) |
 | Owner rule | `TLA` (and `region` from it), `POSTCODE`, `VEHICLE_USAGE`, `INDUSTRY_CLASS`, `ROAD_TRANSPORT_CODE`; the dashboard's `Territorial authority` | They describe or locate the owner. Published only in a table of one or two fields, with any cell under 10 vehicles hidden (`owner_rule` in `config/data_map.json`; the pipeline hides them in a slice since D-127 and in a pair with a second field since D-135), and not before the owner has been shown the field's first table (D-120). Postcode totals are not published for now (D-076, D-096) |
 | Never published | `VIN11`, `OBJECTID` | `VIN11` narrows a vehicle to a handful, and only a field derived from it may be published, once checked and approved (D-076, D-079). `OBJECTID` is a row number |
@@ -1085,6 +1085,7 @@ only and published in no form (D-076, D-084).
 | `Model` | `MODEL` | 58,164 | Finer for some nameplates (below) | `UNKNOWN` (12) | public |
 | `Country of origin` | `ORIGINAL_COUNTRY` | 48 | none | `NOT KNOWN` (720) | public |
 | `Vehicle year` | `VEHICLE_YEAR` | 129 | none | none seen | public |
+| `GVM` | `GROSS_VEHICLE_MASS` | not measured: the committed store is retaken with it after this entry (D-180) | The export's exact field `GVM`, whole kilograms with no thousands separator, 0 where not recorded, as the register writes it (the dashboard's other forms, such as a group of masses, are not this column) | `0`, as the register | public |
 | `Vehicle Status` | none | 2 | A column of the dashboard only (below) | none seen | public |
 | `Owner Type` | none | 3 | A column of the dashboard only (below) | none seen | public, what kind of owner |
 | `Territorial authority` | `TLA` | 70 | Two values the register lacks (below) | `UNKNOWN` (5,141) | owner rule |
@@ -1126,8 +1127,10 @@ only and published in no form (D-076, D-084).
   who or where, and the floor above keeps it out of a table with an owner field. Most likely the owner
   at first registration, **not proven** (below). Its use is the buyer type (below).
 
-What the export cannot give: gross vehicle mass and engine size, so the site's `segment`,
-`segment_group` and engine bands cannot be asked of true registrations (`docs/METRICS.md`).
+What the export gives since D-180 that it did not: gross vehicle mass (`GVM`), so the dimensions that read it (`segment`, `segment_group`,
+`section` and `section_segment`) are live for `new_registrations` and derived by the same rules as for the register's datasets. What it cannot give:
+engine size, NZTA's class and the district's region, so engine bands and `market_type` (which also reads the class) cannot be asked of true
+registrations (`docs/METRICS.md`).
 
 **Owner type, the evidence.** Of the still-registered passenger cars the dashboard marks as rental, a
 company owns 99.8% in every year from 2021 to 2025, though the register counts far fewer rental cars

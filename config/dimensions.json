@@ -325,7 +325,7 @@
       "kind": "category",
       "cardinality": "low",
       "help": "Passenger, Commercial (up to 3,500 kg), Heavy (over 3,500 kg) or Other, from the type NZTA registers the vehicle under and its weight. Not the same split as Market type.",
-      "$comment": "Read from section_map.csv, ordered rules of which the first that a vehicle meets wins (D-177), by the generic ordered_rules kind of D-161. It reads register fields only, no nameplate list. A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to the datasets that carry market_type and, as it, not to new_registrations, whose source has no gross vehicle mass."
+      "$comment": "Read from section_map.csv, ordered rules of which the first that a vehicle meets wins (D-177), by the generic ordered_rules kind of D-161. It reads register fields only, no nameplate list. A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to every dataset whose source carries the gross vehicle mass (derive.applicable): the vehicles still registered, the vehicles registered today and, since the dashboard export gained GVM (D-180), new_registrations. Not offered to the Stats NZ series. Unlike market_type, which also reads NZTA's class (a field the dashboard lacks, so it stays off new_registrations), it reads no field the dashboard lacks."
     },
     {
       "id": "section_segment",
@@ -356,7 +356,7 @@
         "live_at": 0.70
       },
       "help": "What kind of vehicle it is within its section: a passenger car, SUV, people mover or sports car from a list of nameplates, or a ute, van, truck, bus or motor caravan from the type and body.",
-      "$comment": "Read from section_segment_map.csv, ordered rules (D-177), of which the first that a vehicle meets wins; the passenger rules read the column passenger_class, which the build joins onto every vehicle from passenger_segment.csv (pipeline.json, more_model_classes). A vehicle no rule takes reads __UNMAPPED__ and stops the build. Not offered to new_registrations (no gross vehicle mass)."
+      "$comment": "Read from section_segment_map.csv, ordered rules (D-177), of which the first that a vehicle meets wins; the passenger rules read the column passenger_class, which the build joins onto every vehicle from passenger_segment.csv (pipeline.json, more_model_classes). A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to every dataset whose source carries the gross vehicle mass, make, model and vehicle year, new_registrations among them since the dashboard export gained GVM (D-180); not to the Stats NZ series. The coverage guard is read over the dataset's own new passenger vehicles of the trailing window, as for the register datasets."
     },
     {
       "id": "vehicle_type",

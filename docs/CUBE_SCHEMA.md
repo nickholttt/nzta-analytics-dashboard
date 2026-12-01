@@ -417,22 +417,23 @@ field (*Supplied sources*).
 "Market type"; D-161) is a column of `registrations_surviving`'s table, and has a slice of its own there and on `fleet`, which has no
 fact table. Its values are the seven the rule file gives (Passenger, SUV, Not yet classified, Light commercial, Heavy commercial,
 Other, and Other vehicle types, which only `fleet` holds: the vehicles of the nine types outside the scope of the rest). It is not live
-for `new_registrations` (`not_live`: "the source does not carry GROSS_VEHICLE_MASS, CLASS"), whose export carries neither the gross vehicle mass nor NZTA's
-class, which the rules test (it does carry the body type), nor for `registrations_cars_long_run`. A vehicle no rule takes reads `__UNMAPPED__` and stops
+for `new_registrations` (`not_live`: "the source does not carry CLASS"), whose export carries NZTA's gross vehicle mass since D-180 but not
+its class, which the rules test (it does carry the body type), nor for `registrations_cars_long_run`. A vehicle no rule takes reads `__UNMAPPED__` and stops
 the build. The dataset's manifest entry publishes how much of the passenger vehicles the SUV file places
 (`dimension_coverage`, *manifest.json*). It was added as a column of the wide table, not as a narrow table, because it adds under
 10% to that table's bytes (D-144's test; measured under *Size budget*).
 
 `section` (which part of the market a vehicle belongs to: Passenger, Commercial, Heavy or Other, by the first of the rules of
 `section_map.csv` that it meets; `docs/METRICS.md`, "Section and segment"; D-177) is built exactly as `market_type` is: a column of
-`registrations_surviving`'s table, a slice of its own there and on `fleet`, which has no fact table, and not live for
-`new_registrations` (`not_live`: "the source does not carry GROSS_VEHICLE_MASS") nor for `registrations_cars_long_run`. It reads register
+`registrations_surviving`'s table, a slice of its own there and on `fleet`, which has no fact table, and, since the dashboard export gained the
+gross vehicle mass (D-180), a slice and a column of `new_registrations`'s table too; it is not live for `registrations_cars_long_run`. It reads register
 fields only and no nameplate list, so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
 
 `section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover, Sports or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
 D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
-and `not_known` is Unknown, the value for a nameplate the list has no row for.
+and `not_known` is Unknown, the value for a nameplate the list has no row for. It is live for `new_registrations` as well since D-180, a column of
+its table and a slice, with a `dimension_coverage` entry of its own read over that dataset's new passenger vehicles of the trailing window.
 
 `nz_assembled` (NZTA's flag for a vehicle assembled or built in New Zealand or imported built up,
 under the labels in `nz_assembled_map.csv`; D-116) is a column of `registrations_surviving`'s table and has a
@@ -1235,8 +1236,8 @@ register is the clock).
 **Dimensions the source lacks.** A dimension whose derive block reads a field the source does not carry
 is not live for the dataset, with the reason `the source does not carry <FIELD>` in `not_live`. This is
 decided from the derive block and the source's field list (`derive.applicable`), never from a list of
-dimension ids. For the dashboard these are the dimensions that need the gross vehicle mass, the engine
-size and the district. Fuel consumption is all missing: `fc_n` is 0 and `fc_sum` is null in every row.
+dimension ids. For the dashboard these are the dimensions that need the engine
+size, NZTA's class and the district (it carries the gross vehicle mass since D-180). Fuel consumption is all missing: `fc_n` is 0 and `fc_sum` is null in every row.
 `vehicle_status`, `owner_type` and `usage_registered` are `extra_fields` of the store. The build carries into `src` the
 `extra_fields` that some dimension's derive block reads (`derive.extra_fields_read`, from the blocks, never a list of names), as text with an
 empty value read as null, and no others: `owner_type` and `usage_registered` are read by `buyer_type`, `vehicle_status` by none, so it stays

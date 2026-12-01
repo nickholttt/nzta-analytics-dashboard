@@ -225,7 +225,8 @@ first registrations and buyer type from the same dashboard.
   against the engine's own total.
 - **The file.** A long table: one row per combination, then a `Vehicles`
   count. The history file starts with `Registration month` (text such as
-  "Jan 2021"). The twelve dimensions: `Body type`, `Country of origin`,
+  "Jan 2021"). The thirteen dimensions (twelve until the exact
+  `GVM` joined them, D-180): `Body type`, `Country of origin`, `GVM`,
   `Import status`, `Make`, `Model`, `Motive power`, `Owner Type`,
   `Territorial authority`, `Vehicle Status`, `Vehicle type`,
   `Vehicle usage`, `Vehicle year`. `VIN - first 11` and
@@ -297,8 +298,8 @@ first registrations and buyer type from the same dashboard.
 Its address, from NZTA's open data listing:
 `https://www.nzta.govt.nz/vehicles/how-the-motor-vehicle-register-affects-you/motor-vehicle-registrations-dashboard-and-open-data/`
 
-**How a file is supplied.** Export the twelve dimensions of the earlier
-files (the three owner columns included), then, from the repository root:
+**How a file is supplied.** Export the thirteen dimensions of the earlier
+files (the three owner columns included, and `GVM` since D-180), then, from the repository root:
 
 ```
 .venv/Scripts/python.exe -m pipeline supply nzta_dashboard <file.csv> [--month YYYY-MM] [--taken YYYY-MM-DD] [--totals <totals.csv>] [--replace YYYY-MM ...]

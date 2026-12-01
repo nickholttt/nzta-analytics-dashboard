@@ -8,7 +8,7 @@ What the dashboard is and why it is read this way: `docs/DATA_SOURCES.md` sectio
 
 | Export | Fields | Filter | For |
 |---|---|---|---|
-| `store` | the twelve that `pipeline supply` reads | none | a month for the store, as `docs/playbooks/supply-dashboard-month.md` |
+| `store` | the thirteen that `pipeline supply` reads (the exact `GVM` among them, D-180) | none | a month for the store, as `docs/playbooks/supply-dashboard-month.md` |
 | `E1` | the store's, with GVM group in place of the district | none | light and heavy, and light commercial buyers, from one source (the store gains it in its own pull request) |
 | `E2` | make, model, submodel, MVMA model code, body, engine size group, power | light passenger vehicles | the nameplate list (D-177) |
 | `E3` | region, district, vehicle type, GVM group, body, make, motive power | none | places; no owner field, no model |

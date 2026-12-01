@@ -16,8 +16,8 @@ reached only by a forced run, a first run with no last good state, or a register
 
 ## Steps (Git Bash, repository root)
 
-1. In the dashboard, tick the same twelve dimensions as the earlier exports (body type, country of
-   origin, import status, make, model, motive power, owner type, territorial authority, vehicle status,
+1. In the dashboard, tick the same thirteen dimensions as the earlier exports (body type, country of
+   origin, GVM, import status, make, model, motive power, owner type, territorial authority, vehicle status,
    vehicle type, vehicle usage, vehicle year), filter to the one new month, and export. Write down the
    total the dashboard shows for that month.
 2. Put the file in the gitignored `data/raw/nzta-dashboard/YYYY-MM/`, and the figure in a two-line CSV:

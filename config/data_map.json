@@ -1046,6 +1046,24 @@
       "relations": { "rolls_up_to": [], "derived_from": [], "follows_vehicle": "combined" }
     },
     {
+      "name": "GVM",
+      "source": "dashboard",
+      "register_fields": ["GROSS_VEHICLE_MASS"],
+      "group": "size_and_weight",
+      "kind": "number",
+      "cardinality": "many",
+      "definition": "The register's gross vehicle mass, as the dashboard holds it: whole kilograms, with 0 where it was not recorded. Taken since the dashboard export gained it (D-180); the dimensions section and section_segment of new_registrations read it.",
+      "uses": { "break_down": true, "filter": true, "measure": ["count"] },
+      "recorded_for": ["every_vehicle"],
+      "nothing_means": "not_recorded",
+      "not_recorded": ["0"],
+      "privacy": "public",
+      "privacy_reason": "Describes the vehicle.",
+      "after_review": null,
+      "bound": null,
+      "relations": { "rolls_up_to": [], "derived_from": [], "follows_vehicle": "combined" }
+    },
+    {
       "name": "Vehicle Status",
       "source": "dashboard",
       "register_fields": [],
