@@ -31,6 +31,7 @@ Topics:
 
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
+- [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first, tests only before a build, and is tried on the 1st to the 20th
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-153](decisions/D-153.md) 2026-11-24 — A source restating its own figure by 5% or more warns and does not stop the build; a gap to ours still does
@@ -56,7 +57,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 - [D-069](decisions/D-069.md) 2026-11-13 — The user's answers: the archive token is stored, the backup is off the disk, the fact table may merge
 - [D-067](decisions/D-067.md) 2026-11-13 — The archive's repository, token and secret: the names the setup steps use. Later: [D-069](decisions/D-069.md), [D-071](decisions/D-071.md)
 - [D-066](decisions/D-066.md) 2026-11-13 — Stage 0 answers: October is built, the gate has passed, the freeze is lifted; D-063 to D-065 accepted. Later: [D-076](decisions/D-076.md)
-- [D-064](decisions/D-064.md) 2026-11-13 — The monthly run: try every day, build each month once, fail loudly when a month is missed (proposed). Later: [D-066](decisions/D-066.md), [D-070](decisions/D-070.md)
+- [D-064](decisions/D-064.md) 2026-11-13 — The monthly run: try every day, build each month once, fail loudly when a month is missed (proposed). Later: [D-066](decisions/D-066.md), [D-070](decisions/D-070.md), [D-181](decisions/D-181.md)
 - [D-063](decisions/D-063.md) 2026-11-13 — The archive: keep each month's whole snapshot, every field, as one file outside git (proposed). Later: [D-066](decisions/D-066.md), [D-071](decisions/D-071.md), [D-076](decisions/D-076.md)
 - [D-061](decisions/D-061.md) 2026-10-22 — What the independent review of the fact table and the question builder changed. Later: [D-062](decisions/D-062.md)
 - [D-048](decisions/D-048.md) 2026-10-22 — Pull requests run the pipeline tests on the runner the monthly build uses
@@ -473,6 +474,7 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-181](decisions/D-181.md) supersedes [D-064](decisions/D-064.md): the schedule only: tried on the 1st to the 20th; tests only before a build
 - [D-177](decisions/D-177.md) extends [D-161](decisions/D-161.md): a second model class file and two dimensions built the same way; Market type unchanged
 - [D-176](decisions/D-176.md) confirms [D-174](decisions/D-174.md): its two open questions: single vehicles stay at every level, every count on the use card
 - [D-176](decisions/D-176.md) extends [D-173](decisions/D-173.md): the brief no longer states that a kind of owner is never beside a place

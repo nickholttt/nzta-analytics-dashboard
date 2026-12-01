@@ -1,4 +1,4 @@
-"""`run` tried every day: what it builds, what it leaves alone, and what it says when it builds nothing.
+"""`run` tried on many days of the month: what it builds, what it leaves alone, and what it says when it builds nothing.
 
 The network is replaced by a client whose grouped counts the test sets, so the decision is exercised through `run`
 itself. A run that decides not to build must never pull.
@@ -47,14 +47,15 @@ def at(year: int, month: int, day: int) -> datetime:
     return datetime(year, month, day, 13, 20, tzinfo=timezone.utc)
 
 
-def attempt(monkeypatch, tmp_path, cfg, counts, now, force=False):
+def attempt(monkeypatch, tmp_path, cfg, counts, now, force=False, check_only=False):
     """One run. Returns (exit code or None when it went on to pull, step outputs, summary lines)."""
     output, summary = tmp_path / "output", tmp_path / "summary"
     for path in (output, summary):
         path.write_text("", encoding="utf-8")
     monkeypatch.setattr(fetch, "Client", lambda source_cfg: FakeClient(cfg, counts))
     try:
-        code = fetch.run(cfg, force=force, github_output=str(output), now=now, github_summary=str(summary))
+        code = fetch.run(cfg, force=force, github_output=str(output), now=now, github_summary=str(summary),
+                         check_only=check_only)
     except Pulled:
         code = None
     outputs = dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines())
@@ -223,3 +224,29 @@ def test_an_alarm_day_that_some_month_lacks_is_refused(monkeypatch, tmp_path, cf
     cfg.pipeline["schedule"]["missed_month_alarm_day"] = day
     with pytest.raises(GuardrailError, match="must be a day from 1 to 28"):
         attempt(monkeypatch, tmp_path, cfg, AUGUST, at(2026, 9, 5))
+
+
+# The workflow checks first and runs the tests and the build only when a month is due (D-181): the check must decide
+# exactly as the build step will, never pull, and keep the alarm.
+def test_the_check_says_a_new_month_is_due_and_never_pulls(monkeypatch, tmp_path, cfg):
+    code, outputs, summary = attempt(monkeypatch, tmp_path, cfg, AUGUST, at(2026, 9, 4), check_only=True)
+    assert code == 0 and outputs == {"snapshot": "2026-08", "due": "true"} and summary == ""
+    built_state(cfg, AUGUST, at(2026, 9, 4))
+    code, outputs, _ = attempt(monkeypatch, tmp_path, cfg, AUGUST, at(2026, 9, 5), check_only=True, force=True)
+    assert code == 0 and outputs == {"snapshot": "2026-08", "due": "true"}
+
+
+def test_the_check_on_an_unchanged_source_says_nothing_is_due(monkeypatch, tmp_path, cfg):
+    built_state(cfg, AUGUST, at(2026, 9, 4))
+    code, outputs, summary = attempt(monkeypatch, tmp_path, cfg, AUGUST, at(2026, 9, 6), check_only=True)
+    assert code == 0 and outputs == {"snapshot": "2026-08", "due": "false"}
+    assert summary == "Source unchanged since the last good build (snapshot 2026-08-31); nothing to do.\n"
+
+
+def test_the_check_still_raises_the_missed_month_alarm(monkeypatch, tmp_path, cfg):
+    built_state(cfg, AUGUST, at(2026, 9, 4))
+    day = cfg.pipeline["schedule"]["missed_month_alarm_day"]
+    with pytest.raises(GuardrailError) as info:
+        attempt(monkeypatch, tmp_path, cfg, AUGUST, at(2026, 10, day), check_only=True)
+    assert info.value.check == "missed_month" and "snapshot 2026-09 has not been built" in info.value.detail
+    assert (tmp_path / "output").read_text(encoding="utf-8").splitlines()[-1] == "due=false"

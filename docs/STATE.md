@@ -8,7 +8,7 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 
 ## Live now
 
-- **The pipeline** runs on `main` in GitHub Actions, tried every day (D-064). The last build is the forced
+- **The pipeline** runs on `main` in GitHub Actions, tried every day (D-064; from the 1st to the 20th with a check first once `claude/monthly-check-window` merges, D-181). The last build is the forced
   run of 26 November 03:51 UTC, which rebuilt snapshot 2026-10 (release `cube-2026-10`) after #167. The
   private archive (`nickholttt/nzta-register-archive`) holds one release, `snapshot-2026-10`, untouched.
 - **Datasets**: `registrations_surviving` (five vehicle types, D-157: 4,615,306 vehicles); `fleet`;

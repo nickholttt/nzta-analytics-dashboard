@@ -1,7 +1,9 @@
 # Playbook: check the monthly run
 
-The Action `Monthly build` (`.github/workflows/monthly-build.yml`) is tried **every day** at 06:17
-UTC (18:17 NZST, 19:17 NZDT) since 2026-11-13 (D-064). Most days it skips. It builds each snapshot
+The Action `Monthly build` (`.github/workflows/monthly-build.yml`) is tried on **the 1st to the
+20th of each month** at 06:17 UTC (18:17 NZST, 19:17 NZDT) since 2026-12-01 (D-181; every day from
+2026-11-13, D-064). Most of those days it skips, in seconds: the step "Is a month due" asks NZTA, and the
+tests and the build run only when a month is due. It builds each snapshot
 month once, within a day of NZTA's refresh, and from the 15th it **fails** while the month before is
 still not built. Checking it is read-only. Don't dispatch, re-run or push unless the user asks.
 
@@ -27,7 +29,7 @@ Report all of these to the user:
 
 1. The run was triggered by `schedule` (not `workflow_dispatch`) and concluded `success`.
 2. Whether it **built** or **skipped**, and why: the run's summary page says. "Source unchanged" is
-   the daily skip. "The source changed after snapshot YYYY-MM was built" means NZTA edited a month
+   the usual skip. "The source changed after snapshot YYYY-MM was built" means NZTA edited a month
    already built; it is not rebuilt without a forced run, which is the user's to start. A build shows
    the "Upload public data", "Show manifest" and "Commit snapshot aggregate and state" steps as run,
    and adds a `Snapshot YYYY-MM [skip ci]` commit on `main`.
@@ -36,10 +38,10 @@ Report all of these to the user:
    count and every warning in the first two groups (below) to the user; read the rest. See "A
    warning in the build" below.
 3. The step summary line `Peak memory used: N MiB of M MiB` (from the "Resource report" step).
-4. If it failed in "Check source; pull and build if it changed": which exit code. 2 = guardrail
+4. If it failed in "Is a month due" or "Check source; pull and build if it changed": which exit code. 2 = guardrail
    abort, 3 = source failure, 4 = DuckDB failure. In every case the last good build is unchanged.
    A guardrail abort that reads `[missed_month]` is the alarm: it names the month that is missing
-   and fails every day until that month is built. Tell the user at once.
+   and fails on each run until that month is built (the 15th to the 20th). Tell the user at once.
 
 A build also shows:
 
