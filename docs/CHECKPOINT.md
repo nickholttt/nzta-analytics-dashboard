@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-**#192 `claude/maker-pages-mb-bmw`**: 47 passenger rows to high from makers' New Zealand pages read in the owner's browser, and 15 VIN-series rows (68 variant names) that then qualified. Waits on review and the user's word. #188 to #191 merged on 1 December.
+**#192 `claude/maker-pages-mb-bmw`**: 39 passenger rows to high from makers' New Zealand pages read in the owner's browser, the MINI Convertible to Sports, and 15 VIN-series rows (64 variant names). Reviewed, findings fixed; waits on the user's word. #188 to #191 merged on 1 December.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
