@@ -1052,7 +1052,7 @@
       "group": "size_and_weight",
       "kind": "number",
       "cardinality": "many",
-      "definition": "The register's gross vehicle mass, as the dashboard holds it: whole kilograms, with 0 where it was not recorded. Taken since the dashboard export gained it (D-180); the dimensions section and section_segment of new_registrations read it.",
+      "definition": "The register's gross vehicle mass, as the dashboard holds it: whole kilograms, with 0 where it was not recorded. New registrations use it to place each vehicle in passenger, commercial or heavy, and in its segment, by the same rules as the register.",
       "uses": { "break_down": true, "filter": true, "measure": ["count"] },
       "recorded_for": ["every_vehicle"],
       "nothing_means": "not_recorded",
