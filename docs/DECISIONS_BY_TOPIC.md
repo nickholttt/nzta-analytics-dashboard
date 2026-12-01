@@ -105,6 +105,7 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
+- [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
 - [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
 - [D-158](decisions/D-158.md) 2026-11-25 — One dataset, "New registrations": five vehicle types, new and used; both older datasets retired
