@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-01 (#188 to #192 merged; November 2026 supplied to the store on `claude/store-2026-11`)
+Last updated by claude on 2026-12-02 (`claude/buyer-by-segment` in progress: buyer type crossed with section and segment, and a cross table on the preview's canvas)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -37,6 +37,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## In progress (all claude; nothing by gemini)
 
+- **`claude/buyer-by-segment` (2 December, the user's ask for the MIA's "new vehicle sales by buyer type" table on the canvas):** the narrow `buyer` table of New registrations gains `section` and `section_segment` (config only; a test that each counts as the wide table does). 98 covering tests and the new one pass. Not yet: the dry run's sizes, the decision record (a data-contract change), one review, the pull request. In the preview (outside the repository, backups `*.2026-12-02.bak`): a Cross table view on canvas cards (a field down the side, a second inside it with subtotals, year to date, calendar years or 12 months to across), buyer type counted for light commercial and heavy from the buyer table's section, and `build/splice_buyer.py`, which takes only the buyer table from the newer build so October stays as first published; `test/verify.mjs` checks that table against its own build. Its dry run is in a detached worktree beside the repository with the store of 5a983a6.
 - **Merged on 30 November:** #186, the maker's page read for 41 passenger nameplates in `passenger_segment.csv` (the XPENG L03 becomes an SUV). No pull request is open but #187 (these notes).
 - **D-177, merged in #184 on 30 November (the cube gains it at the next build):** the user's word "build it if you are confident and its reversable". Sections per vehicle (Passenger, Commercial up to 3,500 kg, Heavy, Other) from register fields only, which reproduces vstat's October section totals to within 8 vehicles; segments within them (car, SUV, people mover, sports from `passenger_segment.csv`; ute, van, bus, motor caravan, truck from body). Additive: Market type is untouched. The private review tables behind it (our classes, vstat's, the VFACTS check, kept private on the user's word) are in the preview folder's `review/classes/`.
 

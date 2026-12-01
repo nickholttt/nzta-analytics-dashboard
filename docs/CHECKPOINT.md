@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#188 to #192 merged; notes in #193; November's store month on `claude/store-2026-11`)
+Last updated by claude on 2026-12-02 (`claude/buyer-by-segment` in progress; STATE says how far)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -16,6 +16,8 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz holds the build of D-174. The development copy is ahead of it (uploaded 1 December): a brand's true figure under All, the use card, Brands by area, and the refined sections and controls. Waiting for the user's "promote". The rebuild in `src/` starts after the experts' session |
 
 ## Open pull requests
+
+**`claude/buyer-by-segment`** (no pull request yet): buyer type with section and segment, for the cross table the user asked for on 2 December. Next: splice the buyer table into the preview, run verify, interact and axe, screenshot the cross table at 390 and 1280, write the record, one review, open the pull request, upload to the development copy.
 
 **#193 `claude/notes-2026-12-01c`**: the notes only. **`claude/store-2026-11`** (built on #193): November 2026 into the store, 27,206 vehicles, equal to the engine's own total; no earlier month moved; these notes. Merge #193 first. Merged on 1 December on the user's word: #188, #189 (squash), #190 (squash), #191, #192 (39 passenger rows to high from makers' NZ pages read in the owner's browser; MINI Convertible to Sports; 15 VIN-series rows).
 
