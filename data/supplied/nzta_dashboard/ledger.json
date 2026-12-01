@@ -87,7 +87,7 @@
       ]
     ]
   },
-  "store_sha256": "7b0b1ed94a814d9eb4ecbf2e2334d3086e9b0ab6deef389945cf34a14374a597",
+  "store_sha256": "999ac6115278bdc5cd4f6aecaf69140cc60001102de4a9a91396cd1d5197d4e9",
   "files": {
     "2522edc52886458507f0c5a1f0087e0248be4a5629092b89028f07e63ee970c9": {
       "source_file": "nzta-dashboard-store-2021-01_to_2026-10.csv",
@@ -163,6 +163,13 @@
         "2026-08": 24941,
         "2026-09": 30250,
         "2026-10": 28839
+      }
+    },
+    "3e50675dbc2634323cddd942d2265daf1a35dcd660495e540dc912beacd9180e": {
+      "source_file": "nzta-dashboard-store-2026-11.csv",
+      "taken": "2026-12-01",
+      "totals_checked": {
+        "2026-11": 27206
       }
     }
   },
@@ -656,6 +663,13 @@
       "taken": "2026-12-01",
       "rows": 7218,
       "vehicles": 28839
+    },
+    "2026-11": {
+      "source_file": "nzta-dashboard-store-2026-11.csv",
+      "sha256": "3e50675dbc2634323cddd942d2265daf1a35dcd660495e540dc912beacd9180e",
+      "taken": "2026-12-01",
+      "rows": 7036,
+      "vehicles": 27206
     }
   },
   "replaced": []
