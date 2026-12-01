@@ -32,8 +32,10 @@ algorithmically cleaned make and model errors.
 - **Refresh timing.** The register refreshes early in the month, on no
   fixed day: the 2026-08 snapshot was last edited on 3 September 2026,
   2026-09 on 6 October and 2026-10 on 9 November. So the workflow asks
-  every day (06:17 UTC) and builds within a day of a refresh landing. Two
-  rules go with a daily run:
+  on each of the 1st to the 20th (06:17 UTC; every day until 2026-12-01,
+  D-181) and builds within a day of a refresh landing. A day with nothing
+  to build takes seconds: the tests run only before a build. Two rules go
+  with a run on many days:
   - **Each month is built once.** If NZTA edits the register again after
     its snapshot month was built, the run reports the change on its
     summary page and builds nothing. Rebuilding a month takes a run
@@ -41,7 +43,7 @@ algorithmically cleaned make and model errors.
     every month.
   - **A missed month fails the run.** From the 15th (UTC;
     `schedule.missed_month_alarm_day` in `config/pipeline.json`), a run
-    that builds nothing fails, every day, while the month before is still
+    that builds nothing fails, on each run, while the month before is still
     not built, and names it. A skipped run is green, so without this a
     month NZTA never published would pass unseen.
 

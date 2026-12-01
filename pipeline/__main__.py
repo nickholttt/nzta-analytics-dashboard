@@ -37,7 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("init-schema", help="read the live field list and write pipeline/expected_schema.json")
     run = sub.add_parser("run", help="check the source, and pull and build if it changed")
     run.add_argument("--force", action="store_true", help="build even if the change key matches the last good run")
-    run.add_argument("--github-output", help="append step outputs (built, snapshot) to this file")
+    run.add_argument("--check-only", action="store_true",
+                     help="decide whether a build is due (step output due) and stop; never pulls")
+    run.add_argument("--github-output", help="append step outputs (built or due, snapshot) to this file")
     run.add_argument("--github-summary", help="append the reason nothing was built, or the warnings of a build, to this file")
     rebuild = sub.add_parser("build", help="rebuild from a saved pull directory (data/raw/YYYY-MM/<timestamp>)")
     rebuild.add_argument("pull_dir", type=Path)
@@ -65,7 +67,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Wrote {cfg.path('expected_schema')} with {len(doc['fields'])} fields from {service.service_name}")
             return 0
         if args.command == "run":
-            return fetch.run(cfg, force=args.force, github_output=args.github_output, github_summary=args.github_summary)
+            return fetch.run(cfg, force=args.force, github_output=args.github_output, github_summary=args.github_summary,
+                             check_only=args.check_only)
         if args.command == "archive":
             done = archive.from_pull(cfg, args.from_pull, args.out) if args.from_pull else archive.run(cfg, args.out, args.snapshot)
             print(f"Wrote the register for snapshot {done['snapshot']}: {done['rows']:,} rows at {done['fields']} fields, "

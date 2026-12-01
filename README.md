@@ -6,7 +6,7 @@ last month, and is that up or down on a year ago?", and gets one clear answer,
 the evidence for it, and the freedom to dig further.
 
 **Status (15 November 2026): work in progress. The website is not online
-yet.** The data pipeline runs on GitHub every day. The site itself runs only
+yet.** The data pipeline checks for NZTA's monthly refresh on GitHub early each month. The site itself runs only
 on a computer that has the code and a copy of the data.
 
 ## What it can answer today

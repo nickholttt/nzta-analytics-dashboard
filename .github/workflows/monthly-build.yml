@@ -1,14 +1,16 @@
-# The monthly build, tried every day. Checks the source; pulls and builds only when the source has changed since the
-# last good run and its snapshot month is not built yet, so each month is built once. A failed guardrail fails the
-# job, so nothing is committed and the last good build stands. From the 15th, a run that builds nothing fails if the
-# month before is still not built (docs/DATA_SOURCES.md, Refresh timing).
+# The monthly build, tried on the 1st to the 20th of each month. Checks the source first; runs the tests, pulls and
+# builds only when the source has changed since the last good run and its snapshot month is not built yet, so each
+# month is built once and a run that builds nothing takes seconds. A failed guardrail fails the job, so nothing is
+# committed and the last good build stands. From the 15th, a run that builds nothing fails if the month before is
+# still not built (docs/DATA_SOURCES.md, Refresh timing; D-181).
 name: Monthly build
 
 on:
   schedule:
-    # Every day at 06:17 UTC: 18:17 NZST, 19:17 NZDT. NZTA's refresh has no fixed day, so the run asks daily and a
-    # refresh is built within a day of landing. The odd minute avoids the top-of-the-hour queue for scheduled runs.
-    - cron: "17 6 * * *"
+    # The 1st to the 20th at 06:17 UTC: 18:17 NZST, 19:17 NZDT. NZTA's refresh comes early in the month on no fixed
+    # day (the 3rd, 6th and 9th so far), so the run asks each of those days and a refresh is built within a day of
+    # landing; the 15th to the 20th are the missed-month alarm's days. The odd minute avoids the top-of-the-hour queue.
+    - cron: "17 6 1-20 * *"
   workflow_dispatch:
     inputs:
       force:
@@ -34,7 +36,9 @@ jobs:
     timeout-minutes: 45
     outputs:
       built: ${{ steps.pipeline.outputs.built }}
-      snapshot: ${{ steps.pipeline.outputs.snapshot }}
+      # The build step names the month it built; when it does not run, the check names the last good build's month,
+      # which a run started by hand with "archive" ticked archives.
+      snapshot: ${{ steps.pipeline.outputs.snapshot || steps.check.outputs.snapshot }}
     steps:
       # v7 of each action runs on Node 24; GitHub removes Node 20 from its runners on 23 September 2026.
       - name: Checkout
@@ -59,12 +63,21 @@ jobs:
       - name: Dependencies
         run: pip install --disable-pip-version-check --no-input -r pipeline/requirements.txt
 
+      # Seconds: one schema read and one grouped count, never a row. It says why nothing is due on the summary page and
+      # raises the missed-month alarm. The tests take about eight minutes and every pull request has run them, so they
+      # run only before a build (D-181).
+      - name: Is a month due
+        id: check
+        run: python -m pipeline run --check-only --github-output "$GITHUB_OUTPUT" --github-summary "$GITHUB_STEP_SUMMARY" ${{ inputs.force && '--force' || '' }}
+
       - name: Contract, guardrail and invariant tests
+        if: steps.check.outputs.due == 'true'
         run: python -m pytest pipeline/tests -q -p no:cacheprovider -n auto --dist worksteal
 
       # Unbuffered, so each line in the log is stamped when it was printed and the pull and build times can be told apart.
       - name: Check source; pull and build if it changed
         id: pipeline
+        if: steps.check.outputs.due == 'true'
         env:
           PYTHONUNBUFFERED: "1"
         run: python -m pipeline run --github-output "$GITHUB_OUTPUT" --github-summary "$GITHUB_STEP_SUMMARY" ${{ inputs.force && '--force' || '' }}

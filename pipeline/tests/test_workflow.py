@@ -83,14 +83,30 @@ def test_commit_step_pushes_a_new_snapshot_aggregate_and_skips_when_nothing_chan
 
 
 def test_a_run_that_builds_nothing_cannot_start_a_deploy():
-    """The build is tried every day and a skip is a success, so a deploy that followed every successful run would
-    deploy the site daily. Only the build's own `built` output starts one."""
+    """The build is tried on many days and a skip is a success, so a deploy that followed every successful run would
+    deploy the site on each of them. Only the build's own `built` output starts one."""
     assert "  workflow_run:" not in (WORKFLOW.parent / "deploy.yml").read_text(encoding="utf-8").splitlines()
     lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
     assert "      built: ${{ steps.pipeline.outputs.built }}" in lines
     job = lines[lines.index("  deploy:"):]
     assert "    needs: build" in job
     assert "    if: needs.build.outputs.built == 'true' && github.ref == 'refs/heads/main'" in job
+
+
+def test_the_tests_and_the_build_run_only_after_the_check_says_a_month_is_due():
+    """A run that builds nothing takes seconds (D-181): the check comes first, and the tests and the build step are
+    each gated on its `due`. Neither may run ungated, or a skip costs the eight-minute suite again; the build may not
+    run without the tests before it."""
+    lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+    names = [line.strip()[len("- name: "):] for line in lines if line.strip().startswith("- name: ")]
+    check, tests, build = (names.index(n) for n in ("Is a month due", "Contract, guardrail and invariant tests",
+                                                    "Check source; pull and build if it changed"))
+    assert check < tests < build
+    for name in ("Contract, guardrail and invariant tests", "Check source; pull and build if it changed"):
+        start = lines.index(f"      - name: {name}")
+        step = lines[start + 1:next(i for i in range(start + 1, len(lines)) if lines[i].startswith("      - name: "))]
+        assert "        if: steps.check.outputs.due == 'true'" in step, name
+    assert any("python -m pipeline run --check-only" in line for line in lines)
 
 
 def test_the_cloudflare_secrets_are_read_only_by_a_job_that_names_the_main_only_environment():

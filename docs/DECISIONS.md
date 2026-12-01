@@ -232,4 +232,5 @@ Every entry states its **basis**:
 - [D-178](decisions/D-178.md) 2026-11-30 — The pipeline tests run in parallel with pytest-xdist, and DuckDB's threads are shared out between the workers
 - [D-179](decisions/D-179.md) 2026-12-01 — The dashboard export is a saved script run in the user's browser, asking the dashboard's engine for counts only
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass, so New registrations carry section and segment by the register's own rules
+- [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first and is tried on the 1st to the 20th: a day with nothing to build takes seconds
 <!-- end of the index by number -->

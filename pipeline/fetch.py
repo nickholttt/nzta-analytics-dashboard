@@ -159,7 +159,10 @@ def pull(cfg, client, source: dict, fields: list[str], pull_dir: Path) -> str:
 
 
 def run(cfg, force: bool = False, github_output: str | None = None, now: datetime | None = None,
-        github_summary: str | None = None) -> int:
+        github_summary: str | None = None, check_only: bool = False) -> int:
+    """Check the source and, when a month is due, pull and build it. With check_only, decide and stop: the step output
+    `due` says whether a build is due, nothing is pulled, and a run that builds nothing reports and raises the alarm
+    as it would anyway (D-181)."""
     now = now or datetime.now(timezone.utc)
     client = Client(cfg.pipeline["source"])
     source, _ = look(cfg, client, now)
@@ -172,7 +175,7 @@ def run(cfg, force: bool = False, github_output: str | None = None, now: datetim
     emit(github_output, {"snapshot": key["snapshot"][:7] if building else state["latest_snapshot"][:7]})
     if not building:
         report(github_summary, reason)
-        emit(github_output, {"built": "false"})
+        emit(github_output, {"due": "false"} if check_only else {"built": "false"})
         # Only a run that builds nothing raises the alarm: a build of an older month must still be committed, and the
         # next day's run then reports the month still missing.
         missing = missed_month(cfg, state, now.date())
@@ -183,6 +186,9 @@ def run(cfg, force: bool = False, github_output: str | None = None, now: datetim
                       f"{missing} is built.")
             report(github_summary, f"Missed month: {detail}")
             raise GuardrailError("missed_month", detail)
+        return 0
+    if check_only:
+        emit(github_output, {"due": "true"})
         return 0
 
     pull_dir = cfg.path("raw") / key["snapshot"][:7] / now.strftime("%Y%m%dT%H%M%SZ")

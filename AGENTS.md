@@ -122,7 +122,7 @@ Setup, **not re-run this session** (the environment already existed):
 - The output contract (`public/data/manifest.json`, `cube/<dataset>/<dimension>.parquet`,
   `pairs/<dataset>/<a>__<b>.parquet`, `facts/<dataset>/<column>.parquet`, `events.json`) is
   `docs/CUBE_SCHEMA.md`, locked by `pipeline/tests/test_golden.py`.
-- `.github/workflows/monthly-build.yml`: cron 06:17 UTC **every day** → tests → `pipeline run`,
+- `.github/workflows/monthly-build.yml`: cron 06:17 UTC **on the 1st to the 20th** → `pipeline run --check-only` (seconds) → only when a month is due, tests → `pipeline run` (D-181),
   which builds each snapshot month once and, from the 15th, fails while the month before is still
   not built (D-064, D-070), and lists a build's warnings on the run's summary page, worst first
   (D-112) → on a build, the bot commits `data/snapshots/` and `data/state/` with
