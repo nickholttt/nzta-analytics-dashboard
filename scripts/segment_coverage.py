@@ -1,6 +1,7 @@
 """How much of a dataset's passenger vehicles the model segment file classifies, and how the SUV share moves, by month.
 
     python -I scripts/segment_coverage.py <dataset> [<saved pull folder>] --focus CLASS --group GROUP [--top N] [--months N] [--import-status LABEL]
+                                           [--file passenger_segment.csv] [--all-time]
                                            (from the repository root)
 
 A dataset built from the register needs the saved pull (data/raw/YYYY-MM/<timestamp>); one built from a supplied source reads that
@@ -30,13 +31,15 @@ parser.add_argument("--months", type=int, default=24, help="how many of the late
 parser.add_argument("--focus", required=True, help="the class (a value of the file's class column) whose share is shown by month")
 parser.add_argument("--group", required=True, help="the scope_group of vehicle_scope.csv that counts as passenger vehicles")
 parser.add_argument("--import-status", help="count only vehicles with this import status label, as import_status_map.csv spells it")
+parser.add_argument("--file", default="model_segment.csv", help="the class file to measure: model_segment.csv (Market type's) or passenger_segment.csv (the segments', D-177)")
+parser.add_argument("--all-time", action="store_true", help="list the nameplates without a row over every month, not the trailing window")
 args = parser.parse_args()
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pipeline import build, config, metrics, normalise, reference, schema, supplied  # noqa: E402
 from pipeline.errors import GuardrailError  # noqa: E402
 
-FILE = "model_segment.csv"
+FILE = args.file
 cfg = config.load()
 p = cfg.pipeline
 if args.dataset not in p["datasets"]:
@@ -130,14 +133,15 @@ for label, where in ((f"trailing {window} months", trailing), ("all time", "TRUE
         print(f"{n:>9,}  {n / total:>7.2%}  {cls}{' at ' + confidence if confidence else ''}")
     # A class at low confidence is a recorded judgement (docs/METRICS.md, the tie-break rule): it counts as classified, and its share is shown apart.
     split = dict(con.execute(
-        f"SELECT confidence, count(*) FROM pv WHERE {where} AND cls IN ('suv', 'car') GROUP BY confidence").fetchall())
+        f"SELECT confidence, count(*) FROM pv WHERE {where} AND cls NOT IN ('no row', 'unresolved') GROUP BY confidence").fetchall())
     classified = sum(split.values())
     print(f"{classified:>9,}  {classified / total:>7.2%}  classified: "
           + ", ".join(f"{c} {split.get(c, 0):,} ({split.get(c, 0) / total:.2%})" for c in ("high", "medium", "low")))
 
-print(f"\nlargest nameplates without a row, trailing {window} months:")
+listed = "TRUE" if args.all_time else trailing
+print(f"\nlargest nameplates without a row, {'every month' if args.all_time else f'trailing {window} months'}:")
 for make, model, n in con.execute(
-        f"SELECT make, model, count(*) n FROM pv WHERE cls = 'no row' AND {trailing} GROUP BY ALL ORDER BY n DESC, make, model LIMIT {args.top}").fetchall():
+        f"SELECT make, model, count(*) n FROM pv WHERE cls = 'no row' AND {listed} GROUP BY ALL ORDER BY n DESC, make, model LIMIT {args.top}").fetchall():
     print(f"{n:>7,}  {make} {model}")
 
 print(f"\nshare of passenger vehicles by month, for class {args.focus!r}: lowest counts only that class, highest adds "
