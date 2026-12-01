@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 and #198 merged on the user's word; classification batch 2, used imports, on `claude/classify-batch-2`)
+Last updated by claude on 2026-12-02 (#197 and #198 merged; classification batch 2 in #199)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -44,9 +44,9 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
   merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
   62,814/63,029 and 59,907/59,215. The preview was built before the 8 Series fix (26 vehicles still Sports there).
-- **`claude/classify-batch-2`, batch 2 (used imports):** 71,026 of 610,480 used-import passenger vehicles 2021 to 2026 have
-  no row (11.6%); the top 200 nameplates cover 64,868. Two Sonnet researchers draft rows from the Japanese makers' own
-  catalogues; every row is checked before commit.
+- **#199 `claude/classify-batch-2`, batch 2 (used imports):** 164 rows for 190 nameplates (2 medium from Wikipedia, the rest low:
+  toyota.jp did not resolve from this machine). Unknown used-import passenger vehicles 2021 to 2026: 11.63% to 1.34%. One review
+  (opus): Crown bounded to 2021 (must-fix), Charger split, CR-Z and Scirocco to Passenger car, SX4 and RVR bounded, Hustler to SUV.
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
   fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
@@ -83,7 +83,6 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 - **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides counts
   under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
   `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
-- `README.md` and `docs/playbooks/run-checks.md` are stale (the canvas's charts; the test counts).
 - `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. `docs/DATA_MAP.md` lists ten disagreements.
 
 ## Blocked or waiting on the user

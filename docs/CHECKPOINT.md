@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (#197 and #198 merged; batch 2 on `claude/classify-batch-2`)
+Last updated by claude on 2026-12-02 (#197 and #198 merged; batch 2 in #199)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -12,16 +12,16 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/classify-batch-2` | claude | batch 1 merged (#198). Batch 2: the top 200 used-import nameplates with no row |
+| E: classification, the latest month, findability | `claude/classify-batch-2` | claude | #199, batch 2: used imports Unknown 11.6% to 1.3%. Next: raise low rows when makers' pages can be read |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | the development copy is ahead of vcore.co.nz (sections, Brands by area, the cross table); waiting for "promote" |
 
 ## Open pull requests
 
-None. Merged on 2 December on the user's word ("1, merge"): #197 (D-182; #196 with it) and #198 (batch 1).
+**#199 `claude/classify-batch-2`** (batch 2; waits on its checks and the user's word). Before it: Merged on 2 December on the user's word ("1, merge"): #197 (D-182; #196 with it) and #198 (batch 1).
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
 
-**Next, first: batch 2 (lane E), on `claude/classify-batch-2`.** Batch 1 is merged (#198): 94 rows, one review,
+**Next, first: #199 (batch 2) to merge; then lane B item 1, the month as first read.** Batches 1 and 2 leave 0.18% of new and 1.34% of used passenger vehicles Unknown. Batch 1 (#198): 94 rows, one review,
 Unknown new passenger vehicles 2021 to 2026 down to 0.18%. Most rows are low confidence: when the owner's browser is available,
 read the makers' NZ pages for the largest (Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30) and raise their confidence.
 - **Batch 2**: the top 200 used-import nameplates (about 85% of 80,600 vehicles, Japanese-market models such as Wish, Vanguard,
@@ -71,8 +71,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. Check the Monthly build ran from 2 December (#195's schedule). Then classification batch 2 (the queue, "Next, first") on
-`claude/classify-batch-2`: the top 200 used-import nameplates with no row in `passenger_segment.csv`, from the Japanese makers'
-own pages; every row checked; one reviewer. If the register has refreshed to November, rebuild the preview with November first.
+/start. Check the Monthly build ran from 2 December (#195's schedule). If #199 is open: its checks, then the user's word. Then
+lane B item 1, the month as first read and frozen (the queue). If the register has refreshed to November, rebuild the preview with November first.
 If the user has saved the Existing fleet file, report its sales types, months and licence before building anything. Do not raise
 the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku.
