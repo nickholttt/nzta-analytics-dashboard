@@ -106,7 +106,30 @@ def test_the_tests_and_the_build_run_only_after_the_check_says_a_month_is_due():
         start = lines.index(f"      - name: {name}")
         step = lines[start + 1:next(i for i in range(start + 1, len(lines)) if lines[i].startswith("      - name: "))]
         assert "        if: steps.check.outputs.due == 'true'" in step, name
-    assert any("python -m pipeline run --check-only" in line for line in lines)
+    # The gate reads the check by its id; a forced run must reach the check, or it is never due; an archive-only run
+    # builds nothing and takes its month from the check.
+    start = lines.index("      - name: Is a month due")
+    check_step = lines[start + 1:start + 4]
+    assert "        id: check" in check_step
+    assert any("python -m pipeline run --check-only" in line and "${{ inputs.force && '--force' || '' }}" in line
+               for line in check_step)
+    assert "      snapshot: ${{ steps.pipeline.outputs.snapshot || steps.check.outputs.snapshot }}" in lines
+
+
+def test_the_schedule_reaches_the_missed_month_alarm_day():
+    """The alarm fails a run that builds nothing from `schedule.missed_month_alarm_day`; a schedule that stops before
+    that day would keep it silent for good (D-070, D-181)."""
+    import json
+    import re
+
+    alarm_day = json.loads((WORKFLOW.parents[2] / "config" / "pipeline.json").read_text(encoding="utf-8"))["schedule"][
+        "missed_month_alarm_day"]
+    crons = [re.search(r'cron: "([^"]+)"', line).group(1) for line in WORKFLOW.read_text(encoding="utf-8").splitlines()
+             if "- cron:" in line]
+    assert len(crons) == 1
+    days = crons[0].split()[2]
+    last = 31 if days == "*" else max(int(part.split("-")[-1]) for part in days.split(","))
+    assert last >= alarm_day, f"the schedule stops on day {last}, before the alarm day {alarm_day}"
 
 
 def test_the_cloudflare_secrets_are_read_only_by_a_job_that_names_the_main_only_environment():

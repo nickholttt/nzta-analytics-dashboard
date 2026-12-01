@@ -61,7 +61,7 @@ def snapshot_and_key(cfg, stats: list[dict], row_count: int, fetch_date: date) -
 def plan(key: dict, state: dict | None, force: bool) -> tuple[bool, str | None]:
     """Whether this run builds and, when it does not, the line that says why.
 
-    The run is tried every day, so a snapshot month could be built twice: NZTA edits the register again within the
+    The run is tried on many days, so a snapshot month could be built twice: NZTA edits the register again within the
     month, the key differs, and the rebuild would replace what the first build published. Each month is built once;
     only a forced run rebuilds it.
     """
@@ -182,8 +182,8 @@ def run(cfg, force: bool = False, github_output: str | None = None, now: datetim
         if missing:
             detail = (f"snapshot {missing} has not been built and it is {now:%Y-%m-%d}. The last good build is "
                       f"{state['latest_snapshot'][:7]} and the source holds {key['snapshot'][:7]}. Either NZTA has not "
-                      "refreshed the register or the builds since have failed. This run fails every day until "
-                      f"{missing} is built.")
+                      "refreshed the register or the builds since have failed. The run fails each day it is "
+                      f"tried until {missing} is built.")
             report(github_summary, f"Missed month: {detail}")
             raise GuardrailError("missed_month", detail)
         return 0

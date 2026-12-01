@@ -76,7 +76,7 @@ You will see "Months added" and the new months. Stats NZ has no API yet; step 7 
 `.github/workflows/monthly-build.yml`, job `build`, runs every day at 06:17 UTC (18:17 NZST, 19:17 NZDT), though GitHub may
 start it hours late (D-064). It builds each month once, within a day of NZTA's refresh (the 3rd, 6th and 9th in the three months seen). It runs the
 tests, builds the cube, and the accuracy guard sets every figure beside the published ones. A bot commits
-`Snapshot YYYY-MM [skip ci]`. From the 15th, a run that built nothing **fails every day** while last month is unbuilt. If a
+`Snapshot YYYY-MM [skip ci]`. From the 15th, a run that built nothing **fails** (each run, the 15th to the 20th) while last month is unbuilt. If a
 build fails, the last good build stays. You would know by a red run and, if your GitHub notifications are on, an email
 (inferred - confirm). Step 7 reads it either way.
 

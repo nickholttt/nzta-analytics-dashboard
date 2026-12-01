@@ -1,4 +1,4 @@
-"""`run` tried every day: what it builds, what it leaves alone, and what it says when it builds nothing.
+"""`run` tried on many days of the month: what it builds, what it leaves alone, and what it says when it builds nothing.
 
 The network is replaced by a client whose grouped counts the test sets, so the decision is exercised through `run`
 itself. A run that decides not to build must never pull.

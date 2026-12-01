@@ -137,8 +137,8 @@ jobs:
           peak=$(sort -n "$RUNNER_TEMP/memory.log" | tail -1)
           echo "Peak memory used: ${peak% *} MiB of ${peak#* } MiB. ${elapsed}s from checkout to this step." | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # The site is deployed only when a month was built: a run that skips is a success too, and with a run every day
-  # the site would otherwise be deployed every day. Started here, not by deploy.yml watching this workflow, because
+  # The site is deployed only when a month was built: a run that skips is a success too, and with a run on many days
+  # the site would otherwise be deployed on each of them. Started here, not by deploy.yml watching this workflow, because
   # only this run knows whether it built. A job of its own, so the token that can start workflows is not in the job
   # that installs the pipeline's dependencies. Only on main, as the release is.
   deploy:
