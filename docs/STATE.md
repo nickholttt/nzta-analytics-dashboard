@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-11-30 (#185 merged; `claude/maker-pages` in review; vcore.co.nz unchanged since the morning's promote)
+Last updated by claude on 2026-12-01 (#186 merged; the preview's sections refined, on the development copy; a read-only check of NZTA's dashboard; vcore.co.nz unchanged since 28 November)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -37,14 +37,15 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## In progress (all claude; nothing by gemini)
 
-- **`claude/maker-pages` (pull request, in review):** the maker's page read for 41 passenger nameplates in `passenger_segment.csv`; the XPENG L03 becomes an SUV. D-178 (the pipeline tests in parallel) merged in #185.
+- **Merged on 30 November:** #186, the maker's page read for 41 passenger nameplates in `passenger_segment.csv` (the XPENG L03 becomes an SUV). No pull request is open but #187 (these notes).
 - **D-177, merged in #184 on 30 November (the cube gains it at the next build):** the user's word "build it if you are confident and its reversable". Sections per vehicle (Passenger, Commercial up to 3,500 kg, Heavy, Other) from register fields only, which reproduces vstat's October section totals to within 8 vehicles; segments within them (car, SUV, people mover, sports from `passenger_segment.csv`; ute, van, bus, motor caravan, truck from body). Additive: Market type is untouched. The private review tables behind it (our classes, vstat's, the VFACTS check, kept private on the user's word) are in the preview folder's `review/classes/`.
 
 - **The stakeholder preview** (D-164) is built outside the repository. vcore.co.nz shows it from a Cloudflare Pages project of its own; a second project is the development copy (D-166). Open to anyone; every response says it is not for search results. Nothing in `src/` or the pipeline changed for it.
 - **On vcore.co.nz (unchanged since the user's "promote when stage 2 finishes", D-174):** the rebuilt controls; Areas with maps by one place at a time, a page for each area and a market-area box; "How this is counted" with the vehicles that have no postcode; brand figures on each area's page, a comparison of up to four brands in an area, and one brand against another on the map.
-- **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each cell the brand's share there less its share of the country, with a view for one area and one for one brand.
+- **On the development copy only, waiting for the user's "promote":** a brand shown with its true figure when All is chosen; a card of the use recorded on a district's or region's vehicles; the sentence about a fleet's owner removed; and the page **Brands by area**: a grid of areas against the country's largest brands, each cell the brand's share there less its share of the country, with a view for one area and one for one brand. Since 1 December also the **refined sections and controls** (D-176 in vcore's own look, after the user rejected a side-menu mock): the pills New vehicles, Used imports, Other vehicle types; one Vehicles control (Passenger and commercial, Passenger, Commercial) in place of the Class filter and the New/Used/All tiles; a one-line scope; rare filter fields behind "More fields"; buyer type paused unless Passenger is chosen; a Motorcycles question by buyer type now refused (it gave the whole dashboard's figure). Its checks on 1 December: the ten suites that cover it pass, no figure changed on 22 page states (742 rows), and 100 live checks on the development copy pass.
 - Its checks on 30 November: 34 suites on a fresh build, every one passing; an independent recount of Brands by area from the data file (22,234 figures, none differ); 122 live checks on the development copy. Each Pages project holds its newest two uploads.
-- **Next in the preview, not started:** the sections of D-176 (a mock first); the map's makeup view, with two more postcode tables; rare brands named in place of "Other makes"; brand logos.
+- **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named in place of "Other makes"; brand logos. The preview's area figures are built under the `whole` rule (the build's default since 30 November).
+- **NZTA's dashboard, checked read-only on 1 December** (a Claude session in the user's browser; nothing exported): its GVM group splits at 3,500 kg on the same rows as owner type, so light and heavy, and buyers for light commercial, can come from one source. October 2026 new: light commercial 2,800 (ours from the register 2,805), heavy 479 (ours 480); light commercial buyers Company 2,210, Individual 510, Other 80. It now holds January 2021 to November 2026. The user said yes to a saved export script run with them present (CHECKPOINT, "Next, first"); nothing is built yet.
 - **Why the dashboard is below the MIA** (D-164, D-167): a month is largest when first read; October 2026 as first read is 15,117 against the MIA's 15,118.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**, D-102), `nzta-segments` (D-103), `nzta-notes`.
 - Private, on the computer: the preview and its reviews; the dive (D-167); the UI proposal; the vstat study; the location plan; and, since 30 November, a notes vault on how things are built (36 pages from 16 of the project's documents, each statement traced to its source).
@@ -64,7 +65,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 5. The canvas has no year to date and no "New entry"; a buyer-type chart does not say it counts new vehicles.
 6. With #173, a chart of SUV or Passenger over many years shows the nameplate list's coverage too (D-161).
 7. What D-164 found is answered in the preview only: the published data still counts light and heavy together, splits Haval, Ora and Tank out of GWM (D-165), records Honda CR-V two ways, hides 36 of October's new vehicles under an unmatched make and has no MIA powertrain grouping. `new_registrations` is a hand export (D-167).
-8. In the preview a buyer type filter on a light-vehicles page makes every card refuse: buyer type is on the dashboard, which has no weight, and light commercial is from the register, which has no buyer type. The sections of D-176 remove the page that mixes the two.
+8. NZTA's licence reads two ways: the data page says CC BY 4.0, the site's terms say personal use under CC BY-NC 4.0. Held for the NZTA email, which waits until the figures are proven (the user, 1 December).
 
 ## Where docs and code disagree (noted, not changed)
 
@@ -74,7 +75,7 @@ count is left out for being small. None of the three is built yet. Lane F's rebu
 
 ## Blocked or waiting on the user
 
-Waiting on the user (CHECKPOINT): "merge" for `claude/maker-pages`; "promote" for the development copy's build; what the experts
+Waiting on the user (CHECKPOINT): "promote" for the development copy's build; whether Cloudflare's Web Analytics stays on the development copy (it adds a script there; vcore.co.nz has none); what the experts
 say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing fleet licence line.
 `www.vcore.co.nz` still showed the registrar's parking page on 28 November.
 
