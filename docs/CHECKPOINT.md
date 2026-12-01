@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-01 (#187 merged; the dashboard export script on `claude/dashboard-export`, D-179, in review)
+Last updated by claude on 2026-12-01 (#187 merged; #188, #189 and #190 open and reviewed)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -17,7 +17,7 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 
 ## Open pull request
 
-`claude/dashboard-export` (D-179): the export script, config, privacy test and playbook; reviewed, findings fixed. Waits on the user's "merge". #187 merged on 1 December.
+Merge in this order, on the user's word: **#188** (the export script, D-179); **#189** by squash (the store with GVM, D-180; built on #188, and its first commit alone would break `main`); **#190** by squash (the VIN series, 26 passenger rows; its first data commit held VIN-derived keys, taken out after review). All three reviewed, findings fixed.
 
 ## The queue (plans are kept outside the repository, on the computer; each B item is a high-risk pull request with one independent review)
 
@@ -73,4 +73,4 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 
 ## Prompt for the next session
 
-/start. If the user said merge, merge the dashboard export pull request (D-179). Then "Next, first" in the queue: November's store month, then the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
+/start. If the user said merge, merge #188, then #189 and #190 by squash. Then: November's store month from the file already exported (a two-file pull request, before the register's November build); the 155 VIN-series proposals whose siblings rest only on low-confidence rows (Mercedes-Benz and BMW pages the user can save); the reviewer's follow-ups on #190 (a row's full reach in the script's output; Golf rows that may hold Tourans). Then "Next, first": the E1 history, in the user's Chrome with them present (ask before each download, naming the file and size). Do not raise the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku; tests only where needed. Then the preview's Powertrains page under Commercial (greyed by mistake: only its MIA card cannot be asked) and Buyers under Commercial from E1.
