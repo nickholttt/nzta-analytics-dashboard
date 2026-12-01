@@ -166,6 +166,18 @@
       "gvm_max": "match_gvm_max"
     }
   ],
+  "vin_series": {
+    "$comment": "How scripts/vin_series.py reads a vehicle's series from the maker's VIN (docs/VEHICLE_CLASSES.md, Variant names and the VIN series). A maintainer script, never run by the build: the register file that carries the VIN is private and no VIN or field derived from it is published. The series key is the characters `wmi` of the VIN, a bar, then the characters `key`; where those equal `filler` (a maker that writes a filler there) the characters `filler_key` stand in their place. A VIN whose first characters are one of `skip_prefixes` (the ones NZ assigns to a used import, which say nothing about the vehicle), or that is shorter than the last position the key reads, has no key. The vehicles looked at are the passenger section: those whose value in the dimension `section_dimension` is `section_value`, and that the `require` flags count (as a dataset's require does). Positions count from 1.",
+    "field": "VIN11",
+    "wmi": { "start": 1, "length": 3 },
+    "key": { "start": 4, "length": 3 },
+    "filler": "ZZZ",
+    "filler_key": { "start": 7, "length": 2 },
+    "skip_prefixes": ["7A"],
+    "section_dimension": "section",
+    "section_value": "Passenger",
+    "require": ["fleet_entry"]
+  },
   "engine": { "reference": "powertrain_map.csv", "field": "motive_power", "key": "nzta_motive_power", "flag": "has_combustion_engine" },
   "alternative_fuel": { "primary": "motive_power", "alternative": "alternative_motive_power" },
   "associations": {

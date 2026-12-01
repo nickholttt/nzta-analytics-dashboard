@@ -67,3 +67,28 @@ stops making the segment live below 70% (an invariant 4 guard, as Market type's)
 
 `pipeline/tests/test_passenger_segment.py` checks the file's form; the golden contract builds from a frozen copy
 (`pipeline/tests/fixtures/passenger_segment.csv`), so a batch of rows is a data edit and not a contract change.
+
+## Variant names and the VIN series
+
+The register records many used imports under a variant name (a trim or engine code such as `CLA250`, `E250`, `118I`) instead of the
+nameplate, so `passenger_segment.csv` has no row for them and they read Unknown. The maker's VIN groups them: a vehicle's **series
+key** is the first three characters (the maker) and the next three (the model series), or the two characters at positions 7 and 8
+where positions 4 to 6 are the filler a maker writes there. The positions, the filler and the VINs that carry no key (those NZ assigns
+to a used import, which say nothing about the vehicle) are config: `vin_series` in `config/pipeline.json`.
+
+`scripts/vin_series.py` (run by hand, never by the pipeline) reads the private register file that carries `VIN11`, builds `rows` with
+the pipeline's own code (so "classified" means what the build means: the same canonical make and model, and the list's year and mass
+bounds), and compares each Unknown passenger vehicle of the last N months (`--months`, 12) with the vehicles of the same series that
+the list does classify, over every year. A series proposes a class when it has at least `--min-known` classified vehicles (20) and at
+least `--min-agree` (95%) of them share one. The output, outside the repository, has one row for each canonical make, model as recorded
+and series key: the Unknown vehicles by import status, the proposed class (blank when the series is mixed, has too few classified
+vehicles or none), the agreement, the classified vehicles, the sibling nameplates that carry the series and the dominant body. It holds
+counts and the series key only: no VIN, postcode or district is written or printed beyond the key, the register file and the output
+may not be inside the repository, and a test checks both.
+
+A proposal is not a row. It becomes a row of `passenger_segment.csv` only after review: `make` and `models` as the register records them,
+`class` the proposed one, `confidence` `medium`, and `basis` "shares the maker's VIN series <key> with <siblings>, classified from
+<their basis>"; `evidence_url` and `date_read` are those of the sibling row the class rests on (the file's test asks a
+`medium` row for both, and no page was read for the variant itself). Check a mixed or heavily weighted
+series by hand first, and a proposal whose `own_model_known` is not 0 (the same nameplate is classified in other years or masses:
+the new row would need its bounds).
