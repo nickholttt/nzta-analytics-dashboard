@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 to #199 merged; vcore.co.nz promoted; the MIA comparison, the Carnival and body-bound pull requests)
+Last updated by claude on 2026-12-02 (#197 to #203 merged; the development copy rebuilt with the Carnival, Arcfox and the Polestar 4 split)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -18,9 +18,13 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 - **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
   for search results. **Promoted on 2 December on the user's word:** both now serve the same build (sections and one Vehicles
   control, Brands by area, the use card, the cross table, classification batches 1 and 2); vcore.co.nz passed 20 live checks and
-  the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`. Its data
-  is the 28 November export for every table but the buyer table: a refresh only carried NZTA's restatement of October (about 45
-  fewer new vehicles), which moved October away from vstat and the MIA, so it was not uploaded.
+  the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`.
+  **The development copy is ahead again (rebuilt the evening of 2 December, on the user's word):** a dry build of `main` with #201
+  and #202 (the store read from a copy trimmed to October, since the committed store holds November and the register does not),
+  swapped into `public/data` (the previous copy is `public/data.previous`), exported in full with no buyer splice. Its October is
+  NZTA's restated figure (45 fewer new vehicles than first published: the store with the gross vehicle mass is the restated one),
+  so 14 checks pinned to October as first published fail: verify 3 of 55,144, interact 9 of 991, live 2 of 20. Nothing else
+  failed. The preview's data before it: `data/data.js.2026-12-02c.bak`; what the development copy serves: `dist-dev`.
 
 ## In progress (all claude; nothing by gemini)
 
@@ -28,12 +32,12 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   (classification batch 1: Unknown new passenger vehicles 2021-2026 about 4.8% to 0.18%) and #199 (batch 2: used imports 11.63% to
   1.34%). Left Unknown on purpose: Jeep Gladiator (a passenger-registered ute), KGM KR23. The preview's cross table (Cross table
   view, the MIA's buyer table on one card) is promoted with them; the buyer table comes from `nzta-wt-buyer` until the next rebuild.
-- **Pull requests from the MIA comparison (2 December, the user's "1, yes. 2, yes"), after one review (opus) and its re-check:**
-  #201 `claude/carnival-people-mover`: the Kia Carnival is a People mover (Kia NZ: "our flagship MPV", "8 seats"); the rule written
+- **Merged 2 December on the user's word ("do the merges"), from the MIA comparison, after one review (opus) and its re-check:**
+  #201: the Kia Carnival is a People mover (Kia NZ: "our flagship MPV", "8 seats"); the rule written
   down in `VEHICLE_CLASSES.md` (seats separate a people mover from a car only; a model's own page outweighs a menu heading); the
-  make ARCFOX (BAIC Group) and the T1 as an SUV. #202 `claude/segment-body-bound` (stacked on it, D-183): a nameplate row may be bounded
+  make ARCFOX (BAIC Group) and the T1 as an SUV. #202 (D-183): a nameplate row may be bounded
   by NZTA body type (`match_body_types`), and the Polestar 4 is two rows, HATCHBACK coupe a Passenger car, STATION WAGON an SUV.
-  The MIA classes the 2024-2025 Polestar 4s (all hatchbacks) SUV Large; D-183 makes them Passenger cars. Merge #201, then #202. Tests: 2,779 passed on the first (the suites that read the registry); 254 and 115 on the second.
+  The MIA classes the 2024-2025 Polestar 4s (all hatchbacks) SUV Large; the user confirmed the two variants. Notes #200 and #203 merged too.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
