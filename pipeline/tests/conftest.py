@@ -57,6 +57,8 @@ def source_for(rows: list[dict]) -> dict:
     source = json.loads((FIXTURES / "source.json").read_text(encoding="utf-8"))
     source["row_count"] = len(rows)
     source["change_key"]["row_count"] = len(rows)
+    # What a real pull records (fetch.pull): the fields it took, here every bound field. A build that publishes refuses a pull that does not say.
+    source["out_fields"] = list(config.load().pipeline["fields"].values())
     return source
 
 

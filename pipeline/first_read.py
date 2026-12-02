@@ -105,6 +105,11 @@ def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, wo
 
     # The fields the file holds are bound fields of the build's own pull; a saved pull that did not take them has them empty.
     taken = source.get("out_fields")
+    if taken is None and publish:
+        # As the archive does (archive.write): a pull that does not say what it took cannot be shown to hold the fields.
+        aborts.append("first read: the pull does not record which fields it took (out_fields), so it cannot be shown to hold the fields the "
+                      "first-read file holds; a month's first read cannot be made again, so no file is written")
+        return None
     absent = sorted(fields[f] for f in block["fields"] if taken is not None and fields[f] not in taken)
     if absent:
         note = f"the pull did not take {', '.join(absent)}, which the first-read file holds"

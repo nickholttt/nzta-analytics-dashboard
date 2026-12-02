@@ -116,7 +116,7 @@ golden contract does not see it.
 - **The Action** commits the folder with `data/snapshots/` and `data/state/` (`monthly-build.yml`, the step "Commit snapshot aggregate
   and state"). A run that builds nothing writes nothing.
 - **The pull.** The two model codes are bound fields (`industry_model_code`, `mvma_model_code`), so the build's own pull takes them. A
-  real run whose pull did not take a field the file holds stops; a dry run of an older saved pull that lacks one writes the column empty
+  real run whose pull did not take a field the file holds, or does not record which it took, stops; a dry run of an older saved pull that lacks one writes the column empty
   to staging and warns that the file is not usable as a first read.
 
 ## Live dimensions
@@ -1425,7 +1425,7 @@ First-read files (*First-read files*, D-186):
 - A new file's columns are not the ones the config lists, a frozen file's are not the ones its ledger entry records, a column is one the data map now bars, a group is repeated, or a group counts less than one vehicle.
 - The file written for the snapshot month does not count the vehicles the register holds for that month, or the month's total in this
   build's snapshot aggregate, or holds more than one month.
-- A real run's pull did not take a field the file holds.
+- A real run's pull did not take a field the file holds, or does not record which fields it took (`out_fields`, as the archive requires).
 
 Source and schema:
 

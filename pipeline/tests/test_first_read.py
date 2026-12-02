@@ -271,10 +271,22 @@ def test_a_dry_run_whose_pull_lacks_a_field_warns_and_writes_it_empty_to_staging
     assert not committed(cfg).exists()
 
 
-def test_a_pull_that_does_not_say_what_it_took_is_not_refused(tmp_path, workspace):
-    """A saved pull from before the pull recorded its fields (the fixtures') gives no ground to refuse."""
-    cfg, _ = first_build(tmp_path, workspace)
-    assert (committed(cfg) / "2026-08.parquet").exists()
+def test_a_publishing_build_refuses_a_pull_that_does_not_say_what_it_took(tmp_path, workspace):
+    rows, cfg = load_rows(), make_cfg(workspace)
+    source = source_for(rows)
+    del source["out_fields"]
+    with pytest.raises(GuardrailError) as info:
+        run(tmp_path, cfg, rows, "pull", source=source)
+    assert "does not record which fields it took" in str(info.value)
+    assert not committed(cfg).exists()
+
+
+def test_a_dry_run_of_a_pull_that_does_not_say_what_it_took_is_not_refused(tmp_path, workspace):
+    rows, cfg = load_rows(), make_cfg(workspace)
+    source = source_for(rows)
+    del source["out_fields"]
+    run(tmp_path, cfg, rows, "pull", source=source, publish=False)
+    assert (workspace["staging"] / "first_read" / "2026-08.parquet").exists()
 
 
 # --- what the file may hold, from the data map ----------------------------------------------------------------------------
