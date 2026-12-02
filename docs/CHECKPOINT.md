@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#209 merged; development copy and industry analysis rebuilt on October; PR 3 next)
+Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted; industry analysis rebuilt; PR 3 next)
 
 ## Where we left off
 
@@ -12,7 +12,7 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 
 ## Open pull requests
 
-- These notes (#210), and #211 (the Grenadier row quotes Ineos NZ; no figure moves). #209 merged on 3 December on the user's word.
+- These notes (#210), to merge on the user's word of 3 December. #209 and #211 merged that day; vcore.co.nz promoted.
 - Makers' pages and the user, 3 December: XPeng G6 an SUV (as listed); e:N1 an SUV and the Transit Courier a van (the user; #211
   records both, classes unchanged); the Land Cruiser 70 wagon stays an SUV (the user: NZTA class MC, an off-road passenger vehicle).
 
@@ -70,7 +70,7 @@ Analytics on the development copy; the Existing fleet file and its licence line.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Ask whether to promote the development copy to vcore.co.nz. Check the
+/start. Read `docs/CHECKPOINT.md`. Check the
 Monthly build (no scheduled run started on 1 to 3 December; November is due on the 8th to the 10th) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
 Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for

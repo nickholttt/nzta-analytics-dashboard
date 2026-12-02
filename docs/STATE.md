@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#209 merged; the development copy rebuilt on main; the industry analysis rebuilt; November due 8 to 10 December)
+Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted to main's October build; November due 8 to 10 December)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -19,11 +19,12 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   for search results. **Promoted on 2 December on the user's word:** both now serve the same build (sections and one Vehicles
   control, Brands by area, the use card, the cross table, classification batches 1 and 2); vcore.co.nz passed 20 live checks and
   the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`.
-  **The development copy is ahead (rebuilt 3 December, on the user's word):** a dry build of `main` at ef67513 (#206, #207, #209)
+  **Promoted 3 December on the user's word ("promote"): vcore.co.nz and the development copy serve the same build** (`dist-verified`
+  and `dist-dev`; 100 live checks passed on each). That build: a dry build of `main` at ef67513 (#206, #207, #209)
   on the October register, the store read from a copy trimmed to October, swapped into `public/data` (the copy before is
   `public/data.previous`, the one before that `public/data.before-2026-12-02`), exported and uploaded. Market type's October SUV
-  check re-pinned from 10,004 to 10,082 (D-190). verify 55,386 comparisons, interact 991 and 100 live checks pass, none failed.
-  What it serves: `dist-dev`. Old uploads were not pruned (the permission check refused the delete; the user's to allow).
+  check re-pinned from 10,004 to 10,082 (D-190). verify 55,386 comparisons and interact 991 pass, none failed. Old uploads were
+  not pruned (the permission check refused the delete; the user's to allow). The build before is `dist-verified.2026-12-02`.
 
 ## In progress (all claude; nothing by gemini)
 
