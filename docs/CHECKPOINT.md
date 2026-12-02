@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (#197 to #199 merged; vcore.co.nz promoted; the Carnival and body-bound pull requests)
+Last updated by claude on 2026-12-02 (#197 to #203 merged; the development copy rebuilt)
 
 ## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
 
@@ -12,21 +12,20 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | #201, #202 | claude | Carnival a People mover, Arcfox, a body bound (D-183, Polestar 4). Next: the MIA comparison's list of nameplates to read |
+| E: classification, the latest month, findability | none | free | #201 and #202 merged (Carnival, Arcfox, D-183). Next: the MIA comparison's list of nameplates to read |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz and the development copy serve the same build (promoted 2 December) |
 
 ## Open pull requests
 
-Notes: #200 (`claude/notes-2026-12-02c`), then #203 (`claude/notes-2026-12-02d`, on it). Data, merge in this order: #201
-`claude/carnival-people-mover` (Carnival, the written rule, Arcfox), then #202 `claude/segment-body-bound` (D-183, stacked on it).
-Merged on 2 December on the user's word: #197 (D-182; #196 with it), #198 (batch 1), #199 (batch 2).
+These notes only (`claude/notes-2026-12-02e`). Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
+Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with them; vcore.co.nz is unchanged.
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
 
 **Next, first: lane B item 1, the month as first read (below).** Batches 1 and 2 leave 0.18% of new and 1.34% of used passenger vehicles
 Unknown; most of their rows are low: read the makers' NZ pages (in the Chrome extension) for Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30.
 - **From the MIA comparison** (`FINDINGS.md`, scratch folder on F:, internal): read makers' NZ pages for GR Yaris, GR Corolla, RS5 (Sports?),
-  BMW i, MG ZS, Land Cruiser (split by body?), Solterra, KGM KR23. Idea: a monthly agreement check by nameplate against the MIA's export.
+  BMW i, MG ZS, Land Cruiser, Solterra, KGM KR23; and **Gemini's check** of `vcore-classifications-2026-12-02.md` (industry-report folder on F:).
 - Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); the Caddy (five or seven seats).
 - **Changes of ownership (the user's "2, yes check", 2 December):** NZTA's "Existing fleet" extract (motor vehicle register
   statistics) counts vehicles with a change of registered person each month by vehicle type and sales type; the current edition
@@ -62,6 +61,7 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 1. **Web Analytics** on the development copy: keep or turn off (tracking, the user's). **Old uploads:** deleting the oldest uploads on either project was refused by the permission check; the user's word to delete, or leave them.
 2. **Lane B (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
 3. Standing: Market type's coverage levels; D-158's two; the NZTA email.
+4. **The preview's 14 checks pinned to October as first published** (11,824 new passenger vehicles and the like): update them to NZTA's restated October, or leave them failing until lane B item 1 freezes each month as first read. Recommended: leave them; lane B item 1 is next.
 
 ## Decided for the user (unreviewed; each is in its pull request or record)
 
