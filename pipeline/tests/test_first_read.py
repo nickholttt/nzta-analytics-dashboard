@@ -448,3 +448,23 @@ def test_a_frozen_file_is_still_held_to_the_data_map_whatever_it_recorded():
     assert len(problems) == 1 and owner in problems[0] and "describes or locates the owner" in problems[0]
     extra = privacy.first_read_file_problems(cfg, [*columns, owner], recorded=columns)
     assert any("the ledger does not record" in p for p in extra)
+
+
+# --- the owner-group bar, on its own ----------------------------------------------------------------------------------------
+
+
+def test_a_field_in_an_owner_group_is_barred_even_when_the_map_gives_it_a_public_class():
+    """The bar on the group must not rest on the privacy class: a made-up entry that is public in every other respect is refused."""
+    cfg, map_ = make_cfg({}), copy.deepcopy(dmap(make_cfg({})))
+    template = next(e for e in map_["fields"] if e["source"] == privacy.REGISTER and e["bound"] and not barred_by_the_map(cfg, e))
+    probe = dict(copy.deepcopy(template), name="PROBE_FIELD", bound="probe", group=map_["owner_groups"][0])
+    assert map_["privacy_classes"][probe["privacy"]]["published"] and probe["kind"] != "free_text" and not probe.get("stock_only")
+    map_["fields"].append(probe)
+    cfg.pipeline = copy.deepcopy(cfg.pipeline)
+    cfg.pipeline["fields"]["probe"] = "PROBE_FIELD"
+    cfg.pipeline[BLOCK]["fields"].append("probe")
+    problems = privacy.first_read_problems(cfg, map_)
+    assert len(problems) == 1 and "probe" in problems[0] and "describes or locates the owner" in problems[0], problems
+    # The same entry in a group the map does not bar is allowed, so the group is what was refused.
+    probe["group"] = template["group"]
+    assert privacy.first_read_problems(cfg, map_) == []
