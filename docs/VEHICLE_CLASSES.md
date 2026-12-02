@@ -35,13 +35,17 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 - **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year,
   GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
   never guessed. A three-wheeler registered as a passenger vehicle is Other. **A people mover is a wagon or van body with more than five
-  seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars).
+  seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars). The seat count separates a people
+  mover from a passenger car only: a seven-seat vehicle its maker calls an SUV (Everest, Sorento, Tiggo 9) stays an SUV, and one its
+  maker calls an MPV or people mover (the eight-seat Carnival) is a People mover.
 - **Commercial, Heavy and Other.** From type and body (`section_segment_map.csv`): Ute (utility body, or a cab-chassis up to the
   line), Van, Truck (truck bodies, and a cab-chassis over the line), Bus, Motor caravan; in Other, Special purpose, and for the
   fleet Motorcycle, Trailer and Machinery.
 - **Car or SUV: the maker decides.** The owner's ruling: for car against SUV, the maker's own New Zealand classification
   decides, not a trade body's list. Nothing is taken from any trade body's sales report (VFACTS or any other), and a test
-  fails a row that names one.
+  fails a row that names one. Where the maker places a model two ways, its page for that model outweighs a heading on its
+  range or menu page (the Carnival is "our flagship MPV" on its own page and under "SUVs" in Kia's menu; the Picanto and Jazz
+  rows settle the same way).
 
 ## Checked against the trade's own count
 

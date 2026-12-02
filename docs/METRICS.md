@@ -1441,8 +1441,9 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   confidence is not changed by them. Where that review's call split one name by vehicle year, weight or body, no row is written and the
   older file's row, or none, stands. Five passenger-registered van nameplates (Ford Transit, Toyota Hiace, Mercedes-Benz Sprinter, Fiat
   Scudo, Volkswagen Crafter) are People movers by my own inference, marked as such in their note. The Toyota Sienta, which Toyota's
-  Japanese page calls a seven-seat minivan, is a People mover on the same rule, and the Kia Carnival, which Kia New Zealand lists under
-  its SUVs, is an SUV: the maker's own classification decides car or SUV.
+  Japanese page calls a seven-seat minivan, is a People mover on the same rule. The Kia Carnival, which Kia New Zealand lists under
+  its SUVs, was an SUV from 25 November; since 2 December it is a People mover, because Kia's own page for the model calls it "our
+  flagship MPV" with eight seats, and a model's own page outweighs a menu heading (`docs/VEHICLE_CLASSES.md`).
 - **Confidence and evidence.** An address and a date read are given only where the page text itself was read. A call that rests on a
   page the site refused to a reader, on a search result or its summary alone, on a page that names no body, or on the register's body or
   class, has no address and no date, is `low`, and its basis says so ("the maker's page text was not read" or "no maker page text that
@@ -1492,7 +1493,7 @@ three-wheelers of the window are Other and outside the pool. No vehicle of the r
 
 | October 2026, first registered and still registered | New | Used imports |
 |---|---|---|
-| Passenger: Passenger car, SUV, People mover, Sports, Unknown | 1,460, 10,190, 40, 41, 101 | 4,753, 1,869, 892, 67, 704 |
+| Passenger: Passenger car, SUV, People mover, Sports, Unknown | 1,460, 10,048, 182, 41, 101 | 4,753, 1,868, 893, 67, 704 |
 | Commercial: Ute, Van, Bus, Motor caravan, Truck, Other | 2,448, 326, 24, 7, 0, 0 | 57, 235, 29, 39, 11, 3 |
 | Heavy: Truck, Motor caravan, Bus, Van, Ute | 262, 122, 47, 35, 9 | 48, 2, 3, 9, 2 |
 | Other: Special purpose | 5 | 3 |
@@ -1500,9 +1501,10 @@ three-wheelers of the window are Other and outside the pool. No vehicle of the r
 The vehicles registered today (the fleet, 5,926,990): Passenger car 1,227,361; Unknown 1,207,487; SUV 1,123,307; Trailer 884,271; Ute
 590,038; Motorcycle 231,107; Van 174,295; Truck 164,269; People mover 118,783; Machinery 76,981; Motor caravan 56,956; Bus 37,646;
 Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger section (32.6%) is Unknown there, because the list marks
-few of the older vehicles. This list was measured before the Kia Carnival moved from People mover to SUV (5,745 vehicles still registered:
-5,650 new, 95 used) and the Toyota Sienta from Passenger car to People mover (2,913: 1 new, 2,912 used); the October table above
-is corrected for both, from the published fact table (142 new and 1 used Carnivals, 75 used Sienta), and the guard's figures do not move.
+few of the older vehicles. This list was measured before the Toyota Sienta moved from Passenger car to People mover (2,913: 1 new,
+2,912 used); the October table above is corrected for it from the published fact table (75 used Sienta), and the guard's figures do not
+move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
+2 December and is a People mover again, as when the list was measured.
 
 ## Buyer type
 
