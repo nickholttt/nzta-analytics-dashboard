@@ -13,9 +13,8 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 ## Open pull requests
 
 - These notes (#210), and #211 (the Grenadier row quotes Ineos NZ; no figure moves). #209 merged on 3 December on the user's word.
-- Makers' pages read 3 December: XPeng G6 is an SUV (as listed); Toyota NZ lists the Land Cruiser 70, wagon included, in its ute
-  range (for PR 4; the user's call whether the wagon is light commercial). Honda and Ford refuse automated reads: the e:N1 and the
-  Transit Courier wait for the Chrome extension or the user to read the pages.
+- Makers' pages and the user, 3 December: XPeng G6 an SUV (as listed); e:N1 an SUV and the Transit Courier a van (the user; #211
+  records both, classes unchanged); the Land Cruiser 70 wagon stays an SUV (the user: NZTA class MC, an off-road passenger vehicle).
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
@@ -28,7 +27,8 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
    Cruiser, Solterra. Done when `scripts/segment_coverage.py` reports the new Unknown share and every row has quote, address, date.
 4. **A model-code bound on a nameplate row**, read like D-183's body bound: Corolla, Crown, Caddy, NV200, BMW 2 Series,
-   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes (D-191; check the Defender's and Patrol's
+   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes, its wagon (class MC) an SUV (D-191; try NZTA's
+   class field before a model code; check the Defender's and Patrol's
    ute-bodied rows the same way). Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero, the Land Cruiser 70
    pickups are Utes, and no other figure moves.
 5. **New registrations from the first-read register, from the seam on** (question 1). Dashboard keeps buyer type and the
