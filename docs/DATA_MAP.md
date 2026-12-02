@@ -219,7 +219,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   first pass read 1890 to 2027 on W).
 - **Uses.** Break down banded: as vehicle age (`vehicle_year_band`) and as age at first registration
   (`age_at_registration_band`). Filter. Count only; age measures are derived and scoped to used
-  imports (`docs/METRICS.md`). Read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) for the year bounds of a nameplate's class.
+  imports (`docs/METRICS.md`). Read by the dimensions `market_type` (`market_type_map.csv`, D-161), `section_segment` (`passenger_segment.csv`, D-177) and `section` (`section_map.csv`, for a passenger-registered ute only, D-191) for the year bounds of a nameplate's class.
 - **Coverage.** Every vehicle but one.
 - **Not recorded.** Zero, on 1 vehicle (W and S), covered by `sentinels.csv`.
 - **Traps.** 3,756 S vehicles have a vehicle year after their registration year, 20 of them by more
@@ -270,7 +270,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   from them (`segment_map.csv`; D-003).
 - **Kind and values.** Category. 13 values on S, 27 on W. S: station wagon 1,692,157; hatchback
   1,210,348; saloon 587,739; utility 556,953.
-- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) `section` (`section_map.csv`, D-177, for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM) and `section_segment` (`section_segment_map.csv`, D-177). Also bounds a row of the passenger nameplate list (`passenger_segment.csv`, `match_body_types`, D-183), so that one name sold in two bodies can be two segments.
+- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) `section` (`section_map.csv`, D-177, for a passenger-registered ute, D-190 and D-191, and for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM) and `section_segment` (`section_segment_map.csv`, D-177). Also bounds a row of the passenger nameplate list (`passenger_segment.csv`, `match_body_types`, D-183), so that one name sold in two bodies can be two segments.
 - **Coverage.** Every vehicle.
 - **Not recorded.** No form seen.
 - **Traps.** **It does not roll up to vehicle type.** 4 of the 13 S body types sit under both vehicle
@@ -363,7 +363,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   algorithmically; the site maps it to a brand through `brand_registry.csv` and `model_registry.csv`.
 - **Kind and values.** Category. 371 values on S, 1,030 on W; 73 appear once on S. S: Toyota
   1,135,722; Nissan 429,546; Mazda 386,990.
-- **Uses.** Break down (a ranking), filter. Count only. With the model, read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) to find the nameplate's class.
+- **Uses.** Break down (a ranking), filter. Count only. With the model, read by the dimensions `market_type` (`market_type_map.csv`, D-161), `section_segment` (`passenger_segment.csv`, D-177) and `section` (`section_map.csv`, for a passenger-registered ute only, D-191) to find the nameplate's class.
 - **Coverage.** Every vehicle.
 - **Not recorded.** No form seen.
 - **Traps.** Sub-brands and bare words persist (`model_registry.csv`). `TRAILER` is a make on W
@@ -381,7 +381,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 - **Kind and values.** Category. 28,000 values on S (16,696 appear once), 175,398 on W (123,251 once).
   S: Corolla 173,420; Hilux 161,092; Ranger 134,798.
 - **Uses.** Break down within a make (the `model` dimension keeps the 300 with most volume over the
-  trailing 12 months), filter. Count only. With the make, read by the dimensions `market_type` (`market_type_map.csv`, D-161) and `section_segment` (`passenger_segment.csv`, D-177) to find the nameplate's class.
+  trailing 12 months), filter. Count only. With the make, read by the dimensions `market_type` (`market_type_map.csv`, D-161), `section_segment` (`passenger_segment.csv`, D-177) and `section` (`section_map.csv`, for a passenger-registered ute only, D-191) to find the nameplate's class.
 - **Coverage.** S 99.9%; before 1990, 96.6%. W 99.6%.
 - **Not recorded.** NULL (W 24,971; S 4,108), covered. Words that mean nothing, not yet in
   `sentinels.csv`: `UNKNOWN` (W 24), `NOT KNOWN` (1), `UNK` (1), `N/A` (7), `-` (7), `.` (1), `0`
@@ -1257,8 +1257,8 @@ is derived from, read from its `derive` block:
 | `imported_from` | `PREVIOUS_COUNTRY` | none |
 | `segment`, `segment_group` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS` | `segment_map.csv` |
 | `market_type` | `VEHICLE_TYPE`, `BODY_TYPE`, `CLASS`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-161) | `market_type_map.csv`, `passenger_segment.csv` |
-| `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; `registrations_surviving` and `fleet` only (D-177) | `section_map.csv` |
-| `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
+| `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class of a passenger-registered ute (D-191); `registrations_surviving`, `fleet` and, since D-180, `new_registrations` (D-177) | `section_map.csv`, `passenger_segment.csv` |
+| `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving`, `fleet` and, since D-180, `new_registrations` (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
 | `vehicle_type` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `label` column) |
 | `trade_group` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `trade_group` column; `new_registrations` only) |
 | `import_status` | `IMPORT_STATUS` | `import_status_map.csv` |

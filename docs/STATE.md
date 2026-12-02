@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#206 and #207 merged on the user's word; the preview's source in a private repository)
+Last updated by claude on 2026-12-03 (#209, 2b, checks passed; the user said to merge it; November's register is expected 8 to 10 December)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -28,17 +28,10 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 
 ## In progress (all claude; nothing by gemini)
 
-- **Merged 2 December on the user's word:** #197 to #205 (buyer type by section and segment, D-182; classification batches 1 to
-  3; the body bound, D-183; the maker's Australian page, D-185).
-- **#206 `claude/first-read-frozen` (D-186), merged 3 December on the user's word:** each Monthly build writes
-  `data/first_read/<month>.parquet` once (counts by import status, vehicle type, make, model, body, mass, vehicle year, motive
-  power and the two model codes; no owner, place, VIN or free-text field) with a ledger of hashes; a month that has a snapshot
-  aggregate never gets one. October as staged: 15,117 new of the five types, 11,832 Passenger, 2,805 Commercial, 475 Heavy and 5
-  Other (480 heavy on a plain 3,500 kg line). The series starts with the first month built after the merge. It also carries
-  D-187 to D-189, the steering review's three questions, decided by Claude.
-- **#207 `claude/class-rulings` (D-190), merged 3 December on the user's word:**
-  a passenger-registered ute is Commercial and a Ute (5,660 on the register), Sports is a tag (63 rows to Passenger car),
-  `model_segment.csv` deleted and Market type reads the one list (SUV equal by Market type and Segment in all 1,814 cells).
+- **Merged on the user's word:** #197 to #205 (2 December: buyer type by section and segment, classification batches 1 to 3, the
+  body bound, the maker's Australian page); #206 (3 December, D-186: each Monthly build writes `data/first_read/<month>.parquet`
+  once, with a ledger; the series starts with the next month built; also D-187 to D-189) and #207 (3 December, D-190: a
+  passenger-registered ute is Commercial and a Ute, Sports is a tag, one nameplate list for Market type and Segment).
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
@@ -47,8 +40,13 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
 - **Industry reports (outside the repository, the user's: private, surfaced only in chat):** `industry-report` and
   `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
-- **The Monthly build:** last run 30 November. No run on 1 December (#195 merged after the slot) and none had started on
-  2 December by 12:29 UTC, six hours after the 06:17 slot. The register was unchanged then (`--check-only`). Not explained.
+- **The Monthly build:** last run 30 November; GitHub started no scheduled run on 1, 2 or 3 December (by 20:00 UTC on 2 December;
+  the slot is 06:17 UTC and runs had started 9 to 13 hours late). `--check-only` on 3 December (NZ): the register is still at 2026-10,
+  so nothing is lost yet. The user (3 December): November reaches the open data on the 8th, 9th or 10th of December (other
+  agencies get it earlier). If no scheduled run starts by then, a run started by hand (workflow_dispatch) builds it.
+- **#209 `claude/suv-utility-body` (2b, D-191), checks passed, to be merged on the user's word of 3 December ("then merge"):** a passenger-registered ute whose nameplate the list calls an SUV is
+  Passenger and an SUV in all three class fields (704 vehicles of the register; 40 first registered since 2021; one used import in October
+  2026). The Ineos Grenadier's row is bounded to the station wagon body (the Quartermaster pickup stays a Ute). Reviewed once, re-checked.
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
 - Worktrees: as before, and two new ones: `nzta-first-read` (#206) and `nzta-class-rulings` (#207, with a local branch
   `claude/class-rulings-asbuilt`, the builder's commits before two text fixes were folded into the first).
