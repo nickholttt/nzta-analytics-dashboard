@@ -112,8 +112,8 @@ and a median). Values are S then W. Privacy is the class the user approved (D-09
 | `INDUSTRY_CLASS` | category, many | 15; 15 | B F, count | owner rule | no |
 | `ROAD_TRANSPORT_CODE` | category, many | 20; 20 | B F, count (heavy-vehicle topics) | owner rule | no |
 | `SUBMODEL` | free text | 60,999; 93,703 | none (search at most) | public | no |
-| `MVMA_MODEL_CODE` | identifier | 24,866; 30,633 | none (lookup key) | public | no |
-| `INDUSTRY_MODEL_CODE` | identifier | 47,961; 61,555 | none (lookup key) | public | no |
+| `MVMA_MODEL_CODE` | identifier | 24,866; 30,633 | none (lookup key) | public | `mvma_model_code` |
+| `INDUSTRY_MODEL_CODE` | identifier | 47,961; 61,555 | none (lookup key) | public | `industry_model_code` |
 | `VIN11` | identifier | not measured; 200,725 | none | never published | no |
 | `CHASSIS7` | identifier | not measured | none | never pulled | no |
 | `ENGINE_NUMBER` | identifier | not measured | none | never pulled | no |
@@ -1513,8 +1513,12 @@ then the rest. Each is bound with its sentinels and guards in the same commit as
 | `INDUSTRY_CLASS` | Bound, and kept out of every published file until the owner has been shown the field's first table (D-120). Add `UNKNOWN`; join `VEHICLE DEALER` to `VEHICLE TRADER` by lookup once confirmed. Labels do not say "when first registered" |
 | `MODEL` (already bound) | Add the clear forms of nothing (`UNKNOWN`, `NOT KNOWN`, `UNK`, `N/A`, `-`, `.`, `0`, `000`); look at `X`, `XX`, `OTHER` and `NA` by make first. Trim stray spaces |
 
-**Not bound as fields:** `MVMA_MODEL_CODE` and `INDUSTRY_MODEL_CODE` (lookup keys for the model-level
-segment, package I, each needing its forms of nothing first); `SUBMODEL` (never a breakdown);
+**Bound for the first-read file only:** `MVMA_MODEL_CODE` and `INDUSTRY_MODEL_CODE` (D-186), so that the
+build's pull takes them and the committed first-read file (`docs/CUBE_SCHEMA.md`) holds each as NZTA records it.
+No dimension reads either yet, and neither is a breakdown; their forms of nothing are still pending (see their
+sections), so no sentinel is applied and a later lookup on them meets the raw forms.
+
+**Not bound as fields:** `SUBMODEL` (never a breakdown);
 `POSTCODE` (not published for now, D-096); `VIN11`, `CHASSIS7`, `ENGINE_NUMBER`, `OBJECTID`.
 
 ## Where this map disagrees with other files (noted, not changed)

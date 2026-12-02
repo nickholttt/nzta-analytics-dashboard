@@ -41,7 +41,9 @@
     "seats": "NUMBER_OF_SEATS",
     "power": "POWER_RATING",
     "transmission": "TRANSMISSION_TYPE",
-    "vehicle_usage": "VEHICLE_USAGE"
+    "vehicle_usage": "VEHICLE_USAGE",
+    "industry_model_code": "INDUSTRY_MODEL_CODE",
+    "mvma_model_code": "MVMA_MODEL_CODE"
   },
   "change_key_fields": ["registration_year", "registration_month", "import_status", "vehicle_type"],
   "trailing_window_months": 12,
