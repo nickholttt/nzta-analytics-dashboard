@@ -76,7 +76,8 @@ Setup, **not re-run this session** (the environment already existed):
 - `python -m pipeline run` hits the live NZTA service and, when the source has changed, rewrites the
   committed `data/state/last_good.json` and `data/snapshots/`. That is the monthly Action's job.
 - `python -m pipeline init-schema` overwrites `pipeline/expected_schema.json`, which every run asserts.
-- `python -m pipeline build <pull>` without `--dry-run` writes the register's archive into `data/snapshots/` and
+- `python -m pipeline build <pull>` without `--dry-run` writes the register's archive into `data/snapshots/`, the month's first-read
+  file into `data/first_read/` and
   every built dataset, supplied ones included, into `data/state/last_good.json`. Only the Action commits those
   (hard rule 3): the next GitHub build must compare with its own last build, not with a local one. After supplying a
   month, build with `--dry-run`.
@@ -108,6 +109,11 @@ Setup, **not re-run this session** (the environment already existed):
   `derive.py` (dimensions per `config/dimensions.json`) → `metrics.py` → `guardrails.py` (compares
   with `data/state/last_good.json`) → `outputs.py`. It writes to `data/staging/` and promotes to
   `public/data/` only if every guardrail passes. Exit codes: 2 guardrail, 3 source, 4 DuckDB.
+- `pipeline/first_read.py` (D-186): the month as first read, frozen. The build writes the snapshot month's counts at the grain a classification
+  needs (`first_read` in `config/pipeline.json`: make, model, body, mass, vehicle year, motive power, the two model codes; no owner, place or VIN field,
+  held to the data map by `pipeline/privacy.py`) to `data/first_read/YYYY-MM.parquet` once and never again, with the file's hash in
+  `data/first_read/ledger.json`; a file that differs from its hash, or is gone, stops the build. The Action commits the folder beside
+  `data/snapshots/` and `data/state/`; a dry run writes `data/staging/first_read/` only. Nothing in it is published (`docs/CUBE_SCHEMA.md`, First-read files).
 - `pipeline/reconcile.py` (D-149): every build sets figures other organisations publish (`data/reference/published_figures.csv`, one row a figure, each with
   the dataset and filters it is set beside and a tolerance) beside the same figures read from the files it is about to publish, and writes
   `reconciliation.json`. A row past its tolerance warns; two independent sources each well past theirs in one month, on the same side, and more than half of those compared that month, stop the build; and so does one figure of a kind `reconciliation.single_figure_limit` lists (`figure_kind` in the figures file) that is 5% or more from ours (D-150); a source restating its own figure by 5% or more (`restated_from`) warns and is listed on `/status` and does not stop it (D-153).
@@ -125,7 +131,7 @@ Setup, **not re-run this session** (the environment already existed):
 - `.github/workflows/monthly-build.yml`: cron 06:17 UTC **on the 1st to the 20th** → `pipeline run --check-only` (seconds) → only when a month is due, tests → `pipeline run` (D-181),
   which builds each snapshot month once and, from the 15th, fails while the month before is still
   not built (D-064, D-070), and lists a build's warnings on the run's summary page, worst first
-  (D-112) → on a build, the bot commits `data/snapshots/` and `data/state/` with
+  (D-112) → on a build, the bot commits `data/snapshots/`, `data/first_read/` and `data/state/` with
   `[skip ci]`, then, on `main` only, keeps the cube as a release `cube-<snapshot>` (D-056, D-057),
   starts `deploy.yml`, and a job `archive` keeps the whole register for the month as one Parquet
   file in the private repository `nzta-register-archive` (D-063, D-071). `checks.yml` runs the

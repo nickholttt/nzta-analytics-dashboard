@@ -10,8 +10,8 @@ from typing import NamedTuple
 
 import duckdb
 
-from . import (association, derive, events, guardrails, metrics, normalise, outputs, pair_cells, privacy, reconcile, schema, series,
-               small_cells, supplied)
+from . import (association, derive, events, first_read, guardrails, metrics, normalise, outputs, pair_cells, privacy, reconcile, schema,
+               series, small_cells, supplied)
 from .contract import (FACT_COUNT, FACT_MONTH, FACT_ROW_ORDER, FACTS_DIR, NARROW_DIR, PAIR_COLUMNS, PAIR_SEPARATOR,
                        SLICE_COLUMNS)
 from .normalise import lit
@@ -304,6 +304,15 @@ def kind_of_owner_floor_problems(cfg) -> list[str]:
     the same rule."""
     try:
         return privacy.floor_problems(cfg)
+    except (privacy.DataMapError, OSError, KeyError) as exc:
+        raise GuardrailError("data map", f"config/data_map.json cannot be used to protect owner fields: {exc!r}") from exc
+
+
+def first_read_configuration_problems(cfg) -> list[str]:
+    """What the first-read file's configuration breaks (privacy.first_read_problems), found before anything is read. A data map the
+    build cannot read aborts, as for the owner fields."""
+    try:
+        return privacy.first_read_problems(cfg)
     except (privacy.DataMapError, OSError, KeyError) as exc:
         raise GuardrailError("data map", f"config/data_map.json cannot be used to protect owner fields: {exc!r}") from exc
 
@@ -641,7 +650,8 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     p, g = cfg.pipeline, cfg.pipeline["guardrails"]
     # Before anything is read: a series dimension that would be offered to a register dataset cannot be derived there.
     misconfigured = (derive.series_dimension_problems(cfg) + stock_configuration_problems(cfg)
-                     + fact_table_owner_problems(cfg) + kind_of_owner_floor_problems(cfg) + guardrails.continuation_problems(cfg))
+                     + fact_table_owner_problems(cfg) + kind_of_owner_floor_problems(cfg) + first_read_configuration_problems(cfg)
+                     + guardrails.continuation_problems(cfg))
     if misconfigured:
         raise GuardrailError("build", "\n  - " + "\n  - ".join(misconfigured))
     # A dataset that replaced others is compared with the records they left (guardrails.inherit_history).
@@ -713,6 +723,8 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     archive_path = cfg.path("snapshots") / f"{snapshot_key}.parquet"
     staged_archive = staging.parent / "archive.parquet"
     outputs.write_archive(con, cfg, staged_archive)
+    # Before a supplied source replaces `src`: the register's own vehicles of the snapshot month, as first read (D-186).
+    first = first_read.stage(con, cfg, snapshot_month, source, staged_archive, staging.parent / "first_read", publish, aborts, warnings)
 
     supplied_totals: dict[str, dict[str, int]] = {}
     supplied_files: dict[str, dict[str, str]] = {}
@@ -799,6 +811,7 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
         if archive_status == "new":
             archive_path.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(staged_archive), archive_path)
+        first_read.promote(cfg, first)
         outputs.write_json(cfg.path("state"), {
             "contract_version": p["contract_version"],
             "generated_at": manifest["generated_at"],

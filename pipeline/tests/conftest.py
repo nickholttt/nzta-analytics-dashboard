@@ -67,6 +67,7 @@ def workspace(tmp_path) -> dict:
         "public": tmp_path / "public",
         "state": tmp_path / "state" / "last_good.json",
         "snapshots": tmp_path / "snapshots",
+        "first_read": tmp_path / "first_read",
         # No test reads a store a maintainer has supplied on this computer.
         "supplied": tmp_path / "supplied",
     }
@@ -96,8 +97,12 @@ def frozen_published_reference() -> Path:
 def make_cfg(workspace: dict, **extra) -> config.Config:
     if "reference_dir" not in extra and "reference_dir" not in workspace:
         extra["reference_dir"] = frozen_published_reference()
-    overrides = {k: str(v) for k, v in {**workspace, **extra}.items()}
-    return config.load(overrides=overrides)
+    merged = {**workspace, **extra}
+    # The first-read files (D-186) are written beside the snapshot aggregate, so a test that moves that moves them too: none may write
+    # into the committed folder.
+    if "first_read" not in merged and "snapshots" in merged:
+        merged["first_read"] = Path(merged["snapshots"]).parent / "first_read"
+    return config.load(overrides={k: str(v) for k, v in merged.items()})
 
 
 def with_dimension_change(cfg: config.Config, dim_id: str, **changes) -> config.Config:

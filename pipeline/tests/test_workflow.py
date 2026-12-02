@@ -53,7 +53,9 @@ def test_commit_step_pushes_a_new_snapshot_aggregate_and_skips_when_nothing_chan
     git("clone", str(remote), str(work), cwd=tmp_path)
     (work / "data" / "snapshots").mkdir(parents=True)
     (work / "data" / "state").mkdir()
+    (work / "data" / "first_read").mkdir()
     (work / "data" / "snapshots" / "2026-08.parquet").write_bytes(b"first month")
+    (work / "data" / "first_read" / "2026-08.parquet").write_bytes(b"first read of the first month")
     (work / "data" / "state" / "last_good.json").write_text('{"latest_snapshot": "2026-08-31"}\n', encoding="utf-8")
     git("add", "-A")
     git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid", "commit", "-q", "-m", "initial")
@@ -66,14 +68,17 @@ def test_commit_step_pushes_a_new_snapshot_aggregate_and_skips_when_nothing_chan
 
     # What a built run leaves behind: a new month's aggregate and rewritten state.
     (work / "data" / "snapshots" / "2026-09.parquet").write_bytes(b"second month")
+    (work / "data" / "first_read" / "2026-09.parquet").write_bytes(b"first read of the second month")
     (work / "data" / "state" / "last_good.json").write_text('{"latest_snapshot": "2026-09-30"}\n', encoding="utf-8")
     first = run_step(script)
     assert first.returncode == 0, first.stderr
     pushed = git("log", "-1", "--name-status", "--format=%s", branch, cwd=remote)
     assert pushed.splitlines()[0] == "Snapshot 2026-09 [skip ci]"
     assert "A\tdata/snapshots/2026-09.parquet" in pushed
+    assert "A\tdata/first_read/2026-09.parquet" in pushed
     assert "M\tdata/state/last_good.json" in pushed
     assert git("show", f"{branch}:data/snapshots/2026-08.parquet", cwd=remote) == "first month"
+    assert git("show", f"{branch}:data/first_read/2026-08.parquet", cwd=remote) == "first read of the first month"
 
     commits = git("rev-list", "--count", branch, cwd=remote)
     second = run_step(script)
