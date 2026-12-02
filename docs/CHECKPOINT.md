@@ -12,13 +12,13 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/carnival-people-mover`, `claude/segment-body-bound` | claude | Carnival a People mover, Arcfox, a body bound (D-183, Polestar 4). Next: the MIA comparison's list of nameplates to read |
+| E: classification, the latest month, findability | #201, #202 | claude | Carnival a People mover, Arcfox, a body bound (D-183, Polestar 4). Next: the MIA comparison's list of nameplates to read |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz and the development copy serve the same build (promoted 2 December) |
 
 ## Open pull requests
 
-Notes: `claude/notes-2026-12-02c` (the other session's), then `claude/notes-2026-12-02d` on it (this session's). Data, merge in this order:
-`claude/carnival-people-mover` (Carnival, the written rule, Arcfox), then `claude/segment-body-bound` (D-183, stacked on it).
+Notes: #200 (`claude/notes-2026-12-02c`), then #203 (`claude/notes-2026-12-02d`, on it). Data, merge in this order: #201
+`claude/carnival-people-mover` (Carnival, the written rule, Arcfox), then #202 `claude/segment-body-bound` (D-183, stacked on it).
 Merged on 2 December on the user's word: #197 (D-182; #196 with it), #198 (batch 1), #199 (batch 2).
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
