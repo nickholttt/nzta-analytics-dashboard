@@ -44,8 +44,8 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 - **Car or SUV: the maker decides.** The owner's ruling: for car against SUV, the maker's own New Zealand classification
   decides, not a trade body's list. Nothing is taken from any trade body's sales report (VFACTS or any other), and a test
   fails a row that names one. Where the maker places a model two ways, its page for that model outweighs a heading on its
-  range or menu page (the Carnival is "our flagship MPV" on its own page and under "SUVs" in Kia's menu; the Picanto and Jazz
-  rows settle the same way).
+  range or menu page (the Carnival is "our flagship MPV" on its own page and under "SUVs" in Kia's menu; the Jazz
+  row settles the same way).
 
 ## Checked against the trade's own count
 
