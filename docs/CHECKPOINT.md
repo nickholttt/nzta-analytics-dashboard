@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#209 to merge on the user's word; preview and industry analysis rebuilt on October; PR 3 next)
+Last updated by claude on 2026-12-03 (#209 merged; development copy and industry analysis rebuilt on October; PR 3 next)
 
 ## Where we left off
 
@@ -17,7 +17,7 @@ November reaches the open data on the 8th, 9th or 10th of December (the user).
 
 ## Open pull requests
 
-- #209, 2b, `claude/suv-utility-body` (D-191, high risk): checks passed; the user said "then merge" (3 December).
+- These notes only. #209 merged on 3 December on the user's word.
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
@@ -72,7 +72,7 @@ Analytics on the development copy; the Existing fleet file and its licence line.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Check #209 merged and the preview and industry analysis rebuilds were finished. Check the
+/start. Read `docs/CHECKPOINT.md`. Ask whether to promote the development copy to vcore.co.nz. Check the
 Monthly build (no scheduled run started on 1 to 3 December; November is due on the 8th to the 10th) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
 Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
