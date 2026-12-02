@@ -30,7 +30,8 @@ store gained the gross vehicle mass (D-180), of New registrations, by the same r
 any weight, and its segment is Ute; the body is read for this and for nothing else a passenger vehicle is asked. **A utility-bodied SUV
 stays an SUV** (the owner's answer of 3 December 2026, D-191): a ute registered as a passenger car or van whose nameplate
 `passenger_segment.csv` calls an SUV (within the bounds of its row) is Passenger and an SUV, in Market type too. The register records
-some Land Cruisers, Cayennes and Patrols with a utility body; NZTA's body is not always a ute. This is the one place the section reads the
+some Land Cruisers, Cayennes and Patrols with a utility body; NZTA's body is not always a ute. A nameplate that also comes as a pickup is bounded by
+body where the body tells the two apart (the Grenadier's Quartermaster is a Ute). This is the one place the section reads the
 nameplate list, and only for the class SUV: a passenger-registered ute whose nameplate is a car, a people mover or has no row stays
 Commercial and a Ute. A ute registered as a goods vehicle is placed by its weight like the other goods vehicles (over the line it is
 Heavy), whatever its nameplate.
@@ -73,7 +74,7 @@ months to November 2026 (1.54%).
 After the owner's rulings of 2 December (D-190: every ute registered as a passenger vehicle is Commercial; Sports is a tag; one nameplate list),
 October 2026 used imports are Passenger 8,281 and Commercial 378 (four utes moved from Passenger; the new vehicles do not move), and
 new passenger vehicles of the 12 months to October have none Unknown (110,606 of 110,606 placed). After D-191 (a utility-bodied SUV
-stays an SUV), 724 vehicles of the register move to Passenger and SUV; in October 2026 one used import does (Passenger 8,282, Commercial
+stays an SUV), 704 vehicles of the register move to Passenger and SUV; in October 2026 one used import does (Passenger 8,282, Commercial
 377). `docs/METRICS.md`, "Section and segment", has the rest.
 
 ## Adding a passenger model each month

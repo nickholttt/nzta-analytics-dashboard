@@ -1218,7 +1218,7 @@ the Cross 5 kg over it), but the file cannot express it: that needs a `match_bod
 *When a build reads the file.* A build that joins this file on canonical make and model must apply the year bounds and the mass
 bounds together, inclusively; treat a vehicle with no recorded mass as matching no row that bounds the mass; and take the
 `gvm` the `rows` table holds after sentinel handling, never the raw field. For the Market type rules (`market_type_map.csv`
-rules 6 to 8), a vehicle that meets no row, or one whose row is `unresolved`, reads Not yet classified (rule 8), and one whose row is
+rules 7 to 9), a vehicle that meets no row, or one whose row is `unresolved`, reads Not yet classified (rule 9), and one whose row is
 `car` reads Passenger; a vehicle with no recorded mass meets no row that bounds the mass, so it takes the row (if any) that does
 not.
 
@@ -1537,8 +1537,8 @@ of the two datasets and the narrow buyer table of `new_registrations` (reordered
 run: 6,856,530) of the 8,000,000 byte budget.
 - **Utes.** The register holds 5,660 utes registered as passenger vehicles (body UTILITY under vehicle type passenger car or van): 4,417 of
   3,500 kg or less, 20 over it and 1,223 with no recorded GVM. Over the line: 19 used and 1 re-registered, none new; with no GVM, 736 new
-  (first registered 1928 to 2010), 288 used, 183 re-registered and 16 from scratch. All 5,660 are Commercial and Ute, whatever the weight:
-  the rule has no mass bound, as Market type's rule 2 has none, so a passenger-registered ute over 3,500 kg is Commercial and not Heavy
+  (first registered 1928 to 2010), 288 used, 183 re-registered and 16 from scratch. All 5,660 were Commercial and Ute at D-190, whatever the weight (D-191 since
+  takes back those the list calls an SUV, below): the rule has no mass bound, as Market type's ute rule has none, so a passenger-registered ute over 3,500 kg is Commercial and not Heavy
   (a goods-registered one over the line stays Heavy: 1,460 on the register, 91 of them new in 2026). Since 2021: 262 were first registered, 31 of
   them new (69 in 2021, 62 in 2022, 35 in 2023, 46 in 2024, 30 in 2025 and 20 in 2026, every import status). In October 2026 four used and no new passenger-registered utes were first registered. The whole register moves 5,660
   from Passenger to Commercial (Passenger 3,703,985 to 3,698,325, Commercial 831,040 to 836,700) and from the nameplate classes to Ute (SUV
@@ -1567,11 +1567,13 @@ run: 6,856,530) of the 8,000,000 byte budget.
   `new_registrations`; Passenger: 11,832 new and 8,281 used (11,779 and 8,275 on `new_registrations`).
 
 **A utility-bodied SUV stays an SUV (the owner's answer of 3 December 2026, D-191), measured.** A dry run on the same pull and store
-against the dry run of D-190's branch: 724 vehicles of the register move from Commercial, Ute and Light commercial to Passenger and SUV in
-all three dimensions, and nothing else moves (SUV 1,270,044 to 1,270,768 on the whole register, equal in Market type and Segment, as it is
-in each of the 1,814 cells of month and import status of the vehicles still registered). Since 2021, 61 first registrations move (27 new,
-34 used; the Ineos Grenadier 21, the Land Cruiser 14, the Defender 10, a Jeep 6); in October 2026 one used import does (Commercial 378
-to 377 used, Passenger 8,281 to 8,282), and no new vehicle. The goods-registered utes over 3,500 kg stay Heavy (the owner's other answer).
+against the dry run of D-190's branch: 704 vehicles of the register move from Commercial, Ute and Light commercial to Passenger and SUV in
+all three dimensions, and nothing else moves (SUV 1,270,044 to 1,270,748 on the whole register, equal in Market type and Segment, as it is
+in each of the 1,814 cells of month and import status of the vehicles still registered). Since 2021, 40 first registrations move (6 new,
+34 used; the Land Cruiser 14, the Defender 10, a Jeep 6); in October 2026 one used import does (Commercial 378 to 377 used, Passenger
+8,281 to 8,282), and no new vehicle. The Ineos Grenadier's row is bounded to the station wagon body, since every utility-bodied Grenadier
+on the register is the Quartermaster pickup (20), which stays a Ute; the Land Cruiser 70's pickups cannot be told from wagons by body and
+wait for a model-code bound (D-191). The goods-registered utes over 3,500 kg stay Heavy (the owner's other answer).
 
 ## Buyer type
 
