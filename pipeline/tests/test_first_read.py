@@ -396,3 +396,43 @@ def test_a_dry_run_of_such_a_month_still_stages_the_file_and_marks_it(tmp_path, 
 def test_a_first_observation_writes_a_ledger_that_is_not_marked_as_a_dry_run(tmp_path, workspace):
     cfg, _ = first_build(tmp_path, workspace)
     assert "dry_run" not in json.loads((committed(cfg) / "ledger.json").read_text(encoding="utf-8"))
+
+
+# --- a frozen file is checked against its own recorded columns -------------------------------------------------------------
+
+
+def a_field_the_file_may_hold_and_does_not(cfg) -> str:
+    listed = cfg.pipeline[BLOCK]["fields"] + cfg.pipeline[BLOCK]["period_fields"]
+    return next(e["bound"] for e in register_entries(cfg) if e["bound"] and e["bound"] not in listed and not barred_by_the_map(cfg, e))
+
+
+def test_the_ledger_records_the_columns_each_file_was_written_with(tmp_path, workspace):
+    cfg, _ = first_build(tmp_path, workspace)
+    ledger = json.loads((committed(cfg) / "ledger.json").read_text(encoding="utf-8"))
+    assert ledger["months"]["2026-08"]["columns"] == privacy.first_read_columns(cfg)
+
+
+def test_a_field_added_to_the_config_later_fails_no_frozen_file_and_is_in_the_files_after_it(tmp_path, workspace):
+    cfg, rows = first_build(tmp_path, workspace)
+    before = (committed(cfg) / "2026-08.parquet").read_bytes()
+    added = a_field_the_file_may_hold_and_does_not(cfg)
+    with_block(cfg, fields=[*cfg.pipeline[BLOCK]["fields"], added])
+    source = source_for(rows)
+    source["change_key"]["snapshot"] = "2026-09-30"
+    run(tmp_path, cfg, rows, "later", state=the_state(workspace), source=source)
+    assert (committed(cfg) / "2026-08.parquet").read_bytes() == before
+    ledger = json.loads((committed(cfg) / "ledger.json").read_text(encoding="utf-8"))
+    assert added not in ledger["months"]["2026-08"]["columns"] and added in ledger["months"]["2026-09"]["columns"]
+    # And the next build, with the wider config, still passes over both files.
+    run(tmp_path, cfg, rows, "after", state=the_state(workspace), source=source)
+
+
+def test_a_frozen_file_is_still_held_to_the_data_map_whatever_it_recorded():
+    cfg = make_cfg({})
+    owner = next(e["bound"] for e in register_entries(cfg) if e["group"] in dmap(cfg)["owner_groups"] and e["bound"])
+    columns = privacy.first_read_columns(cfg)
+    assert privacy.first_read_file_problems(cfg, columns, recorded=columns) == []
+    problems = privacy.first_read_file_problems(cfg, [*columns, owner], recorded=[*columns, owner])
+    assert len(problems) == 1 and owner in problems[0] and "describes or locates the owner" in problems[0]
+    extra = privacy.first_read_file_problems(cfg, [*columns, owner], recorded=columns)
+    assert any("the ledger does not record" in p for p in extra)

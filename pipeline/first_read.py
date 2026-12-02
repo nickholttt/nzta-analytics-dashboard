@@ -38,8 +38,9 @@ def read_ledger(directory: Path, block: dict) -> dict:
     try:
         ledger = json.loads(path.read_text(encoding="utf-8"))
         months = ledger["months"]
-        if not isinstance(months, dict) or not all(isinstance(v, dict) and {"sha256", "vehicles"} <= set(v) for v in months.values()):
-            raise ValueError("a month needs its sha256 and vehicles")
+        if not isinstance(months, dict) or not all(
+                isinstance(v, dict) and {"sha256", "vehicles", "columns"} <= set(v) and isinstance(v["columns"], list) for v in months.values()):
+            raise ValueError("a month needs its sha256, vehicles and columns")
     except (ValueError, KeyError, OSError) as exc:
         raise GuardrailError("first read", f"{path.name} cannot be read ({exc!r}); it is written by the build alone and never edited") from exc
     return ledger
@@ -54,13 +55,13 @@ def counted(con, path: Path, columns: list[str], count_column: str) -> tuple[int
     return int(vehicles), groups, distinct, single
 
 
-def file_problems(con, cfg, path: Path) -> list[str]:
-    """What a first-read file breaks, from the file: its columns (privacy.first_read_file_problems), and that no group is
-    repeated or counts less than one vehicle."""
+def file_problems(con, cfg, path: Path, recorded: list[str] | None = None) -> list[str]:
+    """What a first-read file breaks, from the file: its columns (privacy.first_read_file_problems; the config's for a new file, the
+    ledger's record of the file for a frozen one), and that no group is repeated or counts less than one vehicle."""
     block = cfg.pipeline["first_read"]
     source = f"read_parquet({lit(path.as_posix())})"
     described = [row[0] for row in con.execute(f"DESCRIBE SELECT * FROM {source}").fetchall()]
-    problems = privacy.first_read_file_problems(cfg, described)
+    problems = privacy.first_read_file_problems(cfg, described, recorded=recorded)
     if problems:
         return problems
     columns = [c for c in described if c != block["count_column"]]
@@ -100,7 +101,7 @@ def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, wo
             aborts.append(f"first read: {path.name} is not the file the build wrote (its hash differs from {block['ledger_file']}): "
                           "a frozen month is never edited")
         else:
-            aborts += [f"first read: {path.name}: {problem}" for problem in file_problems(con, cfg, path)]
+            aborts += [f"first read: {path.name}: {problem}" for problem in file_problems(con, cfg, path, entry["columns"])]
 
     # The fields the file holds are bound fields of the build's own pull; a saved pull that did not take them has them empty.
     taken = source.get("out_fields")
@@ -156,7 +157,7 @@ def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, wo
     aborts += [f"first read: {key}: {problem}" for problem in problems]
     if problems:
         return None
-    figures = {"sha256": sha256(path), "vehicles": vehicles, "groups": groups, "single_vehicle_groups": single}
+    figures = {"sha256": sha256(path), "vehicles": vehicles, "groups": groups, "single_vehicle_groups": single, "columns": [*names, count]}
     staged = {"path": path, "key": key, "ledger": {**({} if publish else {"dry_run": True}),
                                                   "months": dict(sorted({**ledger["months"], key: figures}.items()))}}
     outputs.write_json(work / block["ledger_file"], staged["ledger"])

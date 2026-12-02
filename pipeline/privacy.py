@@ -349,21 +349,25 @@ def first_read_problems(cfg, dmap: dict | None = None) -> list[str]:
     return problems
 
 
-def first_read_file_problems(cfg, columns: list[str], dmap: dict | None = None) -> list[str]:
-    """What is wrong with the columns a first-read file actually has: any column the config does not list, and for one that is a
-    register field the map bars from the file, the reason. Checked on the written file, so a file that grew a column in code or
-    was edited is stopped whatever the config says."""
+def first_read_file_problems(cfg, columns: list[str], dmap: dict | None = None, recorded: list[str] | None = None) -> list[str]:
+    """What is wrong with the columns a first-read file actually has: any column not expected, one missing, and for any column that is a
+    register field the map bars from the file, the reason. A new file is expected to have the columns the config lists now; a frozen
+    file, those its own ledger entry recorded when it was written (`recorded`), so that a field added to the config later does not
+    make every earlier file fail. The data map's bar applies to every column of either, today's map. Checked on the written file, so a
+    file that grew a column in code or was edited is stopped whatever the config says."""
     dmap = dmap if dmap is not None else load_map(cfg)
-    allowed = first_read_columns(cfg)
+    allowed = first_read_columns(cfg) if recorded is None else recorded
+    listed_by = "first_read does not list" if recorded is None else "the ledger does not record for this file"
     by_name = {e["name"]: e for e in dmap["fields"] if e["source"] == REGISTER}
     problems = []
     if len(set(columns)) != len(columns):
         problems.append(f"the file has a column twice: {columns}")
     for column in columns:
-        if column in allowed:
-            continue
         entry = by_name.get(column) or by_name.get(cfg.pipeline["fields"].get(column, ""))
         why = barred_from_first_read(entry, dmap) if entry else None
-        problems.append(f"the file has the column {column!r}, which first_read does not list" + (f": {why}" if why else ""))
+        if column not in allowed:
+            problems.append(f"the file has the column {column!r}, which {listed_by}" + (f": {why}" if why else ""))
+        elif why:
+            problems.append(f"the file has the column {column!r}: {why}")
     problems += [f"the file lacks the column {c!r}" for c in allowed if c not in columns]
     return problems

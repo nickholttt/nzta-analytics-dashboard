@@ -109,8 +109,10 @@ golden contract does not see it.
   snapshot aggregate yet. A forced or repeated build of a month that already has an aggregate but no first-read file would freeze a restated
   month, so it writes nothing and warns (`first read: <month> already has a snapshot aggregate ... the month cannot get one`). A dry run
   stages the file anyway, with that warning, so that figures can be checked; its ledger in staging carries `dry_run: true`.
-- **The ledger.** `data/first_read/ledger.json` has `months`, one entry for each file with its `sha256`, `vehicles`, `groups` and
-  `single_vehicle_groups`. The build adds a month's entry with the file, in the same promotion, and nothing else writes it.
+- **The ledger.** `data/first_read/ledger.json` has `months`, one entry for each file with its `sha256`, `vehicles`, `groups`,
+  `single_vehicle_groups` and `columns`, the list of columns the file was written with. A frozen file is checked against its own recorded
+  columns, not today's config, so a field added to `first_read.fields` later changes the files written after it and fails none before it;
+  the data map's bar on a field applies to every file's columns, as the map stands. The build adds a month's entry with the file, in the same promotion, and nothing else writes it.
 - **The Action** commits the folder with `data/snapshots/` and `data/state/` (`monthly-build.yml`, the step "Commit snapshot aggregate
   and state"). A run that builds nothing writes nothing.
 - **The pull.** The two model codes are bound fields (`industry_model_code`, `mvma_model_code`), so the build's own pull takes them. A
@@ -1420,7 +1422,7 @@ First-read files (*First-read files*, D-186):
   does not publish, one described as at the snapshot, free text), one twice, or leaves out a field the dimensions it must serve read.
 - A file in `data/first_read/` is not the file the ledger records (its hash differs), has no ledger entry, or the ledger records one
   whose file is missing. A first read cannot be made again, so each stops the build.
-- A file's columns are not the ones the config lists, a group is repeated, or a group counts less than one vehicle.
+- A new file's columns are not the ones the config lists, a frozen file's are not the ones its ledger entry records, a column is one the data map now bars, a group is repeated, or a group counts less than one vehicle.
 - The file written for the snapshot month does not count the vehicles the register holds for that month, or the month's total in this
   build's snapshot aggregate, or holds more than one month.
 - A real run's pull did not take a field the file holds.
