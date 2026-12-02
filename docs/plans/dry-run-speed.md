@@ -33,7 +33,7 @@ GitHub Actions never uses a cache. The golden contract test and the reconciliati
 - **How the build runs** (`pipeline/build.py`, `build()`): configuration checks; a disk-backed DuckDB file
   `data/staging/work.duckdb`, deleted and made anew each run; `normalise.ingest` reads the pull's JSON pages into `raw` (5,926,990
   rows); `normalise.build_src` makes `src`; `normalise.build_rows` makes `rows`, **joining the reference files** (brand and model
-  registries, `model_segment.csv`, `passenger_segment.csv`), so any classification batch changes `rows`; then each dataset derives
+  registries, `passenger_segment.csv`), so any classification batch changes `rows`; then each dataset derives
   its dimensions and writes its Parquet files; then the supplied datasets, the reconciliation and the manifest.
 - **The dashboard store is expanded.** It holds 568,042 rows of counts (1,910,916 vehicles), and the build repeats each row once per
   vehicle (`unnest(range(n))`, `pipeline/build.py`) so the register's per-vehicle code can be reused: about 3.4 times the rows it

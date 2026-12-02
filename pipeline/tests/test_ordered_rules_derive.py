@@ -133,7 +133,7 @@ def grid(cfg, dim, rules) -> list[dict]:
     model_classes = [*sorted({r["class"] for r in reference.read(cfg.reference(cfg.pipeline["model_classes"]["file"]))}), "no such class", None]
     bounds = sorted({int(r[c]) for r in rules for c in ("gvm_min_kg", "gvm_max_kg") if r[c]})
     masses = [None, *sorted({m for b in bounds for m in (b - 1, b, b + 1)}), 1_000_000]
-    return [{"vehicle_type": t, "body_type": b, "nzta_class": c, "gvm": g, "model_class": m}
+    return [{"vehicle_type": t, "body_type": b, "nzta_class": c, "gvm": g, "passenger_class": m}
             for t, b, c, g, m in itertools.product(types, bodies, classes, masses, model_classes)]
 
 
@@ -152,7 +152,7 @@ def written_out(rules: list[dict], v: dict) -> tuple[str, int | None]:
             continue
         if rule["gvm_recorded"] and (v["gvm"] is not None) != (rule["gvm_recorded"] == "true"):
             continue
-        if rule["model_class"] and v["model_class"] != rule["model_class"]:
+        if rule["passenger_class"] and v["passenger_class"] not in rule["passenger_class"].split("|"):
             continue
         return rule["market_type"], int(rule["rule_order"])
     return UNMAPPED, None
@@ -163,10 +163,10 @@ def test_the_sql_agrees_with_the_rules_written_out_for_every_combination_and_eve
     vehicles = grid(cfg, dim, rules)
     assert len(vehicles) > 10_000
     con = duckdb.connect()
-    con.execute('CREATE TABLE rows (id INTEGER, "vehicle_type" VARCHAR, "body_type" VARCHAR, "nzta_class" VARCHAR, "gvm" BIGINT, "model_class" VARCHAR)')
+    con.execute('CREATE TABLE rows (id INTEGER, "vehicle_type" VARCHAR, "body_type" VARCHAR, "nzta_class" VARCHAR, "gvm" BIGINT, "passenger_class" VARCHAR)')
     # One statement: a row at a time would take minutes.
     values = ", ".join("(" + ", ".join("NULL" if x is None else lit(x) if isinstance(x, str) else str(x) for x in
-                                       (i, v["vehicle_type"], v["body_type"], v["nzta_class"], v["gvm"], v["model_class"])) + ")"
+                                       (i, v["vehicle_type"], v["body_type"], v["nzta_class"], v["gvm"], v["passenger_class"])) + ")"
                        for i, v in enumerate(vehicles))
     con.execute(f"INSERT INTO rows VALUES {values}")
     d = derive.derive(con, cfg, dim, 0, 2026)
@@ -184,18 +184,20 @@ def test_a_passenger_registered_car_or_van_is_classified_only_by_a_class_the_fil
     (all of which reach the build as no class, or as a class no rule names) give the value of the rule that follows, which names none."""
     cfg, dim, rules = live()
     classes = {r["class"] for r in reference.read(cfg.reference(cfg.pipeline["model_classes"]["file"]))}
-    reading = [r for r in rules if r["model_class"]]
-    assert {r["model_class"] for r in reading} < classes, "a class of the file that no rule reads is the point of the check below"
+    reading = [r for r in rules if r["passenger_class"]]
+    named = {n for r in reading for n in r["passenger_class"].split("|")}
+    assert named <= classes, "a rule names a class the file does not have"
     first = reading[0]
     types, bodies = first["vehicle_types"].split("|"), first["body_types"].split("|")
     for r in reading:
         assert (r["vehicle_types"], r["body_types"]) == (first["vehicle_types"], first["body_types"])
-        v = {"vehicle_type": types[0], "body_type": bodies[0], "nzta_class": None, "gvm": None, "model_class": r["model_class"]}
-        assert written_out(rules, v)[0] == r["market_type"]
+        for n in r["passenger_class"].split("|"):
+            v = {"vehicle_type": types[0], "body_type": bodies[0], "nzta_class": None, "gvm": None, "passenger_class": n}
+            assert written_out(rules, v)[0] == r["market_type"], n
     after = next(r for r in rules[rules.index(reading[-1]) + 1:] if (r["vehicle_types"], r["body_types"]) == (first["vehicle_types"], first["body_types"]))
-    assert not after["model_class"]
-    for model_class in [*sorted(classes - {r["model_class"] for r in reading}), None]:
-        v = {"vehicle_type": types[0], "body_type": bodies[0], "nzta_class": None, "gvm": 1800, "model_class": model_class}
+    assert not after["passenger_class"]
+    for passenger_class in [*sorted(classes - named), "no such class", None]:
+        v = {"vehicle_type": types[0], "body_type": bodies[0], "nzta_class": None, "gvm": 1800, "passenger_class": passenger_class}
         assert written_out(rules, v)[0] == after["market_type"]
     assert after["market_type"] not in {r["market_type"] for r in reading}
 
@@ -207,7 +209,7 @@ def test_a_type_outside_the_five_takes_the_rule_of_its_own_whatever_its_body_cla
     outside = [r[spec["key"]] for r in reference.read(cfg.reference(spec["file"])) if r[wider] != cfg.pipeline["boolean_true"] and r[spec["in_scope"]] != cfg.pipeline["boolean_true"]]
     assert len(outside) == 9
     for vehicle_type in outside:
-        got = {written_out(rules, {"vehicle_type": vehicle_type, "body_type": b, "nzta_class": c, "gvm": g, "model_class": m})[0]
+        got = {written_out(rules, {"vehicle_type": vehicle_type, "body_type": b, "nzta_class": c, "gvm": g, "passenger_class": m})[0]
                for b in ("no such body", None) for c in ("no such class", None) for g in (None, 1, 3500, 3501, 90_000) for m in ("no such class", None)}
         assert len(got) == 1 and UNMAPPED not in got, (vehicle_type, got)
-    assert len({written_out(rules, {"vehicle_type": t, "body_type": None, "nzta_class": None, "gvm": None, "model_class": None})[0] for t in outside}) == 1
+    assert len({written_out(rules, {"vehicle_type": t, "body_type": None, "nzta_class": None, "gvm": None, "passenger_class": None})[0] for t in outside}) == 1

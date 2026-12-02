@@ -1,9 +1,9 @@
 rule_order,vehicle_types,body_types,gvm_min_kg,passenger_class,segment,notes
 1,PASSENGER CAR/VAN,MOTORCYCLE,,,Other,"Three-wheelers (motor tricycles) that NZTA registers as passenger vehicles: not a car or van by body, so no nameplate list is asked."
-2,PASSENGER CAR/VAN,,,Passenger car,Passenger car,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a passenger car.
-3,PASSENGER CAR/VAN,,,SUV,SUV,A passenger-registered vehicle whose nameplate passenger_segment.csv calls an SUV: the maker's own New Zealand classification decides car or SUV.
-4,PASSENGER CAR/VAN,,,People mover,People mover,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a people mover.
-5,PASSENGER CAR/VAN,,,Sports,Sports,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a sports car.
+2,PASSENGER CAR/VAN,UTILITY,,,Ute,"A ute registered as a passenger car or van, at any weight: the owner ruled on 2 December 2026 that every ute is light commercial, so it is a Ute in the Commercial section (section_map.csv rule 1) and no nameplate list is asked."
+3,PASSENGER CAR/VAN,,,Passenger car,Passenger car,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a passenger car.
+4,PASSENGER CAR/VAN,,,SUV,SUV,A passenger-registered vehicle whose nameplate passenger_segment.csv calls an SUV: the maker's own New Zealand classification decides car or SUV.
+5,PASSENGER CAR/VAN,,,People mover,People mover,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a people mover.
 6,PASSENGER CAR/VAN,,,,Unknown,"Every other passenger-registered vehicle: a nameplate the file has no row for, or a vehicle year or mass outside the bounds of its row. Not guessed; the file's coverage is what shrinks this value."
 7,GOODS VAN/TRUCK/UTILITY,CAB AND CHASSIS ONLY,3501,,Truck,A cab-chassis goods vehicle over 3500 kg.
 8,GOODS VAN/TRUCK/UTILITY,UTILITY|CAB AND CHASSIS ONLY,,,Ute,"A ute body at any weight, and a cab-chassis at 3500 kg or less or with no recorded GVM (Market type's rule 3 does the same)."

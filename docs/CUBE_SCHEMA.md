@@ -461,7 +461,7 @@ fact table. Its values are the seven the rule file gives (Passenger, SUV, Not ye
 Other, and Other vehicle types, which only `fleet` holds: the vehicles of the nine types outside the scope of the rest). It is not live
 for `new_registrations` (`not_live`: "the source does not carry CLASS"), whose export carries NZTA's gross vehicle mass since D-180 but not
 its class, which the rules test (it does carry the body type), nor for `registrations_cars_long_run`. A vehicle no rule takes reads `__UNMAPPED__` and stops
-the build. The dataset's manifest entry publishes how much of the passenger vehicles the SUV file places
+the build. The dataset's manifest entry publishes how much of the passenger vehicles the nameplate list places
 (`dimension_coverage`, *manifest.json*). It was added as a column of the wide table, not as a narrow table, because it adds under
 10% to that table's bytes (D-144's test; measured under *Size budget*).
 
@@ -469,9 +469,9 @@ the build. The dataset's manifest entry publishes how much of the passenger vehi
 `section_map.csv` that it meets; `docs/METRICS.md`, "Section and segment"; D-177) is built exactly as `market_type` is: a column of
 `registrations_surviving`'s table, a slice of its own there and on `fleet`, which has no fact table, and, since the dashboard export gained the
 gross vehicle mass (D-180), a slice and a column of `new_registrations`'s table too; it is not live for `registrations_cars_long_run`. It reads register
-fields only and no nameplate list, so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
+fields only and no nameplate list (and the body only for a ute, D-190), so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
 
-`section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover, Sports or Unknown for a passenger-registered
+`section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
 D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
 and `not_known` is Unknown, the value for a nameplate the list has no row for. It is live for `new_registrations` as well since D-180, a column of
@@ -1103,7 +1103,7 @@ the dimension gives to the vehicles it is judged on, `not_known` the one of them
 `coverage` is the share of the pool that is not that value, so `vehicles` is the pool and `not_known` the part of it left unplaced.
 `status_labels` says which vehicles are counted (the import statuses) and `trailing` is over the trailing `window_months` to the
 snapshot month, `all_time` over every month; both are over the same register vehicles whichever dataset carries the entry, so the
-two datasets' entries agree. For `market_type` it is the share of new passenger cars and vans first registered in the last 12 months that the SUV file
+two datasets' entries agree. For `market_type` it is the share of new passenger cars and vans first registered in the last 12 months that the nameplate list
 places, and for `section_segment` (D-177) the share of the new passenger-registered vehicles of the same window that the list `passenger_segment.csv`
 places (99.70% on the 2026-10 pull), on both datasets: on `fleet`, whose slice counts every vehicle of every age and type, it is not the share of that slice that is placed
 (on the 2026-10 pull 1,253,954 of the fleet's 5,926,990 vehicles, 21.2%, are Not yet classified). `coverage` is null where the pool is empty. `warn_below_coverage` and `live_at_coverage` are the
@@ -1502,9 +1502,9 @@ Mapping:
   or one of the cube's reserved values, a list that names a thing twice or a vehicle type, NZTA class or model class its reference
   file does not hold, a bound that is not a whole number or whose lower end is above its upper, a field bounded and also said not to
   be recorded, or a row longer or shorter than the header.
-- `model_segment.csv` and `passenger_segment.csv`, which the build joins onto every vehicle (`model_classes`, `more_model_classes`; the second also stops on a class its block does not list), have a make the brand registry does not hold, a row
+- `passenger_segment.csv`, the one nameplate list, which the build joins onto every vehicle (`model_classes`; it also stops on a class or a tag its block does not list), has a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
-  model that overlap in the vehicle year, the gross vehicle mass and (for `passenger_segment.csv` alone, D-183) the body types; and a build whose joined vehicles meet two rows stops too.
+  model that overlap in the vehicle year, the gross vehicle mass and the body types (D-183); and a build whose joined vehicles meet two rows stops too.
 
 The two bases catch different failures. The whole run tolerates old makes
 nobody will map: months before 1990 run 3–30% unmapped, and a per-month
@@ -1793,3 +1793,10 @@ byte budget. The two dimensions add 335,211 bytes in new files; the other 19,967
 that were there (the fact table has 1,207 more rows, and the associations file and the manifest hold the new dimensions). That is arithmetic
 against an earlier run of `main`, not a byte comparison with a build of `main` today. The run's two warnings are the two of D-161's run:
 the Stats NZ store ending a month before the register, and one vstat row of 2025-11 past its tolerance.
+
+After the class rulings (D-190: every passenger-registered ute is Commercial and a Ute, Sports is a tag and not a segment, one nameplate list
+for `market_type` and `section_segment`), a dry run of 2026-12-03 on the same pull against a dry run of the base (115 staged files each, the
+same two warnings): the payload is 6,833,986 bytes (the base: 6,856,530), 53 files are byte-identical (every pair, `events.json` and
+`reconciliation.json` among them), and the wide tables of `registrations_surviving` and `new_registrations` have 865,266 and 143,642 rows
+(the base: 867,059 and 144,712), since the value Sports is gone. `dimension_coverage` for `market_type` reads 100% of the trailing window
+(the base: 98.69%), the same figure as `section_segment`, whose pool no longer holds a passenger-registered ute.

@@ -146,14 +146,36 @@ def test_a_weight_that_is_not_recorded_puts_the_three_commercial_types_in_neithe
         assert written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": "no such body", "gvm": None})[0] == none_recorded["section"]
 
 
-def test_the_type_registered_as_passenger_has_one_section_at_every_weight_and_body():
+def test_a_ute_registered_as_a_passenger_vehicle_is_commercial_at_every_weight_and_every_other_passenger_body_is_passenger():
+    """The owner's ruling of 2 December 2026: every ute is light commercial. The file's first rule takes the utes registered as passenger
+    vehicles at any weight, ahead of the rule that places every other passenger-registered vehicle, whatever its body or weight."""
     cfg, dim, rules = live()
-    first = rules[0]
-    assert not first["gvm_min_kg"] and not first["gvm_max_kg"] and not first["gvm_recorded"] and not first["body_types"]
-    for vehicle_type in reference.split(first["vehicle_types"], "|"):
-        got = {written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": b, "gvm": g})[0]
-               for b in (*sorted({n for r in rules for n in r["body_types"].split("|") if n}), "no such body", None) for g in (None, 1, 3500, 3501, 90_000)}
-        assert got == {first["section"]}
+    ute_rule, passenger_rule = rules[0], rules[1]
+    heavy, light = weight_rules(dim, rules)
+    assert ute_rule["vehicle_types"] == passenger_rule["vehicle_types"] and ute_rule["body_types"] and "|" not in ute_rule["body_types"]
+    assert not ute_rule["gvm_min_kg"] and not ute_rule["gvm_max_kg"] and not ute_rule["gvm_recorded"]
+    assert not passenger_rule["gvm_min_kg"] and not passenger_rule["gvm_max_kg"] and not passenger_rule["gvm_recorded"] and not passenger_rule["body_types"]
+    assert ute_rule["section"] == light["section"] != passenger_rule["section"]
+    masses = (None, 1, int(light["gvm_max_kg"]), int(heavy["gvm_min_kg"]), 90_000)
+    others = [*sorted({n for r in rules for n in r["body_types"].split("|") if n} - {ute_rule["body_types"]}), "no such body", None]
+    for vehicle_type in reference.split(passenger_rule["vehicle_types"], "|"):
+        for g in masses:
+            assert written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": ute_rule["body_types"], "gvm": g}) == (light["section"], 1), (vehicle_type, g)
+            assert {written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": b, "gvm": g}) for b in others} == {(passenger_rule["section"], 2)}, (vehicle_type, g)
+
+
+def test_the_same_body_registered_as_a_goods_vehicle_is_still_placed_by_its_weight():
+    """The ruling reaches the utes registered as passenger vehicles. A goods-registered ute over the line is Heavy and one with no recorded
+    mass is Commercial, as before: the section's own weight rules."""
+    cfg, dim, rules = live()
+    ute_rule = rules[0]
+    heavy, light = weight_rules(dim, rules)
+    by_body = next(r for r in rules if r["body_types"] and r["gvm_recorded"] == reference.RECORDED_CELLS[1])
+    assert ute_rule["body_types"] in by_body["body_types"].split("|")
+    goods = reference.split(by_body["vehicle_types"], "|")[0]
+    assert goods not in ute_rule["vehicle_types"].split("|")
+    assert written_out(dim, rules, {"vehicle_type": goods, "body_type": ute_rule["body_types"], "gvm": int(heavy["gvm_min_kg"])})[0] == heavy["section"]
+    assert written_out(dim, rules, {"vehicle_type": goods, "body_type": ute_rule["body_types"], "gvm": None})[0] == light["section"]
 
 
 def test_every_type_outside_the_five_the_registrations_dataset_counts_is_placed_whatever_its_body_or_weight():

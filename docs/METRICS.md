@@ -1095,15 +1095,19 @@ a line can move with how each source classes a car.
 subnational population estimates. Population is a separate reference file
 with its own vintage; label the estimate year on the chart.
 
-## SUV or car, by nameplate: `model_segment.csv` (D-117, D-123, D-145)
+## SUV or car, by nameplate (D-117, D-123, D-145; the list is `passenger_segment.csv` since D-190)
 
 The register records most SUVs as station wagons (`BODY_TYPE`), so no register field says whether a vehicle is an SUV. A
-nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). `data/reference/model_segment.csv`
-is that lookup for the nameplates that make up most recent passenger registrations. **The build reads it** (D-161): every vehicle is joined to it on its canonical make and
-model and takes the row's class in the column `model_class` of `rows` (`config/pipeline.json`, `model_classes`), under the rules
-of "When a build reads the file" below, and a build whose vehicles meet two rows stops. The dimension `market_type` reads that column
-("Market type" below), and its figures depend on it. A maintainer reads its coverage with
-`scripts/segment_coverage.py`; `pipeline/tests/test_model_segment.py` holds its form.
+nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). **One list holds it:**
+`data/reference/passenger_segment.csv` (D-190). It began as `model_segment.csv`, a lookup for the nameplates that make up most recent
+passenger registrations, whose rows were carried into the passenger segment list on 2026-11-30 (D-177) and which Market type read until
+D-190 deleted it; **everything below that names `model_segment.csv`, its classes `suv`, `car` and `unresolved`, or the column `model_class`
+describes that file as it was measured**, and the same rules and the same evidence now govern `passenger_segment.csv` (SUV, Passenger car,
+and no `unresolved` rows: a nameplate with no row is Unknown). **The build reads the list** (D-161): every vehicle is joined to it on its
+canonical make and model and takes the row's class in the column `passenger_class` of `rows` (`config/pipeline.json`, `model_classes`),
+under the rules of "When a build reads the file" below, and a build whose vehicles meet two rows stops. The dimensions `market_type`
+("Market type" below) and `section_segment` ("Section and segment" below) read that column, and their figures depend on it. A maintainer
+reads its coverage with `scripts/segment_coverage.py`; `pipeline/tests/test_passenger_segment.py` holds its form.
 
 **The rule.**
 - A nameplate is `suv` when its maker, or its maker's New Zealand distributor, places it in its SUV range or calls it an SUV on
@@ -1309,12 +1313,13 @@ Not yet classified and settles motor caravans and special purpose vehicles:
   it under its base vehicle, and NZTA's class agrees: `class_map.csv` lists it under NA); a special purpose vehicle up to
   3,500 kg that NZTA classes NA, the one class of NZTA's table that is goods and up to that line. A ute has no weight bound of
   its own: a goods ute over 3,500 kg is heavy only because the heavy rule comes first.
-- **SUV**: a passenger-registered car or van whose make and model `model_segment.csv` marks `suv`, at any confidence.
-- **Passenger**: a passenger-registered car or van whose make and model `model_segment.csv` marks `car`, at any confidence;
-  people movers and sports cars included. A passenger-registered van is a people mover, not light commercial. Passenger
-  means only models the file marks car.
-- **Not yet classified**: every other passenger-registered car or van: a model the file marks `unresolved`, a model it has no
-  row for, and one whose vehicle year is outside the year bounds of its row. It is not known to be a car or an SUV, so it is
+- **SUV**: a passenger-registered car or van whose make and model `passenger_segment.csv` marks SUV, at any confidence (since D-190;
+  before it, `model_segment.csv` marked `suv`).
+- **Passenger**: a passenger-registered car or van whose make and model `passenger_segment.csv` marks Passenger car or People mover, at
+  any confidence; sports cars (a tag, not a class) are Passenger cars unless the maker calls them SUVs. A passenger-registered van is a
+  people mover, not light commercial. Passenger means only models the list marks.
+- **Not yet classified**: every other passenger-registered car or van: a model the list has no
+  row for, and one whose vehicle year, mass or body is outside the bounds of its row. It is not known to be a car or an SUV, so it is
   counted as neither. A comparison with a published "passenger including SUV" figure adds Passenger, SUV and Not yet
   classified.
 - **Other**: what the rules do not name, each in a rule of its own so it can be counted: a special purpose vehicle up to
@@ -1337,8 +1342,9 @@ the nameplate file, which does not cover every model. SUV is a floor, and Passen
 of the file's pool it places (below) and publishes the figure with every build.
 
 **Built (D-161).** Market type is the dimension `market_type` (`config/dimensions.json`), derived by the generic `ordered_rules`
-kind from `data/reference/market_type_map.csv` and, for the rules that read the nameplate's class, from `model_segment.csv`, which
-the build joins onto every vehicle on its canonical make and model (`config/pipeline.json`, `model_classes`; the file's rules are
+kind from `data/reference/market_type_map.csv` and, for the rules that read the nameplate's class, from `passenger_segment.csv`
+(the column `passenger_class`; D-190, before which it was `model_segment.csv` and the column `model_class`), which
+the build joins onto every vehicle on its canonical make and model (`config/pipeline.json`, `model_classes`; the list's rules are
 in "SUV or car, by nameplate" above). It is live on `registrations_surviving` (a slice, and a column of the fact table) and on
 `fleet` (a slice), and not on `new_registrations`: the rules need NZTA's class, which the dashboard's export does not carry (it carries the body
 type and, since D-180, the gross vehicle mass), so that dataset's manifest says "the source does not carry" it and it
@@ -1380,13 +1386,15 @@ The trade divides the market the way the MTA's vstat does: passenger vehicles, c
 The owner asked for that split on 2026-11-30, kept simple, beside Market type and not instead of it: nothing about `market_type` or its
 files changed. `docs/VEHICLE_CLASSES.md` is the short reading of it; this is the definition.
 
-**Section** is the dimension `section`, four values from `data/reference/section_map.csv`, seven ordered rules read by the generic
+**Section** is the dimension `section`, four values from `data/reference/section_map.csv`, eight ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields only (the type NZTA registers the vehicle under, its body and its gross vehicle
 mass, GVM). The first rule a vehicle meets wins.
-- **Passenger**: registered as a passenger car or van, any body, any weight. A ute or a three-wheeler registered that way is Passenger
-  here (Market type calls the ute Light commercial by its body); the section follows the registered type.
+- **Passenger**: registered as a passenger car or van, any weight, except a ute (below). A three-wheeler registered that way is Passenger
+  here; the section follows the registered type.
 - **Commercial**: registered as a goods van, truck or ute, a bus or a motor caravan, with a GVM of 3,500 kg or less. The line is
-  inclusive: a vehicle of exactly 3,500 kg is Commercial, and 3,501 is Heavy.
+  inclusive: a vehicle of exactly 3,500 kg is Commercial, and 3,501 is Heavy. **Also a ute registered as a passenger car or van, at any
+  weight, with or without a recorded GVM** (rule 1; the owner's ruling of 2 December 2026, D-190: every ute is light commercial, as Market type's
+  rule 2 already had it). A ute registered as a goods vehicle is placed by its weight like the other goods vehicles.
 - **Heavy**: the same three types over 3,500 kg.
 - **Other**: special purpose vehicles, whatever their weight; the three commercial types with no recorded GVM (below); and, in the
   dataset that counts every vehicle on the register (`fleet`), the nine types outside the scope of the others (`vehicle_scope.csv`
@@ -1419,21 +1427,28 @@ special purpose vehicles. The vehicles still registered, as the published slice 
 is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by a rule, and a type or an import status the file lacks
 stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
 
-**The passenger segment list** is `data/reference/passenger_segment.csv` (D-177), a second nameplate list beside `model_segment.csv`.
-It says which segment a passenger-registered nameplate belongs to, in four classes: **Passenger car**, **SUV**, **People mover** and
-**Sports**. It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
-build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
+**The nameplate list** is `data/reference/passenger_segment.csv` (D-177; the only one since D-190, which deleted `model_segment.csv`, the older list beside it).
+It says which segment a passenger-registered nameplate belongs to, in three classes: **Passenger car**, **SUV** and **People mover**,
+and it may tag a nameplate **Sports** (below). It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
+build joins it to every vehicle as the column `passenger_class` of `rows` (`model_classes` in `config/pipeline.json`), by the
 rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
-`section_segment` reads that column (below).
+`section_segment` and `market_type` read that column (below and above).
 - **The owner's ruling: for car or SUV, the maker's own classification decides, on its New Zealand or Australian page** (the rule of
   "SUV or car, by nameplate"; Australia added on 2026-12-02, D-185). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
+- **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
+  nameplates the file had as a sports car: 63 rows, naming 85 nameplates. Each of them took a base class from its own evidence, Passenger
+  car unless the maker itself calls the nameplate an SUV; none of the 63 rows' evidence says SUV, so all 63 are Passenger cars (the one
+  mention of an SUV is the Mitsubishi Eclipse row's note, which says the Eclipse Cross is one and is a different nameplate; the row is
+  bounded to vehicle years up to 2012, the coupe). The tag is checked by the build (a word config does not list in `tag_values`, an
+  empty or repeated name, stops it) and is read by nothing: no dimension publishes it, and a segment of a vehicle is its class. The file
+  has 617 rows naming 828 nameplates after the change: 329 SUV, 438 Passenger car (85 tagged Sports) and 61 People mover.
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
   bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which
   that file keeps inside its basis, are columns of their own here (`evidence_url`, `date_read`).
-- **Refined to People mover and Sports**, which the older file keeps inside `car`. A people mover is a wagon or van body with more than five
+- **Refined to People mover and Sports**, which the older file keeps inside `car` (Sports became a tag on 2 December: see the next item). A people mover is a wagon or van body with more than five
   seats (a five-seat tall wagon such as the Spade, Porte or Solio is a Passenger car); a sports car is a coupe, convertible or roadster, and
   a faster hatchback stays a Passenger car. These calls, and every nameplate of a new vehicle the older file had no row for, come from a
   private draft review of the model classes written on 2026-11-30 (not in the repository) whose calls were the agent's own knowledge:
@@ -1465,14 +1480,15 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   vans), the Polestar 5 (a "sports car" and a "Grand Tourer") and the Lotus Emeya ("hyper-GT"). 71 nameplates of the review were
   left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
 
-**Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
+**Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
 registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
 `passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
 gives one dimension and the passenger rows must sit in it.
-- **Passenger-registered** (rules 1 to 6): a three-wheeler (body motorcycle) is Other, with no list asked; otherwise the class of the
-  nameplate, in its own words (Passenger car, SUV, People mover or Sports), and **Unknown** for a nameplate with no row, or whose
-  vehicle year or mass is outside the bounds of its row. A passenger-registered ute is placed by its nameplate like any other.
+- **Passenger-registered** (rules 1 to 6): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) is a Ute at
+  any weight, whatever its nameplate (rule 2, D-190), no list asked; otherwise the class of the
+  nameplate, in its own words (Passenger car, SUV or People mover), and **Unknown** for a nameplate with no row, or whose
+  vehicle year or mass is outside the bounds of its row.
 - **Goods vehicles** (rules 7 to 12): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
   line or with no recorded GVM (as Market type's rule 3), is a Ute; a light or heavy van body is a Van (NZTA's heavy van body also holds
   some box-bodied light trucks the register cannot tell apart); a truck, flat-deck or articulated body is a Truck, whatever its weight;
@@ -1508,6 +1524,43 @@ few of the older vehicles. This list was measured before the Toyota Sienta moved
 move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
 2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
+
+**The class rulings of 2 December 2026 (D-190), measured.** A dry run of the branch on the saved 2026-10 pull (5,926,990 rows, the
+dashboard store read from a copy trimmed to October; exit 0, 115 staged files, the same two warnings as a dry run of the branch's base) against
+a dry run of the base on the same pull. 53 of the 115 files are byte-identical, among them every pair, `events.json` and
+`reconciliation.json` (so no published-figure comparison moved); the 62 that differ are the three dimensions' slices, the wide fact tables
+of the two datasets and the narrow buyer table of `new_registrations` (reordered, since a value went), the associations and the manifest. The payload is 6,833,986 bytes (the base's
+run: 6,856,530) of the 8,000,000 byte budget.
+- **Utes.** The register holds 5,660 utes registered as passenger vehicles (body UTILITY under vehicle type passenger car or van): 4,417 of
+  3,500 kg or less, 20 over it and 1,223 with no recorded GVM. Over the line: 19 used and 1 re-registered, none new; with no GVM, 736 new
+  (first registered 1928 to 2010), 288 used, 183 re-registered and 16 from scratch. All 5,660 are Commercial and Ute, whatever the weight:
+  the rule has no mass bound, as Market type's rule 2 has none, so a passenger-registered ute over 3,500 kg is Commercial and not Heavy
+  (a goods-registered one over the line stays Heavy: 1,460 on the register, 91 of them new in 2026). Since 2021: 262 were first registered, 31 of
+  them new (69 in 2021, 62 in 2022, 35 in 2023, 46 in 2024, 30 in 2025 and 20 in 2026, every import status). In October 2026 four used and no new passenger-registered utes were first registered. The whole register moves 5,660
+  from Passenger to Commercial (Passenger 3,703,985 to 3,698,325, Commercial 831,040 to 836,700) and from the nameplate classes to Ute (SUV
+  1,270,768 to 1,270,044, a fall of 724, the utes whose nameplate the list calls an SUV: the register records some Toyota Land Cruisers, Porsche
+  Cayennes and Nissan Patrols with a utility body; People mover falls by 8; Unknown 492,713 to 488,051). Two things the body rule does not do, counted for the record: 13,893 vehicles
+  registered as passenger cars whose make and model are 80% or more goods-registered utes elsewhere on the register are not utes by body
+  (13,631 are the Toyota Hilux recorded as a station wagon, the Hilux Surf), and the Jeep Gladiator is a ute by body for 1 of its 233
+  passenger-registered vehicles (the other 232 are station wagons).
+- **Sports.** 63 rows (85 nameplates) took the base class Passenger car, none SUV (the list: `sports-rows` in the pull request). The
+  segment Sports is gone: its 52,965 vehicles of the register are Passenger cars now (Passenger car 1,701,067 to 1,753,766, which is
+  those less the utes that left the class). In October 2026, 42 new and 107 used vehicles moved from Sports to Passenger car.
+- **One list.** Market type's placement moves with the list it reads. Over the vehicles still registered, Not yet classified falls from
+  630,929 of the 1,963,621 new passenger vehicles of every month to 268,851 (placed: 67.87% to 86.31%), and from 1,454 of the 110,606 of the
+  trailing 12 months to none (98.69% to 100%): the list holds 617 rows after the batches of 2 December and the old file held 294. By year
+  (new, still registered), Not yet classified falls from 13,359 to 185 in 2021, 11,969 to 87 in 2022, 10,105 to 18 in 2023, 3,933 to 13 in 2024,
+  2,310 to 4 in 2025 and 1,211 to none in 2026; the same vehicles are SUV and Passenger instead (the figures are in the pull request).
+  October 2026, new then used: SUV 10,004 to 10,082 and 1,857 to 1,979, Passenger 1,637 to 1,750 and 5,679 to 6,158, Not yet classified 191 to
+  none and 745 to 144; Light commercial and Heavy commercial do not move except that the section's Commercial gains the four used utes.
+- **SUV by Market type equals SUV by Segment.** On `registrations_surviving`, for every month and import status (1,814 cells), the two counts are equal, 1,257,872 over all of them; the base differed in 944 of the 1,814 cells (1,096,210
+  against 1,258,548 over all of them, a largest cell gap of 1,494, used imports of March 2022). On `fleet`, which has no month of first
+  registration, both are 1,270,044 (the base: 1,106,001 and 1,270,768). `new_registrations` carries Segment and not Market type (its
+  source has no NZTA class), so there is nothing to compare there.
+- **October 2026, light commercial, first registered in the month and still registered** (section Commercial; Market type's Light commercial
+  is the same figure for new vehicles): new 2,805 and used 378 on `registrations_surviving` (Market type's Light commercial used: 371; the base
+  Commercial was 374 used), and new 2,800 and used 378 on `new_registrations`. Heavy: 475 new and 64 used on the survivors, 474 and 64 on
+  `new_registrations`; Passenger: 11,832 new and 8,281 used (11,779 and 8,275 on `new_registrations`).
 
 ## Buyer type
 

@@ -2,7 +2,8 @@
 
 How a vehicle on the register is placed in a **section** (passenger, commercial, heavy, other) and a **segment** within it
 (car, SUV, ute, truck and so on). Decided by the owner on 2026-11-30 as "the industry way, kept simple" (D-177). Added beside
-Market type (D-154, D-155, D-161), which is unchanged: the two splits answer different questions and are not reconciled.
+Market type (D-154, D-155, D-161): the two splits answer different questions, but since D-190 they read the one nameplate list
+(`passenger_segment.csv`), so a nameplate is an SUV in both or in neither.
 Figures and edge cases are in `docs/METRICS.md`, "Section and segment"; the fields are in `docs/DATA_MAP.md`.
 
 ## From the register to a segment
@@ -20,10 +21,14 @@ store gained the gross vehicle mass (D-180), of New registrations, by the same r
 
 | Section | The vehicle |
 |---|---|
-| Passenger | Registered as a passenger car or van, any body, any weight. |
-| Commercial | Registered as a goods van, truck or ute, a bus or a motor caravan, GVM 3,500 kg or less (the line is inclusive). |
+| Passenger | Registered as a passenger car or van, any weight, except a ute. |
+| Commercial | Registered as a goods van, truck or ute, a bus or a motor caravan, GVM 3,500 kg or less (the line is inclusive); and a ute registered as a passenger car or van, at any weight. |
 | Heavy | The same three types, GVM over 3,500 kg. |
 | Other | Special purpose vehicles; a goods van, bus or motor caravan with no recorded GVM; and, where every vehicle is counted (the fleet), the types outside scope: motorcycles, mopeds, all-terrain vehicles, trailers, tractors and machines. |
+
+**Every ute is Commercial** (the owner's ruling of 2 December 2026, D-190): a ute registered as a passenger car or van is Commercial at
+any weight, and its segment is Ute whatever its nameplate; the body is read for this and for nothing else a passenger vehicle is asked.
+A ute registered as a goods vehicle is placed by its weight like the other goods vehicles (over the line it is Heavy).
 
 No recorded GVM (NZTA writes 0) follows Market type: a ute, cab-chassis or flat-deck goods vehicle is Commercial by its body;
 any other of the three types is Other, since neither side of the line can be applied (so a goods van with no recorded weight is section
@@ -33,13 +38,15 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 ## Segment
 
 - **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year,
-  GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
-  never guessed. A three-wheeler registered as a passenger vehicle is Other. **A people mover is a wagon or van body with more than five
+  GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV or People mover, and a `tags` column that may mark a nameplate **Sports**, a fact about it and not a class (the owner's
+  ruling of 2 December 2026, D-190: a sports car takes the class the maker gives it, a Passenger car unless the maker calls it an SUV; nothing
+  publishes the tag yet). A nameplate with no row is **Unknown**,
+  never guessed. A three-wheeler registered as a passenger vehicle is Other, and a ute registered as one is a Ute (above), so neither is asked of the list. **A people mover is a wagon or van body with more than five
   seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars). The seat count separates a people
   mover from a passenger car only: a seven-seat vehicle its maker calls an SUV (Everest, Sorento, Tiggo 9) stays an SUV, and one its
   maker calls an MPV or people mover (the eight-seat Carnival) is a People mover.
 - **Commercial, Heavy and Other.** From type and body (`section_segment_map.csv`): Ute (utility body, or a cab-chassis up to the
-  line), Van, Truck (truck bodies, and a cab-chassis over the line), Bus, Motor caravan; in Other, Special purpose, and for the
+  line, and any ute registered as a passenger vehicle), Van, Truck (truck bodies, and a cab-chassis over the line), Bus, Motor caravan; in Other, Special purpose, and for the
   fleet Motorcycle, Trailer and Machinery.
 - **Car or SUV: the maker decides.** The owner's ruling: for car against SUV, the maker's own classification decides, on its
   New Zealand or Australian page (the two markets carry the same makes and models; D-185), not a trade body's list. Nothing is taken from any trade body's sales report (VFACTS or any other), and a test
@@ -58,14 +65,18 @@ store gives 155 of 111,203 new passenger vehicles Unknown in the 12 months to No
 (99.82%, against about 4.8% Unknown before the batch). After batch 2 (2 December, 164 rows for 191 used-import nameplates),
 8,175 of 610,480 used-import passenger vehicles from 2021 are Unknown (1.34%, against 11.63% before it); 1,406 of 91,177 in the 12
 months to November 2026 (1.54%).
-`docs/METRICS.md`, "Section and segment", has the rest.
+After the owner's rulings of 2 December (D-190: every ute registered as a passenger vehicle is Commercial; Sports is a tag; one nameplate list),
+October 2026 used imports are Passenger 8,281 and Commercial 378 (four utes moved from Passenger; the new vehicles do not move), and
+new passenger vehicles of the 12 months to October have none Unknown (110,606 of 110,606 placed). `docs/METRICS.md`, "Section and
+segment", has the rest.
 
 ## Adding a passenger model each month
 
 A new nameplate appears as Unknown. The build warns when the share of new passenger vehicles the list places falls below 75% and
 stops making the segment live below 70% (an invariant 4 guard, as Market type's). To add one, in `passenger_segment.csv`:
 
-1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the four).
+1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the three), and `tags` (empty,
+   or `Sports` for a two-door sports car, roadster or supercar: the class stays the maker's, Passenger car unless it calls it an SUV).
 2. Evidence. Read the maker's New Zealand page (or its Japanese or global site for a used import) and put the address in
    `evidence_url`, the day you read it in `date_read`, and what it says in `basis`; confidence is `high` for a primary page
    covering most of the nameplate's vehicles, `medium` otherwise.

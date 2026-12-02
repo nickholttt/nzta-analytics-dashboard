@@ -122,7 +122,7 @@ def test_the_segments_of_the_vehicles_the_nameplate_list_does_not_decide_are_the
     rules = reference.ordered_rules(cfg, dim["derive"], dim["id"])
     f = cfg.pipeline["fields"]
     kind = next(r for r in rules if r["passenger_class"])["vehicle_types"].split("|")[0]
-    classes = cfg.pipeline["more_model_classes"][0]["classes"]
+    classes = cfg.pipeline["model_classes"]["classes"]
     own = set(classes) | {dim["coverage"]["not_known"]}
     got = dict(read(workspace["public"] / "cube" / STOCK / "section_segment.parquet", "SELECT dim_value, sum(n) FROM $f GROUP BY 1"))
     others = Counter(written_out(dim, rules, {"vehicle_type": r[f["vehicle_type"]], "body_type": r.get(f["body_type"]), "gvm": r.get(f["gvm"]) or None,
@@ -362,7 +362,7 @@ def test_on_the_dashboard_the_segment_of_every_vehicle_not_registered_as_passeng
     cfg, manifest, public, rows = dashboard
     dim = dimension(cfg, "section_segment")
     rules = reference.ordered_rules(cfg, dim["derive"], dim["id"])
-    own = set(cfg.pipeline["more_model_classes"][0]["classes"]) | {dim["coverage"]["not_known"]}
+    own = set(cfg.pipeline["model_classes"]["classes"]) | {dim["coverage"]["not_known"]}
     kind = next(r for r in rules if r["passenger_class"])["vehicle_types"].split("|")[0]
     passenger_label = label_of_type(cfg)[kind]
     # What the file gives a passenger-registered vehicle: a class of the list, or the value of a rule that names no class (a body it places by itself).

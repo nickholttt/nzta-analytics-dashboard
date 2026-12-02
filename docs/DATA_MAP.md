@@ -1256,7 +1256,7 @@ is derived from, read from its `derive` block:
 | `built_in` | `ORIGINAL_COUNTRY` | none |
 | `imported_from` | `PREVIOUS_COUNTRY` | none |
 | `segment`, `segment_group` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS` | `segment_map.csv` |
-| `market_type` | `VEHICLE_TYPE`, `BODY_TYPE`, `CLASS`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-161) | `market_type_map.csv`, `model_segment.csv` |
+| `market_type` | `VEHICLE_TYPE`, `BODY_TYPE`, `CLASS`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-161) | `market_type_map.csv`, `passenger_segment.csv` |
 | `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; `registrations_surviving` and `fleet` only (D-177) | `section_map.csv` |
 | `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
 | `vehicle_type` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `label` column) |
@@ -1273,15 +1273,15 @@ The dataset's scope is derived from `VEHICLE_TYPE` and `IMPORT_STATUS` (`vehicle
 `import_status_map.csv`). No register field is derived from another.
 
 Whether a nameplate is an SUV is not a dimension of its own: `BODY_TYPE` records most SUVs as station wagons and no register field
-separates them, so the class comes from `model_segment.csv`, a lookup on canonical `MAKE` and `MODEL` (and `VEHICLE_YEAR` and
-`GROSS_VEHICLE_MASS` where a nameplate changed kind between generations or models under one name). The build joins it onto every vehicle
-as a column of its own (`model_classes` in `config/pipeline.json`, D-161), and the dimension `market_type` reads that column in its rules
-(`docs/METRICS.md`, "Market type"; its rule, coverage and checks are in "SUV or car, by nameplate", D-117). `market_type` reads no owner
-field: every field it reads is public. A second nameplate list, `passenger_segment.csv` (D-177), is joined the same way into the
-column `passenger_class` (`more_model_classes` in `config/pipeline.json`): it says whether a passenger-registered nameplate is a passenger car,
-an SUV, a people mover or a sports car, and is read by the dimension `section_segment` (`docs/VEHICLE_CLASSES.md`). It adds no field and
-reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR`, `GROSS_VEHICLE_MASS` and `BODY_TYPE` (D-183). It is not offered to `new_registrations`, whose source carries no NZTA class or gross
-vehicle mass (it does carry the body type).
+separates them, so the class comes from one nameplate list, `passenger_segment.csv`, a lookup on canonical `MAKE` and `MODEL` (and
+`VEHICLE_YEAR`, `GROSS_VEHICLE_MASS` and `BODY_TYPE` where a nameplate changed kind between generations, models or bodies under one name).
+The build joins it onto every vehicle as a column of its own (`model_classes` in `config/pipeline.json`, D-161, D-177, D-190): it says
+whether a passenger-registered nameplate is a passenger car, an SUV or a people mover (and may tag it Sports, which nothing reads), and
+it is read by both dimensions that place a passenger vehicle by nameplate, `market_type` (`docs/METRICS.md`, "Market type") and
+`section_segment` (`docs/VEHICLE_CLASSES.md`). Until D-190 `market_type` read a second file, `model_segment.csv`, so the two could disagree (at the change they
+did on whether four nameplates are SUVs: the BMW I and the GMC Yukon, which the old file left unresolved, and the Mercedes-Benz EQE and the Polestar 4, which the old file called an SUV at every body and the one list splits by body, D-183, so that 98 EQE saloons and 86 Polestar 4 hatchbacks first registered since 2021 move in Market type from SUV to Passenger). Neither dimension reads an owner field: every field the list reads is public. It adds no field and
+reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR`, `GROSS_VEHICLE_MASS` and `BODY_TYPE` (D-183). `market_type` is not offered to `new_registrations`, whose source carries no NZTA class (it does carry the body type
+and, since D-180, the gross vehicle mass); `section_segment` is.
 
 ### Recorded only for
 

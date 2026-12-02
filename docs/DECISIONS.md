@@ -240,4 +240,5 @@ Every entry states its **basis**:
 - [D-187](decisions/D-187.md) 2026-12-02 — New-vehicle counts come from the register as first read, from the first frozen month on
 - [D-188](decisions/D-188.md) 2026-12-02 — The preview is the product; the site in `src/` is not rebuilt
 - [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
+- [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 <!-- end of the index by number -->

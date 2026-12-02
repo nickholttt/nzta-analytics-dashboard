@@ -202,7 +202,7 @@ def test_a_vehicle_no_rule_takes_stops_the_build_however_few_there_are(tmp_path,
     dim = dimension(cfg)
     f = cfg.pipeline["fields"]
     # A row of the type the rules that read the nameplate's class are for.
-    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["model_class"])
+    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["passenger_class"])
     passenger = next(r for r in rows if r[f["vehicle_type"]] == reference.split(reading["vehicle_types"], "|")[0])
     odd = copy.deepcopy(passenger)
     odd[f["object_id"]] = max(r[f["object_id"]] for r in rows) + 1
@@ -222,7 +222,7 @@ def test_the_guard_judges_the_trailing_window_and_not_the_whole_history(tmp_path
     dim = dimension(cfg)
     f = cfg.pipeline["fields"]
     rows = load_rows()
-    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["model_class"])
+    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["passenger_class"])
     statuses = cfg.pipeline["scope"]["status"]
     new = next(r["nzta"] for r in [{"nzta": s[statuses["key"]], "label": s[statuses["label"]]} for s in reference.read(cfg.reference(statuses["file"]))]
                if r["label"] in dim["coverage"]["over"]["status_labels"])
@@ -244,7 +244,7 @@ def without_the_pool(cfg, rows):
     """The fixture without any new vehicle of the type the rules that read the nameplate's class are for: the coverage pool is empty."""
     dim = dimension(cfg)
     f = cfg.pipeline["fields"]
-    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["model_class"])
+    reading = next(x for x in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if x["passenger_class"])
     statuses = cfg.pipeline["scope"]["status"]
     new = {s[statuses["key"]] for s in reference.read(cfg.reference(statuses["file"])) if s[statuses["label"]] in dim["coverage"]["over"]["status_labels"]}
     kept = [r for r in rows if not (r[f["vehicle_type"]] in reference.split(reading["vehicle_types"], "|") and r[f["import_status"]] in new)]
