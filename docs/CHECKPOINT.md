@@ -12,12 +12,12 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/classify-batch-3`, `claude/segment-seat-bound` | claude | batch 3 (D-185) and a seat bound (D-184), in review |
+| E: classification, the latest month, findability | `claude/classify-batch-3` | claude | #205 batch 3 open; the seat bound parked; next: every Unknown nameplate (the user's ask) |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz and the development copy serve the same build (promoted 2 December) |
 
 ## Open pull requests
 
-#204 (notes). Next: batch 3 and the seat bound, each its own PR after one review. Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
+#204 (notes), #205 (batch 3, D-185; contains #204's notes commits). The seat bound is parked (branch and worktree kept). Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
 Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with them; vcore.co.nz is unchanged.
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)

@@ -34,10 +34,10 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   view, the MIA's buyer table on one card) is promoted with them; the buyer table comes from `nzta-wt-buyer` until the next rebuild.
 - **Merged 2 December ("do the merges"):** #201 (Carnival a People mover, the written rule, Arcfox), #202 (D-183, body-bounded rows;
   Polestar 4 coupe a car, SUV an SUV; the user confirmed the two variants), notes #200 and #203.
-- **In progress, from Gemini's check** (cross-checked in `gemini-crosscheck/CROSSCHECK.md` on F:; the user: "1, yes. 2, unsure. 3, yes",
-  Australian pages allowed): `claude/classify-batch-3` (D-185; BMW I, EQE, EQS split by body; BYD e6 a car; Elexio; the 2025 Leaf;
-  KR23; makes MORGAN, JUNEYAO; 15 Unknown nameplates; about 1,500 registered vehicles move, 802 iX from car to SUV) and
-  `claude/segment-seat-bound` (D-184, a seat bound: Caddy, NV200, e-NV200 at 6 seats). One review for both, then the PRs.
+- **From Gemini's check** (`gemini-crosscheck/CROSSCHECK.md` on F:; Australian pages allowed): **#205** `claude/classify-batch-3`
+  (D-185; BMW I, EQE, EQS split by body; BYD e6 a car; Elexio; 2025 Leaf; KR23; MORGAN, JUNEYAO; 15 Unknown names; about 1,500
+  registered vehicles move, 802 iX car to SUV), one review and re-check, open. **Parked on the user's word:** `claude/segment-seat-bound`
+  (D-184, worktree `nzta-seat-bound`): the dashboard has no seats, so 550 vehicles would read Unknown in New registrations.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
