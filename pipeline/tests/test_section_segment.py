@@ -125,16 +125,41 @@ def test_a_word_for_a_nameplate_class_is_never_the_segment_of_a_vehicle_register
     assert classes <= own and not classes & others
 
 
-def test_a_ute_registered_as_a_passenger_vehicle_is_the_same_segment_as_a_goods_ute_whatever_the_class_of_its_nameplate_and_its_weight():
-    """The owner's ruling of 2 December 2026 (every ute is light commercial): the section file puts a passenger-registered ute in its
-    commercial section, and this file must give it the segment a goods-registered ute has, from its body and not from the list."""
-    cfg, dim, rules = live()
+def section_live(cfg):
     section_dim = next(d for d in cfg.dimensions["dimensions"] if d["id"] == "section")
-    section_rules = reference.ordered_rules(cfg, section_dim["derive"], section_dim["id"])
-    ute_body, kinds = section_rules[0]["body_types"], reference.split(section_rules[0]["vehicle_types"], "|")
-    goods = next(r for r in rules if ute_body in r["body_types"].split("|") and not r["gvm_min_kg"] and r["vehicle_types"] not in section_rules[0]["vehicle_types"])
+    return section_dim, reference.ordered_rules(cfg, section_dim["derive"], section_dim["id"])
+
+
+def test_a_ute_registered_as_a_passenger_vehicle_is_the_same_segment_as_a_goods_ute_unless_its_nameplate_is_the_sections_exception():
+    """The owner's ruling of 2 December 2026 (every ute is light commercial): the section file puts a passenger-registered ute in its
+    commercial section, and this file must give it the segment a goods-registered ute has, from its body and not from the list. The one
+    exception is the class the section's own rule names (the owner's answer of 3 December 2026, D-191: a utility-bodied SUV stays an
+    SUV): that ute is in the passenger section, and its segment is its nameplate's class."""
+    cfg, dim, rules = live()
+    section_dim, section_rules = section_live(cfg)
+    exception = next(r for r in section_rules if r[COLUMN])
+    ute_body, kinds = exception["body_types"], reference.split(exception["vehicle_types"], "|")
+    goods = next(r for r in rules if ute_body in r["body_types"].split("|") and not r["gvm_min_kg"] and r["vehicle_types"] not in exception["vehicle_types"])
     classes = [*cfg.pipeline["model_classes"]["classes"], "no such class", None]
     for kind in kinds:
         for mass in (None, 1800, 3500, 3501, 90_000):
-            got = {written_out(dim, rules, {"vehicle_type": kind, "body_type": ute_body, "gvm": mass, COLUMN: c})[0] for c in classes}
-            assert got == {goods["segment"]}, (kind, mass)
+            got = {c: written_out(dim, rules, {"vehicle_type": kind, "body_type": ute_body, "gvm": mass, COLUMN: c})[0] for c in classes}
+            assert got.pop(exception[COLUMN]) == exception[COLUMN], (kind, mass)
+            assert set(got.values()) == {goods["segment"]}, (kind, mass)
+
+
+def test_the_section_and_the_segment_agree_on_every_passenger_registered_vehicle():
+    """The two files are read apart, so they must place each passenger-registered vehicle consistently: in the section of a goods
+    ute exactly when its segment is a goods ute's, and in the passenger section otherwise, whatever its body, weight or class."""
+    cfg, dim, rules = live()
+    section_dim, section_rules = section_live(cfg)
+    exception = next(r for r in section_rules if r[COLUMN])
+    goods_ute = next(r for r in rules if exception["body_types"] in r["body_types"].split("|") and not r["gvm_min_kg"] and r["vehicle_types"] not in exception["vehicle_types"])
+    commercial = next(r["section"] for r in section_rules if r["body_types"] == exception["body_types"] and r["vehicle_types"] == exception["vehicle_types"] and not r[COLUMN])
+    bodies = [*sorted({n for r in [*rules, *section_rules] for n in r["body_types"].split("|") if n}), "no such body", None]
+    for kind in reference.split(exception["vehicle_types"], "|"):
+        for b, g, c in itertools.product(bodies, (None, 1800, 3500, 3501, 90_000), (*cfg.pipeline["model_classes"]["classes"], "no such class", None)):
+            v = {"vehicle_type": kind, "body_type": b, "gvm": g, COLUMN: c}
+            section, segment = written_out(section_dim, section_rules, v)[0], written_out(dim, rules, v)[0]
+            assert (section == commercial) == (segment == goods_ute["segment"]), v
+            assert section in (commercial, exception["section"]), v

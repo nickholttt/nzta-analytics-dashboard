@@ -184,7 +184,9 @@ def test_a_passenger_registered_car_or_van_is_classified_only_by_a_class_the_fil
     (all of which reach the build as no class, or as a class no rule names) give the value of the rule that follows, which names none."""
     cfg, dim, rules = live()
     classes = {r["class"] for r in reference.read(cfg.reference(cfg.pipeline["model_classes"]["file"]))}
-    reading = [r for r in rules if r["passenger_class"]]
+    # The car and van bodies: the bodies of the last rule that reads a class. The ute exception (the next test) has a body of its own.
+    last = [r for r in rules if r["passenger_class"]][-1]
+    reading = [r for r in rules if r["passenger_class"] and r["body_types"] == last["body_types"]]
     named = {n for r in reading for n in r["passenger_class"].split("|")}
     assert named <= classes, "a rule names a class the file does not have"
     first = reading[0]
@@ -213,3 +215,27 @@ def test_a_type_outside_the_five_takes_the_rule_of_its_own_whatever_its_body_cla
                for b in ("no such body", None) for c in ("no such class", None) for g in (None, 1, 3500, 3501, 90_000) for m in ("no such class", None)}
         assert len(got) == 1 and UNMAPPED not in got, (vehicle_type, got)
     assert len({written_out(rules, {"vehicle_type": t, "body_type": None, "nzta_class": None, "gvm": None, "passenger_class": None})[0] for t in outside}) == 1
+
+
+def test_a_passenger_registered_ute_is_light_commercial_unless_its_nameplate_is_the_class_the_segment_also_takes_out_of_the_utes():
+    """The owner's answer of 3 December 2026 (D-191): a passenger-registered vehicle with a ute body whose nameplate the list calls an
+    SUV stays an SUV. Here, as in section_segment_map.csv, one rule ahead of the ute rule takes that class, at any weight; every other
+    class, and no class, is the ute rule's value. Both files read the same class for the same body and type, so the two SUV counts agree."""
+    cfg, dim, rules = live()
+    car_or_van = [r for r in rules if r["passenger_class"]][-1]["body_types"]
+    exceptions = [r for r in rules if r["passenger_class"] and r["body_types"] != car_or_van]
+    assert len(exceptions) == 1
+    exception = exceptions[0]
+    ute = next(r for r in rules[rules.index(exception) + 1:] if exception["body_types"] in r["body_types"].split("|") and not r["passenger_class"])
+    assert "|" not in exception["passenger_class"] and exception["market_type"] != ute["market_type"]
+    assert exception["market_type"] == next(r["market_type"] for r in rules if r["body_types"] == car_or_van and exception["passenger_class"] in r["passenger_class"].split("|"))
+    segment_dim = next(d for d in cfg.dimensions["dimensions"] if d["id"] == "section_segment")
+    segment_rules = reference.ordered_rules(cfg, segment_dim["derive"], segment_dim["id"])
+    assert any((r["vehicle_types"], r["body_types"], r["passenger_class"]) == (exception["vehicle_types"], exception["body_types"], exception["passenger_class"])
+               for r in segment_rules), "section_segment_map.csv must take the same vehicles out of the utes"
+    classes = [*sorted({r["class"] for r in reference.read(cfg.reference(cfg.pipeline["model_classes"]["file"]))}), "no such class", None]
+    for vehicle_type in exception["vehicle_types"].split("|"):
+        for g in (None, 1, 3500, 3501, 90_000):
+            for c in classes:
+                v = {"vehicle_type": vehicle_type, "body_type": exception["body_types"], "nzta_class": None, "gvm": g, "passenger_class": c}
+                assert written_out(rules, v)[0] == (exception["market_type"] if c == exception["passenger_class"] else ute["market_type"]), v
