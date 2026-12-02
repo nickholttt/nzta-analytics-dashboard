@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (2b built and open; PR 3 is next)
+Last updated by claude on 2026-12-03 (#209 to merge on the user's word; preview and industry analysis rebuilt on October; PR 3 next)
 
 ## Where we left off
 
@@ -11,10 +11,13 @@ merged. PR 1 (#206) and PR 2 (#207) were built, each with one independent review
 Then 2b (D-191): built, dry-run measured, reviewed once by an independent Opus reviewer and re-checked, and opened as a pull request.
 The review found that some SUV nameplates also come as a pickup: the Grenadier is bounded by body in the same pull request; the Land
 Cruiser 70 waits for PR 4. No Monthly build has started since 30 November; the register is still at 2026-10 (checked 3 December).
+The user then asked for: #209 merged; the preview's development copy rebuilt on the latest data (`main` on the October register, with
+#206, #207 and #209); and the vcore New Zealand new vehicle market industry analysis rebuilt (private, on F:, shown only in chat).
+November reaches the open data on the 8th, 9th or 10th of December (the user).
 
 ## Open pull requests
 
-- 2b, `claude/suv-utility-body` (D-191, high risk): waiting on the user's word to merge once `Checks` passes.
+- #209, 2b, `claude/suv-utility-body` (D-191, high risk): checks passed; the user said "then merge" (3 December).
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
@@ -36,8 +39,9 @@ Cruiser 70 waits for PR 4. No Monthly build has started since 30 November; the r
 6. **Retire what the sections replace** (question 3): `market_type`, `segment`, `segment_group`, `trade_group`; the under-10
    hiding (D-176); the preview's private rules into reference files (MIA powertrain codes, CR-V, GWM as registered).
 
-**Alongside:** no promotion of vcore.co.nz until #207 has merged and the preview is rebuilt on it. When the register refreshes
-to November (expected 3 to 9 December): rebuild the preview, and re-pin its October checks if they move again.
+**Alongside:** vcore.co.nz is promoted only on the user's word, from the development copy once it is rebuilt on `main` with #207 and
+#209. When the register refreshes to November (the 8th, 9th or 10th of December, the user): check the Monthly build ran (start it by
+hand if not), rebuild the preview and the industry analysis on November, and re-pin the preview's October checks if they move again.
 
 **Dropped:** the seat bound (D-184 not adopted; branch and worktree kept until PR 4); names with 1 to 4 vehicles; a monthly
 MIA check (`published_figures.csv` stays a fixed 389); lane F's rebuild in `src/`; publishing anything from the VIN.
@@ -55,9 +59,8 @@ Safe to remove: worktrees `nzta-audit`, `nzta-firstload`, `nzta-lane-a`, `-b`, `
 ## Questions for the user
 
 None open. Answered on 3 December: a goods-registered ute over 3,500 kg is Heavy ("list as heavy", as built); a
-utility-bodied SUV is an SUV (2b above); the private repository for the preview is made and holds its source.
-
-Standing: Web Analytics on the development copy; the Existing fleet file and its licence line.
+utility-bodied SUV is an SUV (2b above); the private repository for the preview is made and holds its source. Standing: Web
+Analytics on the development copy; the Existing fleet file and its licence line.
 
 ## Decided for the user (unreviewed)
 
@@ -69,8 +72,8 @@ Standing: Web Analytics on the development copy; the Existing fleet file and its
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Merge 2b if the user has said so and `Checks` passed. Check the Monthly build (no scheduled
-run started on 1 to 3 December) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
+/start. Read `docs/CHECKPOINT.md`. Check #209 merged and the preview and industry analysis rebuilds were finished. Check the
+Monthly build (no scheduled run started on 1 to 3 December; November is due on the 8th to the 10th) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
 Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
 the one review.

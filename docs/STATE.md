@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (2b, a utility-bodied SUV stays an SUV, open as a pull request; no Monthly build since 30 November)
+Last updated by claude on 2026-12-03 (#209, 2b, checks passed; the user said to merge it; November's register is expected 8 to 10 December)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -42,8 +42,9 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
 - **The Monthly build:** last run 30 November; GitHub started no scheduled run on 1, 2 or 3 December (by 20:00 UTC on 2 December;
   the slot is 06:17 UTC and runs had started 9 to 13 hours late). `--check-only` on 3 December (NZ): the register is still at 2026-10,
-  so nothing is lost yet. If no run starts once the register refreshes, a run started by hand (workflow_dispatch) builds it.
-- **`claude/suv-utility-body` (2b, D-191), pull request open:** a passenger-registered ute whose nameplate the list calls an SUV is
+  so nothing is lost yet. The user (3 December): November reaches the open data on the 8th, 9th or 10th of December (other
+  agencies get it earlier). If no scheduled run starts by then, a run started by hand (workflow_dispatch) builds it.
+- **#209 `claude/suv-utility-body` (2b, D-191), checks passed, to be merged on the user's word of 3 December ("then merge"):** a passenger-registered ute whose nameplate the list calls an SUV is
   Passenger and an SUV in all three class fields (704 vehicles of the register; 40 first registered since 2021; one used import in October
   2026). The Ineos Grenadier's row is bounded to the station wagon body (the Quartermaster pickup stays a Ute). Reviewed once, re-checked.
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
