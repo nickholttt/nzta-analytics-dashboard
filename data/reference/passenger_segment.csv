@@ -593,3 +593,4 @@ LEXUS,RC300H,Sports,,,,,low,"Claude's knowledge, not checked against a source",,
 HONDA,S660,Sports,,,,,low,"Claude's knowledge, not checked against a source",,,Kei roadster.
 FORD,FAIRMONT,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
 SMART,FORFOUR,Passenger car,,,,,low,"Claude's knowledge, not checked against a source",,,
+ARCFOX,T1,SUV,,,,,medium,"Armstrong's, the dealer group of the New Zealand importer, titles its Arcfox T1 page (https://www.armstrongs.co.nz/our-brands/arcfox-t1/) 'ARCFOX T1 Electric SUV | Price & Range | Armstrong's' and heads it 'The Stylish, Spacious Electric Crossover SUV'; read 2026-12-02. Medium, not high: the importer's dealer group, not the maker.",https://www.armstrongs.co.nz/our-brands/arcfox-t1/,2026-12-02,Added 2026-12-02 with the make ARCFOX in brand_registry.csv; before that the T1 had no make and was not yet classified.
