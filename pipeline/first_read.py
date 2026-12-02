@@ -72,11 +72,16 @@ def file_problems(con, cfg, path: Path) -> list[str]:
     return problems
 
 
-def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, work: Path, publish: bool,
+def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, work: Path, publish: bool, first_observation: bool,
           aborts: list[str], warnings: list[str]) -> dict | None:
     """The first-read file for the snapshot month, written to `work` and checked, or None when the month is already frozen or
     the build is stopped. `src` must hold the register as pulled. Everything wrong is added to `aborts`: the build stops, and
-    nothing is written to the committed folder (`promote`) unless it publishes. A dry run (`publish` False) writes only to `work`."""
+    nothing is written to the committed folder (`promote`) unless it publishes. A dry run (`publish` False) writes only to `work`.
+
+    A month's first read is the register as this build first sees it, so a file is written only when this build is the first to observe
+    the month (`first_observation`: the month has no snapshot aggregate yet). A later build of a month with no file, a forced one or one
+    that follows a restatement, would freeze a restated month as its first read: it writes nothing and says the month cannot get one. A
+    dry run stages the file anyway, for checking figures, and says it is not what a real build would write."""
     block, fields = cfg.pipeline["first_read"], cfg.pipeline["fields"]
     directory, key = cfg.path("first_read"), month_key(snapshot_month)
     count = block["count_column"]
@@ -115,6 +120,14 @@ def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, wo
                             f"{vehicles_now:,}; the first read is kept")
         return None
 
+    if not first_observation:
+        note = (f"first read: {key} already has a snapshot aggregate, so this build is not the first to observe it and the register may have "
+                "been restated since")
+        if publish:
+            warnings.append(f"{note}; no first-read file is written, and the month cannot get one")
+            return None
+        warnings.append(f"{note}; a real build would write no first-read file. This is a dry run, so the file is staged for checking only")
+
     shutil.rmtree(work, ignore_errors=True)
     work.mkdir(parents=True)
     path = work / f"{key}.parquet"
@@ -144,7 +157,8 @@ def stage(con, cfg, snapshot_month: date, source: dict, staged_archive: Path, wo
     if problems:
         return None
     figures = {"sha256": sha256(path), "vehicles": vehicles, "groups": groups, "single_vehicle_groups": single}
-    staged = {"path": path, "key": key, "ledger": {"months": dict(sorted({**ledger["months"], key: figures}.items()))}}
+    staged = {"path": path, "key": key, "ledger": {**({} if publish else {"dry_run": True}),
+                                                  "months": dict(sorted({**ledger["months"], key: figures}.items()))}}
     outputs.write_json(work / block["ledger_file"], staged["ledger"])
     return staged
 

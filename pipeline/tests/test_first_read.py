@@ -8,6 +8,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import shutil
 
 import duckdb
 import pytest
@@ -361,3 +362,37 @@ def test_the_file_is_never_built_from_a_committed_folder_by_a_test():
     """The workspace of every test puts the first-read files in its own folder; the committed one is the build's alone."""
     cfg = make_cfg({"snapshots": "x/snapshots"})
     assert str(cfg.path("first_read")).replace("\\", "/") == "x/first_read"
+
+
+# --- only the first observation of a month is a first read ------------------------------------------------------------------
+
+
+def lose_the_first_read(cfg):
+    """A month that has a snapshot aggregate and no first-read file: any month built before the file existed, or one whose file was lost."""
+    shutil.rmtree(committed(cfg))
+
+
+def test_a_month_that_already_has_a_snapshot_aggregate_gets_no_first_read_from_a_later_build(tmp_path, workspace):
+    cfg, rows = first_build(tmp_path, workspace)
+    lose_the_first_read(cfg)
+    held = rows_of_snapshot(cfg, rows)
+    restated = [r for r in rows if r["OBJECTID"] != held[-1]["OBJECTID"]]
+    manifest = run(tmp_path, cfg, restated, "forced", state=the_state(workspace))
+    assert not committed(cfg).exists()
+    assert any("2026-08 already has a snapshot aggregate" in w and "cannot get one" in w for w in manifest["warnings"]), manifest["warnings"]
+
+
+def test_a_dry_run_of_such_a_month_still_stages_the_file_and_marks_it(tmp_path, workspace):
+    cfg, rows = first_build(tmp_path, workspace)
+    lose_the_first_read(cfg)
+    manifest = run(tmp_path, cfg, rows, "dry", state=the_state(workspace), publish=False)
+    assert any("a real build would write no first-read file" in w for w in manifest["warnings"]), manifest["warnings"]
+    staged = workspace["staging"] / "first_read"
+    assert (staged / "2026-08.parquet").exists()
+    assert json.loads((staged / "ledger.json").read_text(encoding="utf-8"))["dry_run"] is True
+    assert not committed(cfg).exists()
+
+
+def test_a_first_observation_writes_a_ledger_that_is_not_marked_as_a_dry_run(tmp_path, workspace):
+    cfg, _ = first_build(tmp_path, workspace)
+    assert "dry_run" not in json.loads((committed(cfg) / "ledger.json").read_text(encoding="utf-8"))

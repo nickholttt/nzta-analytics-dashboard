@@ -724,7 +724,8 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     staged_archive = staging.parent / "archive.parquet"
     outputs.write_archive(con, cfg, staged_archive)
     # Before a supplied source replaces `src`: the register's own vehicles of the snapshot month, as first read (D-186).
-    first = first_read.stage(con, cfg, snapshot_month, source, staged_archive, staging.parent / "first_read", publish, aborts, warnings)
+    first = first_read.stage(con, cfg, snapshot_month, source, staged_archive, staging.parent / "first_read", publish,
+                             not archive_path.exists(), aborts, warnings)
 
     supplied_totals: dict[str, dict[str, int]] = {}
     supplied_files: dict[str, dict[str, str]] = {}

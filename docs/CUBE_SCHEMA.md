@@ -105,6 +105,10 @@ golden contract does not see it.
   it back and leaves it as it is; a forced rebuild of the month from a restated register says so in a warning
   (`first read: <month> is frozen at <n> vehicles and the register now holds <m>; the first read is kept`) and changes nothing. A dry
   run (`pipeline build <pull> --dry-run`) writes the month to `data/staging/first_read/` and never to the committed folder.
+- **Only the first observation.** A file is written only when the build is the first to observe the month, that is when the month has no
+  snapshot aggregate yet. A forced or repeated build of a month that already has an aggregate but no first-read file would freeze a restated
+  month, so it writes nothing and warns (`first read: <month> already has a snapshot aggregate ... the month cannot get one`). A dry run
+  stages the file anyway, with that warning, so that figures can be checked; its ledger in staging carries `dry_run: true`.
 - **The ledger.** `data/first_read/ledger.json` has `months`, one entry for each file with its `sha256`, `vehicles`, `groups` and
   `single_vehicle_groups`. The build adds a month's entry with the file, in the same promotion, and nothing else writes it.
 - **The Action** commits the folder with `data/snapshots/` and `data/state/` (`monthly-build.yml`, the step "Commit snapshot aggregate
@@ -1642,6 +1646,8 @@ is worse than one that is visibly stale.
 
 ## Warnings — the build continues, recorded in `manifest.warnings`
 
+- A month with a snapshot aggregate but no first-read file is built again: `first read: <month> already has a snapshot aggregate, so this build is
+  not the first to observe it ...; no first-read file is written, and the month cannot get one`.
 - A month already first read has changed in the register: `first read: <month> is frozen at <n> vehicles and the register now holds <m>;
   the first read is kept`. A dry run of a pull that did not take a field the file holds: `first read: the pull did not take <fields>,
   which the first-read file holds. This is a dry run, so those columns are written empty ...`.
