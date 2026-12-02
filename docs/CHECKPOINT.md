@@ -40,6 +40,7 @@ read the makers' NZ pages for the largest (Ioniq, Mirage, CX-9, Baleno, MINI Hat
 
 **B, set and forget (D-164, in the form D-167 leaves), in this order.**
 1. **The month as first read**, frozen, in a wider committed aggregate at a path of its own (model, body, a weight class, the motive power code as recorded; no owner field), built by the Action; a self-check that can stop a month. It stops a restatement like October's (about 45 fewer new vehicles by 1 December) from moving published figures.
+   **Then: faster dry runs, `docs/plans/dry-run-speed.md`** (the user, 2 December): profile a dry run, then keep the `src` table between dry runs if the profile says it pays; no figure may change (identical files, proved). The plan's checkboxes and progress log are kept in that file.
 2. **The MIA's powertrain groups** as a lookup on the motive power code. Done when the build gives October's 4,722 hybrids.
 3. **Passenger, commercial and heavy on the first-read figures** (3,500 kg). Done when October 2026 gives light commercial 2,805 and heavy 480.
 4. **Brands and models with no hand work**: Honda CRV with CR-V; GWM as registered (D-165); `SUBMODEL` bound so the Corolla Cross and Prado are told by a derived key.
@@ -72,6 +73,6 @@ Detailed segments with price bands; colour's own table (D-144); further hybrid w
 ## Prompt for the next session
 
 /start. Check the Monthly build ran from 2 December (#195's schedule); if no slot has fired, look at the workflow. Then
-lane B item 1, the month as first read and frozen (the queue). If the register has refreshed to November, rebuild the preview with November first.
+lane B item 1, the month as first read and frozen (the queue); after it, `docs/plans/dry-run-speed.md`, ticking its boxes. If the register has refreshed to November, rebuild the preview with November first.
 If the user has saved the Existing fleet file, report its sales types, months and licence before building anything. Do not raise
 the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku.
