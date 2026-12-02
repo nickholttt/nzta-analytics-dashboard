@@ -295,6 +295,7 @@ docs/
   brief/WORK_ORDER.md  # the user's standing work order (work order 3, D-148); earlier ones in brief/archive/
   DECISIONS.md        # the index of decision records by number; DECISIONS_BY_TOPIC.md lists them by topic; decisions/ holds one file per record (D-175)
 data/snapshots/        # committed: one small aggregate per snapshot, never raw rows
+data/first_read/       # committed: the snapshot month as first read, one file of counts per month, written once and never changed; no owner, place or VIN field (D-186)
 data/state/            # committed: last_good.json, what the next run's guardrails compare against
 data/supplied/         # committed: counts from the maintainer's hand exports (NZTA's dashboard, Stats NZ), each with a ledger (D-097)
 pipeline/

@@ -796,7 +796,7 @@
       "privacy": "public",
       "privacy_reason": "Describes the vehicle; a lookup key, not published as a breakdown.",
       "after_review": null,
-      "bound": null,
+      "bound": "mvma_model_code",
       "relations": { "rolls_up_to": [], "derived_from": [], "follows_vehicle": "combined" }
     },
     {
@@ -814,7 +814,7 @@
       "privacy": "public",
       "privacy_reason": "Describes the vehicle; a lookup key, not published as a breakdown.",
       "after_review": null,
-      "bound": null,
+      "bound": "industry_model_code",
       "relations": { "rolls_up_to": [], "derived_from": [], "follows_vehicle": "combined" }
     },
     {

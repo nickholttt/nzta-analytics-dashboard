@@ -234,6 +234,10 @@ Every entry states its **basis**:
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass, so New registrations carry section and segment by the register's own rules
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first and is tried on the 1st to the 20th: a day with nothing to build takes seconds
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table of New registrations carries section and segment, so buyer type can be crossed with them
-- [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
+- [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type
 - [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
+- [D-187](decisions/D-187.md) 2026-12-02 — New-vehicle counts come from the register as first read, from the first frozen month on
+- [D-188](decisions/D-188.md) 2026-12-02 — The preview is the product; the site in `src/` is not rebuilt
+- [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
 <!-- end of the index by number -->

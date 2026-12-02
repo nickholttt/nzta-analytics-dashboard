@@ -74,6 +74,7 @@ Stages, the checks that stop a build, the GitHub Action, snapshots and state, th
 
 Where data comes from and what each dataset counts: the register, NZTA's dashboard, Stats NZ, the fleet, changes of ownership.
 
+- [D-187](decisions/D-187.md) 2026-12-02 — New-vehicle counts come from the register as first read, from the first frozen month on
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
 - [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
@@ -105,6 +106,8 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
+- [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
@@ -201,6 +204,7 @@ What a measure or a field means, its coverage and what it may be used for.
 
 Owner fields, buyer type and usage, small counts, what is never published or pulled.
 
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
 - [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
 - [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
@@ -261,6 +265,7 @@ Figures by where the owner lives, boundaries, market areas.
 
 The MIA, the MTA's vstat and Stats NZ beside ours, reconciliation, known gaps, older months.
 
+- [D-187](decisions/D-187.md) 2026-12-02 — New-vehicle counts come from the register as first read, from the first frozen month on
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-164](decisions/D-164.md) 2026-11-27 — A working preview comes first, light vehicles by default; three rules: set and forget, every brand apart. Later: [D-165](decisions/D-165.md), [D-167](decisions/D-167.md), [D-176](decisions/D-176.md)
@@ -421,6 +426,7 @@ Cloudflare Pages, releases, vcore.co.nz, search indexing, licence and attributio
 
 The preview built outside the repository: what it shows, its rules, what went to vcore.co.nz.
 
+- [D-188](decisions/D-188.md) 2026-12-02 — The preview is the product; the site in `src/` is not rebuilt
 - [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
 - [D-173](decisions/D-173.md) 2026-11-29 — The user lifts the rule that the kind of owner is never shown beside a place. Later: [D-174](decisions/D-174.md), [D-176](decisions/D-176.md)
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)

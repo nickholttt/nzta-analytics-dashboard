@@ -62,6 +62,8 @@ Pipeline state lives outside `/public/data` and is committed to the repo:
 
 - `data/snapshots/YYYY-MM.parquet`: a small aggregate of every snapshot,
   never raw rows. The input to true flow and cohort survival.
+- `data/first_read/YYYY-MM.parquet` and `data/first_read/ledger.json`: the month as first read, one file of counts for each
+  snapshot month, and the ledger that records each file's hash (*First-read files*, below). Written by the build, never changed.
 - `data/state/last_good.json`: the last successful run's change key, row
   counts, per-month counts, live dimensions and moving cutoff. Every
   guardrail that compares against "the previous run" reads this file.
@@ -76,6 +78,46 @@ Pipeline state lives outside `/public/data` and is committed to the repo:
 The whole snapshot, one row per vehicle, is kept as well, but not here and
 not as part of this contract: it goes to a private store
 (`docs/DATA_SOURCES.md`, the register archive). Nothing published reads it.
+
+## First-read files (D-186)
+
+NZTA restates a month after it first shows it, and only downwards: vehicles drop out. `data/snapshots/YYYY-MM.parquet` keeps five
+fields of each snapshot, which is too coarse to classify a vehicle by its make, model, body and weight. `data/first_read/YYYY-MM.parquet`
+keeps the grain a classification needs, for the one month a build is made from, so that a month's figures can be read again as they stood
+when the month was first read. Nothing in it is published: it is not under `public/data`, no cube file is made from it yet, and the
+golden contract does not see it.
+
+- **What a file holds.** One row for each group of vehicles first registered in the snapshot month (the registration year and month equal
+  the file's month), of every vehicle type and import status the register holds, whatever the scope: the year and month of first
+  registration, then the fields `first_read.fields` lists (the import status, vehicle type, make, model, body type, gross vehicle mass,
+  vehicle year, motive power, and the two model codes), and `vehicles`, the group's count (a 32-bit integer). Values are as the build
+  reads them from `src`: trimmed, an empty value null, and a value that `data/reference/sentinels.csv` lists for the field null (a mass of 0 and
+  a vehicle year of 0 among them, which the classification rules read as not recorded). No lookup, brand rule or scope is applied, so a later
+  classification can be made from the file with the reference files that stand then. The gross vehicle mass is exact, not banded, because the reference files bound it
+  at several lines. Rows are sorted by every column and the Parquet settings are fixed (ZSTD, one row group size), so the same register
+  gives the same bytes. The file's key-value metadata holds the attribution and the month.
+- **What it never holds.** Any field the data map puts in an owner group (`owner_groups`, `kind_of_owner_groups`), any it does not
+  publish, any that describes the vehicle as at the snapshot (`stock_only`), any free text, and any in `owner_rule.not_published`
+  (`barred_from_first_read` in `pipeline/privacy.py`). The build refuses a configuration that lists one, and refuses a file whose
+  columns are not the listed ones, before it is promoted and each time it meets the file again. No vehicle row, no place, nothing derived
+  from `VIN11`.
+- **Frozen.** The build writes a month's file once, when the month is built, and never again. A later build that meets the file reads
+  it back and leaves it as it is; a forced rebuild of the month from a restated register says so in a warning
+  (`first read: <month> is frozen at <n> vehicles and the register now holds <m>; the first read is kept`) and changes nothing. A dry
+  run (`pipeline build <pull> --dry-run`) writes the month to `data/staging/first_read/` and never to the committed folder.
+- **Only the first observation.** A file is written only when the build is the first to observe the month, that is when the month has no
+  snapshot aggregate yet. A forced or repeated build of a month that already has an aggregate but no first-read file would freeze a restated
+  month, so it writes nothing and warns (`first read: <month> already has a snapshot aggregate ... the month cannot get one`). A dry run
+  stages the file anyway, with that warning, so that figures can be checked; its ledger in staging carries `dry_run: true`.
+- **The ledger.** `data/first_read/ledger.json` has `months`, one entry for each file with its `sha256`, `vehicles`, `groups`,
+  `single_vehicle_groups` and `columns`, the list of columns the file was written with. A frozen file is checked against its own recorded
+  columns, not today's config, so a field added to `first_read.fields` later changes the files written after it and fails none before it;
+  the data map's bar on a field applies to every file's columns, as the map stands. The build adds a month's entry with the file, in the same promotion, and nothing else writes it.
+- **The Action** commits the folder with `data/snapshots/` and `data/state/` (`monthly-build.yml`, the step "Commit snapshot aggregate
+  and state"). A run that builds nothing writes nothing.
+- **The pull.** The two model codes are bound fields (`industry_model_code`, `mvma_model_code`), so the build's own pull takes them. A
+  real run whose pull did not take a field the file holds, or does not record which it took, stops; a dry run of an older saved pull that lacks one writes the column empty
+  to staging and warns that the file is not usable as a first read.
 
 ## Live dimensions
 
@@ -1374,6 +1416,17 @@ The build writes to a staging directory. It replaces `/public/data` and
 commits new state only after every check passes. All failing checks are
 reported together.
 
+First-read files (*First-read files*, D-186):
+
+- `config/pipeline.json` `first_read` lists a field the build does not bind, one the data map bars from the file (an owner field, one it
+  does not publish, one described as at the snapshot, free text), one twice, or leaves out a field the dimensions it must serve read.
+- A file in `data/first_read/` is not the file the ledger records (its hash differs), has no ledger entry, or the ledger records one
+  whose file is missing. A first read cannot be made again, so each stops the build.
+- A new file's columns are not the ones the config lists, a frozen file's are not the ones its ledger entry records, a column is one the data map now bars, a group is repeated, or a group counts less than one vehicle.
+- The file written for the snapshot month does not count the vehicles the register holds for that month, or the month's total in this
+  build's snapshot aggregate, or holds more than one month.
+- A real run's pull did not take a field the file holds, or does not record which fields it took (`out_fields`, as the archive requires).
+
 Source and schema:
 
 - A column in `pipeline/expected_schema.json` is missing from the service,
@@ -1594,6 +1647,12 @@ Failing loudly is the point. A dashboard that quietly serves wrong numbers
 is worse than one that is visibly stale.
 
 ## Warnings — the build continues, recorded in `manifest.warnings`
+
+- A month with a snapshot aggregate but no first-read file is built again: `first read: <month> already has a snapshot aggregate, so this build is
+  not the first to observe it ...; no first-read file is written, and the month cannot get one`.
+- A month already first read has changed in the register: `first read: <month> is frozen at <n> vehicles and the register now holds <m>;
+  the first read is kept`. A dry run of a pull that did not take a field the file holds: `first read: the pull did not take <fields>,
+  which the first-read file holds. This is a dry run, so those columns are written empty ...`.
 
 - Unmapped make, powertrain, `powertrain_group`, `nz_assembled`, `nzta_class` or `transmission` over the trailing 12 months is above 0.5% of
   in-scope rows: notice well before the 2% abort.

@@ -288,3 +288,86 @@ def held_names(cfg, dmap: dict) -> set[str]:
             names.update({field, logical.get(field, field)})
         names.update(r["to"] for r in entry["relations"]["rolls_up_to"])
     return {n for n in names if n}
+
+
+# --- the first-read file: counts of the vehicles first registered in one month, finer than any slice, kept in a committed file -------
+
+
+def barred_from_first_read(entry: dict, dmap: dict) -> str | None:
+    """Why the map keeps a register field out of the first-read file, or None when it may be in it. The file is a table that crosses
+    many fields, so no field that describes or locates the owner (the owner rule allows those in a slice or a pair only, D-096), none
+    that says what kind of owner, none the map does not publish (a vehicle's own number, the postcode), none that describes the
+    vehicle as at the snapshot (a count by the month of first registration would misread it, D-135) and none that is free text
+    (it can carry anything a person typed) belongs in it. Read from the map, so no field is named here."""
+    owner = groups_named(dmap, "owner_groups") | groups_named(dmap, "kind_of_owner_groups")
+    if entry["group"] in owner:
+        return f"{entry['name']} is in the group {entry['group']}, which describes or locates the owner"
+    if not dmap["privacy_classes"][entry["privacy"]]["published"]:
+        return f"{entry['name']} has the privacy class {entry['privacy']}, which the data map does not publish"
+    if entry.get("stock_only") is True:
+        return f"{entry['name']} describes the vehicle as at the snapshot, so a count of it by month of first registration would misread it"
+    if entry["kind"] == "free_text":
+        return f"{entry['name']} is free text, which can carry anything a person typed"
+    if entry["name"] in dmap["owner_rule"].get("not_published", []):
+        return f"{entry['name']} is listed in owner_rule.not_published"
+    return None
+
+
+def first_read_columns(cfg) -> list[str]:
+    """The columns of a first-read file, in order: the month it is for, each field the config lists, then the count."""
+    block = cfg.pipeline["first_read"]
+    return [*block["period_fields"], *block["fields"], block["count_column"]]
+
+
+def first_read_problems(cfg, dmap: dict | None = None) -> list[str]:
+    """What is wrong with the first-read file's configuration (`first_read` in config/pipeline.json), found before anything is read:
+    a field the build does not bind, one the data map bars from it (`barred_from_first_read`), one listed twice, and a field a
+    dimension the file must serve reads (`dimensions`) that the file does not hold, so that a later build could not classify from it."""
+    dmap = dmap if dmap is not None else load_map(cfg)
+    block, fields = cfg.pipeline["first_read"], cfg.pipeline["fields"]
+    listed = [*block["period_fields"], *block["fields"]]
+    problems = []
+    if len(set(listed)) != len(listed):
+        problems.append(f"first_read lists a field twice: {sorted(f for f in listed if listed.count(f) > 1)}")
+    by_name = {e["name"]: e for e in dmap["fields"] if e["source"] == REGISTER}
+    for logical in listed:
+        if logical not in fields:
+            problems.append(f"first_read lists {logical!r}, which config/pipeline.json does not bind: the build never reads it")
+        elif fields[logical] not in by_name:
+            problems.append(f"first_read lists {logical!r} ({fields[logical]}), which config/data_map.json has no entry for")
+        elif (why := barred_from_first_read(by_name[fields[logical]], dmap)):
+            problems.append(f"first_read lists {logical!r}: {why}")
+    held = {fields[f] for f in listed if f in fields}
+    dims = {d["id"]: d for d in cfg.dimensions["dimensions"] if "derive" in d}
+    for dim_id in block["dimensions"]:
+        if dim_id not in dims:
+            problems.append(f"first_read names the dimension {dim_id}, which has no derive block in config/dimensions.json")
+            continue
+        lacking = sorted(fields_read(dims[dim_id], cfg.pipeline, dmap["derive_reads"]) - held)
+        if lacking:
+            problems.append(f"first_read must serve the dimension {dim_id}, which reads {', '.join(lacking)}: add the field to first_read.fields")
+    return problems
+
+
+def first_read_file_problems(cfg, columns: list[str], dmap: dict | None = None, recorded: list[str] | None = None) -> list[str]:
+    """What is wrong with the columns a first-read file actually has: any column not expected, one missing, and for any column that is a
+    register field the map bars from the file, the reason. A new file is expected to have the columns the config lists now; a frozen
+    file, those its own ledger entry recorded when it was written (`recorded`), so that a field added to the config later does not
+    make every earlier file fail. The data map's bar applies to every column of either, today's map. Checked on the written file, so a
+    file that grew a column in code or was edited is stopped whatever the config says."""
+    dmap = dmap if dmap is not None else load_map(cfg)
+    allowed = first_read_columns(cfg) if recorded is None else recorded
+    listed_by = "first_read does not list" if recorded is None else "the ledger does not record for this file"
+    by_name = {e["name"]: e for e in dmap["fields"] if e["source"] == REGISTER}
+    problems = []
+    if len(set(columns)) != len(columns):
+        problems.append(f"the file has a column twice: {columns}")
+    for column in columns:
+        entry = by_name.get(column) or by_name.get(cfg.pipeline["fields"].get(column, ""))
+        why = barred_from_first_read(entry, dmap) if entry else None
+        if column not in allowed:
+            problems.append(f"the file has the column {column!r}, which {listed_by}" + (f": {why}" if why else ""))
+        elif why:
+            problems.append(f"the file has the column {column!r}: {why}")
+    problems += [f"the file lacks the column {c!r}" for c in allowed if c not in columns]
+    return problems
