@@ -1,24 +1,26 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#206 and #207 open and reviewed; they wait on the user's word)
+Last updated by claude on 2026-12-03 (#206 and #207 merged; PR 3 is next)
 
 ## Where we left off
 
 The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` in the scratch folders on F:). The
 user gave Claude its three questions to decide: all three taken as recommended (D-187 to D-189, unreviewed). #204 and #205 are
-merged. PR 1 and PR 2 are built, each with one independent review and a narrow re-check, and open.
+merged. PR 1 (#206) and PR 2 (#207) were built, each with one independent review and a narrow re-check, and merged on
+3 December on the user's word ("do the merges"). The first-read series starts with the next month the Action builds.
 
-## Open pull requests (merging is the user's: "merge 206", then "merge 207")
+## Open pull requests
 
-- **#206** PR 1, the month as first read, frozen (D-186; D-187 to D-189 ride on it). Checks passed on `c34b34e`.
-- **#207** PR 2, the class rulings and one nameplate list (D-190). Its base is #206's branch: after #206 merges, point it at
-  `main` (`gh pr edit 207 --base main`) and let the checks run again. Two golden diffs are in its description.
+None but the notes.
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
-1. **The month as first read, frozen.** Built: #206.
-2. **The class rulings, one nameplate list.** Built: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
+1. **The month as first read, frozen.** Merged: #206.
+2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
    station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
+   **2b. A utility-bodied SUV stays an SUV** (the user, 3 December: "SUV"): a passenger-registered vehicle with the body
+   UTILITY whose nameplate the list calls an SUV (724 on the register) is Passenger and an SUV, not a Ute. A small pull
+   request of its own, before PR 3, with the moved figures and a line in a decision record giving the user's two answers.
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
@@ -49,11 +51,8 @@ Safe to remove: worktrees `nzta-audit`, `nzta-firstload`, `nzta-lane-a`, `-b`, `
 
 ## Questions for the user
 
-1. **A goods-registered ute over 3,500 kg** (1,460 on the register; 9 new in October): Heavy or Commercial? Recommended and
-   the default: Heavy, the trade's 3,500 kg line. D-190.
-2. **A passenger-registered vehicle NZTA records with a utility body whose nameplate is an SUV** (724; Cayenne, X5, Range
-   Rover): SUV or Ute? Recommended: SUV, in a pull request of its own. Default: unchanged, Commercial and Ute. D-190.
-3. **The preview's source into a private repository** (D-188): the steps are in the session report of 3 December.
+None open. Answered on 3 December: a goods-registered ute over 3,500 kg is Heavy ("list as heavy", as built); a
+utility-bodied SUV is an SUV (2b above); the private repository for the preview is made and holds its source.
 
 Standing: Web Analytics on the development copy; the Existing fleet file and its licence line.
 
@@ -66,7 +65,8 @@ Standing: Web Analytics on the development copy; the Existing fleet file and its
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Check the Monthly build (no run since 30 November by 12:29 UTC on 2 December). If #206 and
-#207 are merged: PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now
-a tag). If not, ask once for "merge 206, 207" and start PR 3 stacked on #207. If the register has refreshed to November, rebuild
-the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for the one review.
+/start. Read `docs/CHECKPOINT.md`. Check the Monthly build (no run since 30 November by 12:29 UTC on 2 December) and, once
+November is built, that `data/first_read/2026-11.parquet` and its ledger were committed. Then 2b on `claude/suv-utility-body`
+from `main`, then PR 3, batch 4, on `claude/classify-batch-4` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
+If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
+the one review.

@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#204 and #205 merged; #206 and #207 open, both reviewed; the steering questions decided)
+Last updated by claude on 2026-12-03 (#206 and #207 merged on the user's word; the preview's source in a private repository)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -30,13 +30,13 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 
 - **Merged 2 December on the user's word:** #197 to #205 (buyer type by section and segment, D-182; classification batches 1 to
   3; the body bound, D-183; the maker's Australian page, D-185).
-- **#206 `claude/first-read-frozen` (D-186), open, checks passed, reviewed and re-checked:** each Monthly build writes
+- **#206 `claude/first-read-frozen` (D-186), merged 3 December on the user's word:** each Monthly build writes
   `data/first_read/<month>.parquet` once (counts by import status, vehicle type, make, model, body, mass, vehicle year, motive
   power and the two model codes; no owner, place, VIN or free-text field) with a ledger of hashes; a month that has a snapshot
   aggregate never gets one. October as staged: 15,117 new of the five types, 11,832 Passenger, 2,805 Commercial, 475 Heavy and 5
   Other (480 heavy on a plain 3,500 kg line). The series starts with the first month built after the merge. It also carries
   D-187 to D-189, the steering review's three questions, decided by Claude.
-- **#207 `claude/class-rulings` (D-190), open, stacked on #206, reviewed and re-checked, checks passed on `b87c60d`:**
+- **#207 `claude/class-rulings` (D-190), merged 3 December on the user's word:**
   a passenger-registered ute is Commercial and a Ute (5,660 on the register), Sports is a tag (63 rows to Passenger car),
   `model_segment.csv` deleted and Market type reads the one list (SUV equal by Market type and Segment in all 1,814 cells).
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
@@ -88,9 +88,9 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 
 ## Blocked or waiting on the user
 
-"merge 206", then "merge 207"; D-190's two questions (goods utes over 3,500 kg; SUVs NZTA records with a utility body); creating
-the private repository for the preview's source (D-188); Web Analytics on the development copy; the NZTA email; the Existing
-fleet licence line; the housekeeping deletions in `CHECKPOINT.md`.
+Web Analytics on the development copy; the NZTA email; the Existing fleet licence line; the housekeeping deletions in
+`CHECKPOINT.md`; the words of hard rule 3 and of the brief about `src/` (above). The preview's source is in the private
+repository the user made (3 December, one commit; built output, backups and review evidence stay out of it).
 
 ## How to run
 
