@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#209, 2b, checks passed; the user said to merge it; November's register is expected 8 to 10 December)
+Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted to main's October build; November due 8 to 10 December)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -19,12 +19,12 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   for search results. **Promoted on 2 December on the user's word:** both now serve the same build (sections and one Vehicles
   control, Brands by area, the use card, the cross table, classification batches 1 and 2); vcore.co.nz passed 20 live checks and
   the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`.
-  **The development copy is ahead again (rebuilt the evening of 2 December, on the user's word):** a dry build of `main` with #201
-  and #202 (the store read from a copy trimmed to October, since the committed store holds November and the register does not),
-  swapped into `public/data` (the previous copy is `public/data.previous`), exported in full with no buyer splice. Its October is
-  NZTA's restated figure (45 fewer new vehicles than first published). The 14 checks that were pinned to October as first
-  published are re-pinned to it (2 December; two of them are used-import figures, which moved by 6): verify 55,144, interact 991
-  and live 20 pass. The files as they were end `.2026-12-02-before-repin.bak`. What the development copy serves: `dist-dev`.
+  **Promoted 3 December on the user's word ("promote"): vcore.co.nz and the development copy serve the same build** (`dist-verified`
+  and `dist-dev`; 100 live checks passed on each). That build: a dry build of `main` at ef67513 (#206, #207, #209)
+  on the October register, the store read from a copy trimmed to October, swapped into `public/data` (the copy before is
+  `public/data.previous`, the one before that `public/data.before-2026-12-02`), exported and uploaded. Market type's October SUV
+  check re-pinned from 10,004 to 10,082 (D-190). verify 55,386 comparisons and interact 991 pass, none failed. Old uploads were
+  not pruned (the permission check refused the delete; the user's to allow). The build before is `dist-verified.2026-12-02`.
 
 ## In progress (all claude; nothing by gemini)
 
@@ -38,13 +38,14 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   same class by nameplate (94.7% over 2021-2025, most of the rest the MIA's unsegmented trucks). The MIA segments by variant and
   list price, has no motor caravan class, an "Other" of unsegmented models, Government and Lease buyers, and changed its bus split
   in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
-- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** `industry-report` and
+- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** rebuilt 3 December on `main`'s rules,
+  year to date October 2026 and September 2026 (26 pages each, `out/` in `industry-report`, sent to the user). `industry-report` and
   `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
 - **The Monthly build:** last run 30 November; GitHub started no scheduled run on 1, 2 or 3 December (by 20:00 UTC on 2 December;
   the slot is 06:17 UTC and runs had started 9 to 13 hours late). `--check-only` on 3 December (NZ): the register is still at 2026-10,
   so nothing is lost yet. The user (3 December): November reaches the open data on the 8th, 9th or 10th of December (other
   agencies get it earlier). If no scheduled run starts by then, a run started by hand (workflow_dispatch) builds it.
-- **#209 `claude/suv-utility-body` (2b, D-191), checks passed, to be merged on the user's word of 3 December ("then merge"):** a passenger-registered ute whose nameplate the list calls an SUV is
+- **#209 (2b, D-191), merged 3 December on the user's word:** a passenger-registered ute whose nameplate the list calls an SUV is
   Passenger and an SUV in all three class fields (704 vehicles of the register; 40 first registered since 2021; one used import in October
   2026). The Ineos Grenadier's row is bounded to the station wagon body (the Quartermaster pickup stays a Ute). Reviewed once, re-checked.
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.

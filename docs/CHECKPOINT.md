@@ -1,23 +1,20 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#209 to merge on the user's word; preview and industry analysis rebuilt on October; PR 3 next)
+Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted; industry analysis rebuilt; PR 3 next)
 
 ## Where we left off
 
-The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` in the scratch folders on F:). The
-user gave Claude its three questions to decide: all three taken as recommended (D-187 to D-189, unreviewed). #204 and #205 are
-merged. PR 1 (#206) and PR 2 (#207) were built, each with one independent review and a narrow re-check, and merged on
-3 December on the user's word ("do the merges"). The first-read series starts with the next month the Action builds.
-Then 2b (D-191): built, dry-run measured, reviewed once by an independent Opus reviewer and re-checked, and opened as a pull request.
-The review found that some SUV nameplates also come as a pickup: the Grenadier is bounded by body in the same pull request; the Land
-Cruiser 70 waits for PR 4. No Monthly build has started since 30 November; the register is still at 2026-10 (checked 3 December).
-The user then asked for: #209 merged; the preview's development copy rebuilt on the latest data (`main` on the October register, with
-#206, #207 and #209); and the vcore New Zealand new vehicle market industry analysis rebuilt (private, on F:, shown only in chat).
-November reaches the open data on the 8th, 9th or 10th of December (the user).
+The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` on F:; D-187 to D-189). PR 1 (#206),
+PR 2 (#207) and 2b (#209, D-191) are merged on the user's word, each after one independent review and a re-check. 2b's review found
+SUV nameplates that also come as a pickup: the Grenadier is bounded by body; the Land Cruiser 70 waits for PR 4. Then, on the user's
+word, the development copy was rebuilt on `main`'s October build and the industry analysis rebuilt (private, on F:). No Monthly build
+since 30 November; the register is at 2026-10, and November reaches the open data on the 8th, 9th or 10th of December (the user).
 
 ## Open pull requests
 
-- #209, 2b, `claude/suv-utility-body` (D-191, high risk): checks passed; the user said "then merge" (3 December).
+- These notes (#210), to merge on the user's word of 3 December. #209 and #211 merged that day; vcore.co.nz promoted.
+- Makers' pages and the user, 3 December: XPeng G6 an SUV (as listed); e:N1 an SUV and the Transit Courier a van (the user; #211
+  records both, classes unchanged); the Land Cruiser 70 wagon stays an SUV (the user: NZTA class MC, an off-road passenger vehicle).
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
@@ -30,7 +27,8 @@ November reaches the open data on the 8th, 9th or 10th of December (the user).
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
    Cruiser, Solterra. Done when `scripts/segment_coverage.py` reports the new Unknown share and every row has quote, address, date.
 4. **A model-code bound on a nameplate row**, read like D-183's body bound: Corolla, Crown, Caddy, NV200, BMW 2 Series,
-   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes (D-191; check the Defender's and Patrol's
+   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes, its wagon (class MC) an SUV (D-191; try NZTA's
+   class field before a model code; check the Defender's and Patrol's
    ute-bodied rows the same way). Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero, the Land Cruiser 70
    pickups are Utes, and no other figure moves.
 5. **New registrations from the first-read register, from the seam on** (question 1). Dashboard keeps buyer type and the
@@ -72,7 +70,7 @@ Analytics on the development copy; the Existing fleet file and its licence line.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Check #209 merged and the preview and industry analysis rebuilds were finished. Check the
+/start. Read `docs/CHECKPOINT.md`. Check the
 Monthly build (no scheduled run started on 1 to 3 December; November is due on the 8th to the 10th) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
 Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
