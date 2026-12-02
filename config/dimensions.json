@@ -325,7 +325,7 @@
       },
       "kind": "category",
       "cardinality": "low",
-      "help": "Passenger, Commercial (up to 3,500 kg), Heavy (over 3,500 kg) or Other, from the type NZTA registers the vehicle under and its weight; every ute is Commercial or Heavy.",
+      "help": "Passenger, Commercial (up to 3,500 kg), Heavy (over 3,500 kg) or Other, from the registered type and weight; a ute is Commercial or Heavy unless the nameplate list calls it an SUV.",
       "$comment": "Read from section_map.csv, ordered rules of which the first that a vehicle meets wins (D-177), by the generic ordered_rules kind of D-161. It reads the body only for a ute (the owner's ruling of 2 December 2026, D-190: every ute is light commercial) and for a goods vehicle with no recorded weight, and the nameplate list (the column passenger_class) only for a passenger-registered ute: one whose nameplate the list calls an SUV is Passenger (the owner's answer of 3 December 2026, D-191). A vehicle no rule takes reads __UNMAPPED__ and stops the build. Offered to every dataset whose source carries the gross vehicle mass (derive.applicable): the vehicles still registered, the vehicles registered today and, since the dashboard export gained GVM (D-180), new_registrations. Not offered to the Stats NZ series. Unlike market_type, which also reads NZTA's class (a field the dashboard lacks, so it stays off new_registrations), it reads no field the dashboard lacks: the nameplate list's class needs the make, model and vehicle year, which section_segment reads there too."
     },
     {

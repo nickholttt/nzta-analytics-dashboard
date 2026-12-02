@@ -1257,8 +1257,8 @@ is derived from, read from its `derive` block:
 | `imported_from` | `PREVIOUS_COUNTRY` | none |
 | `segment`, `segment_group` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS` | `segment_map.csv` |
 | `market_type` | `VEHICLE_TYPE`, `BODY_TYPE`, `CLASS`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-161) | `market_type_map.csv`, `passenger_segment.csv` |
-| `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class of a passenger-registered ute (D-191); `registrations_surviving` and `fleet` only (D-177) | `section_map.csv`, `passenger_segment.csv` |
-| `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving` and `fleet` only (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
+| `section` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class of a passenger-registered ute (D-191); `registrations_surviving`, `fleet` and, since D-180, `new_registrations` (D-177) | `section_map.csv`, `passenger_segment.csv` |
+| `section_segment` | `VEHICLE_TYPE`, `BODY_TYPE`, `GROSS_VEHICLE_MASS`; and `MAKE`, `MODEL` and `VEHICLE_YEAR` for the nameplate's class; `registrations_surviving`, `fleet` and, since D-180, `new_registrations` (D-177) | `section_segment_map.csv`, `passenger_segment.csv` |
 | `vehicle_type` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `label` column) |
 | `trade_group` | `VEHICLE_TYPE` | `vehicle_scope.csv` (its `trade_group` column; `new_registrations` only) |
 | `import_status` | `IMPORT_STATUS` | `import_status_map.csv` |
