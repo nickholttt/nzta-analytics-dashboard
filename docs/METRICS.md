@@ -1422,7 +1422,10 @@ stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of
 It says which segment a passenger-registered nameplate belongs to, in four classes: **Passenger car**, **SUV**, **People mover** and
 **Sports**. It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
 build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
-rules of "When a build reads the file" above. The dimension `section_segment` reads that column (below).
+rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
+(empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
+that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
+`section_segment` reads that column (below).
 - **The owner's ruling: for car or SUV, the maker's own New Zealand classification decides** (the rule of "SUV or car, by nameplate"). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
@@ -1501,7 +1504,8 @@ Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger sect
 few of the older vehicles. This list was measured before the Toyota Sienta moved from Passenger car to People mover (2,913: 1 new,
 2,912 used); the October table above is corrected for it from the published fact table (75 used Sienta), and the guard's figures do not
 move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
-2 December and is a People mover again, as when the list was measured.
+2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
+wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
 ## Buyer type
 

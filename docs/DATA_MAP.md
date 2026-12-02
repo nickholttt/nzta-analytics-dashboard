@@ -270,7 +270,7 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
   from them (`segment_map.csv`; D-003).
 - **Kind and values.** Category. 13 values on S, 27 on W. S: station wagon 1,692,157; hatchback
   1,210,348; saloon 587,739; utility 556,953.
-- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) `section` (`section_map.csv`, D-177, for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM) and `section_segment` (`section_segment_map.csv`, D-177).
+- **Uses.** Break down, filter. Count only. Read by the dimensions `market_type` (`market_type_map.csv`, D-161) `section` (`section_map.csv`, D-177, for a ute, cab-chassis or flat-deck goods vehicle with no recorded GVM) and `section_segment` (`section_segment_map.csv`, D-177). Also bounds a row of the passenger nameplate list (`passenger_segment.csv`, `match_body_types`, D-183), so that one name sold in two bodies can be two segments.
 - **Coverage.** Every vehicle.
 - **Not recorded.** No form seen.
 - **Traps.** **It does not roll up to vehicle type.** 4 of the 13 S body types sit under both vehicle
@@ -1280,7 +1280,7 @@ as a column of its own (`model_classes` in `config/pipeline.json`, D-161), and t
 field: every field it reads is public. A second nameplate list, `passenger_segment.csv` (D-177), is joined the same way into the
 column `passenger_class` (`more_model_classes` in `config/pipeline.json`): it says whether a passenger-registered nameplate is a passenger car,
 an SUV, a people mover or a sports car, and is read by the dimension `section_segment` (`docs/VEHICLE_CLASSES.md`). It adds no field and
-reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR` and `GROSS_VEHICLE_MASS`. It is not offered to `new_registrations`, whose source carries no NZTA class or gross
+reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR`, `GROSS_VEHICLE_MASS` and `BODY_TYPE` (D-183). It is not offered to `new_registrations`, whose source carries no NZTA class or gross
 vehicle mass (it does carry the body type).
 
 ### Recorded only for

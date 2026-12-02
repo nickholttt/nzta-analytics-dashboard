@@ -1451,7 +1451,7 @@ Mapping:
   be recorded, or a row longer or shorter than the header.
 - `model_segment.csv` and `passenger_segment.csv`, which the build joins onto every vehicle (`model_classes`, `more_model_classes`; the second also stops on a class its block does not list), have a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
-  model that overlap in both the vehicle year and the gross vehicle mass; and a build whose joined vehicles meet two rows stops too.
+  model that overlap in the vehicle year, the gross vehicle mass and (for `passenger_segment.csv` alone, D-183) the body types; and a build whose joined vehicles meet two rows stops too.
 
 The two bases catch different failures. The whole run tolerates old makes
 nobody will map: months before 1990 run 3–30% unmapped, and a per-month

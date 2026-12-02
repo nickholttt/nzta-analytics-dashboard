@@ -333,6 +333,27 @@ def ranges_disjoint(a: tuple[int | None, int | None], b: tuple[int | None, int |
     return bool(lows and highs and max(lows) > min(highs))
 
 
+def body_problems(row: dict, block: dict, label: str) -> frozenset[str] | None:
+    """The body types a model class row is bounded to, as a set (None where the row is not bounded by body and so applies to any).
+    A block bounds body only when it names `body_field` and `body_types`; the cell lists NZTA body types separated by
+    `body_separator`, each trimmed and none repeated or empty. No list of the register's body types is held, so a body no vehicle
+    carries is not caught here."""
+    if "body_types" not in block:
+        return None
+    cell = row[block["body_types"]]
+    if not cell:
+        return None
+    bodies = cell.split(block["body_separator"])
+    if any(b == "" or b != b.strip() for b in bodies) or len(set(bodies)) != len(bodies):
+        raise GuardrailError("reference", f"{label}: {block['body_types']} {cell!r} must be trimmed names with none empty or repeated, separated by {block['body_separator']!r}")
+    return frozenset(bodies)
+
+
+def bodies_disjoint(a: frozenset[str] | None, b: frozenset[str] | None) -> bool:
+    """Whether no body type is in both sets, a missing set meaning every body."""
+    return a is not None and b is not None and not (a & b)
+
+
 def model_class_blocks(cfg) -> list[dict]:
     """The model class files the build reads (pipeline.json): `model_classes`, then each block of `more_model_classes`, every one
     of the same shape and with a column of its own in `rows`."""
@@ -349,7 +370,9 @@ def model_class_tables(con, cfg, block: dict | None = None) -> None:
     and model name a row lists, with the row's class and the vehicle-year and gross-vehicle-mass bounds it states. The build joins
     it to every vehicle on its canonical make and model, so a vehicle that met two rows would be counted twice: no two rows for
     one make and model may overlap in both bounds, and the build stops on a file where some vehicle could meet two. A make the
-    brand registry does not hold is an error, as in the hybrid file. Without `block`, every file of model_class_blocks is read."""
+    brand registry does not hold is an error, as in the hybrid file. A block that names `body_types` also reads the body types a
+    row is bounded to (empty: any body), and two rows conflict only when their years, their masses and their body sets all
+    overlap. Without `block`, every file of model_class_blocks is read."""
     if block is None:
         for each in model_class_blocks(cfg):
             model_class_tables(con, cfg, each)
@@ -357,6 +380,8 @@ def model_class_tables(con, cfg, block: dict | None = None) -> None:
     m, b = block, cfg.pipeline["brand"]
     makes = {r[b["canonical"]] for r in read(cfg.reference(b["registry"]))}
     columns = {k: m[k] for k in ("year_min", "year_max", "gvm_min", "gvm_max")}
+    if len({k in m for k in ("body_field", "body_types", "body_separator")}) != 1:
+        raise GuardrailError("reference", f"{m['file']}: a block bounds body only with body_field, body_types and body_separator all in config/pipeline.json")
     rows, seen = [], {}
     for line, row in enumerate(read(cfg.reference(m["file"])), start=2):
         make, names = row[m["make"]], split(row[m["models"]], b["alias_separator"])
@@ -368,10 +393,13 @@ def model_class_tables(con, cfg, block: dict | None = None) -> None:
         if "classes" in m and row[m["class"]] not in m["classes"]:
             raise GuardrailError("reference", f"{label}: {m['class']} {row[m['class']]!r} is not one of {m['classes']}")
         y_min, y_max, g_min, g_max = bound_problems(row, columns, label)
+        bodies = body_problems(row, m, label)
         for model in names:
-            for other_line, other_years, other_mass in seen.get((make, model), []):
-                if not ranges_disjoint((y_min, y_max), other_years) and not ranges_disjoint((g_min, g_max), other_mass):
+            for other_line, other_years, other_mass, other_bodies in seen.get((make, model), []):
+                if (not ranges_disjoint((y_min, y_max), other_years) and not ranges_disjoint((g_min, g_max), other_mass)
+                        and not bodies_disjoint(bodies, other_bodies)):
                     raise GuardrailError("reference", f"{label}: {model} is also matched by line {other_line}, and some vehicle could meet both")
-            seen.setdefault((make, model), []).append((line, (y_min, y_max), (g_min, g_max)))
-            rows.append((make, model, row[m["class"]], *(None if v is None else str(v) for v in (y_min, y_max, g_min, g_max))))
-    register(con, model_class_table(m), ["make", "model_key", "value", "year_min", "year_max", "gvm_min", "gvm_max"], rows)
+            seen.setdefault((make, model), []).append((line, (y_min, y_max), (g_min, g_max), bodies))
+            rows.append((make, model, row[m["class"]], *(None if v is None else str(v) for v in (y_min, y_max, g_min, g_max)),
+                         m["body_separator"].join(sorted(bodies)) if bodies else None))
+    register(con, model_class_table(m), ["make", "model_key", "value", "year_min", "year_max", "gvm_min", "gvm_max", "body_types"], rows)

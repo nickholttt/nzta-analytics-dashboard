@@ -24,11 +24,11 @@ from pipeline import config, normalise, reference, schema
 from pipeline.errors import GuardrailError
 
 from .conftest import load_rows, make_cfg, write_pages
-from .test_model_class_on_rows import expected_class, plain_nameplates
+from .test_model_class_on_rows import body_fixture, expected_class, plain_nameplates
 
 FILE = "passenger_segment.csv"
-HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "confidence", "basis",
-          "evidence_url", "date_read", "note"]
+HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "match_body_types",
+          "confidence", "basis", "evidence_url", "date_read", "note"]
 CONFIDENCE = {"high", "medium", "low"}
 # An address is whole: it may not end in the punctuation of the sentence it was copied from.
 URL = re.compile(r"https?://[^\s;,)]*[^\s;,).:]")
@@ -54,7 +54,7 @@ def problems(text: str, makes: set[str], classes: set[str]) -> list[str]:
     rows = list(csv.reader(io.StringIO(text, newline="")))
     if not rows or rows[0] != HEADER:
         return found + [f"the header must be exactly {HEADER}, not {rows[0] if rows else 'empty'}"]
-    seen: dict[tuple[str, str], list[tuple[int, int | None, int | None, int | None, int | None]]] = {}
+    seen: dict[tuple[str, str], list[tuple[int, int | None, int | None, int | None, int | None, frozenset[str] | None]]] = {}
     for line, row in enumerate(rows[1:], start=2):
         if len(row) != len(HEADER):
             found.append(f"line {line}: {len(row)} fields where the header has {len(HEADER)}")
@@ -104,11 +104,18 @@ def problems(text: str, makes: set[str], classes: set[str]) -> list[str]:
             gvms.append(int(value) if value.isdigit() else None)
         if None not in gvms and gvms[0] > gvms[1]:
             found.append(f"{label}: match_gvm_min is after match_gvm_max")
+        bodies: frozenset[str] | None = None
+        if r["match_body_types"]:
+            names = r["match_body_types"].split("|")
+            if any(b == "" or b != b.strip() for b in names) or len(set(names)) != len(names):
+                found.append(f"{label}: match_body_types must be trimmed, pipe-separated body types with none empty or repeated")
+            bodies = frozenset(names)
         for model in models:
-            for other_line, ylo, yhi, glo, ghi in seen.get((r["make"], model), []):
-                if not disjoint(years[0], years[1], ylo, yhi) and not disjoint(gvms[0], gvms[1], glo, ghi):
+            for other_line, ylo, yhi, glo, ghi, other_bodies in seen.get((r["make"], model), []):
+                if (not disjoint(years[0], years[1], ylo, yhi) and not disjoint(gvms[0], gvms[1], glo, ghi)
+                        and not (bodies is not None and other_bodies is not None and not bodies & other_bodies)):
                     found.append(f"{label}: {model} is also matched by line {other_line}, and some vehicle could meet both")
-            seen.setdefault((r["make"], model), []).append((line, years[0], years[1], gvms[0], gvms[1]))
+            seen.setdefault((r["make"], model), []).append((line, years[0], years[1], gvms[0], gvms[1], bodies))
     return found
 
 
@@ -138,7 +145,8 @@ def test_the_file_is_the_one_the_build_reads_into_its_own_column():
     cfg = config.load()
     (block,) = cfg.pipeline["more_model_classes"]
     assert block["file"] == FILE and block["column"] != cfg.pipeline["model_classes"]["column"]
-    own = ("$comment", "file", "column", "classes")
+    # The passenger file's block alone bounds body (D-183); the older file's does not.
+    own = ("$comment", "file", "column", "classes", "body_field", "body_types", "body_separator")
     assert {k: v for k, v in block.items() if k not in own} == {k: v for k, v in cfg.pipeline["model_classes"].items() if k not in own}
 
 
@@ -176,10 +184,10 @@ def build(*rows: list[str], header: list[str] = HEADER, newline: str = chr(10)) 
     return out.getvalue()
 
 
-# make, models, class, year min, year max, gvm min, gvm max, confidence, basis, evidence_url, date_read, note
-CAR = ["AAAA", "XX1|XX2", "cls1", "", "", "", "", "medium", PAGE, "https://example.org/a", "2026-01-01", ""]
-SUV = ["AAAA", "XX3", "cls2", "", "2019", "", "", "high", PAGE, "https://example.org/a", "2026-01-01", ""]
-LATER = ["AAAA", "XX3", "cls1", "2020", "", "", "", "low", KNOWLEDGE, "", "", ""]
+# make, models, class, year min, year max, gvm min, gvm max, body types, confidence, basis, evidence_url, date_read, note
+CAR = ["AAAA", "XX1|XX2", "cls1", "", "", "", "", "", "medium", PAGE, "https://example.org/a", "2026-01-01", ""]
+SUV = ["AAAA", "XX3", "cls2", "", "2019", "", "", "", "high", PAGE, "https://example.org/a", "2026-01-01", ""]
+LATER = ["AAAA", "XX3", "cls1", "2020", "", "", "", "", "low", KNOWLEDGE, "", "", ""]
 CLASSES = {"cls1", "cls2"}
 
 
@@ -189,8 +197,8 @@ def with_(row: list[str], **changes: str) -> list[str]:
 
 @pytest.mark.parametrize("text, said", [
     (build(CAR, SUV, LATER), None),
-    (build(CAR + ["extra"]), "13 fields where the header has 12"),
-    (build(CAR[:-1]), "11 fields where the header has 12"),
+    (build(CAR + ["extra"]), "14 fields where the header has 13"),
+    (build(CAR[:-1]), "12 fields where the header has 13"),
     (build(with_(CAR, **{"class": "wagon"})), "is not one of ['cls1', 'cls2']"),
     (build(with_(CAR, make="ZZZZ")), "not a make_canonical"),
     (build(with_(CAR, models="XX1||XX2")), "non-empty, trimmed"),
@@ -224,6 +232,16 @@ def with_(row: list[str], **changes: str) -> list[str]:
     (build(with_(CAR, models="XX1", match_gvm_min="1000", match_gvm_max="1500"), with_(CAR, models="XX1", match_gvm_min="1500")), "also matched by line 2"),
     (build(with_(CAR, match_gvm_min="2000", match_gvm_max="1900")), "match_gvm_min is after match_gvm_max"),
     (build(with_(CAR, match_gvm_min="1.5t")), "not a whole number of kilograms"),
+    # body bounds: sets of NZTA body types; an empty set is every body, so two rows conflict only when the years, the masses and the bodies all overlap
+    (build(with_(CAR, models="XX1", match_body_types="BODY ONE"), with_(CAR, models="XX1", match_body_types="BODY TWO")), None),
+    (build(with_(CAR, models="XX1", match_body_types="BODY ONE|BODY THREE"), with_(CAR, models="XX1", match_body_types="BODY TWO|BODY THREE")), "also matched by line 2"),
+    (build(with_(CAR, models="XX1", match_body_types="BODY ONE"), with_(CAR, models="XX1")), "also matched by line 2"),
+    (build(with_(CAR, models="XX1"), with_(CAR, models="XX1", match_body_types="BODY ONE")), "also matched by line 2"),
+    (build(with_(CAR, models="XX1", match_body_types="BODY ONE", match_vehicle_year_max="2020"),
+           with_(CAR, models="XX1", match_body_types="BODY TWO", match_vehicle_year_min="2020")), None),
+    (build(with_(CAR, match_body_types="BODY ONE||BODY THREE")), "match_body_types must be trimmed"),
+    (build(with_(CAR, match_body_types="BODY ONE|BODY ONE")), "match_body_types must be trimmed"),
+    (build(with_(CAR, match_body_types=" BODY ONE")), "match_body_types must be trimmed"),
     (build(CAR, newline=chr(13) + chr(10)), "carriage returns"),
     (build(CAR, header=["make", "model", *HEADER[2:]]), "the header must be exactly"),
 ])
@@ -281,6 +299,21 @@ def test_each_vehicle_takes_the_class_of_the_row_it_meets_in_a_column_of_its_own
     _, other = passenger_rows(tmp_path / "b", workspace, build(), fixture)
     assert dict(other.execute(f'SELECT "object_id", "{older}" FROM rows').fetchall()) == before
     assert set(dict(other.execute(f'SELECT "object_id", "{column}" FROM rows').fetchall()).values()) == {None}
+
+
+def test_a_row_of_the_passenger_file_bounded_by_body_meets_only_those_bodies(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    f = cfg.pipeline["fields"]
+    block = cfg.pipeline["more_model_classes"][0]
+    assert {"body_field", "body_types", "body_separator"} <= set(block), "the passenger file's block must bound body (D-183)"
+    first_class, second_class = block["classes"][:2]
+    fixture, pair, own = body_fixture(cfg)
+    spec = [(pair, first_class, {"match_body_types": "AAA BODY|CCC BODY"}), (pair, second_class, {"match_body_types": "BBB BODY"})]
+    cfg, con = passenger_rows(tmp_path, workspace, build(*[segment_row(p, cls, **bounds) for p, cls, bounds in spec]), fixture)
+    got = dict(con.execute(f'SELECT "object_id", "{block["column"]}" FROM rows').fetchall())
+    for vehicle in fixture:
+        assert got[vehicle[f["object_id"]]] == expected_class(cfg, vehicle, spec), vehicle
+    assert got[own[0][f["object_id"]]] == first_class and got[own[1][f["object_id"]]] == second_class and got[own[2][f["object_id"]]] is None
 
 
 def test_a_class_config_does_not_list_stops_the_build_and_two_rows_a_vehicle_could_meet_stop_it_too(tmp_path, workspace):

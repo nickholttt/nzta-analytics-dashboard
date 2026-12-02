@@ -234,4 +234,5 @@ Every entry states its **basis**:
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass, so New registrations carry section and segment by the register's own rules
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first and is tried on the 1st to the 20th: a day with nothing to build takes seconds
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table of New registrations carries section and segment, so buyer type can be crossed with them
+- [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 <!-- end of the index by number -->
