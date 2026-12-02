@@ -37,7 +37,9 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 ## Segment
 
 - **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year,
-  GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
+  GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV or People mover, and a `tags` column that may mark a nameplate **Sports**, a fact about it and not a class (the owner's
+  ruling of 2 December 2026, D-190: a sports car takes the class the maker gives it, a Passenger car unless the maker calls it an SUV; nothing
+  publishes the tag yet). A nameplate with no row is **Unknown**,
   never guessed. A three-wheeler registered as a passenger vehicle is Other, and a ute registered as one is a Ute (above), so neither is asked of the list. **A people mover is a wagon or van body with more than five
   seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars). The seat count separates a people
   mover from a passenger car only: a seven-seat vehicle its maker calls an SUV (Everest, Sorento, Tiggo 9) stays an SUV, and one its
@@ -69,7 +71,8 @@ months to November 2026 (1.54%).
 A new nameplate appears as Unknown. The build warns when the share of new passenger vehicles the list places falls below 75% and
 stops making the segment live below 70% (an invariant 4 guard, as Market type's). To add one, in `passenger_segment.csv`:
 
-1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the four).
+1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the three), and `tags` (empty,
+   or `Sports` for a two-door sports car, roadster or supercar: the class stays the maker's, Passenger car unless it calls it an SUV).
 2. Evidence. Read the maker's New Zealand page (or its Japanese or global site for a used import) and put the address in
    `evidence_url`, the day you read it in `date_read`, and what it says in `basis`; confidence is `high` for a primary page
    covering most of the nameplate's vehicles, `medium` otherwise.

@@ -153,10 +153,13 @@
   },
   "more_model_classes": [
     {
-      "$comment": "A second file read exactly as model_classes is (D-177): passenger_segment.csv says which passenger segment a nameplate is (a passenger car, an SUV, a people mover or a sports car), into the column passenger_class of `rows`, which the dimension section_segment's rules read (section_segment_map.csv). Every block here has the keys of model_classes and a column of its own, and may list in `classes` the only words its file may use for a class (a row with any other word stops the build); the build joins each file to every vehicle on its canonical make and model, and stops on a file where a vehicle could meet two rows. This block also bounds a row by the vehicle's body (D-183): `body_field` is the row field, `body_types` the file's column listing NZTA body types separated by `body_separator` (empty: any body); a vehicle with no recorded body meets no row that bounds body, and two rows for one make and model conflict only when their years, their masses and their body sets all overlap (an empty set overlaps every set). model_classes has none of the three keys and so does not bound body.",
+      "$comment": "A second file read exactly as model_classes is (D-177): passenger_segment.csv says which passenger segment a nameplate is (a passenger car, an SUV or a people mover), into the column passenger_class of `rows`, which the dimension section_segment's rules read (section_segment_map.csv). Every block here has the keys of model_classes and a column of its own, and may list in `classes` the only words its file may use for a class (a row with any other word stops the build); this block also reads a tag column (`tags`, separated by `tag_separator`, each word one of `tag_values`: D-190): a tag is a fact about a nameplate that is not a class (Sports), it is validated and not joined, and no dimension publishes it; the build joins each file to every vehicle on its canonical make and model, and stops on a file where a vehicle could meet two rows. This block also bounds a row by the vehicle's body (D-183): `body_field` is the row field, `body_types` the file's column listing NZTA body types separated by `body_separator` (empty: any body); a vehicle with no recorded body meets no row that bounds body, and two rows for one make and model conflict only when their years, their masses and their body sets all overlap (an empty set overlaps every set). model_classes has none of the three keys and so does not bound body.",
       "file": "passenger_segment.csv",
       "column": "passenger_class",
-      "classes": ["Passenger car", "SUV", "People mover", "Sports"],
+      "classes": ["Passenger car", "SUV", "People mover"],
+      "tags": "tags",
+      "tag_separator": "|",
+      "tag_values": ["Sports"],
       "make": "make",
       "models": "models",
       "class": "class",

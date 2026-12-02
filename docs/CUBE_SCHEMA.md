@@ -471,7 +471,7 @@ the build. The dataset's manifest entry publishes how much of the passenger vehi
 gross vehicle mass (D-180), a slice and a column of `new_registrations`'s table too; it is not live for `registrations_cars_long_run`. It reads register
 fields only and no nameplate list (and the body only for a ute, D-190), so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
 
-`section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover, Sports or Unknown for a passenger-registered
+`section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
 D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
 and `not_known` is Unknown, the value for a nameplate the list has no row for. It is live for `new_registrations` as well since D-180, a column of

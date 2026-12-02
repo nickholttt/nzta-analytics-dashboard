@@ -354,6 +354,22 @@ def bodies_disjoint(a: frozenset[str] | None, b: frozenset[str] | None) -> bool:
     return a is not None and b is not None and not (a & b)
 
 
+def tag_problems(row: dict, block: dict, label: str) -> None:
+    """A model class row's tags are checked and not used: the build joins a class and publishes nothing of the tags. A block that names
+    `tags` (the file's column), `tag_separator` and `tag_values` (the words config allows) takes a cell that is empty or lists allowed
+    tags, each trimmed and none repeated or empty, so a misspelt tag stops the build instead of waiting for the day it is read."""
+    if "tags" not in block:
+        return
+    cell = row[block["tags"]]
+    if not cell:
+        return
+    names = cell.split(block["tag_separator"])
+    if any(n == "" or n != n.strip() for n in names) or len(set(names)) != len(names):
+        raise GuardrailError("reference", f"{label}: {block['tags']} {cell!r} must be trimmed names with none empty or repeated, separated by {block['tag_separator']!r}")
+    if set(names) - set(block["tag_values"]):
+        raise GuardrailError("reference", f"{label}: {block['tags']} {cell!r} names {sorted(set(names) - set(block['tag_values']))}, which are not among {block['tag_values']}")
+
+
 def model_class_blocks(cfg) -> list[dict]:
     """The model class files the build reads (pipeline.json): `model_classes`, then each block of `more_model_classes`, every one
     of the same shape and with a column of its own in `rows`."""
@@ -382,6 +398,8 @@ def model_class_tables(con, cfg, block: dict | None = None) -> None:
     columns = {k: m[k] for k in ("year_min", "year_max", "gvm_min", "gvm_max")}
     if len({k in m for k in ("body_field", "body_types", "body_separator")}) != 1:
         raise GuardrailError("reference", f"{m['file']}: a block bounds body only with body_field, body_types and body_separator all in config/pipeline.json")
+    if len({k in m for k in ("tags", "tag_separator", "tag_values")}) != 1:
+        raise GuardrailError("reference", f"{m['file']}: a block reads tags only with tags, tag_separator and tag_values all in config/pipeline.json")
     rows, seen = [], {}
     for line, row in enumerate(read(cfg.reference(m["file"])), start=2):
         make, names = row[m["make"]], split(row[m["models"]], b["alias_separator"])
@@ -394,6 +412,7 @@ def model_class_tables(con, cfg, block: dict | None = None) -> None:
             raise GuardrailError("reference", f"{label}: {m['class']} {row[m['class']]!r} is not one of {m['classes']}")
         y_min, y_max, g_min, g_max = bound_problems(row, columns, label)
         bodies = body_problems(row, m, label)
+        tag_problems(row, m, label)
         for model in names:
             for other_line, other_years, other_mass, other_bodies in seen.get((make, model), []):
                 if (not ranges_disjoint((y_min, y_max), other_years) and not ranges_disjoint((g_min, g_max), other_mass)

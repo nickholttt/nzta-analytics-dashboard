@@ -1422,8 +1422,8 @@ is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by 
 stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
 
 **The passenger segment list** is `data/reference/passenger_segment.csv` (D-177), a second nameplate list beside `model_segment.csv`.
-It says which segment a passenger-registered nameplate belongs to, in four classes: **Passenger car**, **SUV**, **People mover** and
-**Sports**. It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
+It says which segment a passenger-registered nameplate belongs to, in three classes: **Passenger car**, **SUV** and **People mover**,
+and it may tag a nameplate **Sports** (below). It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
 build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
 rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
@@ -1432,10 +1432,17 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
 - **The owner's ruling: for car or SUV, the maker's own classification decides, on its New Zealand or Australian page** (the rule of
   "SUV or car, by nameplate"; Australia added on 2026-12-02, D-185). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
+- **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
+  nameplates the file had as a sports car: 63 rows, naming 85 nameplates. Each of them took a base class from its own evidence, Passenger
+  car unless the maker itself calls the nameplate an SUV; none of the 63 rows' evidence says SUV, so all 63 are Passenger cars (the one
+  mention of an SUV is the Mitsubishi Eclipse row's note, which says the Eclipse Cross is one and is a different nameplate; the row is
+  bounded to vehicle years up to 2012, the coupe). The tag is checked by the build (a word config does not list in `tag_values`, an
+  empty or repeated name, stops it) and is read by nothing: no dimension publishes it, and a segment of a vehicle is its class. The file
+  has 617 rows naming 828 nameplates after the change: 329 SUV, 438 Passenger car (85 tagged Sports) and 61 People mover.
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
   bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which
   that file keeps inside its basis, are columns of their own here (`evidence_url`, `date_read`).
-- **Refined to People mover and Sports**, which the older file keeps inside `car`. A people mover is a wagon or van body with more than five
+- **Refined to People mover and Sports**, which the older file keeps inside `car` (Sports became a tag on 2 December: see the next item). A people mover is a wagon or van body with more than five
   seats (a five-seat tall wagon such as the Spade, Porte or Solio is a Passenger car); a sports car is a coupe, convertible or roadster, and
   a faster hatchback stays a Passenger car. These calls, and every nameplate of a new vehicle the older file had no row for, come from a
   private draft review of the model classes written on 2026-11-30 (not in the repository) whose calls were the agent's own knowledge:
@@ -1467,23 +1474,23 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   vans), the Polestar 5 (a "sports car" and a "Grand Tourer") and the Lotus Emeya ("hyper-GT"). 71 nameplates of the review were
   left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
 
-**Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, nineteen ordered rules
+**Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
 registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
 `passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
 gives one dimension and the passenger rows must sit in it.
-- **Passenger-registered** (rules 1 to 7): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) is a Ute at
+- **Passenger-registered** (rules 1 to 6): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) is a Ute at
   any weight, whatever its nameplate (rule 2, D-190), no list asked; otherwise the class of the
-  nameplate, in its own words (Passenger car, SUV, People mover or Sports), and **Unknown** for a nameplate with no row, or whose
+  nameplate, in its own words (Passenger car, SUV or People mover), and **Unknown** for a nameplate with no row, or whose
   vehicle year or mass is outside the bounds of its row.
-- **Goods vehicles** (rules 8 to 13): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
+- **Goods vehicles** (rules 7 to 12): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
   line or with no recorded GVM (as Market type's rule 3), is a Ute; a light or heavy van body is a Van (NZTA's heavy van body also holds
   some box-bodied light trucks the register cannot tell apart); a truck, flat-deck or articulated body is a Truck, whatever its weight;
-  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 13: the section does not look at the body above
+  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 12: the section does not look at the body above
   that line, so this does not either; no vehicle of the 2026-10 register reaches it). A goods vehicle of a body no rule names at 3,500 kg or less
   reads `__UNMAPPED__` and stops the build, however few.
-- **Bus, Motor caravan, Special purpose** (rules 14 to 16): by type, whatever the body and weight.
-- **The nine other types** (rules 17 to 19, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
+- **Bus, Motor caravan, Special purpose** (rules 13 to 15): by type, whatever the body and weight.
+- **The nine other types** (rules 16 to 18, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
   Trailer, and Machinery.
 - **The guard.** The coverage block of the dimension is `market_type`'s with the same numbers (warn below 75%, not live below 70%, a build
   aborts if it was live), over a different pool: every passenger-registered new vehicle (NZ New, in the trailing 12 months, in the five

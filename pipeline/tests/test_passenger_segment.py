@@ -27,7 +27,7 @@ from .conftest import load_rows, make_cfg, write_pages
 from .test_model_class_on_rows import body_fixture, expected_class, plain_nameplates
 
 FILE = "passenger_segment.csv"
-HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "match_body_types",
+HEADER = ["make", "models", "class", "tags", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "match_body_types",
           "confidence", "basis", "evidence_url", "date_read", "note"]
 CONFIDENCE = {"high", "medium", "low"}
 # An address is whole: it may not end in the punctuation of the sentence it was copied from.
@@ -46,7 +46,7 @@ def disjoint(lo1: int | None, hi1: int | None, lo2: int | None, hi2: int | None)
     return bool(lows and highs and max(lows) > min(highs))
 
 
-def problems(text: str, makes: set[str], classes: set[str]) -> list[str]:
+def problems(text: str, makes: set[str], classes: set[str], tags: set[str] = frozenset({"tag1", "tag2"})) -> list[str]:
     """Everything wrong with a file's text, one line each; empty when it is well formed."""
     found: list[str] = []
     if "\r" in text:
@@ -68,6 +68,12 @@ def problems(text: str, makes: set[str], classes: set[str]) -> list[str]:
             found.append(f"{label}: models must be non-empty, trimmed, pipe-separated names with none repeated")
         if r["class"] not in classes:
             found.append(f"{label}: class {r['class']!r} is not one of {sorted(classes)}")
+        if r["tags"]:
+            names = r["tags"].split("|")
+            if any(n == "" or n != n.strip() for n in names) or len(set(names)) != len(names):
+                found.append(f"{label}: tags must be trimmed, pipe-separated names with none empty or repeated")
+            elif set(names) - tags:
+                found.append(f"{label}: tags {sorted(set(names) - tags)} are not among {sorted(tags)}")
         if r["confidence"] not in CONFIDENCE:
             found.append(f"{label}: confidence {r['confidence']!r} is not one of {sorted(CONFIDENCE)}")
         if not r["basis"].strip():
@@ -132,7 +138,20 @@ def allowed_classes() -> set[str]:
 
 def test_the_file_is_well_formed():
     text = config.load().reference(FILE).read_bytes().decode("utf-8")
-    assert problems(text, registry_makes(), allowed_classes()) == []
+    assert problems(text, registry_makes(), allowed_classes(), allowed_tags()) == []
+
+
+def allowed_tags() -> set[str]:
+    """The tags the file may use, which config lists beside the file's name (pipeline.json, more_model_classes): a tag is a fact about a
+    nameplate that is not a class, validated and joined to nothing."""
+    return set(config.load().pipeline["more_model_classes"][0]["tag_values"])
+
+
+def test_the_file_holds_a_row_of_every_tag_config_lists_and_no_tag_is_a_class():
+    cfg = config.load()
+    rows = list(csv.DictReader(io.StringIO(cfg.reference(FILE).read_text(encoding="utf-8"), newline="")))
+    assert {n for r in rows for n in r["tags"].split("|") if n} == allowed_tags()
+    assert not allowed_tags() & allowed_classes(), "a word is a class or a tag, not both"
 
 
 def test_the_file_holds_a_row_of_every_class_config_lists():
@@ -146,7 +165,7 @@ def test_the_file_is_the_one_the_build_reads_into_its_own_column():
     (block,) = cfg.pipeline["more_model_classes"]
     assert block["file"] == FILE and block["column"] != cfg.pipeline["model_classes"]["column"]
     # The passenger file's block alone bounds body (D-183); the older file's does not.
-    own = ("$comment", "file", "column", "classes", "body_field", "body_types", "body_separator")
+    own = ("$comment", "file", "column", "classes", "body_field", "body_types", "body_separator", "tags", "tag_separator", "tag_values")
     assert {k: v for k, v in block.items() if k not in own} == {k: v for k, v in cfg.pipeline["model_classes"].items() if k not in own}
 
 
@@ -184,10 +203,10 @@ def build(*rows: list[str], header: list[str] = HEADER, newline: str = chr(10)) 
     return out.getvalue()
 
 
-# make, models, class, year min, year max, gvm min, gvm max, body types, confidence, basis, evidence_url, date_read, note
-CAR = ["AAAA", "XX1|XX2", "cls1", "", "", "", "", "", "medium", PAGE, "https://example.org/a", "2026-01-01", ""]
-SUV = ["AAAA", "XX3", "cls2", "", "2019", "", "", "", "high", PAGE, "https://example.org/a", "2026-01-01", ""]
-LATER = ["AAAA", "XX3", "cls1", "2020", "", "", "", "", "low", KNOWLEDGE, "", "", ""]
+# make, models, class, tags, year min, year max, gvm min, gvm max, body types, confidence, basis, evidence_url, date_read, note
+CAR = ["AAAA", "XX1|XX2", "cls1", "", "", "", "", "", "", "medium", PAGE, "https://example.org/a", "2026-01-01", ""]
+SUV = ["AAAA", "XX3", "cls2", "", "", "2019", "", "", "", "high", PAGE, "https://example.org/a", "2026-01-01", ""]
+LATER = ["AAAA", "XX3", "cls1", "", "2020", "", "", "", "", "low", KNOWLEDGE, "", "", ""]
 CLASSES = {"cls1", "cls2"}
 
 
@@ -197,8 +216,8 @@ def with_(row: list[str], **changes: str) -> list[str]:
 
 @pytest.mark.parametrize("text, said", [
     (build(CAR, SUV, LATER), None),
-    (build(CAR + ["extra"]), "14 fields where the header has 13"),
-    (build(CAR[:-1]), "12 fields where the header has 13"),
+    (build(CAR + ["extra"]), "15 fields where the header has 14"),
+    (build(CAR[:-1]), "13 fields where the header has 14"),
     (build(with_(CAR, **{"class": "wagon"})), "is not one of ['cls1', 'cls2']"),
     (build(with_(CAR, make="ZZZZ")), "not a make_canonical"),
     (build(with_(CAR, models="XX1||XX2")), "non-empty, trimmed"),
@@ -223,6 +242,13 @@ def with_(row: list[str], **changes: str) -> list[str]:
     (build(with_(CAR, basis="a page https://example.org/a, a VFACTS table")), "trade body's sales report"),
     (build(with_(CAR, note="matches the VFACTS segment")), "trade body's sales report"),
     (build(with_(CAR, confidence="certain")), "is not one of ['high', 'low', 'medium']"),
+    # a tag is a word config lists, beside the class, and the cell is a list read as the body bounds are
+    (build(with_(CAR, tags="tag1"), with_(SUV, tags="tag1|tag2")), None),
+    (build(with_(CAR, tags="tag3")), "are not among ['tag1', 'tag2']"),
+    (build(with_(CAR, tags="tag1|tag3")), "are not among ['tag1', 'tag2']"),
+    (build(with_(CAR, tags="tag1||tag2")), "tags must be trimmed"),
+    (build(with_(CAR, tags="tag1|tag1")), "tags must be trimmed"),
+    (build(with_(CAR, tags=" tag1")), "tags must be trimmed"),
     (build(SUV, with_(LATER, match_vehicle_year_min="2018")), "also matched by line 2"),
     (build(SUV, with_(LATER, match_vehicle_year_min="")), "also matched by line 2"),
     (build(with_(SUV, match_vehicle_year_max="19")), "not a four-digit year"),
@@ -316,13 +342,18 @@ def test_a_row_of_the_passenger_file_bounded_by_body_meets_only_those_bodies(tmp
     assert got[own[0][f["object_id"]]] == first_class and got[own[1][f["object_id"]]] == second_class and got[own[2][f["object_id"]]] is None
 
 
-def test_a_class_config_does_not_list_stops_the_build_and_two_rows_a_vehicle_could_meet_stop_it_too(tmp_path, workspace):
+def test_a_class_or_tag_config_does_not_list_stops_the_build_and_two_rows_a_vehicle_could_meet_stop_it_too(tmp_path, workspace):
     fixture = load_rows()
     cfg = make_cfg(workspace)
     pair = plain_nameplates(cfg, fixture)[0]
     with pytest.raises(GuardrailError, match="is not one of"):
         passenger_rows(tmp_path / "a", workspace, build(segment_row(pair, "no such class")), fixture)
     first_class = cfg.pipeline["more_model_classes"][0]["classes"][0]
+    tag = cfg.pipeline["more_model_classes"][0]["tag_values"][0]
+    passenger_rows(tmp_path / "tag", workspace, build(segment_row(pair, first_class, tags=tag)), fixture)
+    for n, cell in enumerate(["no such tag", f"{tag}|{tag}", f" {tag}", f"{tag}|"]):
+        with pytest.raises(GuardrailError, match="tags"):
+            passenger_rows(tmp_path / f"badtag{n}", workspace, build(segment_row(pair, first_class, tags=cell)), fixture)
     with pytest.raises(GuardrailError, match="some vehicle could meet both"):
         passenger_rows(tmp_path / "b", workspace, build(segment_row(pair, first_class, match_vehicle_year_max="2020"),
                                                         segment_row(pair, first_class, match_vehicle_year_min="2020")), fixture)
@@ -335,3 +366,11 @@ def test_the_live_file_is_one_the_build_accepts():
     block = live.pipeline["more_model_classes"][0]
     entries = con.execute(f"SELECT count(*) FROM {reference.model_class_table(block)}").fetchone()[0]
     assert entries >= len(reference.read(live.reference(FILE))) > 0
+
+
+def test_a_block_with_only_some_of_the_tag_keys_stops_the_build():
+    cfg = config.load()
+    block = cfg.pipeline["more_model_classes"][0]
+    del block["tag_separator"]
+    with pytest.raises(GuardrailError, match="tags, tag_separator and tag_values all in config/pipeline.json"):
+        reference.model_class_tables(duckdb.connect(), cfg, block)
