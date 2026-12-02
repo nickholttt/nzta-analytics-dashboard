@@ -1,79 +1,78 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (#197 to #203 merged; the development copy rebuilt)
+Last updated by claude on 2026-12-02 (the steering review adopted as the queue; #204 and #205 wait on the user's word)
 
-## Lanes (work order 3, `docs/brief/WORK_ORDER.md` §2; lane E and items 1 to 13: `docs/brief/WORK_ORDER_3_ADDITIONS.md`)
+## Where we left off
 
-Take only a lane that is free or your own. Write your line here, on `main`, before you start. On the web: A, C or E's site work.
-
-| Lane | Branch | Held by | Status |
-|---|---|---|---|
-| A: finish the canvas | none | closed into F | What is left of A is built in lane F's new UI |
-| B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
-| C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
-| D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | `claude/classify-batch-3` | claude | #205 batch 3 open; the seat bound parked; next: every Unknown nameplate (the user's ask) |
-| F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz and the development copy serve the same build (promoted 2 December) |
+A steering review (Fable 5.2, medium effort, advice only; `steering-2026-12-02.md` in the scratch folders on F:) was run on
+2 December. The user: "I havent read fully but I agree with it". Its six pull requests below replace the earlier queue and the
+Lanes table. Its central finding: the headline new-vehicle figures come from the dashboard export (no seats, model code or
+submodel), and NZTA restates months after first read. Freezing each month as first read from the register (PR 1) fixes both.
 
 ## Open pull requests
 
-#204 (notes), #205 (batch 3, D-185; contains #204's notes commits). The seat bound is parked (branch and worktree kept). Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
-Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with them; vcore.co.nz is unchanged.
+#204 (notes) and #205 (batch 3, D-185; contains #204's commits and these notes; checks passed; one review and re-check).
+Neither is merged: a merge needs "merge 204, 205" in the session. #204 first, then #205; `--merge`, no `--delete-branch`.
 
-## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
+## The queue: six pull requests, in order (each high risk, one independent review)
 
-**Next, first: lane B item 1, the month as first read (below).** Batches 1 and 2 leave 0.18% of new and 1.34% of used passenger vehicles
-Unknown; most of their rows are low: read the makers' NZ pages (in the Chrome extension) for Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30.
-- **From the MIA comparison** (`FINDINGS.md`, scratch folder on F:, internal): read makers' NZ pages for GR Yaris, GR Corolla, RS5 (Sports?),
-  MG ZS, Land Cruiser, Solterra; from Gemini's check, still open: BMW 2 Series and Lexus LM500h (need the seat bound), Corolla, Crown, SX4, Niro Plus.
-- Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); what "Sports" means (the user is unsure).
-- **Changes of ownership (the user's "2, yes check", 2 December):** NZTA's "Existing fleet" extract (motor vehicle register
-  statistics) counts vehicles with a change of registered person each month by vehicle type and sales type; the current edition
-  is "Existing fleet 2017-2025". It is not on NZTA's open data portal; its pages return nothing to automated readers, so its
-  sales-type values, format and licence are unread. Waits for the user to save the file and page into `data/raw/`.
+1. **The month as first read, frozen.** A wider committed aggregate at its own path, written by the Action. Grain: make, model,
+   body, weight class, vehicle year, motive power code, `INDUSTRY_MODEL_CODE`, `MVMA_MODEL_CODE`; no owner, place or VIN field.
+   A self-check that can stop a month; a privacy record (many single-vehicle groups); no site change. First confirm whether the
+   private archive keeps more than the Action's 24 fields. Done when a dry run of the October pull gives 15,117 new, 11,832
+   passenger, 2,805 light commercial, 480 heavy (D-167), and a test holds a frozen month byte-identical under a later pull.
+   November's refresh is expected 3 to 9 December; if it builds first, force nothing: the series starts a month later.
+2. **The class rulings, one nameplate list** (contract change). Every ute Commercial in `section_map.csv` (settles the
+   Gladiator); classes Passenger car, SUV, People mover with Sports a tag column (the 63 Sports rows take car unless the maker
+   says SUV, listed in the PR); delete `model_segment.csv`, Market type reads the one list; one golden diff. Done when SUV by
+   Market type equals SUV by Segment every month, moved figures are listed, October's light commercial is set beside vstat's and the MIA's.
+3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
+   (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
+   pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
+   Cruiser, Solterra. Done when `scripts/segment_coverage.py` reports the new Unknown share and every row has quote, address, date.
+4. **A model-code bound on a nameplate row**, read like D-183's body bound: Corolla, Crown, Caddy, NV200, BMW 2 Series,
+   Lexus LM. Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero and no other figure moves.
+5. **New registrations from the first-read register, from the seam on** (question 1). Dashboard keeps buyer type and the
+   history before; a measurement event at the seam; a store month after the snapshot trimmed with a warning. Done when an
+   unattended build publishes a month equal to its first read, with buyer type, and the preview builds from the cube alone.
+6. **Retire what the sections replace** (question 3): `market_type`, `segment`, `segment_group`, `trade_group`; the under-10
+   hiding (D-176); the preview's private rules into reference files (MIA powertrain codes, CR-V, GWM as registered).
 
-**The preview:** promoted 2 December. When the register refreshes for November: check the Monthly build, rebuild the preview's data with November (the buyer table then comes from the same build again; retire `build/splice_buyer.py` and `nzta-wt-buyer`), and run its checks. Fix `test/artifact.mjs` (it looks for the old Motorcycles tab) and plant 40 of `review/round3/brand-areas-plant.mjs`. Then the map's makeup view with two postcode tables, rare brands named in place of "Other makes", brand logos. **Testing the preview:** only the suites that cover a change; the full run once per round; one heavy job at a time.
+**Alongside:** re-pin the preview's 14 checks to NZTA's restated October with a one-line note. No promotion of vcore.co.nz
+until PR 2 has merged.
 
-**The dashboard export (D-179):** the history retaken as E1 with GVM group is in the store (#189); E1 to E5 as described in `docs/playbooks/dashboard-export.md`; the backfill before old months leave the dashboard. With the user present, never on a timer. **The NZTA email waits** until figures are proven.
+**Dropped:** the seat bound (D-184 not adopted; branch and worktree kept until PR 4); names with 1 to 4 vehicles; a monthly
+MIA check (`published_figures.csv` stays a fixed 389); lane F's rebuild in `src/`; publishing anything from the VIN.
+**Parked (trigger):** dry-run speed (after PR 5, if still over 15 minutes); changes of ownership (the user's file, PRs 1-5
+merged); preview features (PR 5 merged and experts ask); the NZTA email (one unattended month within 0.05% of the MIA); the
+industry report (the user asks).
 
-**B, set and forget (D-164, in the form D-167 leaves), in this order.**
-1. **The month as first read**, frozen, in a wider committed aggregate at a path of its own (model, body, a weight class, the motive power code as recorded; no owner field), built by the Action; a self-check that can stop a month. It stops a restatement like October's (about 45 fewer new vehicles by 1 December) from moving published figures.
-   **Then: faster dry runs, `docs/plans/dry-run-speed.md`** (the user, 2 December): measure one dry run stage by stage, then fix only a stage that is more than half the time, or close the plan; no figure may change (identical files, proved). The plan's checkboxes and progress log are kept in that file.
-2. **The MIA's powertrain groups** as a lookup on the motive power code. Done when the build gives October's 4,722 hybrids.
-3. **Passenger, commercial and heavy on the first-read figures** (3,500 kg). Done when October 2026 gives light commercial 2,805 and heavy 480.
-4. **Brands and models with no hand work**: Honda CRV with CR-V; GWM as registered (D-165); `SUBMODEL` bound so the Corolla Cross and Prado are told by a derived key.
-5. A classification review file on `/status`; vstat's buyer mix in the guard (warn only); averages from the register; where used imports came from.
-6. **Location and small counts (D-176):** (a) the hiding of counts under 10 removed (D-127, D-135 code); (b) district on the register; (c) new registrations by district; (d) postcode counts by calendar year.
-7. Changes of registered person (`ownership_changes`): not committed until the licence line on NZTA's page is read.
-8. The passenger nameplates with no maker's page read: sites that refuse automated readers wait for pages the user saves.
+## Housekeeping (the user's word for every deletion)
 
-**F, after the feedback** (D-163 over D-162). One pull request each: foundations; the card over `src/lib/canvas.ts` and the rule table (the preview's cross table is the model for a matrix with periods across); the six renderers to one set of marks; the sections of D-176; brand, model and powertrain pages; search; the full editor; the data pages.
+Safe to remove: worktrees `nzta-audit`, `nzta-firstload`, `nzta-lane-a`, `-b`, `-c`, `nzta-lane-b-site`, `nzta-suv`,
+`nzta-lane-e`, `nzta-notes`. Look first: `nzta-screens` (8 uncommitted files), `nzta-segments` (untracked draft),
+`nzta-wt-buyer` (until the November rebuild), `nzta-seat-bound` (until PR 4). About 60 merged remote branches. The preview's
+`backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2026-12-02` and `dist-verified`.
 
-**Idea, the user's of 1 December (not started):** a lookup of VIN and vehicle specifications for definitions the register does not give (body style, drive, the maker's segment, trim). `VIN11` stays private; where the specifications come from is the user's call.
+## Questions for the user (recommended yes to all; "I agree with it" read as yes, to confirm)
 
-## Parked until the user says otherwise
+1. **One series from two sources:** from the first frozen month, new-vehicle counts from the register as first read, the
+   dashboard for buyer type and earlier history, the seam marked. No answer: PRs 1-4 go ahead, PR 5 waits.
+2. **Is the preview the product?** Yes: drop the rebuild in `src/`; the preview's source into a private repository. No answer: nothing changes.
+3. **Market type, Vehicle type, Vehicle class, Passenger-or-commercial out of the published cube** once Section and Segment
+   carry the split (PR 6)? No answer: they stay, fed from the one list.
 
-Detailed segments with price bands; colour's own table (D-144); further hybrid work (D-110, D-119); new segment schemes (D-103); the query service (D-091); the narrative engine (D-102); the Existing fleet table by make, model and district; industry class and road transport code; the use recorded by postcode.
+Standing: Web Analytics on the development copy; the Existing fleet file and its licence line.
 
-## Questions for the user (none stops the work)
+## Decided for the user (unreviewed)
 
-0. **Existing fleet:** save NZTA's "Existing fleet 2017-2025" file and its page (for the licence) into `data/raw/`; nothing is built until the user has seen its sales types and licence.
-1. **Web Analytics** on the development copy: keep or turn off (tracking, the user's). **Old uploads:** deleting the oldest uploads on either project was refused by the permission check; the user's word to delete, or leave them.
-2. **Lane B (D-167):** one series from two sources, the seam marked; rental from the register's usage; the wording of invariants 4 and 5 for an unmatched make and a catch-all value; one forced run so the series starts at October. Recommended: yes to the first three, no forced run.
-3. Standing: Market type's coverage levels; D-158's two; the NZTA email.
-4. **The preview's 14 checks pinned to October as first published** (11,824 new passenger vehicles and the like): update them to NZTA's restated October, or leave them failing until lane B item 1 freezes each month as first read. Recommended: leave them; lane B item 1 is next.
-
-## Decided for the user (unreviewed; each is in its pull request or record)
-
-- D-148 to D-181: as listed in those records and their pull requests.
-- D-182: buyer type crossed with section and segment by adding them to the buyer table.
-- 2 December: a model's own page outweighs a menu heading; Arcfox at medium; D-183's `match_body_types` (empty means any body).
-- 2 December, in the preview (outside the repository): the preview keeps October as first published; the cross table's defaults (year to date, six columns, 12 rows before folding); buyer types read Private, Business, Rental, Other in a cross table; buyer type counted for light commercial and heavy from the dashboard's sections, so the Buyers page opens under Commercial; Market type with buyer type counted on the dashboard by the same lines, captioned.
+- D-148 to D-185, as in those records and their pull requests.
+- 2 December: the steering review's queue adopted on the user's "I agree with it".
 
 ## Prompt for the next session
 
-/start. Check the Monthly build ran from 2 December (#195's schedule); if no slot has fired, look at the workflow. The two data
-pull requests above wait on their checks and the user's word, in order. Then
-lane B item 1, the month as first read and frozen (the queue); after it, `docs/plans/dry-run-speed.md`, ticking its boxes. If the register has refreshed to November, rebuild the preview with November first.
-If the user has saved the Existing fleet file, report its sales types, months and licence before building anything. Do not raise
-the NZTA email until the figures are proven. Sub-agents on Sonnet or Haiku.
+/start. Read `docs/CHECKPOINT.md` (and `steering-2026-12-02.md` on F: if unclear). Check the Monthly build (2 December's
+06:17 UTC slot had not started by 07:13 UTC). Ask once for "merge 204, 205" and yes/no on the three questions; merge #204,
+then #205. Then PR 1 on `claude/first-read-frozen` from `main`: confirm the private archive's field list first, then build
+to its done-when. If the register has refreshed to November, rebuild the preview first and re-pin its 14 checks.
+Sub-agents: Sonnet by default, Haiku for bulk, Opus for the one review.
