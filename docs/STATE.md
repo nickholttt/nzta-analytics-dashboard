@@ -44,9 +44,11 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   same class by nameplate (94.7% over 2021-2025, most of the rest the MIA's unsegmented trucks). The MIA segments by variant and
   list price, has no motor caravan class, an "Other" of unsegmented models, Government and Lease buyers, and changed its bus split
   in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
-- **Industry reports (outside the repository):** a vcore version of the MIA's Industry Analysis, YTD September 2026, 25 A4 pages
-  (`industry-report`, with a README on how it was made), and the MIA's own next edition, September 2026, from the workbook
-  (`mia-industry-analysis-sep26`, internal). Both are made by scripts from the pipeline's per-vehicle rows of a dry build.
+- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** a vcore version of the MIA's
+  Industry Analysis, YTD September 2026, 26 A4 pages, rebuilt on `main`'s rules after the merges (`industry-report`, with a README
+  and `out/DIFFERENCES-2026-12-02.md`), and the MIA's own September 2026 edition from the workbook (`mia-industry-analysis-sep26`).
+  Also `industry-report/out/vcore-classifications-2026-12-02.md`: every make and model (1,126 new, 2,372 used, 2021 to October 2026)
+  with section, class and the list's evidence, made for Gemini to verify independently (NZTA data only, no MIA figures).
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
   fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named

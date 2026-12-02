@@ -26,6 +26,7 @@ Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with t
 Unknown; most of their rows are low: read the makers' NZ pages (in the Chrome extension) for Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30.
 - **From the MIA comparison** (`FINDINGS.md`, scratch folder on F:, internal): read makers' NZ pages for GR Yaris, GR Corolla, RS5 (Sports?),
   BMW i, MG ZS, Land Cruiser (split by body?), Solterra, KGM KR23. Idea: a monthly agreement check by nameplate against the MIA's export.
+  **Gemini's check** of `vcore-classifications-2026-12-02.md` (industry-report folder on F:): when its findings come back, read each disputed row's maker page.
 - Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); the Caddy (five or seven seats).
 - **Changes of ownership (the user's "2, yes check", 2 December):** NZTA's "Existing fleet" extract (motor vehicle register
   statistics) counts vehicles with a change of registered person each month by vehicle type and sales type; the current edition
