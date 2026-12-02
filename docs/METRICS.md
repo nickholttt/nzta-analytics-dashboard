@@ -1525,6 +1525,43 @@ move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 
 2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
+**The class rulings of 2 December 2026 (D-190), measured.** A dry run of the branch on the saved 2026-10 pull (5,926,990 rows, the
+dashboard store read from a copy trimmed to October; exit 0, 115 staged files, the same two warnings as a dry run of the branch's base) against
+a dry run of the base on the same pull. 53 of the 115 files are byte-identical, among them every pair, `events.json` and
+`reconciliation.json` (so no published-figure comparison moved); the 62 that differ are the three dimensions' slices, the wide fact tables
+of the two datasets and the narrow buyer table of `new_registrations` (reordered, since a value went), the associations and the manifest. The payload is 6,833,986 bytes (the base's
+run: 6,856,530) of the 8,000,000 byte budget.
+- **Utes.** The register holds 5,660 utes registered as passenger vehicles (body UTILITY under vehicle type passenger car or van): 4,417 of
+  3,500 kg or less, 20 over it and 1,223 with no recorded GVM. Over the line: 19 used and 1 re-registered, none new; with no GVM, 736 new
+  (first registered 1928 to 2010), 288 used, 183 re-registered and 16 from scratch. All 5,660 are Commercial and Ute, whatever the weight:
+  the rule has no mass bound, as Market type's rule 2 has none, so a passenger-registered ute over 3,500 kg is Commercial and not Heavy
+  (a goods-registered one over the line stays Heavy: 1,460 on the register, 91 of them new in 2026). Since 2021: 262 were first registered, 31 of
+  them new (69 in 2021, 62 in 2022, 35 in 2023, 46 in 2024, 30 in 2025 and 20 in 2026, every import status). In October 2026 four used and no new passenger-registered utes were first registered. The whole register moves 5,660
+  from Passenger to Commercial (Passenger 3,703,985 to 3,698,325, Commercial 831,040 to 836,700) and from the nameplate classes to Ute (SUV
+  1,270,768 to 1,270,044, a fall of 724, the utes whose nameplate the list calls an SUV: the register records some Toyota Land Cruisers, Porsche
+  Cayennes and Nissan Patrols with a utility body; People mover falls by 8; Unknown 492,713 to 488,051). Two things the body rule does not do, counted for the record: 13,893 vehicles
+  registered as passenger cars whose make and model are 80% or more goods-registered utes elsewhere on the register are not utes by body
+  (13,631 are the Toyota Hilux recorded as a station wagon, the Hilux Surf), and the Jeep Gladiator is a ute by body for 1 of its 233
+  passenger-registered vehicles (the other 232 are station wagons).
+- **Sports.** 63 rows (85 nameplates) took the base class Passenger car, none SUV (the list: `sports-rows` in the pull request). The
+  segment Sports is gone: its 52,965 vehicles of the register are Passenger cars now (Passenger car 1,701,067 to 1,753,766, which is
+  those less the utes that left the class). In October 2026, 42 new and 107 used vehicles moved from Sports to Passenger car.
+- **One list.** Market type's placement moves with the list it reads. Over the vehicles still registered, Not yet classified falls from
+  630,929 of the 1,963,621 new passenger vehicles of every month to 268,851 (placed: 67.87% to 86.31%), and from 1,454 of the 110,606 of the
+  trailing 12 months to none (98.69% to 100%): the list holds 617 rows after the batches of 2 December and the old file held 294. By year
+  (new, still registered), Not yet classified falls from 13,359 to 185 in 2021, 11,969 to 87 in 2022, 10,105 to 18 in 2023, 3,933 to 13 in 2024,
+  2,310 to 4 in 2025 and 1,211 to none in 2026; the same vehicles are SUV and Passenger instead (the figures are in the pull request).
+  October 2026, new then used: SUV 10,004 to 10,082 and 1,857 to 1,979, Passenger 1,637 to 1,750 and 5,679 to 6,158, Not yet classified 191 to
+  none and 745 to 144; Light commercial and Heavy commercial do not move except that the section's Commercial gains the four used utes.
+- **SUV by Market type equals SUV by Segment.** On `registrations_surviving`, for every month and import status (1,814 cells), the two counts are equal, 1,257,872 over all of them; the base differed in 944 of the 1,814 cells (1,096,210
+  against 1,258,548 over all of them, a largest cell gap of 1,494, used imports of March 2022). On `fleet`, which has no month of first
+  registration, both are 1,270,044 (the base: 1,106,001 and 1,270,768). `new_registrations` carries Segment and not Market type (its
+  source has no NZTA class), so there is nothing to compare there.
+- **October 2026, light commercial, first registered in the month and still registered** (section Commercial; Market type's Light commercial
+  is the same figure for new vehicles): new 2,805 and used 378 on `registrations_surviving` (Market type's Light commercial used: 371; the base
+  Commercial was 374 used), and new 2,800 and used 378 on `new_registrations`. Heavy: 475 new and 64 used on the survivors, 474 and 64 on
+  `new_registrations`; Passenger: 11,832 new and 8,281 used (11,779 and 8,275 on `new_registrations`).
+
 ## Buyer type
 
 A vehicle's buyer type says who registered it, in the four values of `data/reference/buyer_type_map.csv`: **Private**

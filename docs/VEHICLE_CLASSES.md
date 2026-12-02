@@ -65,7 +65,10 @@ store gives 155 of 111,203 new passenger vehicles Unknown in the 12 months to No
 (99.82%, against about 4.8% Unknown before the batch). After batch 2 (2 December, 164 rows for 191 used-import nameplates),
 8,175 of 610,480 used-import passenger vehicles from 2021 are Unknown (1.34%, against 11.63% before it); 1,406 of 91,177 in the 12
 months to November 2026 (1.54%).
-`docs/METRICS.md`, "Section and segment", has the rest.
+After the owner's rulings of 2 December (D-190: every ute registered as a passenger vehicle is Commercial; Sports is a tag; one nameplate list),
+October 2026 used imports are Passenger 8,281 and Commercial 378 (four utes moved from Passenger; the new vehicles do not move), and
+new passenger vehicles of the 12 months to October have none Unknown (110,606 of 110,606 placed). `docs/METRICS.md`, "Section and
+segment", has the rest.
 
 ## Adding a passenger model each month
 

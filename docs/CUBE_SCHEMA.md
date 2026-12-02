@@ -1793,3 +1793,10 @@ byte budget. The two dimensions add 335,211 bytes in new files; the other 19,967
 that were there (the fact table has 1,207 more rows, and the associations file and the manifest hold the new dimensions). That is arithmetic
 against an earlier run of `main`, not a byte comparison with a build of `main` today. The run's two warnings are the two of D-161's run:
 the Stats NZ store ending a month before the register, and one vstat row of 2025-11 past its tolerance.
+
+After the class rulings (D-190: every passenger-registered ute is Commercial and a Ute, Sports is a tag and not a segment, one nameplate list
+for `market_type` and `section_segment`), a dry run of 2026-12-03 on the same pull against a dry run of the base (115 staged files each, the
+same two warnings): the payload is 6,833,986 bytes (the base: 6,856,530), 53 files are byte-identical (every pair, `events.json` and
+`reconciliation.json` among them), and the wide tables of `registrations_surviving` and `new_registrations` have 865,266 and 143,642 rows
+(the base: 867,059 and 144,712), since the value Sports is gone. `dimension_coverage` for `market_type` reads 100% of the trailing window
+(the base: 98.69%), the same figure as `section_segment`, whose pool no longer holds a passenger-registered ute.
