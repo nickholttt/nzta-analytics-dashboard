@@ -43,7 +43,7 @@ def grid(cfg, dim: dict, rules: list[dict]) -> list[dict]:
     bodies = sorted({n for r in rules for n in reference.split(r["body_types"], tests["body_types"]["separator"])})
     bounds = sorted({int(r["gvm_min_kg"]) for r in rules if r["gvm_min_kg"]})
     masses = [None, *sorted({m for b in bounds for m in (b - 1, b, b + 1)}), 1_000_000]
-    classes = [*cfg.pipeline["more_model_classes"][0]["classes"], "no such class", None]
+    classes = [*cfg.pipeline["model_classes"]["classes"], "no such class", None]
     return [{"vehicle_type": t, "body_type": b, "gvm": g, COLUMN: c}
             for t, b, g, c in itertools.product([*vehicle_types(cfg), "no such type"], [*bodies, "no such body", None], masses, classes)]
 
@@ -76,7 +76,7 @@ def test_the_sql_agrees_with_the_rules_written_out_and_every_rule_is_the_first_t
 
 def test_a_passenger_registered_vehicle_takes_the_class_of_its_nameplate_and_is_unknown_when_the_list_has_none():
     cfg, dim, rules = live()
-    classes = cfg.pipeline["more_model_classes"][0]["classes"]
+    classes = cfg.pipeline["model_classes"]["classes"]
     own = passenger_rules(rules)
     kind = reference.split(own[0]["vehicle_types"], "|")[0]
     at = lambda cls: written_out(dim, rules, {"vehicle_type": kind, "body_type": "no such body", "gvm": 1800, COLUMN: cls})[0]
@@ -92,7 +92,7 @@ def test_the_coverage_pool_is_every_value_a_passenger_registered_vehicle_can_tak
     kind = reference.split(own[0]["vehicle_types"], "|")[0]
     taken = {written_out(dim, rules, {"vehicle_type": kind, "body_type": b, "gvm": g, COLUMN: c})[0]
              for b in ("no such body", None, *sorted({n for r in rules for n in r["body_types"].split("|") if n}))
-             for g in (None, 1800, 90_000) for c in (*cfg.pipeline["more_model_classes"][0]["classes"], "no such class", None)}
+             for g in (None, 1800, 90_000) for c in (*cfg.pipeline["model_classes"]["classes"], "no such class", None)}
     assert set(dim["coverage"]["pool"]) >= taken - {r["segment"] for r in own if r["body_types"]}
     assert dim["coverage"]["not_known"] in dim["coverage"]["pool"]
 
@@ -119,7 +119,7 @@ def test_a_light_vehicle_of_a_body_no_rule_names_stops_the_build_where_the_type_
 
 def test_a_word_for_a_nameplate_class_is_never_the_segment_of_a_vehicle_registered_as_anything_but_a_passenger_vehicle():
     cfg, dim, rules = live()
-    classes = set(cfg.pipeline["more_model_classes"][0]["classes"])
+    classes = set(cfg.pipeline["model_classes"]["classes"])
     own = {r["segment"] for r in passenger_rules(rules)}
     others = {r["segment"] for r in rules if r not in passenger_rules(rules)}
     assert classes <= own and not classes & others
@@ -133,7 +133,7 @@ def test_a_ute_registered_as_a_passenger_vehicle_is_the_same_segment_as_a_goods_
     section_rules = reference.ordered_rules(cfg, section_dim["derive"], section_dim["id"])
     ute_body, kinds = section_rules[0]["body_types"], reference.split(section_rules[0]["vehicle_types"], "|")
     goods = next(r for r in rules if ute_body in r["body_types"].split("|") and not r["gvm_min_kg"] and r["vehicle_types"] not in section_rules[0]["vehicle_types"])
-    classes = [*cfg.pipeline["more_model_classes"][0]["classes"], "no such class", None]
+    classes = [*cfg.pipeline["model_classes"]["classes"], "no such class", None]
     for kind in kinds:
         for mass in (None, 1800, 3500, 3501, 90_000):
             got = {written_out(dim, rules, {"vehicle_type": kind, "body_type": ute_body, "gvm": mass, COLUMN: c})[0] for c in classes}

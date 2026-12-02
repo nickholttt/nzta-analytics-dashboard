@@ -371,9 +371,8 @@ def tag_problems(row: dict, block: dict, label: str) -> None:
 
 
 def model_class_blocks(cfg) -> list[dict]:
-    """The model class files the build reads (pipeline.json): `model_classes`, then each block of `more_model_classes`, every one
-    of the same shape and with a column of its own in `rows`."""
-    return [cfg.pipeline["model_classes"], *cfg.pipeline.get("more_model_classes", [])]
+    """The model class files the build reads (pipeline.json): the one block `model_classes`, with the column it fills in `rows`."""
+    return [cfg.pipeline["model_classes"]]
 
 
 def model_class_table(block: dict) -> str:
@@ -382,7 +381,7 @@ def model_class_table(block: dict) -> str:
 
 
 def model_class_tables(con, cfg, block: dict | None = None) -> None:
-    """ref_<column> from a model class file (pipeline.json, model_classes; model_segment.csv for the first): one row for each make
+    """ref_<column> from a model class file (pipeline.json, model_classes; passenger_segment.csv): one row for each make
     and model name a row lists, with the row's class and the vehicle-year and gross-vehicle-mass bounds it states. The build joins
     it to every vehicle on its canonical make and model, so a vehicle that met two rows would be counted twice: no two rows for
     one make and model may overlap in both bounds, and the build stops on a file where some vehicle could meet two. A make the

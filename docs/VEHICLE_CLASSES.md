@@ -2,7 +2,8 @@
 
 How a vehicle on the register is placed in a **section** (passenger, commercial, heavy, other) and a **segment** within it
 (car, SUV, ute, truck and so on). Decided by the owner on 2026-11-30 as "the industry way, kept simple" (D-177). Added beside
-Market type (D-154, D-155, D-161), which is unchanged: the two splits answer different questions and are not reconciled.
+Market type (D-154, D-155, D-161): the two splits answer different questions, but since D-190 they read the one nameplate list
+(`passenger_segment.csv`), so a nameplate is an SUV in both or in neither.
 Figures and edge cases are in `docs/METRICS.md`, "Section and segment"; the fields are in `docs/DATA_MAP.md`.
 
 ## From the register to a segment

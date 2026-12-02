@@ -138,9 +138,13 @@
     "labels": { "partial": "Mild hybrid (identified)", "complete": "Mild hybrid" }
   },
   "model_classes": {
-    "$comment": "model_segment.csv, read by the build (D-161): whether a nameplate is an SUV or a car. Every vehicle is joined to it on its canonical make and model, after the brand and model overrides, and takes the row's `class` in the column `column` of `rows` (empty where no row applies): the market type rules read it there (config/dimensions.json, market_type). A row may bound the vehicle year (`year_field`) and the gross vehicle mass (`gvm_field`, kilograms), both inclusive; a vehicle with no recorded value meets no row that bounds it. No two rows for one make and model may overlap in both bounds, and a build whose vehicles meet two rows stops. The `models` column lists names separated as the brand registry's aliases are (brand.alias_separator).",
-    "file": "model_segment.csv",
-    "column": "model_class",
+    "$comment": "passenger_segment.csv, the one nameplate list, read by the build (D-161, D-177, D-190): which class a nameplate is (a passenger car, an SUV or a people mover). Every vehicle is joined to it on its canonical make and model, after the brand and model overrides, and takes the row's `class` in the column `column` of `rows` (empty where no row applies): the rules of market_type and of section_segment read it there (config/dimensions.json). `classes` lists the only words the file may use for a class (a row with any other word stops the build). A row may bound the vehicle year (`year_field`) and the gross vehicle mass (`gvm_field`, kilograms), both inclusive, and the vehicle's body (D-183): `body_field` is the row field, `body_types` the file's column listing NZTA body types separated by `body_separator` (empty: any body); a vehicle with no recorded value meets no row that bounds it. No two rows for one make and model may overlap in all the bounds they state (two rows for one make and model conflict only when their years, their masses and their body sets all overlap; an empty set overlaps every set), and a build whose vehicles meet two rows stops. The `models` column lists names separated as the brand registry's aliases are (brand.alias_separator). The block also reads a tag column (`tags`, separated by `tag_separator`, each word one of `tag_values`: D-190): a tag is a fact about a nameplate that is not a class (Sports), it is validated and not joined, and no dimension publishes it.",
+    "file": "passenger_segment.csv",
+    "column": "passenger_class",
+    "classes": ["Passenger car", "SUV", "People mover"],
+    "tags": "tags",
+    "tag_separator": "|",
+    "tag_values": ["Sports"],
     "make": "make",
     "models": "models",
     "class": "class",
@@ -149,31 +153,11 @@
     "year_min": "match_vehicle_year_min",
     "year_max": "match_vehicle_year_max",
     "gvm_min": "match_gvm_min",
-    "gvm_max": "match_gvm_max"
+    "gvm_max": "match_gvm_max",
+    "body_field": "body_type",
+    "body_types": "match_body_types",
+    "body_separator": "|"
   },
-  "more_model_classes": [
-    {
-      "$comment": "A second file read exactly as model_classes is (D-177): passenger_segment.csv says which passenger segment a nameplate is (a passenger car, an SUV or a people mover), into the column passenger_class of `rows`, which the dimension section_segment's rules read (section_segment_map.csv). Every block here has the keys of model_classes and a column of its own, and may list in `classes` the only words its file may use for a class (a row with any other word stops the build); this block also reads a tag column (`tags`, separated by `tag_separator`, each word one of `tag_values`: D-190): a tag is a fact about a nameplate that is not a class (Sports), it is validated and not joined, and no dimension publishes it; the build joins each file to every vehicle on its canonical make and model, and stops on a file where a vehicle could meet two rows. This block also bounds a row by the vehicle's body (D-183): `body_field` is the row field, `body_types` the file's column listing NZTA body types separated by `body_separator` (empty: any body); a vehicle with no recorded body meets no row that bounds body, and two rows for one make and model conflict only when their years, their masses and their body sets all overlap (an empty set overlaps every set). model_classes has none of the three keys and so does not bound body.",
-      "file": "passenger_segment.csv",
-      "column": "passenger_class",
-      "classes": ["Passenger car", "SUV", "People mover"],
-      "tags": "tags",
-      "tag_separator": "|",
-      "tag_values": ["Sports"],
-      "make": "make",
-      "models": "models",
-      "class": "class",
-      "year_field": "vehicle_year",
-      "gvm_field": "gvm",
-      "year_min": "match_vehicle_year_min",
-      "year_max": "match_vehicle_year_max",
-      "gvm_min": "match_gvm_min",
-      "gvm_max": "match_gvm_max",
-      "body_field": "body_type",
-      "body_types": "match_body_types",
-      "body_separator": "|"
-    }
-  ],
   "vin_series": {
     "$comment": "How scripts/vin_series.py reads a vehicle's series from the maker's VIN (docs/VEHICLE_CLASSES.md, Variant names and the VIN series). A maintainer script, never run by the build: the register file that carries the VIN is private and no VIN or field derived from it is published. The series key is the characters `wmi` of the VIN, a bar, then the characters `key`; where those equal `filler` (a maker that writes a filler there) the characters `filler_key` stand in their place. A VIN whose first characters are one of `skip_prefixes` (the ones NZ assigns to a used import, which say nothing about the vehicle), or that is shorter than the last position the key reads, has no key. The vehicles looked at are the passenger section: those whose value in the dimension `section_dimension` is `section_value`, and that the `require` flags count (as a dataset's require does). Positions count from 1.",
     "field": "VIN11",

@@ -135,6 +135,6 @@ def body_for_type(cfg, vehicle_type: str, kept: str) -> str:
 def body_free_heavy_vehicle(cfg) -> dict:
     """The type and gross vehicle mass of a vehicle the market type rules place whatever its body (a rule that bounds the mass from
     below and names no body, class or nameplate class), for a test that needs a vehicle of a body no reference file knows."""
-    rule = next(r for r in market_type_rules(cfg) if r["gvm_min_kg"] and not (r["body_types"] or r["nzta_classes"] or r["model_class"]))
+    rule = next(r for r in market_type_rules(cfg) if r["gvm_min_kg"] and not (r["body_types"] or r["nzta_classes"] or r["passenger_class"]))
     return {cfg.pipeline["fields"]["vehicle_type"]: reference.split(rule["vehicle_types"], "|")[0],
             cfg.pipeline["fields"]["gvm"]: int(rule["gvm_min_kg"])}

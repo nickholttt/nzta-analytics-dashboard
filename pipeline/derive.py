@@ -77,8 +77,8 @@ def references_for(cfg, spec: dict) -> list[str]:
 
 
 def row_column_reads(cfg, column: str) -> set[str]:
-    """The logical fields a column the build adds to `rows` is made from. They are the model classes (pipeline.json, model_classes
-    and more_model_classes): the canonical make and model, matched inside the bounds of the vehicle year and the gross vehicle mass."""
+    """The logical fields a column the build adds to `rows` is made from. It is the model class (pipeline.json, model_classes):
+    the canonical make and model, matched inside the bounds of the vehicle year and the gross vehicle mass."""
     b = cfg.pipeline["brand"]
     for m in reference.model_class_blocks(cfg):
         if column == m["column"]:

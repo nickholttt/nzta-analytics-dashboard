@@ -1,12 +1,12 @@
-"""How much of a dataset's passenger vehicles the model segment file classifies, and how the SUV share moves, by month.
+"""How much of a dataset's passenger vehicles the nameplate list classifies, and how the SUV share moves, by month.
 
     python -I scripts/segment_coverage.py <dataset> [<saved pull folder>] --focus CLASS --group GROUP [--top N] [--months N] [--import-status LABEL]
-                                           [--file passenger_segment.csv] [--all-time]
+                                           [--all-time]
                                            (from the repository root)
 
 A dataset built from the register needs the saved pull (data/raw/YYYY-MM/<timestamp>); one built from a supplied source reads that
 source's committed store. Reads the repository and the pull and writes nothing: the work happens in memory. A maintainer
-script, run by hand; the pipeline never runs it (D-117). The build reads the file too (pipeline.json, model_classes, D-161), into a column of `rows`; this script joins it by its own SQL.
+script, run by hand; the pipeline never runs it (D-117). The build reads the file too (pipeline.json, model_classes, D-161, D-190), into a column of `rows`; this script joins it by its own SQL.
 
 A vehicle counts here when the dataset's own filter counts it and its vehicle type is in the vehicle scope file's `--group`
 (a `scope_group` value). It has a row when the file has a row for its canonical make and model whose vehicle-year bounds it
@@ -32,7 +32,7 @@ parser.add_argument("--months", type=int, default=24, help="how many of the late
 parser.add_argument("--focus", required=True, help="the class (a value of the file's class column) whose share is shown by month")
 parser.add_argument("--group", required=True, help="the scope_group of vehicle_scope.csv that counts as passenger vehicles")
 parser.add_argument("--import-status", help="count only vehicles with this import status label, as import_status_map.csv spells it")
-parser.add_argument("--file", default="model_segment.csv", help="the class file to measure: model_segment.csv (Market type's) or passenger_segment.csv (the segments', D-177)")
+parser.add_argument("--file", default="passenger_segment.csv", help="the class file to measure: the one nameplate list (D-190), which both Market type and Segment read")
 parser.add_argument("--all-time", action="store_true", help="list the nameplates without a row over every month, not the trailing window")
 args = parser.parse_args()
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))

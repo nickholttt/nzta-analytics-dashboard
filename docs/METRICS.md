@@ -1095,15 +1095,19 @@ a line can move with how each source classes a car.
 subnational population estimates. Population is a separate reference file
 with its own vintage; label the estimate year on the chart.
 
-## SUV or car, by nameplate: `model_segment.csv` (D-117, D-123, D-145)
+## SUV or car, by nameplate (D-117, D-123, D-145; the list is `passenger_segment.csv` since D-190)
 
 The register records most SUVs as station wagons (`BODY_TYPE`), so no register field says whether a vehicle is an SUV. A
-nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). `data/reference/model_segment.csv`
-is that lookup for the nameplates that make up most recent passenger registrations. **The build reads it** (D-161): every vehicle is joined to it on its canonical make and
-model and takes the row's class in the column `model_class` of `rows` (`config/pipeline.json`, `model_classes`), under the rules
-of "When a build reads the file" below, and a build whose vehicles meet two rows stops. The dimension `market_type` reads that column
-("Market type" below), and its figures depend on it. A maintainer reads its coverage with
-`scripts/segment_coverage.py`; `pipeline/tests/test_model_segment.py` holds its form.
+nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). **One list holds it:**
+`data/reference/passenger_segment.csv` (D-190). It began as `model_segment.csv`, a lookup for the nameplates that make up most recent
+passenger registrations, whose rows were carried into the passenger segment list on 2026-11-30 (D-177) and which Market type read until
+D-190 deleted it; **everything below that names `model_segment.csv`, its classes `suv`, `car` and `unresolved`, or the column `model_class`
+describes that file as it was measured**, and the same rules and the same evidence now govern `passenger_segment.csv` (SUV, Passenger car,
+and no `unresolved` rows: a nameplate with no row is Unknown). **The build reads the list** (D-161): every vehicle is joined to it on its
+canonical make and model and takes the row's class in the column `passenger_class` of `rows` (`config/pipeline.json`, `model_classes`),
+under the rules of "When a build reads the file" below, and a build whose vehicles meet two rows stops. The dimensions `market_type`
+("Market type" below) and `section_segment` ("Section and segment" below) read that column, and their figures depend on it. A maintainer
+reads its coverage with `scripts/segment_coverage.py`; `pipeline/tests/test_passenger_segment.py` holds its form.
 
 **The rule.**
 - A nameplate is `suv` when its maker, or its maker's New Zealand distributor, places it in its SUV range or calls it an SUV on
@@ -1309,12 +1313,13 @@ Not yet classified and settles motor caravans and special purpose vehicles:
   it under its base vehicle, and NZTA's class agrees: `class_map.csv` lists it under NA); a special purpose vehicle up to
   3,500 kg that NZTA classes NA, the one class of NZTA's table that is goods and up to that line. A ute has no weight bound of
   its own: a goods ute over 3,500 kg is heavy only because the heavy rule comes first.
-- **SUV**: a passenger-registered car or van whose make and model `model_segment.csv` marks `suv`, at any confidence.
-- **Passenger**: a passenger-registered car or van whose make and model `model_segment.csv` marks `car`, at any confidence;
-  people movers and sports cars included. A passenger-registered van is a people mover, not light commercial. Passenger
-  means only models the file marks car.
-- **Not yet classified**: every other passenger-registered car or van: a model the file marks `unresolved`, a model it has no
-  row for, and one whose vehicle year is outside the year bounds of its row. It is not known to be a car or an SUV, so it is
+- **SUV**: a passenger-registered car or van whose make and model `passenger_segment.csv` marks SUV, at any confidence (since D-190;
+  before it, `model_segment.csv` marked `suv`).
+- **Passenger**: a passenger-registered car or van whose make and model `passenger_segment.csv` marks Passenger car or People mover, at
+  any confidence; sports cars (a tag, not a class) are Passenger cars unless the maker calls them SUVs. A passenger-registered van is a
+  people mover, not light commercial. Passenger means only models the list marks.
+- **Not yet classified**: every other passenger-registered car or van: a model the list has no
+  row for, and one whose vehicle year, mass or body is outside the bounds of its row. It is not known to be a car or an SUV, so it is
   counted as neither. A comparison with a published "passenger including SUV" figure adds Passenger, SUV and Not yet
   classified.
 - **Other**: what the rules do not name, each in a rule of its own so it can be counted: a special purpose vehicle up to
@@ -1337,8 +1342,9 @@ the nameplate file, which does not cover every model. SUV is a floor, and Passen
 of the file's pool it places (below) and publishes the figure with every build.
 
 **Built (D-161).** Market type is the dimension `market_type` (`config/dimensions.json`), derived by the generic `ordered_rules`
-kind from `data/reference/market_type_map.csv` and, for the rules that read the nameplate's class, from `model_segment.csv`, which
-the build joins onto every vehicle on its canonical make and model (`config/pipeline.json`, `model_classes`; the file's rules are
+kind from `data/reference/market_type_map.csv` and, for the rules that read the nameplate's class, from `passenger_segment.csv`
+(the column `passenger_class`; D-190, before which it was `model_segment.csv` and the column `model_class`), which
+the build joins onto every vehicle on its canonical make and model (`config/pipeline.json`, `model_classes`; the list's rules are
 in "SUV or car, by nameplate" above). It is live on `registrations_surviving` (a slice, and a column of the fact table) and on
 `fleet` (a slice), and not on `new_registrations`: the rules need NZTA's class, which the dashboard's export does not carry (it carries the body
 type and, since D-180, the gross vehicle mass), so that dataset's manifest says "the source does not carry" it and it
@@ -1421,14 +1427,14 @@ special purpose vehicles. The vehicles still registered, as the published slice 
 is never unmapped: every one of the 14 types of `vehicle_scope.csv` is named by a rule, and a type or an import status the file lacks
 stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of the three types are Commercial on that line.
 
-**The passenger segment list** is `data/reference/passenger_segment.csv` (D-177), a second nameplate list beside `model_segment.csv`.
+**The nameplate list** is `data/reference/passenger_segment.csv` (D-177; the only one since D-190, which deleted `model_segment.csv`, the older list beside it).
 It says which segment a passenger-registered nameplate belongs to, in three classes: **Passenger car**, **SUV** and **People mover**,
 and it may tag a nameplate **Sports** (below). It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
-build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
+build joins it to every vehicle as the column `passenger_class` of `rows` (`model_classes` in `config/pipeline.json`), by the
 rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
-`section_segment` reads that column (below).
+`section_segment` and `market_type` read that column (below and above).
 - **The owner's ruling: for car or SUV, the maker's own classification decides, on its New Zealand or Australian page** (the rule of
   "SUV or car, by nameplate"; Australia added on 2026-12-02, D-185). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.

@@ -1,6 +1,5 @@
-"""data/reference/passenger_segment.csv is well formed (D-177). The build reads the file as it reads model_segment.csv
-(config/pipeline.json, more_model_classes) and checks only that a bound is a number and that no vehicle can meet two rows
-(reference.model_class_tables), so this is the check that stands between a bad row and a published figure: a row with the wrong number
+"""data/reference/passenger_segment.csv is well formed (D-177). The build reads the file (config/pipeline.json, model_classes)
+and checks only that a bound is a number and that no vehicle can meet two rows (reference.model_class_tables), so this is the check that stands between a bad row and a published figure: a row with the wrong number
 of fields, a class config does not list, a make the brand registry does not know, a call made at high or medium
 confidence without a page and the date it was read, a call made from no source that does not say so, and a source that is a
 trade body's sales report, which the owner ruled out.
@@ -132,8 +131,8 @@ def registry_makes() -> set[str]:
 
 
 def allowed_classes() -> set[str]:
-    """The words the file may use for a class, which config lists beside the file's name (pipeline.json, more_model_classes)."""
-    return set(config.load().pipeline["more_model_classes"][0]["classes"])
+    """The words the file may use for a class, which config lists beside the file's name (pipeline.json, model_classes)."""
+    return set(config.load().pipeline["model_classes"]["classes"])
 
 
 def test_the_file_is_well_formed():
@@ -142,9 +141,9 @@ def test_the_file_is_well_formed():
 
 
 def allowed_tags() -> set[str]:
-    """The tags the file may use, which config lists beside the file's name (pipeline.json, more_model_classes): a tag is a fact about a
+    """The tags the file may use, which config lists beside the file's name (pipeline.json, model_classes): a tag is a fact about a
     nameplate that is not a class, validated and joined to nothing."""
-    return set(config.load().pipeline["more_model_classes"][0]["tag_values"])
+    return set(config.load().pipeline["model_classes"]["tag_values"])
 
 
 def test_the_file_holds_a_row_of_every_tag_config_lists_and_no_tag_is_a_class():
@@ -160,36 +159,13 @@ def test_the_file_holds_a_row_of_every_class_config_lists():
     assert {r["class"] for r in rows} == allowed_classes()
 
 
-def test_the_file_is_the_one_the_build_reads_into_its_own_column():
+def test_the_file_is_the_one_nameplate_list_the_build_reads():
+    """D-190: one list, one block. The block bounds body (D-183) and reads tags, and the file's header is the one this file's checks hold."""
     cfg = config.load()
-    (block,) = cfg.pipeline["more_model_classes"]
-    assert block["file"] == FILE and block["column"] != cfg.pipeline["model_classes"]["column"]
-    # The passenger file's block alone bounds body (D-183); the older file's does not.
-    own = ("$comment", "file", "column", "classes", "body_field", "body_types", "body_separator", "tags", "tag_separator", "tag_values")
-    assert {k: v for k, v in block.items() if k not in own} == {k: v for k, v in cfg.pipeline["model_classes"].items() if k not in own}
-
-
-def test_the_nameplates_it_seeds_from_the_car_or_suv_file_keep_that_file_s_evidence():
-    """A row that came from model_segment.csv is not weakened: where the older file read a page at high or medium confidence, the same
-    nameplate here is at that confidence and carries the page, unless a refinement replaced it with a call of the agent's own."""
-    cfg = config.load()
-    older = {(r["make"], m): r for r in reference.read(cfg.reference(cfg.pipeline["model_classes"]["file"])) for m in r["models"].split("|")}
-    here = {(r["make"], m): r for r in reference.read(cfg.reference(FILE)) for m in r["models"].split("|")}
-    assert set(here) & set(older), "no nameplate is common to both files"
-    carried = [(k, older[k], here[k]) for k in older if k in here and here[k]["confidence"] == older[k]["confidence"] and KNOWLEDGE not in here[k]["basis"]]
-    assert carried
-    for key, was, now in carried:
-        # The older basis is kept; a call the maker's own listing later settled may add a sentence after it.
-        assert now["basis"].startswith(was["basis"].rstrip().rstrip(".")), key
-    refined = [k for k in older if k in here and KNOWLEDGE in here[k]["basis"]]
-    assert all(here[k]["confidence"] == "low" for k in refined)
-    # A refinement of a car row (a finer class, from the agent's own knowledge) keeps the older row's page and the day it was read: they
-    # prove the nameplate is not an SUV. Only the finer class is the agent's knowledge, and the basis says so.
-    finer = [k for k in refined if here[k]["note"].startswith("was ")]
-    assert finer
-    for key in finer:
-        assert here[key]["basis"].startswith(older[key]["basis"].rstrip().rstrip(".")), key
-        assert here[key]["evidence_url"] in older[key]["basis"] and f"read {here[key]['date_read']}" in older[key]["basis"], key
+    block = cfg.pipeline["model_classes"]
+    assert block["file"] == FILE and "more_model_classes" not in cfg.pipeline
+    assert {"body_field", "body_types", "body_separator", "tags", "tag_separator", "tag_values"} <= set(block)
+    assert [block[k] for k in ("make", "models", "class", "tags")] == HEADER[:4]
 
 
 PAGE = "a page https://example.org/a"
@@ -303,12 +279,12 @@ def segment_row(pair: tuple[str, str], cls: str, **bounds: str) -> list[str]:
     return [cells.get(h, "") for h in HEADER]
 
 
-def test_each_vehicle_takes_the_class_of_the_row_it_meets_in_a_column_of_its_own_and_the_older_file_s_column_does_not_move(tmp_path, workspace):
+def test_each_vehicle_takes_the_class_of_the_row_it_meets_in_a_column_of_its_own(tmp_path, workspace):
     fixture = load_rows()
     cfg = make_cfg(workspace)
     f = cfg.pipeline["fields"]
-    column, older = cfg.pipeline["more_model_classes"][0]["column"], cfg.pipeline["model_classes"]["column"]
-    first_class, second_class = cfg.pipeline["more_model_classes"][0]["classes"][:2]
+    column = cfg.pipeline["model_classes"]["column"]
+    first_class, second_class = cfg.pipeline["model_classes"]["classes"][:2]
     plain = plain_nameplates(cfg, fixture)
     first, second = plain[:2]
     years = sorted({r[f["vehicle_year"]] for r in fixture if (r[f["make"]], r[f["model"]]) == second})
@@ -321,16 +297,14 @@ def test_each_vehicle_takes_the_class_of_the_row_it_meets_in_a_column_of_its_own
     for vehicle in fixture:
         assert got[vehicle[f["object_id"]]] == expected_class(cfg, vehicle, spec), vehicle
     assert {first_class, second_class, None} <= set(got.values())
-    before = dict(con.execute(f'SELECT "object_id", "{older}" FROM rows').fetchall())
     _, other = passenger_rows(tmp_path / "b", workspace, build(), fixture)
-    assert dict(other.execute(f'SELECT "object_id", "{older}" FROM rows').fetchall()) == before
     assert set(dict(other.execute(f'SELECT "object_id", "{column}" FROM rows').fetchall()).values()) == {None}
 
 
 def test_a_row_of_the_passenger_file_bounded_by_body_meets_only_those_bodies(tmp_path, workspace):
     cfg = make_cfg(workspace)
     f = cfg.pipeline["fields"]
-    block = cfg.pipeline["more_model_classes"][0]
+    block = cfg.pipeline["model_classes"]
     assert {"body_field", "body_types", "body_separator"} <= set(block), "the passenger file's block must bound body (D-183)"
     first_class, second_class = block["classes"][:2]
     fixture, pair, own = body_fixture(cfg)
@@ -348,8 +322,8 @@ def test_a_class_or_tag_config_does_not_list_stops_the_build_and_two_rows_a_vehi
     pair = plain_nameplates(cfg, fixture)[0]
     with pytest.raises(GuardrailError, match="is not one of"):
         passenger_rows(tmp_path / "a", workspace, build(segment_row(pair, "no such class")), fixture)
-    first_class = cfg.pipeline["more_model_classes"][0]["classes"][0]
-    tag = cfg.pipeline["more_model_classes"][0]["tag_values"][0]
+    first_class = cfg.pipeline["model_classes"]["classes"][0]
+    tag = cfg.pipeline["model_classes"]["tag_values"][0]
     passenger_rows(tmp_path / "tag", workspace, build(segment_row(pair, first_class, tags=tag)), fixture)
     for n, cell in enumerate(["no such tag", f"{tag}|{tag}", f" {tag}", f"{tag}|"]):
         with pytest.raises(GuardrailError, match="tags"):
@@ -363,14 +337,14 @@ def test_the_live_file_is_one_the_build_accepts():
     live = config.load()
     con = duckdb.connect()
     reference.model_class_tables(con, live)
-    block = live.pipeline["more_model_classes"][0]
+    block = live.pipeline["model_classes"]
     entries = con.execute(f"SELECT count(*) FROM {reference.model_class_table(block)}").fetchone()[0]
     assert entries >= len(reference.read(live.reference(FILE))) > 0
 
 
 def test_a_block_with_only_some_of_the_tag_keys_stops_the_build():
     cfg = config.load()
-    block = cfg.pipeline["more_model_classes"][0]
+    block = cfg.pipeline["model_classes"]
     del block["tag_separator"]
     with pytest.raises(GuardrailError, match="tags, tag_separator and tag_values all in config/pipeline.json"):
         reference.model_class_tables(duckdb.connect(), cfg, block)

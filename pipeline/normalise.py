@@ -175,7 +175,7 @@ def build_rows(con, cfg) -> None:
     model_final = f"coalesce(pr.model_canonical, ma.model_canonical, {model})"
     source_hybrid = ", ".join(lit(k) for k in sorted(hybrids["source_hybrid"])) or "NULL"
     resolved = f"coalesce(hy.target, s.{motive})"
-    # The model's class (model_segment.csv, and each file of more_model_classes): a row of a file applies when the vehicle's year and
+    # The model's class (passenger_segment.csv, pipeline.json model_classes): a row of the file applies when the vehicle's year and
     # mass are inside its bounds (and its body is one of the row's, for a file that bounds body), and a vehicle with no recorded year,
     # mass or body meets no row that bounds it, as in the match columns above. Each file has a join and a column of its own.
     classes = reference.model_class_blocks(cfg)
