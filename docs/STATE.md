@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (the steering review adopted as the queue; #204 and #205 open)
+Last updated by claude on 2026-12-03 (#204 and #205 merged; #206 and #207 open, both reviewed; the steering questions decided)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -22,38 +22,37 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   **The development copy is ahead again (rebuilt the evening of 2 December, on the user's word):** a dry build of `main` with #201
   and #202 (the store read from a copy trimmed to October, since the committed store holds November and the register does not),
   swapped into `public/data` (the previous copy is `public/data.previous`), exported in full with no buyer splice. Its October is
-  NZTA's restated figure (45 fewer new vehicles than first published: the store with the gross vehicle mass is the restated one),
-  so 14 checks pinned to October as first published fail: verify 3 of 55,144, interact 9 of 991, live 2 of 20. Nothing else
-  failed. The preview's data before it: `data/data.js.2026-12-02c.bak`; what the development copy serves: `dist-dev`.
+  NZTA's restated figure (45 fewer new vehicles than first published). The 14 checks that were pinned to October as first
+  published are re-pinned to it (2 December; two of them are used-import figures, which moved by 6): verify 55,144, interact 991
+  and live 20 pass. The files as they were end `.2026-12-02-before-repin.bak`. What the development copy serves: `dist-dev`.
 
 ## In progress (all claude; nothing by gemini)
 
-- **Merged 2 December on the user's word:** #197 (D-182, buyer type by section and segment in the narrow `buyer` table), #198
-  (classification batch 1: Unknown new passenger vehicles 2021-2026 about 4.8% to 0.18%) and #199 (batch 2: used imports 11.63% to
-  1.34%). Left Unknown on purpose: Jeep Gladiator (a passenger-registered ute), KGM KR23. The preview's cross table (Cross table
-  view, the MIA's buyer table on one card) is promoted with them; the buyer table comes from `nzta-wt-buyer` until the next rebuild.
-- **Merged 2 December ("do the merges"):** #201 (Carnival a People mover, the written rule, Arcfox), #202 (D-183, body-bounded rows;
-  Polestar 4 coupe a car, SUV an SUV; the user confirmed the two variants), notes #200 and #203.
-- **From Gemini's check** (`gemini-crosscheck/CROSSCHECK.md` on F:; Australian pages allowed): **#205** `claude/classify-batch-3`
-  (D-185; BMW I, EQE, EQS split by body; BYD e6 a car; Elexio; 2025 Leaf; KR23; MORGAN, JUNEYAO; 15 Unknown names; about 1,500
-  registered vehicles move, 802 iX car to SUV), one review and re-check, open. **Parked on the user's word:** `claude/segment-seat-bound`
-  (D-184, worktree `nzta-seat-bound`): dropped by the steering review; D-184 is not adopted; branch kept until the model-code bound merges.
+- **Merged 2 December on the user's word:** #197 to #205 (buyer type by section and segment, D-182; classification batches 1 to
+  3; the body bound, D-183; the maker's Australian page, D-185).
+- **#206 `claude/first-read-frozen` (D-186), open, checks passed, reviewed and re-checked:** each Monthly build writes
+  `data/first_read/<month>.parquet` once (counts by import status, vehicle type, make, model, body, mass, vehicle year, motive
+  power and the two model codes; no owner, place, VIN or free-text field) with a ledger of hashes; a month that has a snapshot
+  aggregate never gets one. October as staged: 15,117 new of the five types, 11,832 Passenger, 2,805 Commercial, 475 Heavy and 5
+  Other (480 heavy on a plain 3,500 kg line). The series starts with the first month built after the merge. It also carries
+  D-187 to D-189, the steering review's three questions, decided by Claude.
+- **#207 `claude/class-rulings` (D-190), open, stacked on #206, reviewed and re-checked; checks were running at the last look:**
+  a passenger-registered ute is Commercial and a Ute (5,660 on the register), Sports is a tag (63 rows to Passenger car),
+  `model_segment.csv` deleted and Market type reads the one list (SUV equal by Market type and Segment in all 1,814 cells).
+- **Parked on the user's word:** `claude/segment-seat-bound` (D-184 not adopted; worktree `nzta-seat-bound`), kept until PR 4.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
   same class by nameplate (94.7% over 2021-2025, most of the rest the MIA's unsegmented trucks). The MIA segments by variant and
   list price, has no motor caravan class, an "Other" of unsegmented models, Government and Lease buyers, and changed its bus split
   in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
-- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** a vcore version of the MIA's
-  Industry Analysis, YTD September 2026, 26 A4 pages, rebuilt on `main`'s rules after the merges (`industry-report`, with a README
-  and `out/DIFFERENCES-2026-12-02.md`), and the MIA's own September 2026 edition from the workbook (`mia-industry-analysis-sep26`).
-  Also `out/vcore-classifications-2026-12-02.md` there: every make and model with section, class and evidence, for Gemini to verify.
-- **The Monthly build:** last run 30 November. #195's schedule (06:17 UTC) merged after 1 December's slot, so no slot was missed
-  that day (an earlier note here said otherwise). 2 December's slot had not started by 07:13 UTC; GitHub runs it late at times.
-- **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
-  and plant 40 of `review/round3/brand-areas-plant.mjs` no longer applies.
-- Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**,
-  D-102), `nzta-segments` (D-103), `nzta-notes`, `nzta-wt-buyer` (above), `nzta-body-bound` (`claude/segment-body-bound`).
+- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** `industry-report` and
+  `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
+- **The Monthly build:** last run 30 November. No run on 1 December (#195 merged after the slot) and none had started on
+  2 December by 12:29 UTC, six hours after the 06:17 slot. The register was unchanged then (`--check-only`). Not explained.
+- **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
+- Worktrees: as before, and two new ones: `nzta-first-read` (#206) and `nzta-class-rulings` (#207, with a local branch
+  `claude/class-rulings-asbuilt`, the builder's commits before two text fixes were folded into the first).
 
 ## Raw files on this computer (gitignored)
 
@@ -84,11 +83,15 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
   `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
 
+- **Hard rule 3** (`AGENTS.md`) names `data/snapshots/` and `data/state/` as the Action's alone. #206 adds `data/first_read/`,
+  written the same way; the rule's words are not changed (a hard rule is the user's).
+- **`CLAUDE.md` describes `src/` as the site.** D-188 makes the preview the product; the brief's words wait for the user.
+
 ## Blocked or waiting on the user
 
-Whether Cloudflare's Web Analytics stays on the development copy;
-what the experts say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing fleet licence
-line. Deleting the development copy's two oldest uploads was refused by the permission check on 2 December.
+"merge 206", then "merge 207"; D-190's two questions (goods utes over 3,500 kg; SUVs NZTA records with a utility body); creating
+the private repository for the preview's source (D-188); Web Analytics on the development copy; the NZTA email; the Existing
+fleet licence line; the housekeeping deletions in `CHECKPOINT.md`.
 
 ## How to run
 

@@ -1,31 +1,24 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-02 (the steering review adopted as the queue; #204 and #205 wait on the user's word)
+Last updated by claude on 2026-12-03 (#206 and #207 open and reviewed; they wait on the user's word)
 
 ## Where we left off
 
-A steering review (Fable 5.2, medium effort, advice only; `steering-2026-12-02.md` in the scratch folders on F:) was run on
-2 December. The user: "I havent read fully but I agree with it". Its six pull requests below replace the earlier queue and the
-Lanes table. Its central finding: the headline new-vehicle figures come from the dashboard export (no seats, model code or
-submodel), and NZTA restates months after first read. Freezing each month as first read from the register (PR 1) fixes both.
+The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` in the scratch folders on F:). The
+user gave Claude its three questions to decide: all three taken as recommended (D-187 to D-189, unreviewed). #204 and #205 are
+merged. PR 1 and PR 2 are built, each with one independent review and a narrow re-check, and open.
 
-## Open pull requests
+## Open pull requests (merging is the user's: "merge 206", then "merge 207")
 
-#204 (notes) and #205 (batch 3, D-185; contains #204's commits and these notes; checks passed; one review and re-check).
-Neither is merged: a merge needs "merge 204, 205" in the session. #204 first, then #205; `--merge`, no `--delete-branch`.
+- **#206** PR 1, the month as first read, frozen (D-186; D-187 to D-189 ride on it). Checks passed on `c34b34e`.
+- **#207** PR 2, the class rulings and one nameplate list (D-190). Its base is #206's branch: after #206 merges, point it at
+  `main` (`gh pr edit 207 --base main`) and let the checks run again. Two golden diffs are in its description.
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
-1. **The month as first read, frozen.** A wider committed aggregate at its own path, written by the Action. Grain: make, model,
-   body, weight class, vehicle year, motive power code, `INDUSTRY_MODEL_CODE`, `MVMA_MODEL_CODE`; no owner, place or VIN field.
-   A self-check that can stop a month; a privacy record (many single-vehicle groups); no site change. First confirm whether the
-   private archive keeps more than the Action's 24 fields. Done when a dry run of the October pull gives 15,117 new, 11,832
-   passenger, 2,805 light commercial, 480 heavy (D-167), and a test holds a frozen month byte-identical under a later pull.
-   November's refresh is expected 3 to 9 December; if it builds first, force nothing: the series starts a month later.
-2. **The class rulings, one nameplate list** (contract change). Every ute Commercial in `section_map.csv` (settles the
-   Gladiator); classes Passenger car, SUV, People mover with Sports a tag column (the 63 Sports rows take car unless the maker
-   says SUV, listed in the PR); delete `model_segment.csv`, Market type reads the one list; one golden diff. Done when SUV by
-   Market type equals SUV by Segment every month, moved figures are listed, October's light commercial is set beside vstat's and the MIA's.
+1. **The month as first read, frozen.** Built: #206.
+2. **The class rulings, one nameplate list.** Built: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
+   station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
@@ -38,8 +31,8 @@ Neither is merged: a merge needs "merge 204, 205" in the session. #204 first, th
 6. **Retire what the sections replace** (question 3): `market_type`, `segment`, `segment_group`, `trade_group`; the under-10
    hiding (D-176); the preview's private rules into reference files (MIA powertrain codes, CR-V, GWM as registered).
 
-**Alongside:** re-pin the preview's 14 checks to NZTA's restated October with a one-line note. No promotion of vcore.co.nz
-until PR 2 has merged.
+**Alongside:** no promotion of vcore.co.nz until #207 has merged and the preview is rebuilt on it. When the register refreshes
+to November (expected 3 to 9 December): rebuild the preview, and re-pin its October checks if they move again.
 
 **Dropped:** the seat bound (D-184 not adopted; branch and worktree kept until PR 4); names with 1 to 4 vehicles; a monthly
 MIA check (`published_figures.csv` stays a fixed 389); lane F's rebuild in `src/`; publishing anything from the VIN.
@@ -54,13 +47,13 @@ Safe to remove: worktrees `nzta-audit`, `nzta-firstload`, `nzta-lane-a`, `-b`, `
 `nzta-wt-buyer` (until the November rebuild), `nzta-seat-bound` (until PR 4). About 60 merged remote branches. The preview's
 `backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2026-12-02` and `dist-verified`.
 
-## Questions for the user (recommended yes to all; "I agree with it" read as yes, to confirm)
+## Questions for the user
 
-1. **One series from two sources:** from the first frozen month, new-vehicle counts from the register as first read, the
-   dashboard for buyer type and earlier history, the seam marked. No answer: PRs 1-4 go ahead, PR 5 waits.
-2. **Is the preview the product?** Yes: drop the rebuild in `src/`; the preview's source into a private repository. No answer: nothing changes.
-3. **Market type, Vehicle type, Vehicle class, Passenger-or-commercial out of the published cube** once Section and Segment
-   carry the split (PR 6)? No answer: they stay, fed from the one list.
+1. **A goods-registered ute over 3,500 kg** (1,460 on the register; 9 new in October): Heavy or Commercial? Recommended and
+   the default: Heavy, the trade's 3,500 kg line. D-190.
+2. **A passenger-registered vehicle NZTA records with a utility body whose nameplate is an SUV** (724; Cayenne, X5, Range
+   Rover): SUV or Ute? Recommended: SUV, in a pull request of its own. Default: unchanged, Commercial and Ute. D-190.
+3. **The preview's source into a private repository** (D-188): the steps are in the session report of 3 December.
 
 Standing: Web Analytics on the development copy; the Existing fleet file and its licence line.
 
@@ -68,11 +61,12 @@ Standing: Web Analytics on the development copy; the Existing fleet file and its
 
 - D-148 to D-185, as in those records and their pull requests.
 - 2 December: the steering review's queue adopted on the user's "I agree with it".
+- 3 December: D-186 (the first-read file's grain and privacy), D-187 (one series from two sources), D-188 (the preview is the
+  product), D-189 (the older class fields leave the cube in PR 6), D-190 (how the class rulings are built).
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md` (and `steering-2026-12-02.md` on F: if unclear). Check the Monthly build (2 December's
-06:17 UTC slot had not started by 07:13 UTC). Ask once for "merge 204, 205" and yes/no on the three questions; merge #204,
-then #205. Then PR 1 on `claude/first-read-frozen` from `main`: confirm the private archive's field list first, then build
-to its done-when. If the register has refreshed to November, rebuild the preview first and re-pin its 14 checks.
-Sub-agents: Sonnet by default, Haiku for bulk, Opus for the one review.
+/start. Read `docs/CHECKPOINT.md`. Check the Monthly build (no run since 30 November by 12:29 UTC on 2 December). If #206 and
+#207 are merged: PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now
+a tag). If not, ask once for "merge 206, 207" and start PR 3 stacked on #207. If the register has refreshed to November, rebuild
+the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for the one review.
