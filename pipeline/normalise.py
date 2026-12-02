@@ -176,16 +176,20 @@ def build_rows(con, cfg) -> None:
     source_hybrid = ", ".join(lit(k) for k in sorted(hybrids["source_hybrid"])) or "NULL"
     resolved = f"coalesce(hy.target, s.{motive})"
     # The model's class (model_segment.csv, and each file of more_model_classes): a row of a file applies when the vehicle's year and
-    # mass are inside its bounds, and a vehicle with no recorded year or mass meets no row that bounds it, as in the match columns
-    # above. Each file has a join and a column of its own.
+    # mass are inside its bounds (and its body is one of the row's, for a file that bounds body), and a vehicle with no recorded year,
+    # mass or body meets no row that bounds it, as in the match columns above. Each file has a join and a column of its own.
     classes = reference.model_class_blocks(cfg)
 
     def model_class_match(i: int, mc: dict) -> str:
         year, mass, a = f"s.{quote(mc['year_field'])}", f"s.{quote(mc['gvm_field'])}", f"mc{i}"
+        # A file that bounds body (the block names body_field) applies a row only when the vehicle's body is one of the row's; with
+        # no recorded body the test is NULL and the row is not met.
+        body = [f"({a}.body_types IS NULL OR list_contains(string_split({a}.body_types, {lit(mc['body_separator'])}), s.{quote(mc['body_field'])}))"] if "body_field" in mc else []
         return " AND ".join([
             f"{a}.make = {make_final} AND {a}.model_key = {model_final}",
             f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))", f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
             f"({a}.gvm_min IS NULL OR {mass} >= CAST({a}.gvm_min AS BIGINT))", f"({a}.gvm_max IS NULL OR {mass} <= CAST({a}.gvm_max AS BIGINT))",
+            *body,
         ])
 
     class_columns = "".join(f"mc{i}.value AS {quote(mc['column'])},\n            " for i, mc in enumerate(classes))

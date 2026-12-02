@@ -23,7 +23,10 @@ from pipeline.errors import GuardrailError
 
 from .conftest import load_rows, make_cfg, write_pages
 
-HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "confidence", "basis", "note"]
+HEADER = ["make", "models", "class", "match_vehicle_year_min", "match_vehicle_year_max", "match_gvm_min", "match_gvm_max", "match_body_types", "confidence", "basis", "note"]
+# The keys that make a block bound body (config/pipeline.json, more_model_classes); the first block has none, so a test that wants a
+# file read with them adds them to its copy of the block.
+BODY_KEYS = {"body_field": "body_type", "body_types": "match_body_types", "body_separator": "|"}
 
 
 def plain_nameplates(cfg, rows: list[dict]) -> list[tuple[str, str]]:
@@ -50,13 +53,14 @@ def segment_row(pair: tuple[str, str], cls: str, **bounds: str) -> list[str]:
     return [cells.get(h, "") for h in HEADER]
 
 
-def rows_table(tmp_path, workspace, text: str, fixture: list[dict]):
-    """`rows` as the build makes it, with `text` as the model class file."""
+def rows_table(tmp_path, workspace, text: str, fixture: list[dict], body_keys: dict | None = None):
+    """`rows` as the build makes it, with `text` as the model class file, read with `body_keys` added to its block if given."""
     live = config.load()
     reference_dir = tmp_path / "reference"
     shutil.copytree(live.reference("x").parent, reference_dir, dirs_exist_ok=True)
     (reference_dir / live.pipeline["model_classes"]["file"]).write_text(text, encoding="utf-8", newline="")
     cfg = make_cfg(workspace, reference_dir=reference_dir)
+    cfg.pipeline["model_classes"].update(body_keys or {})
     expected = json.loads(cfg.path("expected_schema").read_text(encoding="utf-8"))
     types = schema.pull_types(expected, list(cfg.pipeline["fields"].values()))
     con = duckdb.connect()
@@ -81,6 +85,8 @@ def expected_class(cfg, vehicle: dict, spec: list[tuple[tuple[str, str], str, di
             continue
         low_year, high_year = bounds.get("match_vehicle_year_min"), bounds.get("match_vehicle_year_max")
         low_mass, high_mass = bounds.get("match_gvm_min"), bounds.get("match_gvm_max")
+        if bounds.get("match_body_types") and vehicle.get(f["body_type"]) not in bounds["match_body_types"].split("|"):
+            continue
         if (low_year and not (year is not None and year >= int(low_year))) or (high_year and not (year is not None and year <= int(high_year))):
             continue
         if (low_mass and not (mass is not None and mass >= int(low_mass))) or (high_mass and not (mass is not None and mass <= int(high_mass))):
@@ -135,6 +141,95 @@ def test_a_vehicle_with_no_recorded_mass_meets_no_row_that_bounds_the_mass(tmp_p
     for r in fixture:
         if (r[f["make"]], r[f["model"]]) == pair:
             assert got[r[f["object_id"]]] == ("alpha-class" if r[f["gvm"]] else None)
+
+
+def body_fixture(cfg) -> tuple[list[dict], tuple[str, str], list[dict]]:
+    """The fixture with the vehicles of its most common plain nameplate given bodies the test names: the first two vehicles
+    'AAA BODY' and 'BBB BODY', the third none, the rest 'CCC BODY'. Returns the rows, the nameplate and its vehicles."""
+    f = cfg.pipeline["fields"]
+    fixture = load_rows()
+    pair = plain_nameplates(cfg, fixture)[0]
+    own = [r for r in fixture if (r[f["make"]], r[f["model"]]) == pair]
+    assert len(own) >= 3, "the fixture's commonest plain nameplate has too few vehicles for the test"
+    for r, body in zip(own, ["AAA BODY", "BBB BODY", None, *["CCC BODY"] * (len(own) - 3)]):
+        r[f["body_type"]] = body
+    return fixture, pair, own
+
+
+def test_a_row_bounded_by_body_meets_only_vehicles_of_those_bodies_and_none_with_no_recorded_body(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    f = cfg.pipeline["fields"]
+    fixture, pair, own = body_fixture(cfg)
+    # The first row takes two bodies (joined as the file's separator says), the second one; the vehicle with no body meets neither.
+    rows = [(pair, "alpha-class", {"match_body_types": "AAA BODY|CCC BODY"}), (pair, "beta-class", {"match_body_types": "BBB BODY"})]
+    text = file_text([segment_row(p, cls, **bounds) for p, cls, bounds in rows])
+    cfg, con = rows_table(tmp_path, workspace, text, fixture, BODY_KEYS)
+    got = classes_by_vehicle(cfg, con)
+    assert len(got) == len(fixture)
+    for vehicle in fixture:
+        assert got[vehicle[f["object_id"]]] == expected_class(cfg, vehicle, rows), vehicle
+    assert got[own[0][f["object_id"]]] == "alpha-class" and got[own[1][f["object_id"]]] == "beta-class"
+    assert got[own[2][f["object_id"]]] is None
+    assert all(got[v[f["object_id"]]] == "alpha-class" for v in own[3:])
+
+
+def test_a_row_with_no_body_bound_applies_to_every_body_and_to_a_vehicle_with_no_body(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    f = cfg.pipeline["fields"]
+    fixture, pair, own = body_fixture(cfg)
+    cfg, con = rows_table(tmp_path, workspace, file_text([segment_row(pair, "alpha-class")]), fixture, BODY_KEYS)
+    got = classes_by_vehicle(cfg, con)
+    assert all(got[v[f["object_id"]]] == "alpha-class" for v in own)
+
+
+def test_a_block_without_the_body_keys_reads_no_body_even_when_the_file_has_a_body_column(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    f = cfg.pipeline["fields"]
+    assert not set(BODY_KEYS) & set(cfg.pipeline["model_classes"]), "the model class block must not bound body"
+    fixture, pair, own = body_fixture(cfg)
+    text = file_text([segment_row(pair, "alpha-class", match_body_types="NO SUCH BODY")])
+    cfg, con = rows_table(tmp_path, workspace, text, fixture)
+    got = classes_by_vehicle(cfg, con)
+    assert all(got[v[f["object_id"]]] == "alpha-class" for v in own)
+
+
+def test_rows_for_one_name_with_disjoint_body_sets_are_allowed_and_overlapping_or_open_sets_are_refused(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    fixture, pair, _ = body_fixture(cfg)
+    allowed = file_text([segment_row(pair, "alpha-class", match_body_types="AAA BODY|BBB BODY"), segment_row(pair, "beta-class", match_body_types="CCC BODY")])
+    rows_table(tmp_path / "ok", workspace, allowed, fixture, BODY_KEYS)
+    for n, (first, second) in enumerate([("AAA BODY|BBB BODY", "BBB BODY|CCC BODY"), ("AAA BODY", ""), ("", "")]):
+        text = file_text([segment_row(pair, "alpha-class", match_body_types=first), segment_row(pair, "beta-class", match_body_types=second)])
+        with pytest.raises(GuardrailError, match="some vehicle could meet both"):
+            rows_table(tmp_path / f"no{n}", workspace, text, fixture, BODY_KEYS)
+    # The year bound still counts: overlapping bodies and overlapping years together are what a vehicle could meet twice.
+    text = file_text([segment_row(pair, "alpha-class", match_body_types="AAA BODY", match_vehicle_year_max="2020"),
+                      segment_row(pair, "beta-class", match_body_types="AAA BODY|CCC BODY", match_vehicle_year_min="2020")])
+    with pytest.raises(GuardrailError, match="some vehicle could meet both"):
+        rows_table(tmp_path / "years", workspace, text, fixture, BODY_KEYS)
+    # Bodies disjoint, years overlapping: allowed.
+    text = file_text([segment_row(pair, "alpha-class", match_body_types="AAA BODY", match_vehicle_year_max="2020"),
+                      segment_row(pair, "beta-class", match_body_types="CCC BODY", match_vehicle_year_min="2020")])
+    rows_table(tmp_path / "years-ok", workspace, text, fixture, BODY_KEYS)
+    # In a block that does not read body, the same disjoint-body rows overlap in everything it does read.
+    text = file_text([segment_row(pair, "alpha-class", match_body_types="AAA BODY"), segment_row(pair, "beta-class", match_body_types="CCC BODY")])
+    with pytest.raises(GuardrailError, match="some vehicle could meet both"):
+        rows_table(tmp_path / "unread", workspace, text, fixture)
+
+
+@pytest.mark.parametrize("cell", ["AAA BODY||BBB BODY", " AAA BODY", "AAA BODY|AAA BODY", "AAA BODY|"])
+def test_a_body_list_that_is_not_trimmed_names_with_none_empty_or_repeated_stops_the_build(tmp_path, workspace, cell):
+    cfg = make_cfg(workspace)
+    fixture, pair, _ = body_fixture(cfg)
+    with pytest.raises(GuardrailError, match="must be trimmed names"):
+        rows_table(tmp_path, workspace, file_text([segment_row(pair, "alpha-class", match_body_types=cell)]), fixture, BODY_KEYS)
+
+
+def test_a_block_with_only_some_of_the_body_keys_stops_the_build(tmp_path, workspace):
+    cfg = make_cfg(workspace)
+    fixture, pair, _ = body_fixture(cfg)
+    with pytest.raises(GuardrailError, match="all in config/pipeline.json"):
+        rows_table(tmp_path, workspace, file_text([segment_row(pair, "alpha-class")]), fixture, {"body_field": "body_type"})
 
 
 def test_two_rows_a_vehicle_could_meet_stop_the_build_before_any_vehicle_is_read(tmp_path, workspace):

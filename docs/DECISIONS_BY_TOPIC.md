@@ -105,6 +105,7 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
+- [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
 - [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
@@ -135,6 +136,7 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
+- [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
 - [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-165](decisions/D-165.md) 2026-11-27 — The user confirms GWM as one brand; the stakeholder preview goes to a Cloudflare Pages project of its own. Later: [D-166](decisions/D-166.md)
@@ -475,6 +477,7 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-183](decisions/D-183.md) extends [D-177](decisions/D-177.md): a row of the nameplate list may be bounded by body type; no row, class or published figure but the Polestar 4's changes
 - [D-181](decisions/D-181.md) supersedes [D-064](decisions/D-064.md): the schedule only: tried on the 1st to the 20th; tests only before a build
 - [D-177](decisions/D-177.md) extends [D-161](decisions/D-161.md): a second model class file and two dimensions built the same way; Market type unchanged
 - [D-176](decisions/D-176.md) confirms [D-174](decisions/D-174.md): its two open questions: single vehicles stay at every level, every count on the use card
