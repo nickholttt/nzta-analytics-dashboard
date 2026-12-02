@@ -1279,7 +1279,7 @@ The build joins it onto every vehicle as a column of its own (`model_classes` in
 whether a passenger-registered nameplate is a passenger car, an SUV or a people mover (and may tag it Sports, which nothing reads), and
 it is read by both dimensions that place a passenger vehicle by nameplate, `market_type` (`docs/METRICS.md`, "Market type") and
 `section_segment` (`docs/VEHICLE_CLASSES.md`). Until D-190 `market_type` read a second file, `model_segment.csv`, so the two could disagree (at the change they
-did on whether two nameplates are SUVs, the BMW I and the GMC Yukon, which the old file left unresolved). Neither dimension reads an owner field: every field the list reads is public. It adds no field and
+did on whether four nameplates are SUVs: the BMW I and the GMC Yukon, which the old file left unresolved, and the Mercedes-Benz EQE and the Polestar 4, which the old file called an SUV at every body and the one list splits by body, D-183, so that 98 EQE saloons and 86 Polestar 4 hatchbacks first registered since 2021 move in Market type from SUV to Passenger). Neither dimension reads an owner field: every field the list reads is public. It adds no field and
 reads the same three, `MAKE`, `MODEL` and, for a bounded row, `VEHICLE_YEAR`, `GROSS_VEHICLE_MASS` and `BODY_TYPE` (D-183). `market_type` is not offered to `new_registrations`, whose source carries no NZTA class (it does carry the body type
 and, since D-180, the gross vehicle mass); `section_segment` is.
 
