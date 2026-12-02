@@ -41,8 +41,8 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 - **Commercial, Heavy and Other.** From type and body (`section_segment_map.csv`): Ute (utility body, or a cab-chassis up to the
   line), Van, Truck (truck bodies, and a cab-chassis over the line), Bus, Motor caravan; in Other, Special purpose, and for the
   fleet Motorcycle, Trailer and Machinery.
-- **Car or SUV: the maker decides.** The owner's ruling: for car against SUV, the maker's own New Zealand classification
-  decides, not a trade body's list. Nothing is taken from any trade body's sales report (VFACTS or any other), and a test
+- **Car or SUV: the maker decides.** The owner's ruling: for car against SUV, the maker's own classification decides, on its
+  New Zealand or Australian page (the two markets carry the same makes and models; D-185), not a trade body's list. Nothing is taken from any trade body's sales report (VFACTS or any other), and a test
   fails a row that names one. Where the maker places a model two ways, its page for that model outweighs a heading on its
   range or menu page (the Carnival is "our flagship MPV" on its own page and under "SUVs" in Kia's menu; the Jazz
   row settles the same way).

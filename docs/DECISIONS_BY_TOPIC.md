@@ -106,6 +106,7 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
+- [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
 - [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
@@ -478,6 +479,7 @@ Taken from what each record says of earlier records, by number. The newest recor
 that only builds on another is not listed.
 
 - [D-183](decisions/D-183.md) extends [D-177](decisions/D-177.md): a row of the nameplate list may be bounded by body type; no row, class or published figure but the Polestar 4's changes
+- [D-185](decisions/D-185.md) amends [D-177](decisions/D-177.md): the maker's Australian page counts as its own; another market's and Wikipedia stay medium
 - [D-181](decisions/D-181.md) supersedes [D-064](decisions/D-064.md): the schedule only: tried on the 1st to the 20th; tests only before a build
 - [D-177](decisions/D-177.md) extends [D-161](decisions/D-161.md): a second model class file and two dimensions built the same way; Market type unchanged
 - [D-176](decisions/D-176.md) confirms [D-174](decisions/D-174.md): its two open questions: single vehicles stay at every level, every count on the use card

@@ -1155,10 +1155,11 @@ of "When a build reads the file" below, and a build whose vehicles meet two rows
 row, is shown as its own value, "Not yet classified". A nameplate's class is taken from the first of these that settles it,
 and the row's `basis` names what was read or measured:
 
-1. **The maker's own New Zealand site**: the category it lists the model under, such as an "SUV" range page, a body-style menu
-   or the model page's own wording. Where the New Zealand site gives no class (no site, a model not sold new here), the
+1. **The maker's own New Zealand or Australian site** (D-185): the category it lists the model under, such as an "SUV" range
+   page, a body-style menu or the model page's own wording. Where neither gives a class (no site, a model not sold new here), the
    maker's Japanese or global site. `high` when the page was read and covers at least 80% of the nameplate's vehicles (the
-   rule above); `medium` when the page was found by search and not read, covers less, or is another market's.
+   rule above); `medium` when the page was found by search and not read, covers less, or is another market's (outside New
+   Zealand and Australia), and for a Wikipedia article.
 2. **The register's own fields**: body type and NZTA class (`MC` against `MA`), with the measured shares in the row's note.
    `medium`. Station wagons that are nearly all `MC` are `suv`; saloon, coupe, convertible and sports bodies are `car`; a
    hatchback body alone is taken as `car` and is the weakest case, because the register records some SUVs as hatchbacks (the
@@ -1426,7 +1427,8 @@ rules of "When a build reads the file" above. A row may also bound NZTA's body t
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
 `section_segment` reads that column (below).
-- **The owner's ruling: for car or SUV, the maker's own New Zealand classification decides** (the rule of "SUV or car, by nameplate"). The
+- **The owner's ruling: for car or SUV, the maker's own classification decides, on its New Zealand or Australian page** (the rule of
+  "SUV or car, by nameplate"; Australia added on 2026-12-02, D-185). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
   bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which

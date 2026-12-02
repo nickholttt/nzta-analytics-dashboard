@@ -1,10 +1,10 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 to #203 merged; the development copy rebuilt with the Carnival, Arcfox and the Polestar 4 split)
+Last updated by claude on 2026-12-02 (the steering review adopted as the queue; #204 and #205 open)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
-`docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
-direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30 November) over `WORK_ORDER.md`.
+`docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
+the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree with it"), over work order 3's lanes.
 
 ## Live now
 
@@ -32,12 +32,12 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   (classification batch 1: Unknown new passenger vehicles 2021-2026 about 4.8% to 0.18%) and #199 (batch 2: used imports 11.63% to
   1.34%). Left Unknown on purpose: Jeep Gladiator (a passenger-registered ute), KGM KR23. The preview's cross table (Cross table
   view, the MIA's buyer table on one card) is promoted with them; the buyer table comes from `nzta-wt-buyer` until the next rebuild.
-- **Merged 2 December on the user's word ("do the merges"), from the MIA comparison, after one review (opus) and its re-check:**
-  #201: the Kia Carnival is a People mover (Kia NZ: "our flagship MPV", "8 seats"); the rule written
-  down in `VEHICLE_CLASSES.md` (seats separate a people mover from a car only; a model's own page outweighs a menu heading); the
-  make ARCFOX (BAIC Group) and the T1 as an SUV. #202 (D-183): a nameplate row may be bounded
-  by NZTA body type (`match_body_types`), and the Polestar 4 is two rows, HATCHBACK coupe a Passenger car, STATION WAGON an SUV.
-  The MIA classes the 2024-2025 Polestar 4s (all hatchbacks) SUV Large; the user confirmed the two variants. Notes #200 and #203 merged too.
+- **Merged 2 December ("do the merges"):** #201 (Carnival a People mover, the written rule, Arcfox), #202 (D-183, body-bounded rows;
+  Polestar 4 coupe a car, SUV an SUV; the user confirmed the two variants), notes #200 and #203.
+- **From Gemini's check** (`gemini-crosscheck/CROSSCHECK.md` on F:; Australian pages allowed): **#205** `claude/classify-batch-3`
+  (D-185; BMW I, EQE, EQS split by body; BYD e6 a car; Elexio; 2025 Leaf; KR23; MORGAN, JUNEYAO; 15 Unknown names; about 1,500
+  registered vehicles move, 802 iX car to SUV), one review and re-check, open. **Parked on the user's word:** `claude/segment-seat-bound`
+  (D-184, worktree `nzta-seat-bound`): dropped by the steering review; D-184 is not adopted; branch kept until the model-code bound merges.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
@@ -48,10 +48,9 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   Industry Analysis, YTD September 2026, 26 A4 pages, rebuilt on `main`'s rules after the merges (`industry-report`, with a README
   and `out/DIFFERENCES-2026-12-02.md`), and the MIA's own September 2026 edition from the workbook (`mia-industry-analysis-sep26`).
   Also `out/vcore-classifications-2026-12-02.md` there: every make and model with section, class and evidence, for Gemini to verify.
-- **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
-  fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
-- **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
-  in place of "Other makes"; brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
+- **The Monthly build:** last run 30 November. #195's schedule (06:17 UTC) merged after 1 December's slot, so no slot was missed
+  that day (an earlier note here said otherwise). 2 December's slot had not started by 07:13 UTC; GitHub runs it late at times.
+- **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
   and plant 40 of `review/round3/brand-areas-plant.mjs` no longer applies.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**,
   D-102), `nzta-segments` (D-103), `nzta-notes`, `nzta-wt-buyer` (above), `nzta-body-bound` (`claude/segment-body-bound`).
