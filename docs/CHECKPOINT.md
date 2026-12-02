@@ -12,12 +12,12 @@ Take only a lane that is free or your own. Write your line here, on `main`, befo
 | B: the accuracy guard and the datasets | none | claude | #197 merged (D-182). Next: the month as first read, frozen |
 | C: public readiness | none | the user | vcore.co.nz shows the preview from a Pages project of its own (D-166). The site in `src/` is not public |
 | D: December refresh | none yet | the computer only | the register was still at 2026-10-31 on 2 December; the run is tried on the 1st to the 20th (D-181) |
-| E: classification, the latest month, findability | none | free | #201 and #202 merged (Carnival, Arcfox, D-183). Next: the MIA comparison's list of nameplates to read |
+| E: classification, the latest month, findability | `claude/classify-batch-3`, `claude/segment-seat-bound` | claude | batch 3 (D-185) and a seat bound (D-184), in review |
 | F: the new UI for vcore.co.nz | none | claude, in the preview (outside the repository) | vcore.co.nz and the development copy serve the same build (promoted 2 December) |
 
 ## Open pull requests
 
-These notes only (`claude/notes-2026-12-02e`). Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
+#204 (notes). Next: batch 3 and the seat bound, each its own PR after one review. Merged on 2 December on the user's word: #197 to #199, then #200 to #203 (the
 Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with them; vcore.co.nz is unchanged.
 
 ## The queue (plans are kept outside the repository, on the computer; a change to published figures is a high-risk pull request with one independent review)
@@ -25,8 +25,8 @@ Carnival, Arcfox, D-183, and both notes). The development copy is rebuilt with t
 **Next, first: lane B item 1, the month as first read (below).** Batches 1 and 2 leave 0.18% of new and 1.34% of used passenger vehicles
 Unknown; most of their rows are low: read the makers' NZ pages (in the Chrome extension) for Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30.
 - **From the MIA comparison** (`FINDINGS.md`, scratch folder on F:, internal): read makers' NZ pages for GR Yaris, GR Corolla, RS5 (Sports?),
-  BMW i, MG ZS, Land Cruiser, Solterra, KGM KR23; and **Gemini's check** of `vcore-classifications-2026-12-02.md` (industry-report folder on F:).
-- Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); the Caddy (five or seven seats).
+  MG ZS, Land Cruiser, Solterra; from Gemini's check, still open: BMW 2 Series and Lexus LM500h (need the seat bound), Corolla, Crown, SX4, Niro Plus.
+- Open judgements: the Jeep Gladiator and passenger-registered utes in general (no class fits); what "Sports" means (the user is unsure).
 - **Changes of ownership (the user's "2, yes check", 2 December):** NZTA's "Existing fleet" extract (motor vehicle register
   statistics) counts vehicles with a change of registered person each month by vehicle type and sales type; the current edition
   is "Existing fleet 2017-2025". It is not on NZTA's open data portal; its pages return nothing to automated readers, so its
