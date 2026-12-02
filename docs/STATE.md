@@ -36,10 +36,9 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   aggregate never gets one. October as staged: 15,117 new of the five types, 11,832 Passenger, 2,805 Commercial, 475 Heavy and 5
   Other (480 heavy on a plain 3,500 kg line). The series starts with the first month built after the merge. It also carries
   D-187 to D-189, the steering review's three questions, decided by Claude.
-- **#207 `claude/class-rulings` (D-190), open, stacked on #206, reviewed and re-checked; checks were running at the last look:**
+- **#207 `claude/class-rulings` (D-190), open, stacked on #206, reviewed and re-checked, checks passed on `b87c60d`:**
   a passenger-registered ute is Commercial and a Ute (5,660 on the register), Sports is a tag (63 rows to Passenger car),
   `model_segment.csv` deleted and Market type reads the one list (SUV equal by Market type and Segment in all 1,814 cells).
-- **Parked on the user's word:** `claude/segment-seat-bound` (D-184 not adopted; worktree `nzta-seat-bound`), kept until PR 4.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
