@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#206 and #207 merged; PR 3 is next)
+Last updated by claude on 2026-12-03 (2b built and open; PR 3 is next)
 
 ## Where we left off
 
@@ -8,25 +8,28 @@ The queue is the steering review's six pull requests (2 December; `steering-2026
 user gave Claude its three questions to decide: all three taken as recommended (D-187 to D-189, unreviewed). #204 and #205 are
 merged. PR 1 (#206) and PR 2 (#207) were built, each with one independent review and a narrow re-check, and merged on
 3 December on the user's word ("do the merges"). The first-read series starts with the next month the Action builds.
+Then 2b (D-191): built, dry-run measured, reviewed once by an independent Opus reviewer and re-checked, and opened as a pull request.
+The review found that some SUV nameplates also come as a pickup: the Grenadier is bounded by body in the same pull request; the Land
+Cruiser 70 waits for PR 4. No Monthly build has started since 30 November; the register is still at 2026-10 (checked 3 December).
 
 ## Open pull requests
 
-None but the notes.
+- 2b, `claude/suv-utility-body` (D-191, high risk): waiting on the user's word to merge once `Checks` passes.
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
 1. **The month as first read, frozen.** Merged: #206.
 2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
    station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
-   **2b. A utility-bodied SUV stays an SUV** (the user, 3 December: "SUV"): a passenger-registered vehicle with the body
-   UTILITY whose nameplate the list calls an SUV (724 on the register) is Passenger and an SUV, not a Ute. A small pull
-   request of its own, before PR 3, with the moved figures and a line in a decision record giving the user's two answers.
+   **2b. A utility-bodied SUV stays an SUV**: built (D-191), pull request open; 704 move on the register.
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
    Cruiser, Solterra. Done when `scripts/segment_coverage.py` reports the new Unknown share and every row has quote, address, date.
 4. **A model-code bound on a nameplate row**, read like D-183's body bound: Corolla, Crown, Caddy, NV200, BMW 2 Series,
-   Lexus LM. Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero and no other figure moves.
+   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes (D-191; check the Defender's and Patrol's
+   ute-bodied rows the same way). Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero, the Land Cruiser 70
+   pickups are Utes, and no other figure moves.
 5. **New registrations from the first-read register, from the seam on** (question 1). Dashboard keeps buyer type and the
    history before; a measurement event at the seam; a store month after the snapshot trimmed with a warning. Done when an
    unattended build publishes a month equal to its first read, with buyer type, and the preview builds from the cube alone.
@@ -61,12 +64,13 @@ Standing: Web Analytics on the development copy; the Existing fleet file and its
 - D-148 to D-185, as in those records and their pull requests.
 - 2 December: the steering review's queue adopted on the user's "I agree with it".
 - 3 December: D-186 (the first-read file's grain and privacy), D-187 (one series from two sources), D-188 (the preview is the
-  product), D-189 (the older class fields leave the cube in PR 6), D-190 (how the class rulings are built).
+  product), D-189 (the older class fields leave the cube in PR 6), D-190 (how the class rulings are built), D-191 (how the
+  utility-bodied SUV is built: only the class SUV, within the row's bounds; the Grenadier bounded by body; the Land Cruiser 70 deferred).
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Check the Monthly build (no run since 30 November by 12:29 UTC on 2 December) and, once
-November is built, that `data/first_read/2026-11.parquet` and its ledger were committed. Then 2b on `claude/suv-utility-body`
-from `main`, then PR 3, batch 4, on `claude/classify-batch-4` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
+/start. Read `docs/CHECKPOINT.md`. Merge 2b if the user has said so and `Checks` passed. Check the Monthly build (no scheduled
+run started on 1 to 3 December) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
+Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
 the one review.
