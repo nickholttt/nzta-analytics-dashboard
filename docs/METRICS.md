@@ -1380,13 +1380,15 @@ The trade divides the market the way the MTA's vstat does: passenger vehicles, c
 The owner asked for that split on 2026-11-30, kept simple, beside Market type and not instead of it: nothing about `market_type` or its
 files changed. `docs/VEHICLE_CLASSES.md` is the short reading of it; this is the definition.
 
-**Section** is the dimension `section`, four values from `data/reference/section_map.csv`, seven ordered rules read by the generic
+**Section** is the dimension `section`, four values from `data/reference/section_map.csv`, eight ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields only (the type NZTA registers the vehicle under, its body and its gross vehicle
 mass, GVM). The first rule a vehicle meets wins.
-- **Passenger**: registered as a passenger car or van, any body, any weight. A ute or a three-wheeler registered that way is Passenger
-  here (Market type calls the ute Light commercial by its body); the section follows the registered type.
+- **Passenger**: registered as a passenger car or van, any weight, except a ute (below). A three-wheeler registered that way is Passenger
+  here; the section follows the registered type.
 - **Commercial**: registered as a goods van, truck or ute, a bus or a motor caravan, with a GVM of 3,500 kg or less. The line is
-  inclusive: a vehicle of exactly 3,500 kg is Commercial, and 3,501 is Heavy.
+  inclusive: a vehicle of exactly 3,500 kg is Commercial, and 3,501 is Heavy. **Also a ute registered as a passenger car or van, at any
+  weight, with or without a recorded GVM** (rule 1; the owner's ruling of 2 December 2026, D-190: every ute is light commercial, as Market type's
+  rule 2 already had it). A ute registered as a goods vehicle is placed by its weight like the other goods vehicles.
 - **Heavy**: the same three types over 3,500 kg.
 - **Other**: special purpose vehicles, whatever their weight; the three commercial types with no recorded GVM (below); and, in the
   dataset that counts every vehicle on the register (`fleet`), the nine types outside the scope of the others (`vehicle_scope.csv`
@@ -1465,22 +1467,23 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   vans), the Polestar 5 (a "sports car" and a "Grand Tourer") and the Lotus Emeya ("hyper-GT"). 71 nameplates of the review were
   left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
 
-**Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, eighteen ordered rules
+**Segment** is the dimension `section_segment`, fifteen values from `data/reference/section_segment_map.csv`, nineteen ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
 registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
 `passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
 gives one dimension and the passenger rows must sit in it.
-- **Passenger-registered** (rules 1 to 6): a three-wheeler (body motorcycle) is Other, with no list asked; otherwise the class of the
+- **Passenger-registered** (rules 1 to 7): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) is a Ute at
+  any weight, whatever its nameplate (rule 2, D-190), no list asked; otherwise the class of the
   nameplate, in its own words (Passenger car, SUV, People mover or Sports), and **Unknown** for a nameplate with no row, or whose
-  vehicle year or mass is outside the bounds of its row. A passenger-registered ute is placed by its nameplate like any other.
-- **Goods vehicles** (rules 7 to 12): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
+  vehicle year or mass is outside the bounds of its row.
+- **Goods vehicles** (rules 8 to 13): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
   line or with no recorded GVM (as Market type's rule 3), is a Ute; a light or heavy van body is a Van (NZTA's heavy van body also holds
   some box-bodied light trucks the register cannot tell apart); a truck, flat-deck or articulated body is a Truck, whatever its weight;
-  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 12: the section does not look at the body above
+  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 13: the section does not look at the body above
   that line, so this does not either; no vehicle of the 2026-10 register reaches it). A goods vehicle of a body no rule names at 3,500 kg or less
   reads `__UNMAPPED__` and stops the build, however few.
-- **Bus, Motor caravan, Special purpose** (rules 13 to 15): by type, whatever the body and weight.
-- **The nine other types** (rules 16 to 18, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
+- **Bus, Motor caravan, Special purpose** (rules 14 to 16): by type, whatever the body and weight.
+- **The nine other types** (rules 17 to 19, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
   Trailer, and Machinery.
 - **The guard.** The coverage block of the dimension is `market_type`'s with the same numbers (warn below 75%, not live below 70%, a build
   aborts if it was live), over a different pool: every passenger-registered new vehicle (NZ New, in the trailing 12 months, in the five

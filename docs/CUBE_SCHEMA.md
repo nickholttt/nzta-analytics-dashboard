@@ -469,7 +469,7 @@ the build. The dataset's manifest entry publishes how much of the passenger vehi
 `section_map.csv` that it meets; `docs/METRICS.md`, "Section and segment"; D-177) is built exactly as `market_type` is: a column of
 `registrations_surviving`'s table, a slice of its own there and on `fleet`, which has no fact table, and, since the dashboard export gained the
 gross vehicle mass (D-180), a slice and a column of `new_registrations`'s table too; it is not live for `registrations_cars_long_run`. It reads register
-fields only and no nameplate list, so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
+fields only and no nameplate list (and the body only for a ute, D-190), so it has no `dimension_coverage` entry. A vehicle no rule takes reads `__UNMAPPED__` and stops the build.
 
 `section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover, Sports or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
