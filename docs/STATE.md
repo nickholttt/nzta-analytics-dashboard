@@ -47,8 +47,7 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 - **Industry reports (outside the repository, the user's: private, surfaced only in chat):** a vcore version of the MIA's
   Industry Analysis, YTD September 2026, 26 A4 pages, rebuilt on `main`'s rules after the merges (`industry-report`, with a README
   and `out/DIFFERENCES-2026-12-02.md`), and the MIA's own September 2026 edition from the workbook (`mia-industry-analysis-sep26`).
-  Also `industry-report/out/vcore-classifications-2026-12-02.md`: every make and model (1,126 new, 2,372 used, 2021 to October 2026)
-  with section, class and the list's evidence, made for Gemini to verify independently (NZTA data only, no MIA figures).
+  Also `out/vcore-classifications-2026-12-02.md` there: every make and model with section, class and evidence, for Gemini to verify.
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
   fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
