@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 to #199 merged; the user's "promote": vcore.co.nz now shows the development copy's build)
+Last updated by claude on 2026-12-02 (#197 to #199 merged; vcore.co.nz promoted; the MIA comparison, the Carnival and body-bound pull requests)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -24,37 +24,32 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 
 ## In progress (all claude; nothing by gemini)
 
-- **Merged 2 December on the user's word: #197 `claude/buyer-by-segment`, D-182** (the user, 2 December: "build the functionality to make tables like
-  these in the canvas area", with the MIA's "new vehicle sales by buyer type" table): the narrow `buyer` table of
-  New registrations gains `section` and `section_segment` (config only; a test that each counts as the wide table
-  does and none is missing). On a dry run of the 2026-10 pull only that table (82,454 to 89,362 rows, 177,167 to
-  217,083 bytes) and three manifest lines change. One review (opus): nothing to fix; its doc points are fixed.
-  Once a cube from this config is published, the site in `src/` answers buyer type with a section or segment
-  condition with no code change (`factTableFor`). #196 (notes) is merged into this branch.
-- **The preview's cross table (development copy, 2 December):** a Cross table view on cards (a field down the side, a
-  second inside each value with subtotals, a total row; year to date, calendar years or 12 months to, each year); buyer
-  type and Market type counted on the buyer table from its sections (`build/market_type_by_section.csv`), so one card is
-  the MIA's table. Only the buyer table comes from the newer build (`build/splice_buyer.py`, from the worktree
-  `nzta-wt-buyer`: keep it until the preview is rebuilt), so October stays as first published. Checks: verify 53,384,
-  interact 1,007, probe 52, live 20, all passing; axe clean. Backups end `.2026-12-02.bak` or `.2026-12-02b.bak`.
-- **Merged 2 December: #198 `claude/classify-batch-1`, classification batch 1 (the user's go, 2 December):** 94 rows in `passenger_segment.csv` for
-  the largest new nameplates with none (1 high, 1 medium, 92 low: makers' NZ sites refused automated reads and the Wayback
-  Machine could not be reached, so most rows carry the documented low basis). Unknown new passenger vehicles 2021 to 2026 fall
-  from about 4.8% to 0.18% (0.10% to 0.34% a year); the dry run changes only the segment column, every total equal. One review
-  (opus): nothing must be fixed; BMW 8 Series moved to Passenger car and four notes rewritten. Left Unknown on purpose: Jeep
-  Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
-  merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
-  62,814/63,029 and 59,907/59,215.
-- **Merged 2 December: #199, batch 2 (used imports):** 164 rows for 191 nameplates (2 medium from Wikipedia, the rest low:
-  toyota.jp did not resolve from this machine). Unknown used-import passenger vehicles 2021 to 2026: 11.63% to 1.34%. One review
-  (opus): Crown bounded to 2021 (must-fix), Charger split, CR-Z and Scirocco to Passenger car, SX4 and RVR bounded, Hustler to SUV.
+- **Merged 2 December on the user's word:** #197 (D-182, buyer type by section and segment in the narrow `buyer` table), #198
+  (classification batch 1: Unknown new passenger vehicles 2021-2026 about 4.8% to 0.18%) and #199 (batch 2: used imports 11.63% to
+  1.34%). Left Unknown on purpose: Jeep Gladiator (a passenger-registered ute), KGM KR23. The preview's cross table (Cross table
+  view, the MIA's buyer table on one card) is promoted with them; the buyer table comes from `nzta-wt-buyer` until the next rebuild.
+- **Pull requests from the MIA comparison (2 December, the user's "1, yes. 2, yes"), after one review (opus) and its re-check:**
+  #201 `claude/carnival-people-mover`: the Kia Carnival is a People mover (Kia NZ: "our flagship MPV", "8 seats"); the rule written
+  down in `VEHICLE_CLASSES.md` (seats separate a people mover from a car only; a model's own page outweighs a menu heading); the
+  make ARCFOX (BAIC Group) and the T1 as an SUV. #202 `claude/segment-body-bound` (stacked on it, D-183): a nameplate row may be bounded
+  by NZTA body type (`match_body_types`), and the Polestar 4 is two rows, HATCHBACK coupe a Passenger car, STATION WAGON an SUV.
+  The MIA classes the 2024-2025 Polestar 4s (all hatchbacks) SUV Large; D-183 makes them Passenger cars. Merge #201, then #202. Tests: 2,779 passed on the first (the suites that read the registry); 254 and 115 on the second.
+- **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
+  September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
+  with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
+  same class by nameplate (94.7% over 2021-2025, most of the rest the MIA's unsegmented trucks). The MIA segments by variant and
+  list price, has no motor caravan class, an "Other" of unsegmented models, Government and Lease buyers, and changed its bus split
+  in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
+- **Industry reports (outside the repository):** a vcore version of the MIA's Industry Analysis, YTD September 2026, 25 A4 pages
+  (`industry-report`, with a README on how it was made), and the MIA's own next edition, September 2026, from the workbook
+  (`mia-industry-analysis-sep26`, internal). Both are made by scripts from the pipeline's per-vehicle rows of a dry build.
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
   fire. GitHub has run this workflow 9 to 13 hours late before; if 2 December's slot is missing too, look at the workflow.
 - **Next in the preview, not started:** the map's makeup view, with two more postcode tables; rare brands named
   in place of "Other makes"; brand logos. The preview's `test/artifact.mjs` looks for the old Motorcycles tab
   and plant 40 of `review/round3/brand-areas-plant.mjs` no longer applies.
 - Worktrees: `nzta-lane-a`, `-b`, `-c` on `main`, clean; not on `main`: `nzta-screens` (drafts, **uncommitted**,
-  D-102), `nzta-segments` (D-103), `nzta-notes`, `nzta-wt-buyer` (above).
+  D-102), `nzta-segments` (D-103), `nzta-notes`, `nzta-wt-buyer` (above), `nzta-body-bound` (`claude/segment-body-bound`).
 
 ## Raw files on this computer (gitignored)
 
