@@ -4,20 +4,18 @@ Last updated by claude on 2026-12-03 (#209 merged; development copy and industry
 
 ## Where we left off
 
-The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` in the scratch folders on F:). The
-user gave Claude its three questions to decide: all three taken as recommended (D-187 to D-189, unreviewed). #204 and #205 are
-merged. PR 1 (#206) and PR 2 (#207) were built, each with one independent review and a narrow re-check, and merged on
-3 December on the user's word ("do the merges"). The first-read series starts with the next month the Action builds.
-Then 2b (D-191): built, dry-run measured, reviewed once by an independent Opus reviewer and re-checked, and opened as a pull request.
-The review found that some SUV nameplates also come as a pickup: the Grenadier is bounded by body in the same pull request; the Land
-Cruiser 70 waits for PR 4. No Monthly build has started since 30 November; the register is still at 2026-10 (checked 3 December).
-The user then asked for: #209 merged; the preview's development copy rebuilt on the latest data (`main` on the October register, with
-#206, #207 and #209); and the vcore New Zealand new vehicle market industry analysis rebuilt (private, on F:, shown only in chat).
-November reaches the open data on the 8th, 9th or 10th of December (the user).
+The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` on F:; D-187 to D-189). PR 1 (#206),
+PR 2 (#207) and 2b (#209, D-191) are merged on the user's word, each after one independent review and a re-check. 2b's review found
+SUV nameplates that also come as a pickup: the Grenadier is bounded by body; the Land Cruiser 70 waits for PR 4. Then, on the user's
+word, the development copy was rebuilt on `main`'s October build and the industry analysis rebuilt (private, on F:). No Monthly build
+since 30 November; the register is at 2026-10, and November reaches the open data on the 8th, 9th or 10th of December (the user).
 
 ## Open pull requests
 
-- These notes only. #209 merged on 3 December on the user's word.
+- These notes (#210), and #211 (the Grenadier row quotes Ineos NZ; no figure moves). #209 merged on 3 December on the user's word.
+- Makers' pages read 3 December: XPeng G6 is an SUV (as listed); Toyota NZ lists the Land Cruiser 70, wagon included, in its ute
+  range (for PR 4; the user's call whether the wagon is light commercial). Honda and Ford refuse automated reads: the e:N1 and the
+  Transit Courier wait for the Chrome extension or the user to read the pages.
 
 ## The queue: six pull requests, in order (each high risk, one independent review)
 
