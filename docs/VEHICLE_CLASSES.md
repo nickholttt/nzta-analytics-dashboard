@@ -32,8 +32,8 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 
 ## Segment
 
-- **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year
-  and GVM bounds where one name changed kind): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
+- **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year,
+  GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV, People mover or Sports. A nameplate with no row is **Unknown**,
   never guessed. A three-wheeler registered as a passenger vehicle is Other. **A people mover is a wagon or van body with more than five
   seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars).
 - **Commercial, Heavy and Other.** From type and body (`section_segment_map.csv`): Ute (utility body, or a cab-chassis up to the
@@ -67,11 +67,15 @@ stops making the segment live below 70% (an invariant 4 guard, as Market type's)
    covering most of the nameplate's vehicles, `medium` otherwise.
 3. If nothing was read, the row may still be added: `confidence` is `low` and `basis` is "Claude's knowledge, not checked against a
    source" (or a recorded judgement), with no address and no date. Never invent either. Replace it when a page is read.
-4. If one name covers two kinds, one row for each with `match_vehicle_year_min`/`max` or `match_gvm_min`/`max`; two rows may not
-   overlap in both, and the build stops if they do.
+4. If one name covers two kinds, one row for each with `match_vehicle_year_min`/`max`, `match_gvm_min`/`max` or `match_body_types`
+   (NZTA body types, `|` between, as the register spells them; empty means any body); a vehicle with no recorded body meets no row that
+   bounds body. Two rows may not overlap in all three, and the build stops if they do (D-183). The Polestar 4 is the case: the
+   maker's page names one version a coupé, which NZTA records as HATCHBACK (Passenger car), and the other an SUV, recorded as STATION
+   WAGON. The repository holds no list of the register's body types, so a body no vehicle carries is not caught: it meets no vehicle.
 
 `pipeline/tests/test_passenger_segment.py` checks the file's form; the golden contract builds from a frozen copy
-(`pipeline/tests/fixtures/passenger_segment.csv`), so a batch of rows is a data edit and not a contract change.
+(`pipeline/tests/fixtures/passenger_segment.csv`), so a batch of rows is a data edit and not a contract change. (The frozen copy gained the
+empty column `match_body_types` when the column was added, D-183, so that the build can read it; no row of it changed.)
 
 ## Variant names and the VIN series
 

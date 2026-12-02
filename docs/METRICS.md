@@ -1422,7 +1422,10 @@ stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of
 It says which segment a passenger-registered nameplate belongs to, in four classes: **Passenger car**, **SUV**, **People mover** and
 **Sports**. It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
 build joins it to every vehicle as the column `passenger_class` of `rows` (`more_model_classes` in `config/pipeline.json`), by the
-rules of "When a build reads the file" above. The dimension `section_segment` reads that column (below).
+rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
+(empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
+that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
+`section_segment` reads that column (below).
 - **The owner's ruling: for car or SUV, the maker's own New Zealand classification decides** (the rule of "SUV or car, by nameplate"). The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,

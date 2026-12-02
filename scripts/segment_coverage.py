@@ -12,7 +12,8 @@ A vehicle counts here when the dataset's own filter counts it and its vehicle ty
 (a `scope_group` value). It has a row when the file has a row for its canonical make and model whose vehicle-year bounds it
 meets and, where the row bounds the gross vehicle mass (`match_gvm_min`, `match_gvm_max`, inclusive, in kilograms), whose mass
 it meets; a vehicle with no vehicle year meets no row that bounds the year, and a vehicle with no recorded gross vehicle mass (or a
-dataset that has none) meets no row that bounds the mass.
+dataset that has none) meets no row that bounds the mass. Where the file's block in config/pipeline.json bounds body (`body_types`,
+D-183), a row that lists body types also needs the vehicle's body to be one of them, and a vehicle with no recorded body meets none.
 """
 
 import argparse
@@ -54,12 +55,16 @@ passenger_types = [r[vehicle["key"]] for r in reference.read(cfg.reference(vehic
 if not passenger_types:
     sys.exit(f"{vehicle['file']} has no vehicle type with scope_group {args.group!r}")
 segment_rows = reference.read(cfg.reference(FILE))
+# The block that reads this file bounds body only if it names the three body keys (D-183).
+block = next((b for b in reference.model_class_blocks(cfg) if b["file"] == FILE), {})
+body_separator = block.get("body_separator")
 seg = []
 for row in segment_rows:
     for model in reference.split(row["models"], sep):
         seg.append((row["make"], model, row["class"], row["confidence"],
                     row.get("match_vehicle_year_min") or None, row.get("match_vehicle_year_max") or None,
-                    row.get("match_gvm_min") or None, row.get("match_gvm_max") or None))
+                    row.get("match_gvm_min") or None, row.get("match_gvm_max") or None,
+                    (row.get(block["body_types"]) or None) if "body_types" in block else None))
 
 expected = json.loads(cfg.path("expected_schema").read_text(encoding="utf-8"))
 types = schema.pull_types(expected, list(p["fields"].values()))
@@ -88,10 +93,13 @@ try:
 except GuardrailError as exc:
     sys.exit(f"the data could not be read: {exc}")
 
-reference.register(con, "seg", ["make", "model", "cls", "confidence", "ymin", "ymax", "gmin", "gmax"], seg)
+reference.register(con, "seg", ["make", "model", "cls", "confidence", "ymin", "ymax", "gmin", "gmax", "bodies"], seg)
 # The dashboard's rows have no gross vehicle mass: there a row that bounds it matches nothing.
 columns = {r[0] for r in con.execute("DESCRIBE rows").fetchall()}
 has_gvm = {"gvm", "gvm__missing", "gvm__sentinel"} <= columns
+body_column = reference.quote(block["body_field"]) if "body_field" in block else None
+body_known = (f"list_contains(string_split(s.bodies, {normalise.lit(body_separator)}), r.{body_column})"
+              if body_column and body_column.strip('"') in columns else "false")
 gvm_known = "NOT coalesce(r.gvm__missing, false) AND NOT coalesce(r.gvm__sentinel, false) AND r.gvm IS NOT NULL" if has_gvm else "false"
 window = int(p["trailing_window_months"])
 start = metrics.month_add(snapshot, -(window - 1))
@@ -111,6 +119,7 @@ con.execute(f"""
         AND (s.ymax IS NULL OR r.vehicle_year <= CAST(s.ymax AS BIGINT))
         AND (s.gmin IS NULL OR ({gvm_known} AND r.gvm >= CAST(s.gmin AS BIGINT)))
         AND (s.gmax IS NULL OR ({gvm_known} AND r.gvm <= CAST(s.gmax AS BIGINT)))
+        AND (s.bodies IS NULL OR coalesce({body_known}, false))
     WHERE {ds} AND r.{vehicle_type} IN ({types_sql}){status_sql}
 """)
 counted = con.execute(f"SELECT count(*) FROM rows r WHERE {ds} AND r.{vehicle_type} IN ({types_sql}){status_sql}").fetchone()[0]
