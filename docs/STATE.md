@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-02 (#197 and #198 merged; classification batch 2 in #199)
+Last updated by claude on 2026-12-02 (#197 to #199 merged; the user's "promote": vcore.co.nz now shows the development copy's build)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue and the Lanes table are in `docs/CHECKPOINT.md`. The
@@ -15,11 +15,12 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   November waits for the register's November build. Buyer type is published (D-159); section and segment reach the
   cube at the next build. Every build sets 389 published figures beside ours (D-149 to D-153).
 - **The site's code is on `main`; nothing in `src/` is deployed.** The canvas reads the narrow fact tables (#172).
-- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz (unchanged since D-174) and a
-  development copy (D-166), open, not for search results. The development copy is ahead, waiting for "promote":
-  Brands by area, the use card, the sections and one Vehicles control (1 December), the cross table (2 December). Its
-  data is the 28 November export for every table but the buyer table: a refresh only carried NZTA's restatement of
-  October (about 45 fewer new vehicles), which moved October away from vstat and the MIA, so it was not uploaded.
+- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
+  for search results. **Promoted on 2 December on the user's word:** both now serve the same build (sections and one Vehicles
+  control, Brands by area, the use card, the cross table, classification batches 1 and 2); vcore.co.nz passed 20 live checks and
+  the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`. Its data
+  is the 28 November export for every table but the buyer table: a refresh only carried NZTA's restatement of October (about 45
+  fewer new vehicles), which moved October away from vstat and the MIA, so it was not uploaded.
 
 ## In progress (all claude; nothing by gemini)
 
@@ -43,8 +44,8 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
   (opus): nothing must be fixed; BMW 8 Series moved to Passenger car and four notes rewritten. Left Unknown on purpose: Jeep
   Gladiator (a passenger-registered ute; no ute has a row), KGM KR23 (not identified), makes not matched (`None`). The branch
   merges #197's branch. The preview's YTD September against the MIA: cars 20,213/20,682 (2021), 10,548/11,240 (2025); SUVs
-  62,814/63,029 and 59,907/59,215. The preview was built before the 8 Series fix (26 vehicles still Sports there).
-- **#199 `claude/classify-batch-2`, batch 2 (used imports):** 164 rows for 191 nameplates (2 medium from Wikipedia, the rest low:
+  62,814/63,029 and 59,907/59,215.
+- **Merged 2 December: #199, batch 2 (used imports):** 164 rows for 191 nameplates (2 medium from Wikipedia, the rest low:
   toyota.jp did not resolve from this machine). Unknown used-import passenger vehicles 2021 to 2026: 11.63% to 1.34%. One review
   (opus): Crown bounded to 2021 (must-fix), Charger split, CR-Z and Scirocco to Passenger car, SX4 and RVR bounded, Hustler to SUV.
 - **The Monthly build** has no run since 30 November: the first slot of #195's schedule (06:17 UTC on 1 December) did not
@@ -83,11 +84,10 @@ direction: `docs/brief/UI_DIRECTION.md` (2026-11-27, with the user's words of 30
 - **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides counts
   under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
   `docs/CUBE_SCHEMA.md` describe that code truly. The code changes in a pull request of its own.
-- `docs/brief/MASTER_BRIEF.md` knows no canvas; the order wins. `docs/DATA_MAP.md` lists ten disagreements.
 
 ## Blocked or waiting on the user
 
-"Promote" for the development copy's build; whether Cloudflare's Web Analytics stays on the development copy;
+Whether Cloudflare's Web Analytics stays on the development copy;
 what the experts say; lane B's questions (D-167); D-158's questions; the NZTA email; the Existing fleet licence
 line. Deleting the development copy's two oldest uploads was refused by the permission check on 2 December.
 
