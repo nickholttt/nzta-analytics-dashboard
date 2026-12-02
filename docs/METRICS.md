@@ -1504,7 +1504,8 @@ Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger sect
 few of the older vehicles. This list was measured before the Toyota Sienta moved from Passenger car to People mover (2,913: 1 new,
 2,912 used); the October table above is corrected for it from the published fact table (75 used Sienta), and the guard's figures do not
 move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
-2 December and is a People mover again, as when the list was measured.
+2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
+wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
 ## Buyer type
 
