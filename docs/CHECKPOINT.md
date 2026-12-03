@@ -21,8 +21,8 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 1. **The month as first read, frozen.** Merged: #206.
 2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
    station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
-   **2c. The Ford Transit Courier is light commercial** (the user, 3 December: "its like a van"), passenger-registered ones too: a
-   van class in `passenger_segment.csv` and a rule ahead of the passenger rule in the three class files, like D-191. Before PR 3.
+   **The user, 3 December: NZTA's registered type decides passenger or commercial** ("NZTA would do it for a reason"); no new
+   conditions. A goods-registered van (Courier, Hiace, Transit) is Commercial, a passenger-registered one Passenger; nothing to build.
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
@@ -71,8 +71,7 @@ Analytics on the development copy; the Existing fleet file and its licence line.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. Build 2c (the Transit Courier) on `claude/transit-courier-van`, after the user's answer on other
-passenger-registered vans. Check the
+/start. Read `docs/CHECKPOINT.md`. Check the
 Monthly build (no scheduled run started on 1 to 3 December; November is due on the 8th to the 10th) and, once November is built, that `data/first_read/2026-11.parquet` and its ledger were committed.
 Then PR 3, batch 4, on `claude/classify-batch-4` from `main` (chunk 3's quotes re-read by Haiku first; Sports is now a tag).
 If the register has refreshed to November, rebuild the preview first. Sub-agents: Sonnet by default, Haiku for bulk, Opus for
