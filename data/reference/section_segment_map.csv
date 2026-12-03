@@ -1,20 +1,25 @@
-rule_order,vehicle_types,body_types,gvm_min_kg,passenger_class,segment,notes
-1,PASSENGER CAR/VAN,MOTORCYCLE,,,Other,"Three-wheelers (motor tricycles) that NZTA registers as passenger vehicles: not a car or van by body, so no nameplate list is asked."
-2,PASSENGER CAR/VAN,UTILITY,,SUV,SUV,"A vehicle registered as a passenger car or van with the body UTILITY whose nameplate passenger_segment.csv calls an SUV: an SUV, as the owner ruled on 3 December 2026, in the Passenger section (section_map.csv rule 1). Comes before the ute rule."
-3,PASSENGER CAR/VAN,UTILITY,,,Ute,"Every other ute registered as a passenger car or van, at any weight: the owner ruled on 2 December 2026 that every ute is light commercial, so it is a Ute in the Commercial section (section_map.csv rule 2) and no other class of the nameplate list is asked."
-4,PASSENGER CAR/VAN,,,Passenger car,Passenger car,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a passenger car.
-5,PASSENGER CAR/VAN,,,SUV,SUV,A passenger-registered vehicle whose nameplate passenger_segment.csv calls an SUV: the maker's own New Zealand classification decides car or SUV.
-6,PASSENGER CAR/VAN,,,People mover,People mover,A passenger-registered vehicle whose nameplate passenger_segment.csv calls a people mover.
-7,PASSENGER CAR/VAN,,,,Unknown,"Every other passenger-registered vehicle: a nameplate the file has no row for, or a vehicle year or mass outside the bounds of its row. Not guessed; the file's coverage is what shrinks this value."
-8,GOODS VAN/TRUCK/UTILITY,CAB AND CHASSIS ONLY,3501,,Truck,A cab-chassis goods vehicle over 3500 kg.
-9,GOODS VAN/TRUCK/UTILITY,UTILITY|CAB AND CHASSIS ONLY,,,Ute,"A ute body at any weight, and a cab-chassis at 3500 kg or less or with no recorded GVM (Market type's rule 4 does the same)."
-10,GOODS VAN/TRUCK/UTILITY,LIGHT VAN|HEAVY VAN,,,Van,Goods vans at any weight. NZTA's heavy van body also holds some box-bodied light trucks that the register cannot tell apart.
-11,GOODS VAN/TRUCK/UTILITY,OTHER TRUCK|FLAT-DECK TRUCK|ARTICULATED TRUCK,,,Truck,"Goods vehicles with a truck body, whatever the weight."
-12,GOODS VAN/TRUCK/UTILITY,STATION WAGON,,,Other,Goods-rated station wagons: too mixed to call a van or a ute.
-13,GOODS VAN/TRUCK/UTILITY,,3501,,Truck,"Any other body over 3500 kg: a heavy goods vehicle. The section does not ask the body above that line, so this does not either; a body NZTA introduces for a heavy goods vehicle is a Truck until a row says otherwise. A new body at 3500 kg or less stops the build."
-14,BUS,,,,Bus,"Buses and minibuses, whatever the body and weight."
-15,MOTOR CARAVAN,,,,Motor caravan,"Self-propelled motorhomes, whatever the body and weight."
-16,SPECIAL PURPOSE VEHICLE,,,,Special purpose,"Special purpose vehicles, whatever the body and weight."
-17,MOTORCYCLE|MOPED|ATV,,,,Motorcycle,"Motorcycles, mopeds and all-terrain vehicles. Only the dataset of every vehicle on the register meets them."
-18,TRAILER/CARAVAN|TRAILER NOT DESIGNED FOR H/WAY USE,,,,Trailer,Trailers and caravans. Only the dataset of every vehicle on the register meets them.
-19,TRACTOR|HIGH SPEED AGRICULTURAL VEHICLE|AGRICULTURAL MACHINE|MOBILE MACHINE,,,,Machinery,Tractors and machines. Only the dataset of every vehicle on the register meets them.
+rule_order,vehicle_types,body_types,nzta_classes,gvm_min_kg,seats_min,passenger_class,segment,notes
+1,PASSENGER CAR/VAN,MOTORCYCLE,,,,,Other,"Three-wheelers (motor tricycles, class LE) that NZTA registers as passenger vehicles: not a car or van by body."
+2,PASSENGER CAR/VAN,UTILITY,,,,SUV,SUV,"A passenger-registered vehicle with the body UTILITY whose nameplate passenger_segment.csv calls an SUV (e.g. Land Cruiser, Cayenne, Patrol): SUV, ahead of the ute rule."
+3,PASSENGER CAR/VAN,UTILITY,,,,,Ute,"Every other passenger-registered vehicle with a utility body (e.g. Grenadier Quartermaster)."
+4,PASSENGER CAR/VAN,,,,,SUV,SUV,"A passenger-registered vehicle whose nameplate passenger_segment.csv calls an SUV (covers MA crossovers like RAV4, CX-5, C-HR, Stonic, 7-seat SUVs like Highlander/Sorento, and pre-seam MC models)."
+5,PASSENGER CAR/VAN,SALOON|CONVERTIBLE|SPORTS CAR,,,,,Passenger car,"NZTA body rule (D-192): saloons, convertibles and sports cars are 99.8%+ passenger cars with no nameplate row required."
+6,PASSENGER CAR/VAN,LIGHT VAN|HEAVY VAN,,,,,People mover,"NZTA body rule (D-192): passenger-registered vans are 97% people movers with no nameplate row required."
+7,PASSENGER CAR/VAN,,MB,,,,People mover,"NZTA statutory class MB (forward-control passenger vehicle, D-192): 96% people movers with no nameplate row required. Skipped automatically on historical dashboard rows lacking CLASS."
+8,PASSENGER CAR/VAN,,MC,,,,SUV,"NZTA statutory class MC (off-road passenger vehicle, D-192): 99.1% SUV (99.77% NZ-new), auto-classifying new 4WD SUVs on day one. Skipped automatically on historical dashboard rows lacking CLASS."
+9,PASSENGER CAR/VAN,STATION WAGON,,,6,,People mover,"NZTA seat-count rule (D-192): non-SUV passenger station wagons with 6 or more seats are People movers, fixing 5-seat vs 7-seat variants (e.g. VW Caddy, Prius Alpha). Skipped automatically on historical dashboard rows lacking NUMBER_OF_SEATS."
+10,PASSENGER CAR/VAN,,,,,People mover,People mover,"Fallback from passenger_segment.csv for people movers on historical dashboard rows that lack NZTA class and seat count."
+11,PASSENGER CAR/VAN,,,,,Passenger car,Passenger car,"Explicit passenger car nameplates (station wagons and hatchbacks in passenger_segment.csv)."
+12,PASSENGER CAR/VAN,,,,,,Unknown,"Every other passenger-registered vehicle (unmapped MA 5-seat station wagons and hatchbacks): not guessed, so new crossover SUV launches surface in the coverage guard."
+13,GOODS VAN/TRUCK/UTILITY,CAB AND CHASSIS ONLY,,3501,,,Truck,A cab-chassis goods vehicle over 3500 kg.
+14,GOODS VAN/TRUCK/UTILITY,UTILITY|CAB AND CHASSIS ONLY,,,,,Ute,"A ute body at any weight, and a cab-chassis at 3500 kg or less or with no recorded GVM."
+15,GOODS VAN/TRUCK/UTILITY,LIGHT VAN|HEAVY VAN,,,,,Van,Goods vans at any weight. NZTA's heavy van body also holds some box-bodied light trucks that the register cannot tell apart.
+16,GOODS VAN/TRUCK/UTILITY,OTHER TRUCK|FLAT-DECK TRUCK|ARTICULATED TRUCK,,,,,Truck,"Goods vehicles with a truck body, whatever the weight."
+17,GOODS VAN/TRUCK/UTILITY,STATION WAGON,,,,,Other,Goods-rated station wagons: too mixed to call a van or a ute.
+18,GOODS VAN/TRUCK/UTILITY,,,3501,,,Truck,"Any other body over 3500 kg: a heavy goods vehicle. A new body at 3500 kg or less stops the build."
+19,BUS,,,,,,Bus,"Buses and minibuses, whatever the body and weight."
+20,MOTOR CARAVAN,,,,,,Motor caravan,"Self-propelled motorhomes, whatever the body and weight."
+21,SPECIAL PURPOSE VEHICLE,,,,,,Special purpose,"Special purpose vehicles, whatever the body and weight."
+22,MOTORCYCLE|MOPED|ATV,,,,,,Motorcycle,"Motorcycles, mopeds and all-terrain vehicles. Only the dataset of every vehicle on the register meets them."
+23,TRAILER/CARAVAN|TRAILER NOT DESIGNED FOR H/WAY USE,,,,,,Trailer,Trailers and caravans. Only the dataset of every vehicle on the register meets them.
+24,TRACTOR|HIGH SPEED AGRICULTURAL VEHICLE|AGRICULTURAL MACHINE|MOBILE MACHINE,,,,,,Machinery,Tractors and machines. Only the dataset of every vehicle on the register meets them.

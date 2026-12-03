@@ -59,7 +59,8 @@ def written_out(dim: dict, rules: list[dict], vehicle: dict) -> tuple[str, int |
 def by_sql(cfg, dim: dict, vehicles: list[dict], columns: list[str]) -> list[tuple]:
     """(value, unmapped flag) of each vehicle as the build's own derivation gives them, in order."""
     con = duckdb.connect()
-    con.execute("CREATE TABLE rows (id INTEGER, " + ", ".join(f'"{c}" ' + ("BIGINT" if c == "gvm" else "VARCHAR") for c in columns) + ")")
+    numeric = {"gvm", "seats"}
+    con.execute("CREATE TABLE rows (id INTEGER, " + ", ".join(f'"{c}" ' + ("BIGINT" if c in numeric else "VARCHAR") for c in columns) + ")")
     values = ", ".join("(" + ", ".join("NULL" if x is None else lit(x) if isinstance(x, str) else str(x)
                                        for x in (i, *(v[c] for c in columns))) + ")" for i, v in enumerate(vehicles))
     con.execute(f"INSERT INTO rows VALUES {values}")
@@ -72,20 +73,15 @@ def vehicle_types(cfg) -> list[str]:
     return sorted(r[spec["key"]] for r in reference.read(cfg.reference(spec["file"])))
 
 
-def classes(cfg) -> list[str | None]:
-    """Every class the nameplate list may give, one it may not, and none (a nameplate it has no row for)."""
-    return [*cfg.pipeline["model_classes"]["classes"], "no such class", None]
-
-
 def grid(cfg, dim: dict, rules: list[dict]) -> list[dict]:
-    """Vehicles made of every type, body and nameplate class the file names, one it does not, and every bound of the file with the
+    """Vehicles made of every type and body the file names, one it does not, and every bound of the file with the
     masses on and either side of it, so each rule is met and each edge is crossed."""
     tests = {t["column"]: t for t in dim["derive"]["tests"]}
     bodies = sorted({n for r in rules for n in reference.split(r["body_types"], tests["body_types"]["separator"])})
     bounds = sorted({int(r[c]) for r in rules for c in ("gvm_min_kg", "gvm_max_kg") if r[c]})
     masses = [None, *sorted({m for b in bounds for m in (b - 1, b, b + 1)}), 1_000_000]
-    return [{"vehicle_type": t, "body_type": b, "gvm": g, "passenger_class": c}
-            for t, b, g, c in itertools.product([*vehicle_types(cfg), "no such type"], [*bodies, "no such body", None], masses, classes(cfg))]
+    return [{"vehicle_type": t, "body_type": b, "gvm": g}
+            for t, b, g in itertools.product([*vehicle_types(cfg), "no such type"], [*bodies, "no such body", None], masses)]
 
 
 def test_the_live_file_is_one_the_validator_accepts_and_its_values_are_the_dimensions():
@@ -105,8 +101,8 @@ def test_the_file_names_every_vehicle_type_the_vehicle_scope_file_holds_so_the_f
 def test_the_sql_agrees_with_the_rules_written_out_and_every_rule_is_the_first_to_take_some_vehicle():
     cfg, dim, rules = live()
     vehicles = grid(cfg, dim, rules)
-    assert len(vehicles) > 300
-    got = by_sql(cfg, dim, vehicles, ["vehicle_type", "body_type", "gvm", "passenger_class"])
+    assert len(vehicles) > 100
+    got = by_sql(cfg, dim, vehicles, ["vehicle_type", "body_type", "gvm"])
     taken_by = set()
     for v, (value, unmapped) in zip(vehicles, got):
         expected, rule_number = written_out(dim, rules, v)
@@ -153,65 +149,20 @@ def test_a_weight_that_is_not_recorded_puts_the_three_commercial_types_in_neithe
         assert written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": "no such body", "gvm": None})[0] == none_recorded["section"]
 
 
-def passenger_ute_rules(rules: list[dict]) -> tuple[dict, dict, dict]:
-    """The three rules of the passenger-registered vehicles, read from the file: the exception by nameplate class, the ute rule, and the
-    rule that takes every other body. The first two name the same one body and no mass; the third names no body, no mass and no class."""
-    suv_rule = next(r for r in rules if r["passenger_class"])
-    ute_rule = next(r for r in rules if r["body_types"] == suv_rule["body_types"] and r["vehicle_types"] == suv_rule["vehicle_types"] and not r["passenger_class"])
-    passenger_rule = next(r for r in rules if r["vehicle_types"] == suv_rule["vehicle_types"] and not r["body_types"] and not r["passenger_class"])
-    return suv_rule, ute_rule, passenger_rule
-
-
-def test_only_one_rule_reads_the_nameplate_list_and_it_comes_first_ahead_of_the_ute_rule():
-    """The section reads the nameplate list in one place only: a passenger-registered ute whose nameplate is the one class the rule
-    names (the owner's answer of 3 December 2026: a utility-bodied SUV stays an SUV, D-191). It must come before the ute rule, or it
-    would never be met."""
+def test_section_follows_nzta_registered_type_and_reads_no_nameplate_list():
+    """D-192: NZTA's registered type decides passenger or commercial. The section file reads no nameplate class, and every
+    passenger-registered vehicle takes the passenger section regardless of body or weight."""
     cfg, dim, rules = live()
-    suv_rule, ute_rule, passenger_rule = passenger_ute_rules(rules)
-    assert [r for r in rules if r["passenger_class"]] == [suv_rule]
-    assert suv_rule["passenger_class"] in cfg.pipeline["model_classes"]["classes"]
-    assert rules.index(suv_rule) < rules.index(ute_rule) < rules.index(passenger_rule)
-    for r in (suv_rule, ute_rule):
-        assert r["body_types"] and "|" not in r["body_types"]
-        assert not r["gvm_min_kg"] and not r["gvm_max_kg"] and not r["gvm_recorded"]
-    assert suv_rule["section"] == passenger_rule["section"] != ute_rule["section"]
-
-
-def test_a_ute_registered_as_a_passenger_vehicle_is_commercial_at_every_weight_unless_its_nameplate_is_the_exception_and_every_other_passenger_body_is_passenger():
-    """The owner's ruling of 2 December 2026: every ute is light commercial. A ute registered as a passenger vehicle is Commercial at any
-    weight and whatever its nameplate's class, except the one class the first rule names (D-191), which is Passenger; every other
-    passenger-registered body is Passenger, whatever its weight or class."""
-    cfg, dim, rules = live()
-    suv_rule, ute_rule, passenger_rule = passenger_ute_rules(rules)
-    heavy, light = weight_rules(dim, rules)
-    assert ute_rule["section"] == light["section"]
-    masses = (None, 1, int(light["gvm_max_kg"]), int(heavy["gvm_min_kg"]), 90_000)
-    others = [*sorted({n for r in rules for n in r["body_types"].split("|") if n} - {ute_rule["body_types"]}), "no such body", None]
-    order = lambda r: int(r["rule_order"])
+    assert all(t["field"] != "passenger_class" for t in dim["derive"]["tests"])
+    passenger_rule = rules[0]
+    assert not passenger_rule["body_types"] and not passenger_rule["gvm_min_kg"] and not passenger_rule["gvm_max_kg"]
+    bodies = [*sorted({n for r in rules for n in r["body_types"].split("|") if n}), "no such body", None]
     for vehicle_type in reference.split(passenger_rule["vehicle_types"], "|"):
-        for g in masses:
-            for c in classes(cfg):
-                v = {"vehicle_type": vehicle_type, "body_type": ute_rule["body_types"], "gvm": g, "passenger_class": c}
-                expected = suv_rule if c == suv_rule["passenger_class"] else ute_rule
-                assert written_out(dim, rules, v) == (expected["section"], order(expected)), (vehicle_type, g, c)
-                got = {written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": b, "gvm": g, "passenger_class": c}) for b in others}
-                assert got == {(passenger_rule["section"], order(passenger_rule))}, (vehicle_type, g, c)
-
-
-def test_the_same_body_registered_as_a_goods_vehicle_is_still_placed_by_its_weight_whatever_its_nameplate():
-    """The ruling reaches the utes registered as passenger vehicles. A goods-registered ute over the line is Heavy and one with no recorded
-    mass is Commercial, as before: the section's own weight rules, which no nameplate class changes."""
-    cfg, dim, rules = live()
-    suv_rule, ute_rule, _ = passenger_ute_rules(rules)
-    heavy, light = weight_rules(dim, rules)
-    by_body = next(r for r in rules if r["body_types"] and r["gvm_recorded"] == reference.RECORDED_CELLS[1])
-    assert ute_rule["body_types"] in by_body["body_types"].split("|")
-    goods = reference.split(by_body["vehicle_types"], "|")[0]
-    assert goods not in ute_rule["vehicle_types"].split("|")
-    for c in classes(cfg):
-        at = lambda mass: written_out(dim, rules, {"vehicle_type": goods, "body_type": ute_rule["body_types"], "gvm": mass, "passenger_class": c})[0]
-        assert at(int(heavy["gvm_min_kg"])) == heavy["section"], c
-        assert at(int(light["gvm_max_kg"])) == at(None) == light["section"], c
+        for b in bodies:
+            for g in (None, 1, 3500, 3501, 90_000):
+                assert written_out(dim, rules, {"vehicle_type": vehicle_type, "body_type": b, "gvm": g}) == (
+                    passenger_rule["section"], int(passenger_rule["rule_order"])
+                )
 
 
 def test_every_type_outside_the_five_the_registrations_dataset_counts_is_placed_whatever_its_body_or_weight():
