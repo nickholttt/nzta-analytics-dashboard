@@ -119,10 +119,12 @@ def hybrid_coverage(con, cfg, ds: str, start: date, end: date, window: int) -> t
     code, how many are identified mild, identified full, or unknown, and the label the category must carry. Also the
     whole counts behind the figure at high confidence only, (numerator, denominator) for the whole history and the
     trailing window: the decisions taken on it compare these, not the figure rounded for the manifest."""
+    from .outputs import weight_expr
     h = cfg.pipeline["hybrid_classification"]
     c = hybrid_conditions(cfg)
     classified_mild, code_default, mild, full = c["classified_mild"], c["code_default"], c["mild"], c["full"]
-    w = lambda cond=None: f"CAST(coalesce(sum(weight){f' FILTER (WHERE {cond})' if cond else ''}, 0) AS BIGINT)"
+    wcol = weight_expr(con, "rows")
+    w = lambda cond=None: f"CAST(coalesce(sum({wcol}){f' FILTER (WHERE {cond})' if cond else ''}, 0) AS BIGINT)"
     measures = [
         w(), w(mild), w(full),
         w(f"NOT {mild} AND NOT {full}"), w(code_default),
@@ -160,7 +162,7 @@ def hybrid_coverage(con, cfg, ds: str, start: date, end: date, window: int) -> t
     whole, whole_counts = basis(base)
     recent, recent_counts = basis(f"{base} AND reg_month BETWEEN {date_sql(start)} AND {date_sql(end)}")
     disagreeing = con.execute(f"""
-        SELECT CAST(coalesce(sum(weight), 0) AS BIGINT) FROM rows WHERE {base}
+        SELECT CAST(coalesce(sum({wcol}), 0) AS BIGINT) FROM rows WHERE {base}
           AND (({classified_mild} AND NOT {c['among_shown_mild']}) OR ({full} AND {c['among_shown_mild']}))
     """).fetchone()[0]
     figures = [b["coverage_stated_confidence"] for b in (whole, recent) if b["coverage_stated_confidence"] is not None]
