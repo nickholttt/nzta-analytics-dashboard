@@ -338,6 +338,7 @@ def build_dims(con, cfg, derived: list[Derived], scope: str | None = None, stock
     # The alternative fuel is compared with the motive power NZTA recorded, before any model_registry override.
     primary = alt["primary"] + (SOURCE_SUFFIX if alt["primary"] == p["engine"]["field"] else "")
     columns = [
+        "r.weight",
         *(f"r.{quote(flag)}" for flag in scopes), "r.fleet_entry", "r.status_label",
         "r.reg_month" if stock_month is None else f"DATE {lit(stock_month.isoformat())} AS reg_month",
         "r.registration_year", "r.vehicle_year",
@@ -382,13 +383,14 @@ def apply_model_cap(con, d: Derived, dataset_filter: str, window_start, snapshot
         CREATE OR REPLACE TABLE model_keep AS
         SELECT {col} AS key FROM dims
         WHERE {dataset_filter} AND reg_month BETWEEN ? AND ? AND {col} <> {undefined}
-        GROUP BY 1 ORDER BY count(*) DESC, key LIMIT {d.cap}
+        GROUP BY 1 ORDER BY sum(weight) DESC, key LIMIT {d.cap}
     """, [window_start, snapshot_month])
     trailing, all_time = con.execute(f"""
         SELECT
-            count(*) FILTER (WHERE reg_month BETWEEN ? AND ? AND {col} IN (SELECT key FROM model_keep))
-                / nullif(count(*) FILTER (WHERE reg_month BETWEEN ? AND ?), 0),
-            count(*) FILTER (WHERE {col} IN (SELECT key FROM model_keep)) / nullif(count(*), 0)
+            CAST(coalesce(sum(weight) FILTER (WHERE reg_month BETWEEN ? AND ? AND {col} IN (SELECT key FROM model_keep)), 0) AS DOUBLE)
+                / nullif(sum(weight) FILTER (WHERE reg_month BETWEEN ? AND ?), 0),
+            CAST(coalesce(sum(weight) FILTER (WHERE {col} IN (SELECT key FROM model_keep)), 0) AS DOUBLE)
+                / nullif(sum(weight), 0)
         FROM dims WHERE {dataset_filter}
     """, [window_start, snapshot_month, window_start, snapshot_month]).fetchone()
     con.execute(f"UPDATE dims SET {col} = {lit(OTHER)} WHERE {col} <> {undefined} AND {col} NOT IN (SELECT key FROM model_keep)")

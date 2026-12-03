@@ -27,7 +27,7 @@ def dataset_filter(require: list[str], snapshot_month: date) -> str:
 
 
 def month_counts(con, ds: str) -> dict[str, int]:
-    rows = con.execute(f"SELECT reg_month, count(*) FROM dims WHERE {ds} GROUP BY 1 ORDER BY 1").fetchall()
+    rows = con.execute(f"SELECT reg_month, CAST(coalesce(sum(weight), 0) AS BIGINT) FROM dims WHERE {ds} GROUP BY 1 ORDER BY 1").fetchall()
     return {m.strftime("%Y-%m"): int(n) for m, n in rows}
 
 
@@ -42,7 +42,8 @@ def latest_month_deviation(counts: dict[str, int], snapshot_month: date, window:
 def unmapped_rates(con, derived) -> dict[str, float]:
     if not derived:
         return {}
-    values = con.execute(f"SELECT {', '.join(f'avg(CAST({d.unmapped_column} AS DOUBLE))' for d in derived)} FROM dims").fetchone()
+    parts = [f"CAST(coalesce(sum(weight) FILTER (WHERE {d.unmapped_column}), 0) AS DOUBLE) / nullif(sum(weight), 0)" for d in derived]
+    values = con.execute(f"SELECT {', '.join(parts)} FROM dims").fetchone()
     return {d.dim_id: round(v or 0.0, 6) for d, v in zip(derived, values)}
 
 
@@ -53,9 +54,10 @@ def unmapped_guard(con, derived, g: dict, start: date, end: date, window: int) -
     if not guarded:
         return {}
     trailing = f"reg_month BETWEEN {date_sql(start)} AND {date_sql(end)}"
-    parts = ["count(*)", f"count(*) FILTER (WHERE {trailing})"]
+    w = lambda cond=None: f"CAST(coalesce(sum(weight){f' FILTER (WHERE {cond})' if cond else ''}, 0) AS BIGINT)"
+    parts = [w(), w(trailing)]
     for d in guarded:
-        parts += [f"count(*) FILTER (WHERE {d.unmapped_column})", f"count(*) FILTER (WHERE {d.unmapped_column} AND {trailing})"]
+        parts += [w(d.unmapped_column), w(f"{d.unmapped_column} AND {trailing}")]
     values = con.execute(f"SELECT {', '.join(parts)} FROM dims").fetchone()
 
     def basis(rows: int, unmapped: int, abort: float, warn: float | None = None) -> dict:
@@ -120,11 +122,12 @@ def hybrid_coverage(con, cfg, ds: str, start: date, end: date, window: int) -> t
     h = cfg.pipeline["hybrid_classification"]
     c = hybrid_conditions(cfg)
     classified_mild, code_default, mild, full = c["classified_mild"], c["code_default"], c["mild"], c["full"]
+    w = lambda cond=None: f"CAST(coalesce(sum(weight){f' FILTER (WHERE {cond})' if cond else ''}, 0) AS BIGINT)"
     measures = [
-        "count(*)", f"count(*) FILTER (WHERE {mild})", f"count(*) FILTER (WHERE {full})",
-        f"count(*) FILTER (WHERE NOT {mild} AND NOT {full})", f"count(*) FILTER (WHERE {code_default})",
-        f"count(*) FILTER (WHERE {full} AND hybrid_confidence = {lit(h['high_confidence_level'])})",
-    ] + [f"count(*) FILTER (WHERE {classified_mild} AND hybrid_confidence = {lit(level)})" for level in h["confidence_levels"]]
+        w(), w(mild), w(full),
+        w(f"NOT {mild} AND NOT {full}"), w(code_default),
+        w(f"{full} AND hybrid_confidence = {lit(h['high_confidence_level'])}"),
+    ] + [w(f"{classified_mild} AND hybrid_confidence = {lit(level)}") for level in h["confidence_levels"]]
     base = hybrid_base(ds, c)
 
     def basis(where: str) -> tuple[dict, tuple[int, int]]:
@@ -157,7 +160,7 @@ def hybrid_coverage(con, cfg, ds: str, start: date, end: date, window: int) -> t
     whole, whole_counts = basis(base)
     recent, recent_counts = basis(f"{base} AND reg_month BETWEEN {date_sql(start)} AND {date_sql(end)}")
     disagreeing = con.execute(f"""
-        SELECT count(*) FROM rows WHERE {base}
+        SELECT CAST(coalesce(sum(weight), 0) AS BIGINT) FROM rows WHERE {base}
           AND (({classified_mild} AND NOT {c['among_shown_mild']}) OR ({full} AND {c['among_shown_mild']}))
     """).fetchone()[0]
     figures = [b["coverage_stated_confidence"] for b in (whole, recent) if b["coverage_stated_confidence"] is not None]
@@ -184,8 +187,8 @@ def hybrid_coverage(con, cfg, ds: str, start: date, end: date, window: int) -> t
 def coverage(con, derived, ds: str, start: date, end: date, window: int) -> dict:
     tokens = f"({lit(UNDEFINED)}, {lit(UNMAPPED)})"
     named = [d for d in derived if d.kind != "band"]
-    parts = ["count(*) FILTER (WHERE has_engine AND fc_status = 'valid') / nullif(count(*) FILTER (WHERE has_engine), 0)"]
-    parts += [f"count(*) FILTER (WHERE {d.column} NOT IN {tokens}) / nullif(count(*), 0)" for d in named]
+    parts = ["CAST(coalesce(sum(weight) FILTER (WHERE has_engine AND fc_status = 'valid'), 0) AS DOUBLE) / nullif(sum(weight) FILTER (WHERE has_engine), 0)"]
+    parts += [f"CAST(coalesce(sum(weight) FILTER (WHERE {d.column} NOT IN {tokens}), 0) AS DOUBLE) / nullif(sum(weight), 0)" for d in named]
     values = con.execute(
         f"SELECT {', '.join(parts)} FROM dims WHERE {ds} AND reg_month BETWEEN {date_sql(start)} AND {date_sql(end)}"
     ).fetchone()
@@ -199,28 +202,27 @@ def coverage(con, derived, ds: str, start: date, end: date, window: int) -> dict
 def quality_counts(con, derived, require: list[str], snapshot_month: date) -> dict:
     member = " AND ".join(quote(c) for c in require) or "TRUE"
     ds = dataset_filter(require, snapshot_month)
+    w = lambda cond: f"CAST(coalesce(sum(weight) FILTER (WHERE {cond}), 0) AS BIGINT)"
     no_month, after = con.execute(
-        f"SELECT count(*) FILTER (WHERE reg_month IS NULL), count(*) FILTER (WHERE reg_month > {date_sql(snapshot_month)}) "
-        f"FROM dims WHERE {member}"
+        f"SELECT {w('reg_month IS NULL')}, {w(f'reg_month > {date_sql(snapshot_month)}')} FROM dims WHERE {member}"
     ).fetchone()
     bands = {}
-    for d in derived:
-        if d.kind != "band":
-            continue
+    band_dims = [d for d in derived if d.kind == "band"]
+    # Single scan of dims for fuel consumption quality + all banded dimensions together.
+    q_parts = [
+        w("has_engine AND fc_status = 'parse_failure'"),
+        w("has_engine AND fc_status = 'out_of_range'"),
+        w("has_engine = FALSE AND fc_status <> 'missing'"),
+        w("fuel_alternative IS NOT NULL AND fuel_alternative <> fuel_primary"),
+    ]
+    for d in band_dims:
         bv, bm, bs = (quote(f"{p}__{d.dim_id}") for p in ("bv", "bm", "bs"))
-        missing, sentinel, negative, out = con.execute(f"""
-            SELECT count(*) FILTER (WHERE {bm}), count(*) FILTER (WHERE {bs}), count(*) FILTER (WHERE {bv} < 0),
-                   count(*) FILTER (WHERE {bv} >= 0 AND {d.column} = {lit(d.band_unknown)})
-            FROM dims WHERE {ds}
-        """).fetchone()
+        q_parts += [w(bm), w(bs), w(f"{bv} < 0"), w(f"{bv} >= 0 AND {d.column} = {lit(d.band_unknown)}")]
+    q_vals = con.execute(f"SELECT {', '.join(q_parts)} FROM dims WHERE {ds}").fetchone()
+    parse, out_of_range, no_engine, alternative = q_vals[:4]
+    for i, d in enumerate(band_dims):
+        missing, sentinel, negative, out = q_vals[4 + 4 * i:8 + 4 * i]
         bands[d.dim_id] = {"source_missing": missing, "source_sentinel": sentinel, "negative": negative, "out_of_bands": out}
-    parse, out_of_range, no_engine, alternative = con.execute(f"""
-        SELECT count(*) FILTER (WHERE has_engine AND fc_status = 'parse_failure'),
-               count(*) FILTER (WHERE has_engine AND fc_status = 'out_of_range'),
-               count(*) FILTER (WHERE has_engine = FALSE AND fc_status <> 'missing'),
-               count(*) FILTER (WHERE fuel_alternative IS NOT NULL AND fuel_alternative <> fuel_primary)
-        FROM dims WHERE {ds}
-    """).fetchone()
     return {
         "no_registration_month": no_month,
         "registration_after_snapshot": after,
@@ -233,7 +235,7 @@ def quality_counts(con, derived, require: list[str], snapshot_month: date) -> di
 def used_import_years(con, cfg, ds: str, start: date, end: date) -> tuple[Counter, Counter]:
     labels = ", ".join(lit(x) for x in cfg.pipeline["used_imports"]["status_labels"])
     rows = con.execute(f"""
-        SELECT vehicle_year, registration_year, count(*) FROM dims
+        SELECT vehicle_year, registration_year, CAST(coalesce(sum(weight), 0) AS BIGINT) FROM dims
         WHERE {ds} AND status_label IN ({labels}) AND vehicle_year IS NOT NULL
           AND reg_month BETWEEN {date_sql(start)} AND {date_sql(end)}
         GROUP BY 1, 2
@@ -320,10 +322,11 @@ def dimension_coverage(con, d, spec: dict, snapshot_month: date, window_start: d
     pool, unknown = ", ".join(lit(v) for v in spec["pool"]), lit(spec["not_known"])
     base = f"{flags} AND r.status_label IN ({labels}) AND r.reg_month IS NOT NULL AND r.reg_month <= {date_sql(snapshot_month)}"
     trailing = f"r.reg_month BETWEEN {date_sql(window_start)} AND {date_sql(snapshot_month)}"
+    w = lambda cond: f"CAST(coalesce(sum(r.weight) FILTER (WHERE {cond}), 0) AS BIGINT)"
     values = con.execute(f"""
-        SELECT count(*) FILTER (WHERE v IN ({pool}) AND {trailing}), count(*) FILTER (WHERE v = {unknown} AND {trailing}),
-               count(*) FILTER (WHERE v IN ({pool})), count(*) FILTER (WHERE v = {unknown})
-        FROM (SELECT {d.expr} AS v, r.reg_month, r.status_label FROM rows r {' '.join(d.joins)} WHERE {base}) r
+        SELECT {w(f'v IN ({pool}) AND {trailing}')}, {w(f'v = {unknown} AND {trailing}')},
+               {w(f'v IN ({pool})')}, {w(f'v = {unknown}')}
+        FROM (SELECT {d.expr} AS v, r.weight, r.reg_month, r.status_label FROM rows r {' '.join(d.joins)} WHERE {base}) r
     """).fetchone()
 
     def basis(vehicles: int, not_known: int) -> dict:

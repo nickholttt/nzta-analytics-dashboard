@@ -12,6 +12,7 @@ from .reference import quote
 
 # Suffix of the column in `rows` that keeps a value as NZTA recorded it, beside the overridden one.
 SOURCE_SUFFIX = "__source"
+INGEST_BATCH_SIZE = 16
 
 
 def lit(value) -> str:
@@ -19,21 +20,23 @@ def lit(value) -> str:
 
 
 def ingest(con, pages_glob: str, types: dict[str, str]) -> int:
-    """Load saved pages one at a time: a page is one large JSON object, and reading them all in one
-    query holds every page's nested feature list in memory at once."""
+    """Load saved pages in bounded batches so DuckDB parallelises gzip decompression and JSON
+    parsing across cores without holding every page's nested feature list in memory at once."""
     pages = sorted(glob.glob(pages_glob))
     if not pages:
         raise GuardrailError("pull", f"no saved pages match {pages_glob}")
     struct = ", ".join(f"{quote(name)} {typ}" for name, typ in types.items())
     features_type = f"STRUCT(attributes STRUCT({struct}))[]"
     con.execute(f"CREATE OR REPLACE TABLE raw ({', '.join(f'{quote(n)} {t}' for n, t in types.items())})")
-    for page in pages:
+    for i in range(0, len(pages), INGEST_BATCH_SIZE):
+        batch = pages[i:i + INGEST_BATCH_SIZE]
+        files = "[" + ", ".join(lit(Path(p).as_posix()) for p in batch) + "]"
         con.execute(f"""
             INSERT INTO raw
             SELECT unnest(feature.attributes)
             FROM (
                 SELECT unnest(features) AS feature
-                FROM read_json({lit(Path(page).as_posix())},
+                FROM read_json({files},
                                columns = {{'features': {lit(features_type)}}},
                                maximum_object_size = 268435456)
             )
@@ -55,13 +58,27 @@ def sentinel_values(cfg, schema_fields: set[str]) -> dict[str, list[str]]:
     return by_field
 
 
-def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: list[str] | None = None) -> None:
-    """Logical column names; empty and sentinel values become NULL, with flags recording which it was. `extra` names columns
-    of `raw` that are not register fields (a supplied export's extra_fields that a dimension reads): each is kept under its own
-    name as text, empty as NULL. A sentinel list is a register notion, so none applies to them."""
+def band_source_fields(cfg) -> set[str]:
+    """The logical fields whose `__missing` and `__sentinel` flags are read by a banded dimension."""
+    fields = set()
+    for dim in cfg.dimensions.get("dimensions", []):
+        spec = dim.get("derive") or {}
+        if spec.get("kind") == "band":
+            fields.add(spec["field"] if "field" in spec else spec["minus"])
+    return fields
+
+
+def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: list[str] | None = None,
+              weight_col: str | None = None) -> None:
+    """Logical column names; empty and sentinel values become NULL, with missing/sentinel flags emitted for fields
+    that banded dimensions inspect. `extra` names columns of `raw` that are not register fields (a supplied export's
+    extra_fields that a dimension reads): each is kept under its own name as text, empty as NULL. `weight_col` names
+    a count column on `raw` for pre-aggregated sources (so supplied stores run without unnesting into per-vehicle rows);
+    when omitted every row carries weight 1."""
     by_field = sentinel_values(cfg, schema_fields)
     any_values = by_field.get(cfg.pipeline["sentinels"]["any_field"], [])
-    columns = []
+    flag_fields = band_source_fields(cfg)
+    columns = [f"CAST({quote(weight_col)} AS BIGINT) AS weight" if weight_col else "CAST(1 AS BIGINT) AS weight"]
     for logical, source in cfg.pipeline["fields"].items():
         col = quote(source)
         text = f"trim(CAST({col} AS VARCHAR))"
@@ -69,11 +86,12 @@ def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: l
         values = by_field.get(source, []) + any_values
         sentinel = f"coalesce({text} IN ({', '.join(lit(v) for v in values)}), FALSE)" if values else "FALSE"
         value = f"trim({col})" if types[source] == "VARCHAR" else col
-        columns += [
-            f"CASE WHEN {missing} OR {sentinel} THEN NULL ELSE {value} END AS {quote(logical)}",
-            f"{missing} AS {quote(logical + '__missing')}",
-            f"(NOT {missing} AND {sentinel}) AS {quote(logical + '__sentinel')}",
-        ]
+        columns.append(f"CASE WHEN {missing} OR {sentinel} THEN NULL ELSE {value} END AS {quote(logical)}")
+        if logical in flag_fields:
+            columns += [
+                f"{missing} AS {quote(logical + '__missing')}",
+                f"(NOT {missing} AND {sentinel}) AS {quote(logical + '__sentinel')}",
+            ]
     columns += [f"NULLIF(trim(CAST({quote(name)} AS VARCHAR)), '') AS {quote(name)}" for name in extra or []]
     con.execute(f"CREATE OR REPLACE TABLE src AS SELECT {', '.join(columns)} FROM raw")
 
@@ -182,9 +200,9 @@ def build_rows(con, cfg) -> None:
 
     def model_class_match(i: int, mc: dict) -> str:
         year, mass, a = f"s.{quote(mc['year_field'])}", f"s.{quote(mc['gvm_field'])}", f"mc{i}"
-        # A file that bounds body (the block names body_field) applies a row only when the vehicle's body is one of the row's; with
-        # no recorded body the test is NULL and the row is not met.
-        body = [f"({a}.body_types IS NULL OR list_contains(string_split({a}.body_types, {lit(mc['body_separator'])}), s.{quote(mc['body_field'])}))"] if "body_field" in mc else []
+        # Pre-expanded in reference.model_class_tables: one row per allowed body_type, or NULL for any body.
+        # With no recorded body, `a.body_type = s.<body_field>` is NULL and a body-bounded row is not met.
+        body = [f"({a}.body_type IS NULL OR {a}.body_type = s.{quote(mc['body_field'])})"] if "body_field" in mc else []
         return " AND ".join([
             f"{a}.make = {make_final} AND {a}.model_key = {model_final}",
             f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))", f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
