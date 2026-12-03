@@ -12,7 +12,7 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 
 ## Open pull requests
 
-- These notes (#210), to merge on the user's word of 3 December. #209 and #211 merged that day; vcore.co.nz promoted.
+- These notes only. #209, #210 and #211 merged on 3 December; vcore.co.nz promoted.
 - Makers' pages and the user, 3 December: XPeng G6 an SUV (as listed); e:N1 an SUV and the Transit Courier a van (the user; #211
   records both, classes unchanged); the Land Cruiser 70 wagon stays an SUV (the user: NZTA class MC, an off-road passenger vehicle).
 
@@ -21,7 +21,8 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 1. **The month as first read, frozen.** Merged: #206.
 2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
    station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
-   **2b. A utility-bodied SUV stays an SUV**: built (D-191), pull request open; 704 move on the register.
+   **The user, 3 December: NZTA's registered type decides passenger or commercial** ("NZTA would do it for a reason"); no new
+   conditions. A goods-registered van (Courier, Hiace, Transit) is Commercial, a passenger-registered one Passenger; nothing to build.
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
