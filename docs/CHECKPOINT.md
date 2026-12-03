@@ -22,9 +22,8 @@ since 30 November; the register is at 2026-10, and November reaches the open dat
 2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
    station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
    **2b. A utility-bodied SUV stays an SUV**: merged (#209, D-191).
-   **2c. The Ford Transit Courier is light commercial** (the user, 3 December: "its like a van"), passenger-registered ones too
-   (111 new to September 2026, NZTA body station wagon). Built like D-191: a nameplate class for a van in `passenger_segment.csv` and a
-   rule ahead of the passenger rule in the three class files (Commercial, Van, Light commercial). Before PR 3; one review.
+   **2c. The Ford Transit Courier is light commercial** (the user, 3 December: "its like a van"), passenger-registered ones too: a
+   van class in `passenger_segment.csv` and a rule ahead of the passenger rule in the three class files, like D-191. Before PR 3.
 3. **Batch 4: 366 researched names** (`research_chunk{1,2,3}.csv`, `gemini-crosscheck` on F:). Re-read chunk 3's quotes verbatim
    (Haiku); Sports as class plus tag; UNSURE utes and vans fall to the section rule; brand-as-model rows stay Unknown; one
    pass of makers' pages: Ioniq, Mirage, CX-9, Baleno, MINI Hatch, Fortuner, i30, GR Yaris, GR Corolla, RS5, MG ZS, Land
