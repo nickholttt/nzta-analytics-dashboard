@@ -1,14 +1,11 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted; industry analysis rebuilt; PR 3 next)
+Last updated by gemini on 2026-12-03 (`gemini/engine-and-classification-v2` complete and verified, D-192; awaiting review/merge decision before PR 3)
 
 ## Where we left off
 
-The queue is the steering review's six pull requests (2 December; `steering-2026-12-02.md` on F:; D-187 to D-189). PR 1 (#206),
-PR 2 (#207) and 2b (#209, D-191) are merged on the user's word, each after one independent review and a re-check. 2b's review found
-SUV nameplates that also come as a pickup: the Grenadier is bounded by body; the Land Cruiser 70 waits for PR 4. Then, on the user's
-word, the development copy was rebuilt on `main`'s October build and the industry analysis rebuilt (private, on F:). No Monthly build
-since 30 November; the register is at 2026-10, and November reaches the open data on the 8th, 9th or 10th of December (the user).
+- **Gemini (`gemini/engine-and-classification-v2`, D-192):** Implemented the full data-engine optimisation and NZTA-rule-first classification overhaul requested by the user on 3 December (expanded `first_read` grain with `nzta_class`/`seats`/`original_country`; DuckDB engine optimisations cutting the 5.9M-row dry run to 3.15 min and full 3,742-test suite from 18m 06s to 2m 06s; NZTA-first `section` & `section_segment` waterfall; `mta_vstat` Light Commercial tightened to `section=Commercial` at 1% tolerance with 387/389 pass, 2 warn, 0 fail; `HONDA CR-V` alias; MIA/MTA advantages documented in `docs/VEHICLE_CLASSES.md`). High-risk pipeline branch: needs independent review and the user's word before merging to `main` (especially before November 2026 freezes `first_read` on 8–10 December).
+- **Claude (`main` at `642f250`):** The queue is the steering review's six pull requests (2 December; D-187 to D-189). PR 1 (#206), PR 2 (#207) and 2b (#209, D-191) are merged on the user's word. vcore.co.nz promoted to `main`'s October build. November reaches open data on 8–10 December.
 
 ## Open pull requests
 
@@ -66,7 +63,8 @@ Analytics on the development copy; the Existing fleet file and its licence line.
 - 2 December: the steering review's queue adopted on the user's "I agree with it".
 - 3 December: D-186 (the first-read file's grain and privacy), D-187 (one series from two sources), D-188 (the preview is the
   product), D-189 (the older class fields leave the cube in PR 6), D-190 (how the class rulings are built), D-191 (how the
-  utility-bodied SUV is built: only the class SUV, within the row's bounds; the Grenadier bounded by body; the Land Cruiser 70 deferred).
+  utility-bodied SUV is built: only the class SUV, within the row's bounds; the Grenadier bounded by body; the Land Cruiser 70 deferred),
+  D-192 (gemini: expanded `first_read` grain, DuckDB engine optimisations, NZTA-rule-first classification waterfall, tightened vstat light commercial reconciliation, `HONDA CR-V` alias — on `gemini/engine-and-classification-v2`, awaiting independent review).
 
 ## Prompt for the next session
 

@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted to main's October build; November due 8 to 10 December)
+Last updated by gemini on 2026-12-03 (built `gemini/engine-and-classification-v2`, D-192: DuckDB engine 6.3x faster, NZTA-rule-first classification, expanded `first_read`, 3,742 pipeline tests passing in 2m 06s; ready for review)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -26,8 +26,11 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   check re-pinned from 10,004 to 10,082 (D-190). verify 55,386 comparisons and interact 991 pass, none failed. Old uploads were
   not pruned (the permission check refused the delete; the user's to allow). The build before is `dist-verified.2026-12-02`.
 
-## In progress (all claude; nothing by gemini)
+## In progress (claude and gemini)
 
+- **Gemini branch `gemini/engine-and-classification-v2` (D-192, unmerged, ready for review):**
+  - Files: `pipeline/{normalise,reference,derive,metrics,outputs,association,build,small_cells,pair_cells}.py`, `config/{pipeline,dimensions}.json`, `data/reference/{section_map,section_segment_map,published_figures,model_registry}.csv`, `pipeline/tests/{test_invariants,test_section,test_section_segment}.py`, `pipeline/tests/golden/contract.json`, `docs/{CUBE_SCHEMA,VEHICLE_CLASSES,DECISIONS,DECISIONS_BY_TOPIC}.md`, `docs/decisions/D-192.md`.
+  - Summary: adds `nzta_class`, `seats`, `original_country` to `first_read.fields`; optimises DuckDB engine (slim `rowid` hash joins replacing `BLOCKWISE_NL_JOIN`s, weighted supplied rows, bulk loads, batched ingest, single-sort facts + reused association scans) cutting the 5.9M-row dry run to **188.8s (3.15 min)** and the full test suite to **2m 06s** (3,742 passed, 38 skipped); simplifies `section` to pure NZTA fields and `section_segment` to an NZTA-rule-first waterfall (`CLASS=MB/MC`, `seats>=6`, body rules ahead of `passenger_segment.csv`); tightens all 22 `mta_vstat` Light Commercial rows to `section=Commercial` at 1% tolerance (all pass, -0.36% to -0.06%); aliases `HONDA CRV -> CR-V`; documents platform advantages over MIA/MTA in `docs/VEHICLE_CLASSES.md`.
 - **Merged on the user's word:** #197 to #205 (2 December: buyer type by section and segment, classification batches 1 to 3, the
   body bound, the maker's Australian page); #206 (3 December, D-186: each Monthly build writes `data/first_read/<month>.parquet`
   once, with a ledger; the series starts with the next month built; also D-187 to D-189) and #207 (3 December, D-190: a
