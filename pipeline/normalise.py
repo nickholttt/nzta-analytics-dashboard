@@ -167,30 +167,27 @@ def build_rows(con, cfg) -> None:
     number = f"TRY_CAST({fuel} AS DOUBLE)"
     # Match columns compare against the raw motive power, vehicle type and vehicle year, and the import status label.
     # A vehicle with no vehicle year matches no row that bounds it.
-    condition_values = {
-        "motive_power": f"s.{quote(engine['field'])}",
-        "import_status": "st.label",
-        "vehicle_type": f"s.{quote(vehicle['field'])}",
-        reference.YEAR_FROM: "s.vehicle_year",
-        reference.YEAR_TO: "s.vehicle_year",
-    }
-
-    def matches(alias: str) -> str:
+    def matches(alias: str, row_alias: str, status_expr: str) -> str:
+        cond_vals = {
+            "motive_power": f"{row_alias}.{quote(engine['field'])}",
+            "import_status": status_expr,
+            "vehicle_type": f"{row_alias}.{quote(vehicle['field'])}",
+            reference.YEAR_FROM: f"{row_alias}.vehicle_year",
+            reference.YEAR_TO: f"{row_alias}.vehicle_year",
+        }
         parts = []
         for c in b["model_registry_conditions"]:
             column = f"{alias}.{quote(c)}"
             if c in reference.RANGE_CONDITIONS:
-                parts.append(f"({column} IS NULL OR {condition_values[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
+                parts.append(f"({column} IS NULL OR {cond_vals[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
             else:
-                parts.append(f"({column} IS NULL OR {column} = {condition_values[c]})")
+                parts.append(f"({column} IS NULL OR {column} = {cond_vals[c]})")
         return " AND ".join(parts)
 
     # Hybrid classification applies only to vehicles recorded under a hybrid code, keyed on the make and model after brand
     # aliases and model overrides. Its override replaces the motive power every later lookup sees; the recorded value
     # stays alongside.
     motive = quote(engine["field"])
-    make_final = "coalesce(pr.target_make, bk.canonical)"
-    model_final = f"coalesce(pr.model_canonical, ma.model_canonical, {model})"
     source_hybrid = ", ".join(lit(k) for k in sorted(hybrids["source_hybrid"])) or "NULL"
     resolved = f"coalesce(hy.target, s.{motive})"
     # The model's class (passenger_segment.csv, pipeline.json model_classes): a row of the file applies when the vehicle's year and
@@ -198,37 +195,84 @@ def build_rows(con, cfg) -> None:
     # mass or body meets no row that bounds it, as in the match columns above. Each file has a join and a column of its own.
     classes = reference.model_class_blocks(cfg)
 
-    def model_class_match(i: int, mc: dict) -> str:
-        year, mass, a = f"s.{quote(mc['year_field'])}", f"s.{quote(mc['gvm_field'])}", f"mc{i}"
-        # Pre-expanded in reference.model_class_tables: one row per allowed body_type, or NULL for any body.
-        # With no recorded body, `a.body_type = s.<body_field>` is NULL and a body-bounded row is not met.
-        body = [f"({a}.body_type IS NULL OR {a}.body_type = s.{quote(mc['body_field'])})"] if "body_field" in mc else []
-        return " AND ".join([
-            f"{a}.make = {make_final} AND {a}.model_key = {model_final}",
-            f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))", f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
-            f"({a}.gvm_min IS NULL OR {mass} >= CAST({a}.gvm_min AS BIGINT))", f"({a}.gvm_max IS NULL OR {mass} <= CAST({a}.gvm_max AS BIGINT))",
+    # Collect the slim set of `src` columns needed by the conditional reference lookups.
+    # Running promotion, hybrid and model_class as INNER HASH JOINs on (make, model_key) with residual predicates in
+    # WHERE — then LEFT JOINing back by `src.rowid` — prevents DuckDB from falling back to O(N*M) BLOCKWISE_NL_JOINs
+    # when LEFT JOINs carry OR/range predicates, while preserving duplicate-row detection identically.
+    key_fields = list(dict.fromkeys([
+        engine["field"],
+        vehicle["field"],
+        "vehicle_year",
+        *(f for mc in classes for f in (mc["year_field"], mc["gvm_field"], *([mc["body_field"]] if "body_field" in mc else []))),
+    ]))
+    key_select = ", ".join(f"s.{quote(f)}" for f in key_fields)
+
+    def model_class_cte(i: int, mc: dict) -> str:
+        year, mass, a = f"k.{quote(mc['year_field'])}", f"k.{quote(mc['gvm_field'])}", f"mc{i}"
+        body = [f"({a}.body_type IS NULL OR {a}.body_type = k.{quote(mc['body_field'])})"] if "body_field" in mc else []
+        where = " AND ".join([
+            f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))",
+            f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
+            f"({a}.gvm_min IS NULL OR {mass} >= CAST({a}.gvm_min AS BIGINT))",
+            f"({a}.gvm_max IS NULL OR {mass} <= CAST({a}.gvm_max AS BIGINT))",
             *body,
         ])
+        return (
+            f"mc{i}_m AS (\n"
+            f"            SELECT k.__rid, {a}.value\n"
+            f"            FROM keys k\n"
+            f"            JOIN {reference.model_class_table(mc)} {a} ON {a}.make = k.make_final AND {a}.model_key = k.model_final\n"
+            f"            WHERE {where}\n"
+            f"        )"
+        )
 
+    class_ctes = "".join(f",\n        {model_class_cte(i, mc)}" for i, mc in enumerate(classes))
     class_columns = "".join(f"mc{i}.value AS {quote(mc['column'])},\n            " for i, mc in enumerate(classes))
-    class_joins = "\n        ".join(f"LEFT JOIN {reference.model_class_table(mc)} mc{i} ON {model_class_match(i, mc)}" for i, mc in enumerate(classes))
+    class_joins = "\n        ".join(f"LEFT JOIN mc{i}_m mc{i} ON s.rowid = mc{i}.__rid" for i in range(len(classes)))
     # One flag per scope config lists, each in a column of its own name: the vehicle type is counted by that scope and the
     # import status is in scope.
     scope_sql = " ".join(f"(vs.{quote(name)} = {true} AND st.in_scope = {true}) AS {quote(name)}," for name in scopes)
     con.execute(f"""
         CREATE OR REPLACE TABLE rows AS
+        WITH pr_m AS (
+            SELECT s2.rowid AS __rid, pr.target_make, pr.model_canonical
+            FROM src s2
+            JOIN ref_status st2 ON s2.{quote(status['field'])} = st2.key
+            JOIN ref_brand_keys bk2 ON s2.{quote(b['make_field'])} = bk2.key
+            JOIN ref_promotion pr ON pr.make = bk2.canonical AND pr.model_key = s2.{quote(b['model_field'])}
+            WHERE {matches('pr', 's2', 'st2.label')}
+        ),
+        keys AS MATERIALIZED (
+            SELECT s.rowid AS __rid,
+                {key_select},
+                st.label AS status_label,
+                bk.canonical AS make_key,
+                coalesce(pr.target_make, bk.canonical) AS make_final,
+                coalesce(pr.model_canonical, ma.model_canonical, {model}) AS model_final
+            FROM src s
+            JOIN ref_status st ON s.{quote(status['field'])} = st.key
+            LEFT JOIN ref_brand_keys bk ON {make} = bk.key
+            LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
+            LEFT JOIN pr_m pr ON s.rowid = pr.__rid
+        ),
+        hy_m AS (
+            SELECT k.__rid, hy.target, hy.hybrid_type, hy.confidence
+            FROM keys k
+            JOIN ref_hybrid hy ON hy.make = k.make_final AND hy.model_key = k.model_final
+            WHERE k.{motive} IN ({source_hybrid}) AND {matches('hy', 'k', 'k.status_label')}
+        ){class_ctes}
         SELECT s.* REPLACE ({resolved} AS {motive}),
             s.{motive} AS {quote(engine['field'] + SOURCE_SUFFIX)},
             hy.hybrid_type AS hybrid_class,
             hy.confidence AS hybrid_confidence,
             {class_columns}{scope_sql}
             (st.fleet_entry = {true}) AS fleet_entry,
-            st.label AS status_label,
+            k.status_label AS status_label,
             CASE WHEN s.registration_year IS NOT NULL AND s.registration_month BETWEEN 1 AND 12
                  THEN make_date(CAST(s.registration_year AS INTEGER), CAST(s.registration_month AS INTEGER), 1) END AS reg_month,
-            bk.canonical AS make_key,
-            {make_final} AS make_final,
-            {model_final} AS model_final,
+            k.make_key AS make_key,
+            k.make_final AS make_final,
+            k.model_final AS model_final,
             CASE WHEN eng.key IS NULL THEN NULL ELSE eng.flag = {true} END AS has_engine,
             {number} AS fc_value,
             CASE WHEN {fuel} IS NULL THEN 'missing'
@@ -238,11 +282,8 @@ def build_rows(con, cfg) -> None:
         FROM src s
         JOIN ref_vehicle_scope vs ON s.{quote(vehicle['field'])} = vs.key
         JOIN ref_status st ON s.{quote(status['field'])} = st.key
-        LEFT JOIN ref_brand_keys bk ON {make} = bk.key
-        LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
-        LEFT JOIN ref_promotion pr ON pr.make = bk.canonical AND pr.model_key = {model} AND {matches('pr')}
-        LEFT JOIN ref_hybrid hy ON hy.make = {make_final} AND hy.model_key = {model_final}
-            AND s.{motive} IN ({source_hybrid}) AND {matches('hy')}
+        JOIN keys k ON s.rowid = k.__rid
+        LEFT JOIN hy_m hy ON s.rowid = hy.__rid
         {class_joins}
         LEFT JOIN ref_engine eng ON {resolved} = eng.key
     """)

@@ -727,6 +727,10 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     # Before a supplied source replaces `src`: the register's own vehicles of the snapshot month, as first read (D-186).
     first = first_read.stage(con, cfg, snapshot_month, source, staged_archive, staging.parent / "first_read", publish,
                              not archive_path.exists(), aborts, warnings)
+    # Free the register's large tables from memory before building supplied datasets.
+    con.execute("DROP TABLE IF EXISTS dims")
+    con.execute("DROP TABLE IF EXISTS rows")
+    con.execute("DROP TABLE IF EXISTS src")
 
     supplied_totals: dict[str, dict[str, int]] = {}
     supplied_files: dict[str, dict[str, str]] = {}
