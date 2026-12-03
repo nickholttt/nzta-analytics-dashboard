@@ -1,0 +1,25 @@
+{
+  "months": {
+    "2026-11": {
+      "sha256": "8fe565211f7f99befa3492c2ac09a5c0606c85305f2193fa8bdbdef2fe2fad06",
+      "vehicles": 27170,
+      "groups": 7628,
+      "single_vehicle_groups": 5296,
+      "columns": [
+        "registration_year",
+        "registration_month",
+        "import_status",
+        "vehicle_type",
+        "make",
+        "model",
+        "body_type",
+        "gvm",
+        "vehicle_year",
+        "motive_power",
+        "industry_model_code",
+        "mvma_model_code",
+        "vehicles"
+      ]
+    }
+  }
+}
