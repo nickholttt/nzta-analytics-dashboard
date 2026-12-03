@@ -126,8 +126,8 @@
       },
       "all_time": {
        "vehicles": 29,
-       "not_known": 4,
-       "coverage": 0.8621
+       "not_known": 2,
+       "coverage": 0.931
       },
       "warn_below_coverage": 0.75,
       "live_at_coverage": 0.7,
@@ -177,7 +177,7 @@
      "file": "associations/registrations_surviving.json",
      "dimensions": 22,
      "pairs": 231,
-     "not_findings": 31,
+     "not_findings": 32,
      "left_out": {}
     },
     "unmapped_rates": {
@@ -604,8 +604,8 @@
       },
       "all_time": {
        "vehicles": 29,
-       "not_known": 4,
-       "coverage": 0.8621
+       "not_known": 2,
+       "coverage": 0.931
       },
       "warn_below_coverage": 0.75,
       "live_at_coverage": 0.7,
@@ -793,7 +793,7 @@
     "last": "2026-09"
    }
   },
-  "payload_bytes": 155675,
+  "payload_bytes": 155866,
   "warnings": [
    "registrations_surviving.make: unmapped rate over the trailing 12 months is 1.92% (1 of 52 in-scope rows), above the 0.5% warning level; the run aborts above 2%, 0 rows away",
    "registrations_surviving: 2026-08 count deviates +340% from the median of the previous 12 months",
@@ -1011,29 +1011,29 @@
     [
      "2026-08-01",
      "Passenger car",
-     28,
+     30,
      62,
-     115.1,
-     24,
-     25
+     112.5,
+     23,
+     27
     ],
     [
      "2026-08-01",
      "People mover",
-     1,
+     3,
      62,
-     null,
-     0,
-     1
+     11.6,
+     2,
+     3
     ],
     [
      "2026-08-01",
      "SUV",
-     16,
+     17,
      62,
-     79.1,
-     13,
-     13
+     83.1,
+     14,
+     14
     ],
     [
      "2026-08-01",
@@ -1056,11 +1056,11 @@
     [
      "2026-08-01",
      "Unknown",
-     8,
-     62,
-     19.0,
      3,
-     8
+     62,
+     6.0,
+     1,
+     3
     ],
     [
      "2026-08-01",
@@ -7860,7 +7860,7 @@
    "rows": [
     [
      "1965-04-01",
-     "Unknown",
+     "Passenger car",
      1,
      1,
      null,
@@ -7869,7 +7869,7 @@
     ],
     [
      "1998-01-01",
-     "Unknown",
+     "Passenger car",
      1,
      1,
      null,
@@ -7941,7 +7941,7 @@
     ],
     [
      "2025-11-01",
-     "Passenger car",
+     "People mover",
      1,
      2,
      6.2,
@@ -7977,7 +7977,7 @@
     ],
     [
      "2026-01-01",
-     "Unknown",
+     "People mover",
      1,
      2,
      5.4,
@@ -8068,11 +8068,11 @@
     [
      "2026-05-01",
      "Passenger car",
-     3,
+     4,
      6,
-     14.0,
-     3,
-     3
+     21.6,
+     4,
+     4
     ],
     [
      "2026-05-01",
@@ -8080,15 +8080,6 @@
      1,
      6,
      8.4,
-     1,
-     1
-    ],
-    [
-     "2026-05-01",
-     "Unknown",
-     1,
-     6,
-     7.6,
      1,
      1
     ],
@@ -8158,20 +8149,20 @@
     [
      "2026-08-01",
      "Passenger car",
-     5,
-     11,
-     17.9,
      4,
-     4
+     11,
+     13.9,
+     3,
+     3
     ],
     [
      "2026-08-01",
      "SUV",
-     5,
+     6,
      11,
-     22.2,
-     4,
-     4
+     26.2,
+     5,
+     5
     ],
     [
      "2026-08-01",
@@ -15062,10 +15053,10 @@
    ],
    "rows": [
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
      "Unknown"
@@ -15092,7 +15083,7 @@
      "SUV"
     ],
     [
-     "Passenger car"
+     "People mover"
     ],
     [
      "SUV"
@@ -15104,7 +15095,7 @@
      "Passenger car"
     ],
     [
-     "Unknown"
+     "People mover"
     ],
     [
      "Passenger car"
@@ -15155,7 +15146,7 @@
      "Ute"
     ],
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
      "Passenger car"
@@ -15209,7 +15200,7 @@
      "SUV"
     ],
     [
-     "Passenger car"
+     "SUV"
     ],
     [
      "Passenger car"
@@ -16265,16 +16256,16 @@
      "a": "age_at_registration_band",
      "b": "section_segment",
      "all": {
-      "v": 0.2215,
+      "v": 0.3074,
       "vehicles": 53,
       "values_a": 7,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.2587,
+      "v": 0.3326,
       "vehicles": 48,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -16605,16 +16596,16 @@
      "a": "built_in",
      "b": "section_segment",
      "all": {
-      "v": 0.4625,
+      "v": 0.3466,
       "vehicles": 55,
       "values_a": 11,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4264,
+      "v": 0.348,
       "vehicles": 50,
       "values_a": 10,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -16928,16 +16919,16 @@
      "a": "engine_size_band",
      "b": "section_segment",
      "all": {
-      "v": 0.5004,
+      "v": 0.4054,
       "vehicles": 55,
       "values_a": 8,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4699,
+      "v": 0.4166,
       "vehicles": 50,
       "values_a": 7,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -17244,16 +17235,16 @@
      "a": "heritage_country",
      "b": "section_segment",
      "all": {
-      "v": 0.4472,
+      "v": 0.3273,
       "vehicles": 55,
       "values_a": 9,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4101,
+      "v": 0.3307,
       "vehicles": 50,
       "values_a": 8,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -17533,16 +17524,16 @@
      "a": "import_status",
      "b": "section_segment",
      "all": {
-      "v": 0.4514,
+      "v": 0.4032,
       "vehicles": 56,
       "values_a": 2,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4778,
+      "v": 0.485,
       "vehicles": 51,
       "values_a": 2,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -17820,16 +17811,16 @@
      "a": "make",
      "b": "section_segment",
      "all": {
-      "v": 0.5175,
+      "v": 0.2962,
       "vehicles": 55,
       "values_a": 25,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4807,
+      "v": 0.3282,
       "vehicles": 50,
       "values_a": 23,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -18093,16 +18084,16 @@
      "a": "market_type",
      "b": "section_segment",
      "all": {
-      "v": 0.9073,
+      "v": 0.7894,
       "vehicles": 56,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.9054,
+      "v": 0.8099,
       "vehicles": 51,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": [
       {
@@ -18377,16 +18368,16 @@
      "a": "model",
      "b": "section_segment",
      "all": {
-      "v": 0.5316,
+      "v": 0.4561,
       "vehicles": 52,
       "values_a": 39,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.5164,
+      "v": 0.4564,
       "vehicles": 51,
       "values_a": 39,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -18598,16 +18589,16 @@
      "a": "nz_assembled",
      "b": "section_segment",
      "all": {
-      "v": 0.2259,
+      "v": 0.1306,
       "vehicles": 51,
       "values_a": 2,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.1938,
+      "v": 0.0413,
       "vehicles": 47,
       "values_a": 2,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -18807,18 +18798,22 @@
      "a": "nzta_class",
      "b": "section_segment",
      "all": {
-      "v": 0.5666,
+      "v": 0.6327,
       "vehicles": 54,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.5939,
+      "v": 0.6237,
       "vehicles": 49,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": [
+      {
+       "kind": "same_field",
+       "basis": null
+      },
       {
        "kind": "true_by_definition",
        "basis": "by_definition_inferred"
@@ -19023,16 +19018,16 @@
      "a": "owner_country",
      "b": "section_segment",
      "all": {
-      "v": 0.4927,
+      "v": 0.3896,
       "vehicles": 55,
       "values_a": 7,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.474,
+      "v": 0.4401,
       "vehicles": 50,
       "values_a": 6,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -19193,16 +19188,16 @@
      "a": "parent_group",
      "b": "section_segment",
      "all": {
-      "v": 0.5758,
+      "v": 0.3958,
       "vehicles": 55,
       "values_a": 21,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.5509,
+      "v": 0.4303,
       "vehicles": 50,
       "values_a": 19,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -19491,16 +19486,16 @@
      "a": "powertrain",
      "b": "section_segment",
      "all": {
-      "v": 0.4437,
+      "v": 0.4177,
       "vehicles": 55,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.4188,
+      "v": 0.3954,
       "vehicles": 50,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -19613,13 +19608,13 @@
       "v": 0.0,
       "vehicles": 55,
       "values_a": 4,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
       "v": 0.0,
       "vehicles": 50,
       "values_a": 4,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": []
     },
@@ -19712,18 +19707,23 @@
      "a": "seats_band",
      "b": "section_segment",
      "all": {
-      "v": 0.0323,
+      "v": 0.091,
       "vehicles": 51,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
       "v": 0.0,
       "vehicles": 47,
       "values_a": 5,
-      "values_b": 6
+      "values_b": 7
      },
-     "relation": []
+     "relation": [
+      {
+       "kind": "same_field",
+       "basis": null
+      }
+     ]
     },
     {
      "a": "seats_band",
@@ -19797,16 +19797,16 @@
      "a": "section",
      "b": "section_segment",
      "all": {
-      "v": 0.8005,
+      "v": 0.7886,
       "vehicles": 56,
       "values_a": 3,
-      "values_b": 6
+      "values_b": 7
      },
      "trailing": {
-      "v": 0.796,
+      "v": 0.7828,
       "vehicles": 51,
       "values_a": 3,
-      "values_b": 6
+      "values_b": 7
      },
      "relation": [
       {
@@ -19918,15 +19918,15 @@
      "a": "section_segment",
      "b": "segment",
      "all": {
-      "v": 0.9802,
+      "v": 0.9701,
       "vehicles": 55,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 4
      },
      "trailing": {
-      "v": 0.978,
+      "v": 0.9668,
       "vehicles": 50,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 4
      },
      "relation": [
@@ -19944,15 +19944,15 @@
      "a": "section_segment",
      "b": "segment_group",
      "all": {
-      "v": 0.9707,
+      "v": 0.9608,
       "vehicles": 55,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 3
      },
      "trailing": {
-      "v": 0.9676,
+      "v": 0.9565,
       "vehicles": 50,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 3
      },
      "relation": [
@@ -19987,15 +19987,15 @@
      "a": "section_segment",
      "b": "vehicle_type",
      "all": {
-      "v": 0.9623,
+      "v": 0.9526,
       "vehicles": 56,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 2
      },
      "trailing": {
-      "v": 0.9583,
+      "v": 0.9476,
       "vehicles": 51,
-      "values_a": 6,
+      "values_a": 7,
       "values_b": 2
      },
      "relation": [

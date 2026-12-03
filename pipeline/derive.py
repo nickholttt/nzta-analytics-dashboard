@@ -91,7 +91,10 @@ def needed_fields(cfg, spec: dict) -> set[str]:
     kind, b = spec["kind"], cfg.pipeline["brand"]
     if kind == ORDERED_RULES:
         fields = set(cfg.pipeline["fields"])
-        return set().union(*(({t["field"]} if t["field"] in fields else row_column_reads(cfg, t["field"])) for t in spec["tests"]))
+        required = [t for t in spec["tests"] if not t.get("optional")]
+        if not required:
+            return set()
+        return set().union(*(({t["field"]} if t["field"] in fields else row_column_reads(cfg, t["field"])) for t in required))
     if kind == "lookup":
         return set(lookup_keys(spec, "a lookup block"))
     if kind == "raw":

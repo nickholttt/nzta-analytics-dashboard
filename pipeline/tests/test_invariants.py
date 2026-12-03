@@ -33,7 +33,7 @@ VOCABULARY_COLUMNS = {
     "buyer_type_map.csv": ["nzta_owner_type", "nzta_vehicle_usage", "buyer_type"],
     "market_type_map.csv": ["vehicle_types", "body_types", "nzta_classes", "market_type"],
     "section_map.csv": ["vehicle_types", "body_types", "section"],
-    "section_segment_map.csv": ["vehicle_types", "body_types", "segment"],
+    "section_segment_map.csv": ["vehicle_types", "body_types", "nzta_classes", "segment"],
     "passenger_segment.csv": ["models", "match_body_types"],
 }
 
