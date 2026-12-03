@@ -31,6 +31,7 @@ Topics:
 
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
+- [D-192](decisions/D-192.md) 2026-12-03 — NZTA-rule-first classification, DuckDB engine optimisation (3.15 min build), and expanded first-read grain
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first, tests only before a build, and is tried on the 1st to the 20th
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
@@ -106,10 +107,11 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
-- [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
+- [D-192](decisions/D-192.md) 2026-12-03 — NZTA-rule-first classification, DuckDB engine optimisation (3.15 min build), and expanded first-read grain
+- [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy. Later: [D-192](decisions/D-192.md)
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
-- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field. Later: [D-192](decisions/D-192.md)
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
@@ -142,7 +144,8 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
-- [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
+- [D-192](decisions/D-192.md) 2026-12-03 — NZTA-rule-first classification, DuckDB engine optimisation (3.15 min build), and expanded first-read grain
+- [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy. Later: [D-192](decisions/D-192.md)
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
@@ -269,6 +272,7 @@ Figures by where the owner lives, boundaries, market areas.
 
 The MIA, the MTA's vstat and Stats NZ beside ours, reconciliation, known gaps, older months.
 
+- [D-192](decisions/D-192.md) 2026-12-03 — NZTA-rule-first classification, DuckDB engine optimisation (3.15 min build), and expanded first-read grain
 - [D-187](decisions/D-187.md) 2026-12-02 — New-vehicle counts come from the register as first read, from the first frozen month on
 - [D-172](decisions/D-172.md) 2026-11-29 — The preview's Areas map shows one place at a time: country by region, region by district, district by postcode. Later: [D-173](decisions/D-173.md)
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
@@ -488,6 +492,8 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-192](decisions/D-192.md) amends [D-191](decisions/D-191.md): `section_map.csv` returns to pure NZTA statutory fields (no nameplate lookup); `section_segment_map.csv` puts NZTA `CLASS`, `seats`, and body rules ahead of `passenger_segment.csv`
+- [D-192](decisions/D-192.md) extends [D-186](decisions/D-186.md): adds `nzta_class`, `seats`, and `original_country` to `first_read.fields` before the first month freezes
 - [D-183](decisions/D-183.md) extends [D-177](decisions/D-177.md): a row of the nameplate list may be bounded by body type; no row, class or published figure but the Polestar 4's changes
 - [D-185](decisions/D-185.md) amends [D-177](decisions/D-177.md): the maker's Australian page counts as its own; another market's and Wikipedia stay medium
 - [D-181](decisions/D-181.md) supersedes [D-064](decisions/D-064.md): the schedule only: tried on the 1st to the 20th; tests only before a build
