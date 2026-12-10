@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-03 (#209 and #211 merged; vcore.co.nz promoted to main's October build; November due 8 to 10 December)
+Last updated by claude on 2026-12-10 (November built on 3 December; PR 3, batch 4, open; gemini's #213 and #214 open)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -9,29 +9,27 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 ## Live now
 
 - **The pipeline** runs on `main`, tried on the 1st to the 20th (D-181): a check first; tests and build only when a month
-  is due. The last build: 26 November, snapshot 2026-10 (`cube-2026-10`); on 2 December the source was unchanged.
+  is due. The last build: 3 December, snapshot 2026-11 (`cube-2026-11`), earlier than the 8th to 10th expected; it wrote
+  `data/first_read/2026-11.parquet` (27,170 vehicles, the 12 fields of D-186). Scheduled checks ran 4 to 9 December, none due.
 - **Datasets**: `registrations_surviving` (D-157), `fleet`, `new_registrations` (from January 2021, D-158),
   `registrations_cars_long_run`. The dashboard store holds January 2021 to November 2026 with the weight (D-180, #194);
-  November waits for the register's November build. Buyer type is published (D-159); section and segment reach the
-  cube at the next build. Every build sets 389 published figures beside ours (D-149 to D-153).
+  Buyer type is published (D-159); section and segment were due in the cube at the November build (inferred — confirm). Every build sets 389 published figures beside ours (D-149 to D-153).
 - **The site's code is on `main`; nothing in `src/` is deployed.** The canvas reads the narrow fact tables (#172).
 - **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
-  for search results. **Promoted on 2 December on the user's word:** both now serve the same build (sections and one Vehicles
-  control, Brands by area, the use card, the cross table, classification batches 1 and 2); vcore.co.nz passed 20 live checks and
-  the cross-table probe's 52 after it. The build before is kept in the preview folder as `dist-before-promote-2026-12-02`.
-  **Promoted 3 December on the user's word ("promote"): vcore.co.nz and the development copy serve the same build** (`dist-verified`
-  and `dist-dev`; 100 live checks passed on each). That build: a dry build of `main` at ef67513 (#206, #207, #209)
-  on the October register, the store read from a copy trimmed to October, swapped into `public/data` (the copy before is
-  `public/data.previous`, the one before that `public/data.before-2026-12-02`), exported and uploaded. Market type's October SUV
-  check re-pinned from 10,004 to 10,082 (D-190). verify 55,386 comparisons and interact 991 pass, none failed. Old uploads were
-  not pruned (the permission check refused the delete; the user's to allow). The build before is `dist-verified.2026-12-02`.
+  for search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207,
+  #209; `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed).
+  The builds before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **Not yet rebuilt on November.**
 
-## In progress (all claude; nothing by gemini)
+## In progress (claude and gemini)
 
-- **Merged on the user's word:** #197 to #205 (2 December: buyer type by section and segment, classification batches 1 to 3, the
-  body bound, the maker's Australian page); #206 (3 December, D-186: each Monthly build writes `data/first_read/<month>.parquet`
-  once, with a ledger; the series starts with the next month built; also D-187 to D-189) and #207 (3 December, D-190: a
-  passenger-registered ute is Commercial and a Ute, Sports is a tag, one nameplate list for Market type and Segment).
+- **claude, `claude/classify-batch-4` (PR 3, worktree `nzta-batch4`):** `data/reference/passenger_segment.csv` only. 269 rows from
+  the researched names, each quote checked word for word against its article; 7 low rows raised from makers' pages. One
+  independent review (Opus): 8 findings confirmed and fixed, 2 refuted; narrow re-check run. Trailing-12-month passenger vehicles
+  with no row 1,420 to 1,040 (October register); all time 12.70% to 7.90%. Pull request open, to merge on the user's word.
+- **gemini, `gemini/engine-and-first-read` (#213) and `gemini/engine-and-classification-v2` (#214, D-192), open, green:** the
+  pipeline engine (`pipeline/*.py`), `config/{pipeline,dimensions}.json`, `data/reference/{section_map,section_segment_map,
+  published_figures,model_registry}.csv`, the golden contract, `docs/{CUBE_SCHEMA,VEHICLE_CLASSES}.md`. Claude does not touch these.
+- **Merged on the user's word:** #197 to #211 (2 and 3 December: D-186 to D-191); the records hold the detail.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
@@ -41,16 +39,8 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 - **Industry reports (outside the repository, the user's: private, surfaced only in chat):** rebuilt 3 December on `main`'s rules,
   year to date October 2026 and September 2026 (26 pages each, `out/` in `industry-report`, sent to the user). `industry-report` and
   `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
-- **The Monthly build:** last run 30 November; GitHub started no scheduled run on 1, 2 or 3 December (by 20:00 UTC on 2 December;
-  the slot is 06:17 UTC and runs had started 9 to 13 hours late). `--check-only` on 3 December (NZ): the register is still at 2026-10,
-  so nothing is lost yet. The user (3 December): November reaches the open data on the 8th, 9th or 10th of December (other
-  agencies get it earlier). If no scheduled run starts by then, a run started by hand (workflow_dispatch) builds it.
-- **#209 (2b, D-191), merged 3 December on the user's word:** a passenger-registered ute whose nameplate the list calls an SUV is
-  Passenger and an SUV in all three class fields (704 vehicles of the register; 40 first registered since 2021; one used import in October
-  2026). The Ineos Grenadier's row is bounded to the station wagon body (the Quartermaster pickup stays a Ute). Reviewed once, re-checked.
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
-- Worktrees: as before, and two new ones: `nzta-first-read` (#206) and `nzta-class-rulings` (#207, with a local branch
-  `claude/class-rulings-asbuilt`, the builder's commits before two text fixes were folded into the first).
+- Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings` and `nzta-batch4`.
 
 ## Raw files on this computer (gitignored)
 
@@ -76,6 +66,11 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
    them) and a leased vehicle is registered to its leasing company (Business). D-182.
 
 ## Where docs and code disagree (noted, not changed)
+
+- **#214 (gemini, unmerged) against the records:** its `section_map.csv` makes every passenger-registered vehicle Passenger,
+  where D-190 (the user's ruling of 2 December) makes a passenger-registered ute Commercial and D-192's own text says Commercial;
+  its `section_segment_map.csv` adds a six-seat people-mover rule, the seat bound the user parked on 2 December (D-184). D-192
+  also expands the first-read grain "before November freezes", but November froze on 3 December with the old grain.
 
 - **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides counts
   under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
