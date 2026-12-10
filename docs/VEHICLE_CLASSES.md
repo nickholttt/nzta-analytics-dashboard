@@ -46,8 +46,10 @@ datasets' scope (`vehicle_scope.csv`, `trade_scope`), so only the fleet counts t
 - **Passenger section.** A nameplate list, `passenger_segment.csv`, keyed on canonical make and model (with optional vehicle-year,
   GVM and body-type bounds where one name changed kind or is two kinds by body): Passenger car, SUV or People mover, and a `tags` column that may mark a nameplate **Sports**, a fact about it and not a class (the owner's
   ruling of 2 December 2026, D-190: a sports car takes the class the maker gives it, a Passenger car unless the maker calls it an SUV; nothing
-  publishes the tag yet). A nameplate with no row is **Unknown**,
-  never guessed. A three-wheeler registered as a passenger vehicle is Other, with no list asked, and a ute registered as one is a Ute unless the list calls its nameplate an SUV (above). **A people mover is a wagon or van body with more than five
+  publishes the tag yet). A nameplate with no row is a **Passenger car** when its body is a saloon, sports car or convertible, a
+  provisional class from the body alone (the owner's ruling of 11 December 2026, D-193), and **Unknown** otherwise: a station wagon,
+  hatchback or van with no row is never guessed, since it could be any of the three. The nameplate rules come first, so the
+  maker's word decides wherever the list has a row. A three-wheeler registered as a passenger vehicle is Other, with no list asked, and a ute registered as one is a Ute unless the list calls its nameplate an SUV (above). **A people mover is a wagon or van body with more than five
   seats** (the seven-seat Sienta is one; the five-seat Spade, Porte and Solio are Passenger cars). The seat count separates a people
   mover from a passenger car only: a seven-seat vehicle its maker calls an SUV (Everest, Sorento, Tiggo 9) stays an SUV, and one its
   maker calls an MPV or people mover (the eight-seat Carnival) is a People mover.

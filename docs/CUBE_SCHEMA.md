@@ -476,7 +476,8 @@ here, and it has no `dimension_coverage` entry: `section_segment`'s guard is ove
 `section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
 D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
-and `not_known` is Unknown, the value for a nameplate the list has no row for. It is live for `new_registrations` as well since D-180, a column of
+and `not_known` is Unknown, the value for a nameplate the list has no row for, unless its body is a saloon, sports car or convertible, which
+is a Passenger car from its body alone and counts as placed (D-193; `market_type`'s guard still measures the list alone). It is live for `new_registrations` as well since D-180, a column of
 its table and a slice, with a `dimension_coverage` entry of its own read over that dataset's new passenger vehicles of the trailing window.
 
 `nz_assembled` (NZTA's flag for a vehicle assembled or built in New Zealand or imported built up,
