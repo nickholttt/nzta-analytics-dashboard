@@ -1488,19 +1488,20 @@ read by the same kind, and held to a coverage threshold (invariant 4). It places
 registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
 `passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
 gives one dimension and the passenger rows must sit in it.
-- **Passenger-registered** (rules 1 to 7): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) whose
+- **Passenger-registered** (rules 1 to 8): a three-wheeler (body motorcycle) is Other, with no list asked; a ute (body utility) whose
   nameplate the list calls an SUV is an SUV (rule 2, D-191), and every other ute is a Ute at any weight, whatever else its nameplate is
   (rule 3, D-190); otherwise the class of the
-  nameplate, in its own words (Passenger car, SUV or People mover), and **Unknown** for a nameplate with no row, or whose
-  vehicle year or mass is outside the bounds of its row.
-- **Goods vehicles** (rules 8 to 13): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
+  nameplate, in its own words (Passenger car, SUV or People mover); for a nameplate with no row, or whose vehicle year, mass or
+  body is outside the bounds of its row, a **Passenger car** when its body is a saloon, sports car or convertible (rule 7, a
+  provisional class from the body, D-193) and **Unknown** for every other body (rule 8).
+- **Goods vehicles** (rules 9 to 14): a cab-chassis over 3,500 kg is a Truck; a ute body at any weight, and a cab-chassis up to the
   line or with no recorded GVM (as Market type's rule 4), is a Ute; a light or heavy van body is a Van (NZTA's heavy van body also holds
   some box-bodied light trucks the register cannot tell apart); a truck, flat-deck or articulated body is a Truck, whatever its weight;
-  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 13: the section does not look at the body above
+  a goods-rated station wagon is Other; and any other body over 3,500 kg is a Truck (rule 14: the section does not look at the body above
   that line, so this does not either; no vehicle of the 2026-10 register reaches it). A goods vehicle of a body no rule names at 3,500 kg or less
   reads `__UNMAPPED__` and stops the build, however few.
-- **Bus, Motor caravan, Special purpose** (rules 14 to 16): by type, whatever the body and weight.
-- **The nine other types** (rules 17 to 19, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
+- **Bus, Motor caravan, Special purpose** (rules 15 to 17): by type, whatever the body and weight.
+- **The nine other types** (rules 18 to 20, only the fleet meets them): Motorcycle (motorcycles, mopeds and all-terrain vehicles),
   Trailer, and Machinery.
 - **The guard.** The coverage block of the dimension is `market_type`'s with the same numbers (warn below 75%, not live below 70%, a build
   aborts if it was live), over a different pool: every passenger-registered new vehicle (NZ New, in the trailing 12 months, in the five

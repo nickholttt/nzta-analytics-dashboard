@@ -242,4 +242,5 @@ Every entry states its **basis**:
 - [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
+- [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car
 <!-- end of the index by number -->

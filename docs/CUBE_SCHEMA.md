@@ -476,7 +476,9 @@ here, and it has no `dimension_coverage` entry: `section_segment`'s guard is ove
 `section_segment` (the kind of vehicle within its section: Passenger car, SUV, People mover or Unknown for a passenger-registered
 vehicle, from the list `passenger_segment.csv`; Ute, Van, Truck, Bus, Motor caravan and the like for the rest, from `section_segment_map.csv`;
 D-177) is built in the same way, and is the second dimension with a `dimension_coverage` entry: its pool is every passenger-registered vehicle,
-and `not_known` is Unknown, the value for a nameplate the list has no row for. It is live for `new_registrations` as well since D-180, a column of
+and `not_known` is Unknown, the value for a nameplate the list has no row for (or whose vehicle year, mass or body is outside its row's
+bounds), unless its body is a saloon, sports car or convertible, which is a Passenger car from its body alone and counts as placed
+(D-193), so the guard measures the list and that rule together. It is live for `new_registrations` as well since D-180, a column of
 its table and a slice, with a `dimension_coverage` entry of its own read over that dataset's new passenger vehicles of the trailing window.
 
 `nz_assembled` (NZTA's flag for a vehicle assembled or built in New Zealand or imported built up,
@@ -844,7 +846,7 @@ What size of error stops a build. On the 336 rows committed on 2026-11-23, measu
 - **What the single-figure limit adds, for an error in every one of our figures.** At 4.9% above and 4% below, none of the 94 figures it covers stops the build alone (the hard limit still stops every month). At 5% either way, about half of them do, because the rounding of our figure decides which are at 5% or more (49 of the 94, above and below, in all 22 months). At 6% above and 6% below, all 94 do.
 - **A fault among new vehicles only** (a share of the new passenger vehicles counted as commercial; every other import status right). The hard limit stops none of it, at 2%, 5%, 10% and 20%: with the single-figure limit off, nothing stops the build at any of those sizes, as the review of 2026-11-23 found. With it on, the figures it covers stop the build alone: at 2% in the 2 months where the `mia` has rows (its commercial figure is small, so the shifted vehicles are a large share of it), at 5% in 13 of the 22 months (rounding decides which), and at 10% and 20% in all 22.
 - A source restating its history 10% higher or lower, in every month, never stops a build by the hard limit. Through the single-figure limit it does: each of that source's covered figures stops the build, so every month in which the source has a covered row (22 months and 44 figures for `mta_vstat` and for `statsnz`, 2 months and 6 figures for `mia`).
-- **A source whose figures are wide on purpose does not stop a build alone.** The 22 `mta_vstat` light commercial rows have a tolerance of 12% and a known difference; ours is 6.3% to 11.1% above theirs in the dry run of the October 2026 pull, and they are exempt.
+- **A source whose figures are wide on purpose does not stop a build alone.** The 22 `mta_vstat` light commercial rows had a tolerance of 12% and a known difference; ours was 6.3% to 11.1% above theirs in the dry run of the October 2026 pull, and they were exempt. (Superseded: since D-193's pull request they are set beside the section Commercial at 1% and are covered, −0.06% to −0.37% on the 2026-11 pull.)
 
 On the 389 rows of 2026-11-24 (the 53 figures from the `mia`'s public releases added, D-151), measured the same way. Every one of the 22 months now has rows from three sources, and the single-figure limit applies to 147 rows (59 of the `mia`'s, 44 of `mta_vstat`'s, 44 of `statsnz`'s):
 

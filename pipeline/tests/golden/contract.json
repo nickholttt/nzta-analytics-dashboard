@@ -126,8 +126,8 @@
       },
       "all_time": {
        "vehicles": 29,
-       "not_known": 4,
-       "coverage": 0.8621
+       "not_known": 2,
+       "coverage": 0.931
       },
       "warn_below_coverage": 0.75,
       "live_at_coverage": 0.7,
@@ -604,8 +604,8 @@
       },
       "all_time": {
        "vehicles": 29,
-       "not_known": 4,
-       "coverage": 0.8621
+       "not_known": 2,
+       "coverage": 0.931
       },
       "warn_below_coverage": 0.75,
       "live_at_coverage": 0.7,
@@ -793,7 +793,7 @@
     "last": "2026-09"
    }
   },
-  "payload_bytes": 155675,
+  "payload_bytes": 155659,
   "warnings": [
    "registrations_surviving.make: unmapped rate over the trailing 12 months is 1.92% (1 of 52 in-scope rows), above the 0.5% warning level; the run aborts above 2%, 0 rows away",
    "registrations_surviving: 2026-08 count deviates +340% from the median of the previous 12 months",
@@ -1011,11 +1011,11 @@
     [
      "2026-08-01",
      "Passenger car",
-     28,
+     32,
      62,
-     115.1,
-     24,
-     25
+     122.7,
+     25,
+     29
     ],
     [
      "2026-08-01",
@@ -1056,11 +1056,11 @@
     [
      "2026-08-01",
      "Unknown",
-     8,
+     4,
      62,
-     19.0,
-     3,
-     8
+     11.4,
+     2,
+     4
     ],
     [
      "2026-08-01",
@@ -7860,7 +7860,7 @@
    "rows": [
     [
      "1965-04-01",
-     "Unknown",
+     "Passenger car",
      1,
      1,
      null,
@@ -7869,7 +7869,7 @@
     ],
     [
      "1998-01-01",
-     "Unknown",
+     "Passenger car",
      1,
      1,
      null,
@@ -8068,11 +8068,11 @@
     [
      "2026-05-01",
      "Passenger car",
-     3,
+     4,
      6,
-     14.0,
-     3,
-     3
+     21.6,
+     4,
+     4
     ],
     [
      "2026-05-01",
@@ -8080,15 +8080,6 @@
      1,
      6,
      8.4,
-     1,
-     1
-    ],
-    [
-     "2026-05-01",
-     "Unknown",
-     1,
-     6,
-     7.6,
      1,
      1
     ],
@@ -15062,10 +15053,10 @@
    ],
    "rows": [
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
      "Unknown"
@@ -15155,7 +15146,7 @@
      "Ute"
     ],
     [
-     "Unknown"
+     "Passenger car"
     ],
     [
      "Passenger car"
@@ -16265,13 +16256,13 @@
      "a": "age_at_registration_band",
      "b": "section_segment",
      "all": {
-      "v": 0.2215,
+      "v": 0.1226,
       "vehicles": 53,
       "values_a": 7,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.2587,
+      "v": 0.0921,
       "vehicles": 48,
       "values_a": 5,
       "values_b": 6
@@ -16605,13 +16596,13 @@
      "a": "built_in",
      "b": "section_segment",
      "all": {
-      "v": 0.4625,
+      "v": 0.4281,
       "vehicles": 55,
       "values_a": 11,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4264,
+      "v": 0.4266,
       "vehicles": 50,
       "values_a": 10,
       "values_b": 6
@@ -16928,13 +16919,13 @@
      "a": "engine_size_band",
      "b": "section_segment",
      "all": {
-      "v": 0.5004,
+      "v": 0.4587,
       "vehicles": 55,
       "values_a": 8,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4699,
+      "v": 0.4715,
       "vehicles": 50,
       "values_a": 7,
       "values_b": 6
@@ -17244,13 +17235,13 @@
      "a": "heritage_country",
      "b": "section_segment",
      "all": {
-      "v": 0.4472,
+      "v": 0.4052,
       "vehicles": 55,
       "values_a": 9,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4101,
+      "v": 0.4084,
       "vehicles": 50,
       "values_a": 8,
       "values_b": 6
@@ -17533,13 +17524,13 @@
      "a": "import_status",
      "b": "section_segment",
      "all": {
-      "v": 0.4514,
+      "v": 0.4369,
       "vehicles": 56,
       "values_a": 2,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4778,
+      "v": 0.4952,
       "vehicles": 51,
       "values_a": 2,
       "values_b": 6
@@ -17820,13 +17811,13 @@
      "a": "make",
      "b": "section_segment",
      "all": {
-      "v": 0.5175,
+      "v": 0.4384,
       "vehicles": 55,
       "values_a": 25,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4807,
+      "v": 0.4379,
       "vehicles": 50,
       "values_a": 23,
       "values_b": 6
@@ -18093,13 +18084,13 @@
      "a": "market_type",
      "b": "section_segment",
      "all": {
-      "v": 0.9073,
+      "v": 0.8316,
       "vehicles": 56,
       "values_a": 5,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.9054,
+      "v": 0.8624,
       "vehicles": 51,
       "values_a": 5,
       "values_b": 6
@@ -18807,13 +18798,13 @@
      "a": "nzta_class",
      "b": "section_segment",
      "all": {
-      "v": 0.5666,
+      "v": 0.5877,
       "vehicles": 54,
       "values_a": 5,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.5939,
+      "v": 0.6004,
       "vehicles": 49,
       "values_a": 5,
       "values_b": 6
@@ -19023,13 +19014,13 @@
      "a": "owner_country",
      "b": "section_segment",
      "all": {
-      "v": 0.4927,
+      "v": 0.4569,
       "vehicles": 55,
       "values_a": 7,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.474,
+      "v": 0.4724,
       "vehicles": 50,
       "values_a": 6,
       "values_b": 6
@@ -19193,13 +19184,13 @@
      "a": "parent_group",
      "b": "section_segment",
      "all": {
-      "v": 0.5758,
+      "v": 0.5067,
       "vehicles": 55,
       "values_a": 21,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.5509,
+      "v": 0.5142,
       "vehicles": 50,
       "values_a": 19,
       "values_b": 6
@@ -19491,13 +19482,13 @@
      "a": "powertrain",
      "b": "section_segment",
      "all": {
-      "v": 0.4437,
+      "v": 0.4325,
       "vehicles": 55,
       "values_a": 5,
       "values_b": 6
      },
      "trailing": {
-      "v": 0.4188,
+      "v": 0.4133,
       "vehicles": 50,
       "values_a": 5,
       "values_b": 6
@@ -19712,7 +19703,7 @@
      "a": "seats_band",
      "b": "section_segment",
      "all": {
-      "v": 0.0323,
+      "v": 0.0,
       "vehicles": 51,
       "values_a": 5,
       "values_b": 6

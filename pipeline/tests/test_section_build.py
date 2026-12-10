@@ -224,7 +224,8 @@ def test_a_passenger_nameplate_the_list_has_no_row_for_is_counted_in_the_one_val
     f = cfg.pipeline["fields"]
     dim = dimension(cfg, "section_segment")
     kind = next(r for r in reference.ordered_rules(cfg, dim["derive"], dim["id"]) if r["passenger_class"])["vehicle_types"].split("|")[0]
-    template = next(r for r in rows if r[f["vehicle_type"]] == kind)
+    named = {n for r in reference.ordered_rules(cfg, dim["derive"], dim["id"]) for n in r["body_types"].split("|") if n}
+    template = next(r for r in rows if r[f["vehicle_type"]] == kind and r[f["body_type"]] not in named)  # a body no rule places by itself (D-193)
     first = max(r[f["object_id"]] for r in rows) + 1
     extra = [dict(template, **{f["object_id"]: first + i, f["model"]: f"UNLISTED NAMEPLATE {i}"}) for i in range(5)]
     manifest = run(workspace, tmp_path, cfg, rows=rows + extra)
