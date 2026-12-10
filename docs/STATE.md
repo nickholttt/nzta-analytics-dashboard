@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-10 (November built on 3 December; PR 3, batch 4, open; gemini's #213 and #214 open)
+Last updated by claude on 2026-12-10 (#215, batch 4, merged; #212 closed; industry analysis on November; the preview has moved on)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -18,18 +18,23 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 - **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
   for search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207,
   #209; `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed).
-  The builds before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **Not yet rebuilt on November.**
+  The builds before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **The development copy is ahead of it and
+  of these notes:** since the evening of 3 December it serves gemini's "UX exploration waves" (preview commit 42ec2b4, data from
+  gemini's unmerged engine v2, #214). A claude session committed fixes fitting those waves to engine v2's data on 7 December
+  (d54dca2), not uploaded; the preview folder also holds uncommitted data files (`data/data.js`, `data/expected.json`,
+  `build/dist-names.json`) and the main folder's `public/data` is gemini's engine v2 build (the copy before it,
+  `public/data.before-engine-v2`). Nothing of the preview is rebuilt on November: which source and data is the user's call.
 
 ## In progress (claude and gemini)
 
-- **claude, `claude/classify-batch-4` (PR 3, worktree `nzta-batch4`):** `data/reference/passenger_segment.csv` only. 269 rows from
-  the researched names, each quote checked word for word against its article; 7 low rows raised from makers' pages. One
-  independent review (Opus): 8 findings confirmed and fixed, 2 refuted; narrow re-check run. Trailing-12-month passenger vehicles
-  with no row 1,420 to 1,040 (October register); all time 12.70% to 7.90%. Pull request open, to merge on the user's word.
+- **PR 3, batch 4: merged (#215, 10 December, on the user's word).** 269 rows; trailing-12-month passenger vehicles with no row
+  1,420 to 1,040 (October register), all time 12.70% to 7.90%. #212 closed (superseded). #197 to #211 merged 2 and 3 December.
+- **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
+  pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
+  committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
 - **gemini, `gemini/engine-and-first-read` (#213) and `gemini/engine-and-classification-v2` (#214, D-192), open, green:** the
   pipeline engine (`pipeline/*.py`), `config/{pipeline,dimensions}.json`, `data/reference/{section_map,section_segment_map,
   published_figures,model_registry}.csv`, the golden contract, `docs/{CUBE_SCHEMA,VEHICLE_CLASSES}.md`. Claude does not touch these.
-- **Merged on the user's word:** #197 to #211 (2 and 3 December: D-186 to D-191); the records hold the detail.
 - **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
   September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
   with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
@@ -44,8 +49,8 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 
 ## Raw files on this computer (gitignored)
 
-- `data/raw/2026-10/20261113T045017Z` (the October pull), `data/raw/2026-08/`, the dashboard exports and Stats NZ's series; none holds
-  `VIN11` or `POSTCODE`. `public/data` and `data/staging/build` hold the dry run of 1 December; the copies before it end `.previous`.
+- The October pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the
+  dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. `public/data`: see the preview above.
 
 ## Known issues
 
