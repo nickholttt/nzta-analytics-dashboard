@@ -1,75 +1,72 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-10 (#215 merged, #212 closed, industry analysis on November; the preview waits on the user)
+Last updated by claude on 2026-12-10 (a private classification study finished; the user's answers set the next three items)
 
 ## Where we left off
 
-PR 1 (#206), PR 2 (#207), 2b (#209) and PR 3 (#215, batch 4) are merged. November was built on 3 December. The industry analysis
-is rebuilt on November (private, sent to the user). The preview is not: the development copy serves gemini's UX waves on engine v2
-data (see `STATE.md`), so which preview to rebuild is the user's call (question 1). PR 4 is blocked: it must change
-`pipeline/reference.py`, `pipeline/normalise.py` and `config/pipeline.json`, which gemini's open #213 and #214 change too; the user
-said on 10 December to wait on those.
+PR 1 (#206), PR 2 (#207), 2b (#209) and PR 3 (#215, batch 4) are merged; November was built on 3 December. On 10 December
+Claude ran a private classification study outside the repository; on the user's ruling its sources and findings stay private
+(Claude's notes, not here). From the register alone: new NZ-new nameplates arrive at 5 to 9 a month and, under `main`, none
+has been Unknown since January 2024; used imports keep about 1,000 Unknown vehicles in the trailing 12 months, and no guard
+watches them. #214's engine gives the same derived fields as `main`'s, much faster.
+
+The user's answers (10 December): 1, yes to the set-and-forget pull requests; 2, keep what is worth keeping of #213/#214 and
+drop the rest where the logic can be made better; 3, a tentative yes to using the register's model code to flag new
+variants, and "a sure fire way of making a true classification ... across the board ... and handles new entrants".
 
 ## Open pull requests
 
-- These notes (`claude/notes-2026-12-10`), docs only, to merge on the user's word.
-- #213, #214 (gemini): waiting, on the user's word of 10 December ("wait").
+- These notes (`claude/notes-2026-12-10`, #216), docs only, to merge on the user's word.
+- #213, #214 (gemini): item B below decides what of them is kept.
 
-## The queue: six pull requests, in order (each high risk, one independent review)
+## The queue, in order
 
-1. **The month as first read, frozen.** Merged: #206.
-2. **The class rulings, one nameplate list.** Merged: #207. It does not settle the Jeep Gladiator (232 of 233 are recorded as
-   station wagons); vstat's October light commercial is still to be set beside ours (2,805 new; the MIA's is 2,805).
-   **2b. A utility-bodied SUV stays an SUV**: merged (#209, D-191).
-3. **Batch 4.** Merged (#215). Left for a later pass: 19 rows whose quote the article words differently, 35 rows of
-   14 makes the brand registry lacks (Saab, Pontiac and the like), and the makers' pages that blocked the reader (Ioniq, Mirage,
-   MINI Hatch, Fortuner, RS5 and S5).
-4. **A model-code bound on a nameplate row**, read like D-183's body bound: Corolla, Crown, Caddy, NV200, BMW 2 Series,
-   Lexus LM; and the Land Cruiser, so its utility-bodied 70-series pickups are Utes, its wagon (class MC) an SUV (D-191; try NZTA's
-   class field before a model code; check the Defender's and Patrol's
-   ute-bodied rows the same way). Done when the used-import Unknowns for Corolla (715) and Crown (43) are zero, the Land Cruiser 70
-   pickups are Utes, and no other figure moves.
-5. **New registrations from the first-read register, from the seam on** (question 1). Dashboard keeps buyer type and the
-   history before; a measurement event at the seam; a store month after the snapshot trimmed with a warning. Done when an
-   unattended build publishes a month equal to its first read, with buyer type, and the preview builds from the cube alone.
-6. **Retire what the sections replace** (question 3): `market_type`, `segment`, `segment_group`, `trade_group`; the under-10
-   hiding (D-176); the preview's private rules into reference files (MIA powertrain codes, CR-V, GWM as registered).
+**A. A measurable classification rule, tested (first; private, no repository change).** The FCAI publishes segmentation
+criteria (footprint = length x width bands; an SUV = a wagon body with raised ride height, its 2WD variants with the 4WD).
+NZTA's register holds none of those inputs; makers' spec sheets do. Read them for a stratified sample of model codes and test
+the criteria privately (Claude's notes say how). Done when the user has a recommendation with numbers: a measurable rule
+(body, ride height, seats) applied to makers' figures, in place of or beside the maker's word (D-177 changes only on the
+user's ruling).
+**B. #213 and #214: keep and drop.** Keep the faster engine (same derived fields) and the CR-V alias; drop the six-seat
+people-mover rule (it over-calls) and passenger-registered utes as Passenger (against D-190); re-test the body fallback for
+old Unknowns against A's rule. On a `claude/` branch from `main`, one review; #214 closed with a note once its parts are carried over.
+**C. Set-and-forget (the user: yes), three pull requests, each one review:**
+1. A classification queue written by the Monthly build (`data/state/classification_queue.json`): every nameplate and new
+   model code with no class, NZ-new and used apart, counts for the month and trailing 12 months (about 10 to 20 a month).
+2. An evidence agent after each build: drafts each queued row from the maker's page (quote checked word for word, as batch
+   4), one pull request a month for the user to merge; it applies A's rule once adopted.
+3. Guards beside `coverage_guards`: used-import coverage (warn, then stop), a nameplate over 0.2% of a month Unknown for two
+   builds, a queue three times its median.
+**D. The rest of the six-PR queue:** PR 4 (a model-code bound on a nameplate row: Corolla, Crown, Caddy, NV200, BMW 2 Series,
+Lexus LM, Land Cruiser 70; after B); PR 5 (new registrations from the first-read register from the seam on); PR 6 (retire what
+the sections replace: `market_type`, `segment`, `segment_group`, `trade_group`; the under-10 hiding).
 
-**Alongside:** the preview on November, once the user picks the source (question 1); re-pin its October checks if they move.
-vcore.co.nz is promoted only on the user's word. The industry analysis is done for November.
+**Alongside:** the preview on November (question 1); vcore.co.nz promoted only on the user's word; batch 4's leftovers.
 
-**Dropped:** the seat bound (D-184 not adopted; branch and worktree kept until PR 4); names with 1 to 4 vehicles; a monthly
-MIA check (`published_figures.csv` stays a fixed 389); lane F's rebuild in `src/`; publishing anything from the VIN.
-**Parked (trigger):** dry-run speed (after PR 5, if still over 15 minutes); changes of ownership (the user's file, PRs 1-5
-merged); preview features (PR 5 merged and experts ask); the NZTA email (one unattended month within 0.05% of the MIA); the
-industry report (the user asks).
+**Dropped:** the seat bound (D-184); a monthly outside check (`published_figures.csv` stays 389); publishing from the VIN.
+**Parked (trigger):** dry-run speed (B may settle it); changes of ownership (PRs 1-5 merged); preview features (experts ask);
+the NZTA email (one unattended month within 0.05%); the industry report (the user asks).
 
 ## Housekeeping (the user's word for every deletion)
 
-Safe to remove: worktrees `nzta-audit`, `nzta-firstload`, `nzta-lane-a`, `-b`, `-c`, `nzta-lane-b-site`, `nzta-suv`,
-`nzta-lane-e`, `nzta-notes`. Look first: `nzta-screens` (8 uncommitted files), `nzta-segments` (untracked draft),
-`nzta-wt-buyer` (until the November rebuild), `nzta-seat-bound` (until PR 4). About 60 merged remote branches. The preview's
-`backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2026-12-02` and `dist-verified`.
+Safe to remove: worktrees `nzta-audit`, `-firstload`, `-lane-a`, `-b`, `-c`, `-lane-b-site`, `-suv`, `-lane-e`, `-notes`. Look
+first: `nzta-screens`, `nzta-segments`, `nzta-wt-buyer`, `nzta-seat-bound` (until PR 4). About 60 merged remote branches. The
+preview's `backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2026-12-02` and `dist-verified`.
 
 ## Questions for the user
 
-1. **Which preview to rebuild on November.** (a) Gemini's UX waves with the 7 December fixes, on `main`'s November data, fixing what
-   assumes engine v2 (recommended; in a copy of the preview, the uncommitted files left alone; development copy only); (b) the
-   3 December UI before the waves on November; (c) wait for #213 and #214. Default: (c).
-2. **#213 and #214**: waiting on the user (10 December). When they are settled, PR 4 can start.
+1. **Which preview to rebuild on November**: (a) gemini's UX waves on `main`'s November data (recommended); (b) the 3 December
+   UI on November; (c) wait for item B. Default: (c).
+2. **After item A: the maker's word or a measured rule for car against SUV.** Asked with A's numbers; D-177 stands until then.
 
 ## Decided for the user (unreviewed)
 
-- D-148 to D-185, as in those records and their pull requests.
-- 2 December: the steering review's queue adopted on the user's "I agree with it".
-- 10 December (batch 4): rows left out rather than guessed where the quote is not word for word, the make is not in the
-  brand registry, or the review found the name mixed in kind; the i30 at medium from Hyundai's worldwide page.
-- 3 December: D-186 (the first-read file's grain and privacy), D-187 (one series from two sources), D-188 (the preview is the
-  product), D-189 (the older class fields leave the cube in PR 6), D-190 (how the class rulings are built), D-191 (how the
-  utility-bodied SUV is built: only the class SUV, within the row's bounds; the Grenadier bounded by body; the Land Cruiser 70 deferred).
+- D-148 to D-191, as in those records; the steering review's queue (2 December).
+- 10 December: item A before B and C (the rule the evidence agent applies should be settled first); what B keeps and drops
+  follows private measurements; nothing of the private study is written in the repository.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md`. If the user has answered question 1, rebuild the preview's development copy that way (a
-dry build of `main` on the November pull in the `nzta-batch4` worktree feeds it). If #213 and #214 are settled, PR 4 (the model-code
-bound) on `claude/model-code-bound` from `main`. Sub-agents: Sonnet by default, Haiku for bulk, Opus for the one review.
+/start. Read `docs/CHECKPOINT.md` and Claude's private notes (their location is in Claude's memory, not here). Do item A
+privately and bring the user a recommendation with numbers in chat. Then B. Sub-agents: Sonnet by
+default, Haiku for bulk spec reading, Opus for the one review.

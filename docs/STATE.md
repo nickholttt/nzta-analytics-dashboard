@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-10 (#215, batch 4, merged; #212 closed; industry analysis on November; the preview has moved on)
+Last updated by claude on 2026-12-10 (a private classification study finished; next: the recipe test, #213/#214 kept or dropped, set-and-forget)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -28,21 +28,20 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 ## In progress (claude and gemini)
 
 - **PR 3, batch 4: merged (#215, 10 December, on the user's word).** 269 rows; trailing-12-month passenger vehicles with no row
-  1,420 to 1,040 (October register), all time 12.70% to 7.90%. #212 closed (superseded). #197 to #211 merged 2 and 3 December.
+  1,420 to 1,040 (October register), all time 12.70% to 7.90%. Left: 19 rows whose quotes differ, 35 rows of makes the brand
+  registry lacks, blocked makers' pages. #212 closed (superseded).
+- **A private classification study (10 December, outside the repository; sources and findings private on the user's
+  ruling).** The user's answers set the queue: a measurable rule tested (A), #213/#214 kept or dropped (B), set-and-forget (C).
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
   committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
-- **gemini, `gemini/engine-and-first-read` (#213) and `gemini/engine-and-classification-v2` (#214, D-192), open, green:** the
+- **gemini, `gemini/engine-and-first-read` (#213) and `gemini/engine-and-classification-v2` (#214, D-192), open, green; the user
+  (10 December): keep what is worth keeping, drop the rest (CHECKPOINT item B):** the
   pipeline engine (`pipeline/*.py`), `config/{pipeline,dimensions}.json`, `data/reference/{section_map,section_segment_map,
   published_figures,model_registry}.csv`, the golden contract, `docs/{CUBE_SCHEMA,VEHICLE_CLASSES}.md`. Claude does not touch these.
-- **The MIA comparison (outside the repository, internal, never published):** the user's MIA Common Segmentation workbook for
-  September 2026 and its Report Builder export are in the scratch folder on F: (`mia-common-seg-202609`, `mia-report-builder`),
-  with `FINDINGS.md`. Same source (the register); totals within 0.05%; fuel equal code by code; 97-98% of new vehicles in the
-  same class by nameplate (94.7% over 2021-2025, most of the rest the MIA's unsegmented trucks). The MIA segments by variant and
-  list price, has no motor caravan class, an "Other" of unsegmented models, Government and Lease buyers, and changed its bus split
-  in 2026. Its classes are never a source (a test refuses VFACTS); they only list nameplates to read on makers' pages.
-- **Industry reports (outside the repository, the user's: private, surfaced only in chat):** rebuilt 3 December on `main`'s rules,
-  year to date October 2026 and September 2026 (26 pages each, `out/` in `industry-report`, sent to the user). `industry-report` and
+- **The September 2026 MIA comparison (outside the repository, internal, never published):** `FINDINGS.md` in the scratch folder on
+  F:; its classes are never a source (a test refuses VFACTS).
+- **Industry reports (outside the repository, the user's, surfaced only in chat):** `industry-report` and
   `mia-industry-analysis-sep26` in the scratch folder on F:, each with a README.
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
 - Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings` and `nzta-batch4`.
