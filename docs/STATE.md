@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-10 (item A finished privately, its recommendation given in chat; next: #213/#214 kept or dropped)
+Last updated by claude on 2026-12-11 (the user ruled on item A; #216 merged; next: #213/#214 kept or dropped)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -32,7 +32,7 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
   registry lacks, blocked makers' pages. #212 closed (superseded).
 - **A private classification study (10 December, outside the repository; sources and findings private on the user's
   ruling).** The user's answers set the queue: a measurable rule tested (A), #213/#214 kept or dropped (B), set-and-forget (C).
-  A finished privately the same day; the recommendation waits on the user (`CHECKPOINT.md` question 2).
+  A finished privately; the user's ruling (11 December) is in `CHECKPOINT.md`: the maker's word stays (D-177).
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
   committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
