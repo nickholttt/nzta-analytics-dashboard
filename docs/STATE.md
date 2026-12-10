@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-11 (the user ruled on item A; #216 merged; next: #213/#214 kept or dropped)
+Last updated by claude on 2026-12-11 (item A ruled; #218 carries B's classification part; next: B1, #213's engine)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`. The direction since 2 December:
@@ -33,13 +33,14 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 - **A private classification study (10 December, outside the repository; sources and findings private on the user's
   ruling).** The user's answers set the queue: a measurable rule tested (A), #213/#214 kept or dropped (B), set-and-forget (C).
   A finished privately; the user's ruling (11 December) is in `CHECKPOINT.md`: the maker's word stays (D-177).
+- **#218 (`claude/provisional-class`, D-193), open:** an unlisted saloon, sports car or convertible is a Passenger car (154,876
+  of the register's vehicles leave Unknown); the CR-V alias; vstat's light commercial beside the section Commercial (1%). A dry
+  run of `main` on the November pull is staged in the `nzta-batch4` worktree (gitignored), B1's baseline.
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
   committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
-- **gemini, `gemini/engine-and-first-read` (#213) and `gemini/engine-and-classification-v2` (#214, D-192), open, green; the user
-  (10 December): keep what is worth keeping, drop the rest (CHECKPOINT item B):** the
-  pipeline engine (`pipeline/*.py`), `config/{pipeline,dimensions}.json`, `data/reference/{section_map,section_segment_map,
-  published_figures,model_registry}.csv`, the golden contract, `docs/{CUBE_SCHEMA,VEHICLE_CLASSES}.md`. Claude does not touch these.
+- **gemini, #213 and #214 (D-192), open, green.** On the user's word of 10 December (keep what is worth keeping) Claude carries
+  the kept parts onto `main` through its own branches (#218, then B1); gemini's branches themselves are not touched.
 - **The September 2026 MIA comparison (outside the repository, internal, never published):** `FINDINGS.md` in the scratch folder on
   F:; its classes are never a source (a test refuses VFACTS).
 - **Industry reports (outside the repository, the user's, surfaced only in chat):** `industry-report` and
@@ -72,10 +73,8 @@ the steering review's six pull requests (in `CHECKPOINT.md`; the user: "I agree 
 
 ## Where docs and code disagree (noted, not changed)
 
-- **#214 (gemini, unmerged) against the records:** its `section_map.csv` makes every passenger-registered vehicle Passenger,
-  where D-190 (the user's ruling of 2 December) makes a passenger-registered ute Commercial and D-192's own text says Commercial;
-  its `section_segment_map.csv` adds a six-seat people-mover rule, the seat bound the user parked on 2 December (D-184). D-192
-  also expands the first-read grain "before November freezes", but November froze on 3 December with the old grain.
+- **#214 against the records** (passenger utes as Passenger against D-190; a six-seat rule against D-184; a first-read grain
+  "before November freezes", which froze on 3 December): none of it is carried (D-193; CHECKPOINT question 2).
 
 - **Small counts (D-176):** `CLAUDE.md` says no count is left out for being small. The pipeline still hides counts
   under 10 on the owner's region and on Current use (D-127, D-135), and `docs/DATA_MAP.md` and
