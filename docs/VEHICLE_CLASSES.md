@@ -81,8 +81,10 @@ stays an SUV), 704 vehicles of the register move to Passenger and SUV; in Octobe
 
 ## Adding a passenger model each month
 
-A new nameplate appears as Unknown. The build warns when the share of new passenger vehicles the list places falls below 75% and
-stops making the segment live below 70% (an invariant 4 guard, as Market type's). To add one, in `passenger_segment.csv`:
+A new nameplate appears as Unknown, or as a Passenger car when its body is a saloon, sports car or convertible (a provisional class
+from the body, D-193), which the segment's guard counts as placed. The build warns when the share of new passenger vehicles placed
+falls below 75% and stops making the segment live below 70% (an invariant 4 guard, as Market type's, which still counts the list
+alone). To add one, in `passenger_segment.csv`:
 
 1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the three), and `tags` (empty,
    or `Sports` for a two-door sports car, roadster or supercar: the class stays the maker's, Passenger car unless it calls it an SUV).
@@ -104,7 +106,8 @@ empty column `match_body_types` when the column was added, D-183, so that the bu
 ## Variant names and the VIN series
 
 The register records many used imports under a variant name (a trim or engine code such as `CLA250`, `E250`, `118I`) instead of the
-nameplate, so `passenger_segment.csv` has no row for them and they read Unknown. The maker's VIN groups them: a vehicle's **series
+nameplate, so `passenger_segment.csv` has no row for them and they read Unknown (a Passenger car, provisionally, when the body is a
+saloon, sports car or convertible, D-193). The maker's VIN groups them: a vehicle's **series
 key** is the first three characters (the maker) and the next three (the model series), or the two characters at positions 7 and 8
 where positions 4 to 6 are the filler a maker writes there. The positions, the filler and the VINs that carry no key (those NZ assigns
 to a used import, which say nothing about the vehicle) are config: `vin_series` in `config/pipeline.json`.

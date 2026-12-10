@@ -90,7 +90,9 @@ def test_a_body_settles_the_class_only_where_the_list_has_no_row_and_every_other
     """The owner's ruling of 11 December 2026 (D-193): a passenger-registered vehicle whose nameplate the list has no row for takes a
     class from its body only where the body settles it, and that rule comes after every rule that reads the list, so the maker's word
     decides wherever the list has a row. Every other passenger body the register uses (read from market_type's rules, which name them
-    all) stays Unknown when the list has no row: it is not guessed."""
+    all) stays Unknown when the list has no row: it is not guessed. Which bodies the rule names is held by the golden, not here: no
+    body is written in this file (invariant 1). When market_type leaves the cube (D-189), the passenger bodies must be read from
+    another file."""
     cfg, dim, rules = live()
     classes = cfg.pipeline["model_classes"]["classes"]
     own = passenger_rules(rules)
