@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-10 (a private classification study finished; the user's answers set the next three items)
+Last updated by claude on 2026-12-10 (item A finished privately; its recommendation waits on the user's ruling; B next)
 
 ## Where we left off
 
@@ -21,20 +21,19 @@ variants, and "a sure fire way of making a true classification ... across the bo
 
 ## The queue, in order
 
-**A. A measurable classification rule, tested (first; private, no repository change).** The FCAI publishes segmentation
-criteria (footprint = length x width bands; an SUV = a wagon body with raised ride height, its 2WD variants with the 4WD).
-NZTA's register holds none of those inputs; makers' spec sheets do. Read them for a stratified sample of model codes and test
-the criteria privately (Claude's notes say how). Done when the user has a recommendation with numbers: a measurable rule
-(body, ride height, seats) applied to makers' figures, in place of or beside the maker's word (D-177 changes only on the
-user's ruling).
-**B. #213 and #214: keep and drop.** Keep the faster engine (same derived fields) and the CR-V alias; drop the six-seat
-people-mover rule (it over-calls) and passenger-registered utes as Passenger (against D-190); re-test the body fallback for
-old Unknowns against A's rule. On a `claude/` branch from `main`, one review; #214 closed with a note once its parts are carried over.
+**A. A measurable classification rule, tested: done (10 December, private).** The recommendation, with numbers, was given
+in chat: keep the maker's word for car against SUV (D-177); a provisional class from register fields for nameplates with no
+row, only where the body settles it (saloon, sports or convertible: car; minibus or van with more than five seats: people
+mover; wagons and hatchbacks stay Unknown until read); no measured cross-check; a footprint size field not adopted now. All
+of it waits on question 2.
+**B. #213 and #214: keep and drop (next).** Keep the faster engine (same derived fields) and the CR-V alias; drop the six-seat
+people-mover rule (it over-calls) and passenger-registered utes as Passenger (against D-190); keep the body fallback for
+old Unknowns only where item A supports it (above). On a `claude/` branch from `main`, one review; #214 closed with a note once its parts are carried over.
 **C. Set-and-forget (the user: yes), three pull requests, each one review:**
 1. A classification queue written by the Monthly build (`data/state/classification_queue.json`): every nameplate and new
    model code with no class, NZ-new and used apart, counts for the month and trailing 12 months (about 10 to 20 a month).
 2. An evidence agent after each build: drafts each queued row from the maker's page (quote checked word for word, as batch
-   4), one pull request a month for the user to merge; it applies A's rule once adopted.
+   4), one pull request a month for the user to merge; the maker's word stays the rule unless question 2 says otherwise.
 3. Guards beside `coverage_guards`: used-import coverage (warn, then stop), a nameplate over 0.2% of a month Unknown for two
    builds, a queue three times its median.
 **D. The rest of the six-PR queue:** PR 4 (a model-code bound on a nameplate row: Corolla, Crown, Caddy, NV200, BMW 2 Series,
@@ -57,7 +56,8 @@ preview's `backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2
 
 1. **Which preview to rebuild on November**: (a) gemini's UX waves on `main`'s November data (recommended); (b) the 3 December
    UI on November; (c) wait for item B. Default: (c).
-2. **After item A: the maker's word or a measured rule for car against SUV.** Asked with A's numbers; D-177 stands until then.
+2. **Item A's recommendation (given in chat, 10 December)**: keep the maker's word; the provisional class as in A; no
+   footprint size field now. Default: as recommended, built in B and C; D-177 stands.
 
 ## Decided for the user (unreviewed)
 
@@ -67,6 +67,6 @@ preview's `backup/` (1.7 GB) and `dist-*` copies, keeping `dist-before-promote-2
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md` and Claude's private notes (their location is in Claude's memory, not here). Do item A
-privately and bring the user a recommendation with numbers in chat. Then B. Sub-agents: Sonnet by
-default, Haiku for bulk spec reading, Opus for the one review.
+/start. Read `docs/CHECKPOINT.md` and Claude's private notes (their location is in Claude's memory, not here). Do item B on a
+`claude/` branch from `main`: carry over what #213/#214 keep, with the body fallback as in A; one review (Opus). Then C.
+Sub-agents: Sonnet by default.
