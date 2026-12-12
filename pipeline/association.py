@@ -158,28 +158,72 @@ def month_key(month) -> str:
     return month.strftime("%Y-%m")
 
 
+PAIR_BATCH_SIZE = 24
+
+
+def _has_facts_table(con, ordered: list[str]) -> bool:
+    """True when write_facts left a TEMP TABLE `facts` holding every required dimension column."""
+    found = con.execute("SELECT 1 FROM duckdb_tables() WHERE temporary AND table_name = 'facts'").fetchone()
+    if not found:
+        return False
+    cols = {r[0] for r in con.execute("DESCRIBE facts").fetchall()}
+    return {"month", "n", *ordered} <= cols
+
+
 def measure_pairs(con, cfg, dim_ids: list[str], live: dict, ds: str, window_start, snapshot_month) -> list[dict]:
-    """Every pair of the dimensions, sorted, with its figures in both windows, from the dataset's counts by month and
-    dimension (the fact table's rows)."""
+    """Every pair of the dimensions, sorted, with its figures in both windows, from the dataset's counts by
+    dimension (reusing TEMP TABLE `facts` when present, collapsing month into whole and trailing totals once,
+    and pre-nulling excluded values)."""
     if len(dim_ids) < 2:
         # A table with one live dimension, or none, has no pair to measure.
         return []
-    columns = ", ".join(f"{live[i].column} AS {quote(i)}" for i in dim_ids)
-    con.execute(f"""
-        CREATE OR REPLACE TEMP TABLE association_cells AS
-        SELECT reg_month, {columns}, CAST(count(*) AS INTEGER) AS n FROM dims WHERE {ds} GROUP BY ALL
-    """)
+    ordered = sorted(dim_ids)
     left_out = excluded_values(live)
     decimals = int(cfg.pipeline["associations"]["decimals"])
+
+    def cleaned(expr: str, dim_id: str) -> str:
+        excluded = ", ".join(lit(v) for v in left_out[dim_id])
+        return f"CASE WHEN {expr} IN ({excluded}) THEN NULL ELSE {expr} END AS {quote(dim_id)}"
+
+    if _has_facts_table(con, ordered):
+        cols_sql = ", ".join(cleaned(quote(i), i) for i in ordered)
+        month_col, weight_col, where_sql = "month", "n", ""
+        table_sql = "facts"
+    else:
+        cols_sql = ", ".join(cleaned(live[i].column, i) for i in ordered)
+        month_col, weight_col, where_sql = "reg_month", "weight", f"WHERE {ds}"
+        table_sql = "dims"
+
+    group_positions = ", ".join(str(k) for k in range(1, len(ordered) + 1))
+    con.execute(f"""
+        CREATE OR REPLACE TEMP TABLE association_cells AS
+        SELECT {cols_sql},
+               CAST(sum({weight_col}) AS BIGINT) AS whole_w,
+               CAST(coalesce(sum({weight_col}) FILTER (WHERE {month_col} BETWEEN ? AND ?), 0) AS BIGINT) AS recent_w
+        FROM {table_sql} {where_sql}
+        GROUP BY {group_positions}
+    """, [window_start, snapshot_month])
+
+    all_pairs = list(itertools.combinations(ordered, 2))
+    pair_rows: dict[int, list[tuple]] = {idx: [] for idx in range(len(all_pairs))}
+    for start in range(0, len(all_pairs), PAIR_BATCH_SIZE):
+        batch = all_pairs[start:start + PAIR_BATCH_SIZE]
+        unions = []
+        for offset, (a, b) in enumerate(batch):
+            pid = start + offset
+            qa, qb = quote(a), quote(b)
+            unions.append(
+                f"SELECT {pid} AS pid, {qa} AS ka, {qb} AS kb, "
+                f"CAST(sum(whole_w) AS BIGINT) AS whole_w, CAST(sum(recent_w) AS BIGINT) AS recent_w "
+                f"FROM association_cells WHERE {qa} IS NOT NULL AND {qb} IS NOT NULL GROUP BY 2, 3"
+            )
+        for pid, ka, kb, whole, trailing in con.execute(" UNION ALL ".join(unions)).fetchall():
+            pair_rows[pid].append((ka, kb, whole, trailing))
+
+    con.execute("DROP TABLE association_cells")
     pairs = []
-    for a, b in itertools.combinations(sorted(dim_ids), 2):
-        qa, qb = quote(a), quote(b)
-        skip = " AND ".join(f"{q} NOT IN ({', '.join(lit(v) for v in left_out[i])})" for q, i in ((qa, a), (qb, b)))
-        rows = con.execute(f"""
-            SELECT {qa}, {qb}, sum(n) AS whole,
-                   coalesce(sum(n) FILTER (WHERE reg_month BETWEEN ? AND ?), 0) AS trailing
-            FROM association_cells WHERE {skip} GROUP BY 1, 2 ORDER BY 1, 2
-        """, [window_start, snapshot_month]).fetchall()
+    for idx, (a, b) in enumerate(all_pairs):
+        rows = pair_rows[idx]
         pair = {"a": a, "b": b}
         for window, position in (("all", 2), ("trailing", 3)):
             m = cramers_v((x[0], x[1], int(x[position])) for x in rows if x[position] > 0)
@@ -190,7 +234,6 @@ def measure_pairs(con, cfg, dim_ids: list[str], live: dict, ds: str, window_star
                 "values_b": m.values_b,
             }
         pairs.append(pair)
-    con.execute("DROP TABLE association_cells")
     return pairs
 
 
