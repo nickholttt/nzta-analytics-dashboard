@@ -1,79 +1,79 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-22 (the classification audit is finished and its plan is the queue; nothing of it is built)
+Last updated by claude on 2026-12-23 (steps 1, 2 and 3a of the classification plan wait for the word to merge; 3b is a draft)
 
 ## Where we left off
 
-On 22 December the user asked what is left for every vehicle to be classed as it actually is, and said their earlier classification
-answers are not to be read as truth: "it needs to be based on facts of the automotive industry". Every rule was tested against published
-definitions and independent model lists (a private study; its files are outside the repository). Passenger vehicles on the 30 November
-register, with #218's rules counted as in:
+On 22 December the user said "yes, merge 217 and 218 and start the plan", to a question that also named the three fields of step 1. Both are
+merged. The plan is the classification audit's: a class rests on "facts of the automotive industry" (the user, that day), not on earlier answers.
+Its definitions, method and order of sources are in `docs/VEHICLE_CLASSES.md` on #220 (D-195). What the audit found, for passenger
+vehicles on the 30 November register with #218 counted as in:
 
 | | registered in the last 12 months (201,766) | all (3,701,719) |
 |---|---|---|
 | the class stands | 199,304 (98.8%) | 3,524,876 (95.2%) |
 | the class is wrong | 1,702 (0.8%) | 27,720 (0.7%) |
-| no class today, and after the plan | 760, then 4 | 149,123, then 1,111 |
+| no class | 760 | 149,123 |
 
-Reviewers who had not seen the answers classed the 680 largest names (99% of the last 12 months) and agreed on 673; of 300 vehicles
-drawn at random from the rest, 294. They are AI and worked mostly from their own knowledge.
+With #221 and #222 the vehicles with no class fall to 48 and about 16,200, and every new passenger vehicle of the last 12 months has a class.
 
-**The method.** 1, correct the recorded name from the model code, and at times seats, body, weight, engine or year (a used "Legacy" with the
-Outback's code is an Outback): 114 small rules, ten of which fix nearly nine in ten of the last year's wrong classes. 2, class by that name
-from one list, each row with a source. 3, no row: the longest listed name at the front of the recorded name, then plain facts (saloon,
-sports car or convertible: car; NZ class MC station wagon: SUV; hatchback made before 2006 with five seats or fewer: car; passenger van with
-more than five seats: people mover; with five or fewer: van). 4, else Unknown, and queued. A class belongs to a model or a named version,
-never to one vehicle. No register field tells a car from an SUV: height is recorded for heavy goods vehicles only.
-**The order of sources, the same for every model:** ANCAP, Monash University, the published definitions, then by majority Germany's registry,
-Euro NCAP, the US EPA, the Japanese catalogues and trade press; the maker's word last. A trade body's sales tables stay a private check
-(D-117, D-177).
-**Limits:** 5,743 used Legacys (102 in the last 12 months) cannot be told from Outbacks with the fields pulled. Sources disagree on a few
-models: Prius Alpha, Tourneo Courier, Arcfox T1, smart #3, Audi allroad, the first 3008 and the old RVR (cars here), Exiga Crossover 7 (SUV).
+## Open pull requests, in the order they merge
 
-## Open pull requests
+Each holds the ones before it and shows their changes until they merge. Checks have passed on #219, #220 and #221.
 
-- #217 (these notes, docs only) and #218 (D-193: an unlisted saloon, sports car or convertible is a car; the CR-V alias; vstat's light
-  commercial): both wait on the user's word.
-- #213, #214 (gemini): #213's first-read fields and engine are carried below. #214's class rules are not (they give a passenger ute the
-  class Passenger and read a seat rule the sources refuse). Both closed with a note once carried.
+1. **#219** (D-194): seats, NZTA's class and the country built join the frozen monthly file. **Before the first January build:** a month is
+   frozen once, and the build cannot add a field to it later (the private archive holds every field, so a missed month could be made by hand).
+2. **#220** (D-195): the definitions, the order of sources, and 191 known answers every build is held to.
+3. **#221** (D-196): 65 corrections of a recorded name, by the maker's model code.
+4. **#222** (D-197), a draft: every row of the class list read again from the sources, and 27 more name corrections. Still to do: a trial build
+   beside #221's; its totals measured again, after late fixes to small names; five names to look at on the register (Cadillac limousine,
+   Chevrolet Sierra, GMC 1500, Renault Rimor, Toyota ambulance); one review (Opus).
+
+#213 and #214 (gemini): #213's first-read fields are in #219 and its engine is B1 below; #214's class rules are not carried (D-193). Both are
+closed with a note once B1 is in.
 
 ## The queue, in order (one pull request each)
 
-1. **First-read fields, before the first January build:** seats, NZ class and country built in `data/first_read/` (25ee6dd carried). A month
-   is frozen once, so a month built without them never gains them. Waits on question 2.
-2. **Definitions:** a decision record for the method and the order above (it replaces "the maker's word decides", D-177), and a file of known
-   answers every build must match.
-3. **The list:** the name corrections in `model_registry.csv`; about 50 names that move class and 265 that gain one (the rest are small trims
-   that step 3 settles); a source that may be cited on every row (names of about 47,000 vehicles lack one, mostly easy: Mark X, Falcon,
-   Passo); "Van" and "Ute" for passenger-registered vans and pickups; a bonneted flat-deck is a Ute, a small cab-over is a Truck. High risk.
-4. **Headline figures from the register as first read** (D-187), so the corrections reach them: the export has no model code, and four in
-   five of the last year's wrong classes need it. The export's months stay as history. Waits on question 3 for buyer type.
-5. **A monthly queue and an alarm** for names and model-code families with no class, drafted from the sources for the user to merge.
-6. **Clean-up:** retire `market_type`, `segment`, `segment_group`, `trade_group`; GWM's four brands, Prado apart from Land Cruiser, engine
-   codes as names, mild and full hybrids; then #213's engine (B1: every staged file equal to `main`'s dry run).
-7. **Rebuild vcore.co.nz** after 3, on the development copy; promote only on the user's word.
+1. **Finish #222** (above).
+2. **3c: vans, utes and trucks.** It closes the five gaps left in `known_classes.csv` (187 to 191: 4,367 vehicles). Counts are after #221.
+   - A passenger-registered van with five seats or fewer is a **Van** (today 2,473 are people movers, 6,852 SUVs and 1,892 have no class); with
+     more, a people mover (2,274 have no class). It is asked after the car and SUV names: 6,401 Honda CR-Vs are recorded as light vans. This
+     also settles the names sold both ways (NV200, Vanette, Caddy, Tourneo) and the two Couriers.
+   - A goods flat-deck with a bonnet is a **Ute** (Hilux: 2,260 flat-deck and 1,858 other truck; Land Cruiser: 633 and 1,033), a small cab-over
+     a **Truck**. Goods station wagons (3,997) count as Other today.
+   - NZTA's class MC with a station wagon body is an SUV (1,159 have no class).
+   - The longest listed name at the front of a recorded name, for old vehicle years only: the share with no row is 57.8% for 1995, 5.1% for 1996.
+   - A row that asks the seats or the class is never met in a dataset without the field. New registrations has neither, and shows five-seat
+     Transits and Hiaces as people movers.
+3. **Headline figures from the register as first read** (D-187), so the corrections reach them: the export has no model code, and four in
+   five of the last year's wrong classes need it. The export's months stay as history. Waits on question 2 for buyer type.
+4. **A monthly queue and an alarm** for names and model-code families with no class, drafted from the sources for the user to merge.
+5. **Clean-up:** retire `market_type`, `segment`, `segment_group`, `trade_group` (D-189); GWM's four brands, Prado apart from Land Cruiser,
+   engine codes as names, mild and full hybrids; then #213's engine (B1: every staged file equal to `main`'s dry run).
+6. **Rebuild vcore.co.nz** after 2, on the development copy; promote only on the user's word.
 
 The details of B1 and of the monthly queue (faults to fix, guards) are in this file at bb9b422.
-**Dropped:** the seat bound (D-184); a monthly outside check; publishing from the VIN. **Parked (trigger):** variant text (`SUBMODEL`) as a
-lookup, for about 980 of the used Legacys; dry-run speed; changes of ownership; preview features (experts ask); the NZTA email.
+**Dropped:** the seat bound (D-184); a monthly outside check; publishing from the VIN. **Parked:** variant text (`SUBMODEL`) as a lookup, for about
+980 of the 5,743 used Legacys that cannot be told from Outbacks; dry-run speed; changes of ownership; preview features; the NZTA email.
 
 ## Housekeeping (the user's word for every deletion)
 
-Safe to remove: worktrees `nzta-audit`, `-firstload`, `-lane-a`, `-b`, `-c`, `-lane-b-site`, `-suv`, `-lane-e`, `-notes`; look first at `nzta-screens`, `-segments`, `-wt-buyer`, `-seat-bound`.
-About 60 merged remote branches; the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and `dist-before-promote-2026-12-02`.
+Check every local copy, worktree and saved pull against GitHub before using it (Claude's private notes of 23 December say why). Then, safe to
+remove: worktrees `nzta-audit`, `-firstload`, `-lane-a`, `-b`, `-c`, `-lane-b-site`, `-suv`, `-lane-e`, `-notes`; look first at `nzta-screens`,
+`-segments`, `-wt-buyer`, `-seat-bound`. About 60 merged remote branches; the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and
+`dist-before-promote-2026-12-02`.
 
 ## Questions for the user
 
-1. **Merge #217 and #218, and start the queue?** Default: nothing is merged or built.
-2. **Seats, NZ class and country built in the first-read files from the January build?** Recommended: yes. Default: no.
-3. **Buyer type when the export stops:** (a) keep its months as history and end it (recommended); (b) keep exporting for it alone. Default: (b).
+1. **Merge #219, #220 and #221, in that order, before the first January build?** Recommended: yes. Default: nothing is merged, and December's
+   month is frozen without the seats, NZTA's class and the country built.
+2. **Buyer type when the export stops:** (a) keep its months as history and end it (recommended); (b) keep exporting for it alone. Default: (b).
 
 ## Decided for the user (unreviewed)
 
-- D-148 to D-193, as in those records. 22 December: the method and the order of sources above, in place of the 11 December ruling on the
-  maker's word; the "Van" and "Ute" labels; the contested models as listed under Limits; #214's class rules not carried.
+- D-148 to D-197, as in those records; D-194 to D-197 are on the open pull requests.
 
 ## Prompt for the next session
 
-/start. Read `docs/CHECKPOINT.md` and Claude's private notes (their location is in Claude's memory, not here). Take the queue from the top, as
-far as the user's answers allow. One review (Opus) for 1, 3 and 4. Sub-agents: Sonnet by default.
+/start. Read `docs/CHECKPOINT.md` and Claude's private notes (their location is in Claude's memory, not here). Check the local copies first. Merge
+what the user's word covers, one at a time, then take the queue from the top. One review (Opus) for each of 1 to 3. Sub-agents: Sonnet.

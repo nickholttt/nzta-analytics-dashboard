@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-22 (the classification audit is finished; its plan is the queue; nothing of it is built)
+Last updated by claude on 2026-12-23 (the classification plan is being built: three pull requests wait for the word to merge, a fourth is a draft)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`: since 22 December, the classification
@@ -27,33 +27,30 @@ audit's plan, which takes in what was left of the steering review's six pull req
 
 ## In progress (claude and gemini)
 
-- **PR 3, batch 4: merged (#215, 10 December, on the user's word).** 269 rows; trailing-12-month passenger vehicles with no row
-  1,420 to 1,040 (October register), all time 12.70% to 7.90%. Left: 19 rows whose quotes differ, 35 rows of makes the brand
-  registry lacks, blocked makers' pages. #212 closed (superseded).
-- **The classification audit (22 December; its files and sources are private, outside the repository): finished, nothing built.** The
-  user, that day: their earlier classification answers are not truth, "it needs to be based on facts of the automotive industry". Every
-  rule was tested against published definitions and independent model lists, then by nine independent AI reviewers. On the 30 November
-  register, with #218 counted as in, the class stands for 98.8% of passenger vehicles registered in the last 12 months and 95.2% of all
-  of them; 0.8% and 0.7% are wrong; 0.4% and 4.0% have none. The numbers, the method, the order of sources and the plan are in
-  `CHECKPOINT.md`. The code and D-177 still follow the maker's word for car against SUV, which the audit found unsound, until queue
-  items 2 and 3 merge.
-- **#218 (`claude/provisional-class`, D-193), open:** an unlisted saloon, sports car or convertible is a Passenger car (154,876
-  of the register's vehicles leave Unknown); the CR-V alias; vstat's light commercial beside the section Commercial (1%). A dry
-  run of `main` on the November pull is staged in the `nzta-batch4` worktree (gitignored), B1's baseline.
+- **The classification plan (from the audit of 22 December, whose files and sources are private, outside the repository).** The user, that
+  day: their earlier classification answers are not truth, "it needs to be based on facts of the automotive industry"; and "yes, merge 217
+  and 218 and start the plan". Merged that evening: #217 (notes) and #218 (D-193: an unlisted saloon, sports car or convertible is a car; the
+  CR-V alias; vstat's light commercial beside the section Commercial). **Open and green, waiting for the user's word, in this order: #219**
+  (seats, NZTA's class and the country built in the frozen monthly file, D-194), **#220** (definitions, order of sources, known answers,
+  D-195), **#221** (name corrections by model code, D-196). **#222**, a draft: every row of the class list read again from the sources (D-197).
+  `main` still follows the maker's word for car against SUV (D-177), and no published figure has changed since the November build; #218
+  reaches them at the next one. The queue is in `CHECKPOINT.md`.
+- **B1's baseline:** a dry run of `main` on the November pull, from before #218, is staged in the `nzta-batch4` worktree (gitignored).
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
   committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
 - **gemini, #213 and #214 (D-192), open, green.** On the user's word of 10 December (keep what is worth keeping) Claude carries
-  the kept parts onto `main` through its own branches (#218, then B1); gemini's branches themselves are not touched.
+  the kept parts onto `main` through its own branches (#218, #219, then B1); gemini's branches themselves are not touched.
 - **Private material, outside the repository, surfaced only in chat and never published:** the September 2026 MIA comparison and the
   industry reports. The MIA's classes are never a source (a test refuses VFACTS).
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
-- Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings` and `nzta-batch4`.
+- Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings`, `nzta-batch4`, `nzta-step2`, `nzta-step3`
+  and `nzta-step3b`. **Check any local copy against GitHub before using it (23 December).**
 
 ## Raw files on this computer (gitignored)
 
 - The October pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the
-  dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. `public/data`: see the preview above.
+  dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. `public/data`: see the preview above. Check them before use too.
 
 ## Known issues
 
