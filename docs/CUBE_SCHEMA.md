@@ -1515,7 +1515,8 @@ Mapping:
   model that overlap in the vehicle year, the gross vehicle mass and the body types (D-183); and a build whose joined vehicles meet two rows stops too.
 - `name_corrections.csv` (D-196) is malformed: what stops an ordered rule file, above; a row that names no make or no models, asks nothing but the
   name, gives a make the brand registry does not hold or a name, a body or a code not in capitals, or gives a vehicle the name it has; or a source, its
-  words, its address or its date missing. A row no vehicle on the register meets makes one warning, naming every such row.
+  words, its address or its date missing. A row no vehicle on the register meets makes one warning, naming every such row; a row that asks no model code
+  is there for a source that records none (D-197), and is named only when no vehicle shown under its name holds the rest of what it asks.
 - A known answer is not given (`known_classes.csv`, D-195): more than `stop_share` (0.5%) of the vehicles a row means, and at least `stop_vehicles`
   (10), get another section or segment than the row says. It is asked of the whole register before any dataset is cut from it. Fewer are counted in one
   warning, and so are the answers a row marks as a gap. A file that is malformed stops the build too: a row that names no vehicles, an answer the

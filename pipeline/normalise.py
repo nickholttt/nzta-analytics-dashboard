@@ -263,8 +263,18 @@ def build_rows(con, cfg) -> None:
 
 def unmet_corrections(con, cfg) -> list[str]:
     """One warning naming the name corrections no vehicle of `rows` met, or nothing: a row that corrects nothing is a mistyped name or
-    code, or a model that has left the register. Asked of the register only; an export that lacks a field meets fewer rows."""
-    names = cfg.pipeline["name_corrections"]
+    code, or a model that has left the register. A row that asks no model code serves a source that records none and stands behind the
+    rows that ask it, which take the register's vehicles first; it is sound while vehicles shown under its name hold the rest of what it
+    asks. Asked of the register only; an export that lacks a field meets fewer rows."""
+    names, code = cfg.pipeline["name_corrections"], cfg.pipeline["model_code"]["column"]
     met = {rule for (rule,) in con.execute(f"SELECT DISTINCT {quote(names['column'])} FROM rows").fetchall()}
-    unmet = [c[names["order"]] for c in reference.name_corrections(cfg) if c[names["order"]] not in met]
+    tests = [t for t in names["tests"] if t["field"] not in names["names"].values()]
+
+    def sound(c: dict[str, str]) -> bool:
+        if any(c[t["column"]] for t in tests if t["field"] == code):
+            return False
+        return con.execute(f"""SELECT EXISTS (SELECT 1 FROM rows r WHERE r.make_final = {lit(c[names['make_shown']])}
+            AND r.model_final = {lit(c[names['model_shown']])} AND {reference.rule_condition(c, tests)})""").fetchone()[0]
+
+    unmet = [c[names["order"]] for c in reference.name_corrections(cfg) if c[names["order"]] not in met and not sound(c)]
     return [f"{names['file']}: corrections {', '.join(unmet)} name no vehicle on the register"] if unmet else []
