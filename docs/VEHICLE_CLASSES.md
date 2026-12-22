@@ -58,7 +58,9 @@ How to read them:
 
 - A class belongs to a model, or to a named version of one. It never belongs to one vehicle.
 - Where 1 and 2 disagree on a model, the one that most of the lists at 4 agree with decides, and ANCAP where they settle nothing. Today this
-  decides one model against ANCAP: the Suzuki S-Cross is an SUV.
+  decides two models against ANCAP: the Suzuki S-Cross and the Smart #3 are SUVs.
+- Where only one of 1 and 2 has the model, and at least three of the lists at 4 name it and none agrees, those lists decide: the Cadillac Lyriq, a
+  Large car to Monash University, is an SUV.
 - A line at 1 or 2 that pools several models counts for none of them when they are of different kinds: "Kia Rio (inc. Stonic)", a Small Car, says
   nothing of the Stonic, and "V70/XC70", a Large car, nothing of the XC70.
 - A list at 1 or 2 that has the model comes before the count of seats: the Dodge Journey seats seven and is an SUV. But a people mover listing says
@@ -124,12 +126,14 @@ kind of hybrid and every count by model then use that name.
   same mass and with the same body. Of the 1,247 whose variant October's register gives, 666 are Outbacks. All of them stay Legacy: nothing is guessed.
 - **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
   most of these models by their own names already, but not all.
-- **The rows at the end of the file ask no code** (D-197). They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg
-  is an XV. Each was measured on the register, which has the code: of the vehicles that meet the row and have a code, from 92% to all have
-  the code of the model it shows, and the row says how many. What weighs the same as its plainer namesake keeps the recorded name: 100 of the 313 Corolla
-  Crosses imported used are still Corollas there. On the register these rows change little, because the rows with codes come first.
-- `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met. A row
-  that asks no code is not named in that warning while vehicles already shown under its name hold everything it asks.
+- **The rows at the end of the file are for vehicles with no code recorded** (D-197): the column `model_code_recorded` says `false` on them, and a
+  vehicle that has a code never meets them. They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg is an XV. Each
+  was measured on the register, which has the code: of the vehicles that hold what the row asks and have a code, from 92% to all have the
+  code of the model it shows, and the row says how many. Where a newer model weighs the same, the row's years end before it. What weighs the same as
+  its plainer namesake keeps the recorded name: 100 of the 313 Corolla Crosses imported used are still Corollas there.
+- `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met. A row for
+  vehicles with no code is not named in that warning while a vehicle recorded under its name, and shown as its model because of its code, holds the
+  rest of what it asks.
 
 **To add one:** find the code on a page that shows the model's codes, such as a grade page of the CarSensor catalogue or a list of Japan's transport
 ministry. Write the make, the recorded models with `|` between, what the row asks, the name to show in capitals, and the source with its words,
@@ -157,20 +161,22 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,353 rows for 2,332 names. A row is
-one line of one source, with its words, its address and the day it was read, and every name that rests on that line is in it. 44 rows name
-sources that say otherwise.
+Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,323 rows for 2,332 names. A row
+quotes the line of the source that decides, and at times others that agree, with the address and the day it was read, and every name that rests on
+that line is in it. 58 rows name sources that say otherwise.
 
 | What decides | Names |
 |---|---|
-| ANCAP | 855 |
-| Monash University (for one, against ANCAP) | 284 |
-| The published definitions: by the body 393, by the seats 136 | 529 |
-| The majority of the other lists | 554 |
-| Read one by one: a name that is two kinds, an old off-roader, a name the lists spell another way | 89 |
-| The row as it stood: no list above the maker's word has the model | 21 |
+| ANCAP | 926 |
+| Monash University (for two, against ANCAP) | 523 |
+| The published definitions: by the body 293, by the seats 130 | 423 |
+| The other lists and the motoring press | 412 |
+| An encyclopedia's article, for an old or rare model that no list has | 40 |
+| The maker's own page | 6 |
+| A recorded judgement | 2 |
 
-Three rows, for four names, are of low confidence: the Ford Tourneo and the two Courier vans, which wait for the rules on vans, and the GAC M8.
+A name that is two kinds is counted once, by its first row. Two rows, for three names, are of low confidence: the two Ford Courier vans, which wait for
+the rules on vans, and the GAC M8.
 
 On the register of 30 November 2026 every new passenger vehicle of the last 12 months has a class, and all but 48 of the 90,669 used imports. Of all
 3.7 million passenger vehicles about 16,200 have none. Most are of before 1996, when the register wrote many models with their version in

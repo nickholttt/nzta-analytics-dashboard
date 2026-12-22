@@ -499,7 +499,7 @@ Taken from what each record says of earlier records, by number. The newest recor
 that only builds on another is not listed.
 
 - [D-197](decisions/D-197.md) extends [D-195](decisions/D-195.md): the list's rows are re-read under its order, with how to read a list that pools models or gives only a size; seven more gaps close
-- [D-197](decisions/D-197.md) extends [D-196](decisions/D-196.md): 27 more corrections, 26 of them for a source with no model code
+- [D-197](decisions/D-197.md) extends [D-196](decisions/D-196.md): 28 more corrections, 27 of them for a source with no model code
 - [D-197](decisions/D-197.md) supersedes [D-177](decisions/D-177.md), [D-185](decisions/D-185.md): what the list's rows rest on; its three classes and its columns stand
 - [D-196](decisions/D-196.md) extends [D-195](decisions/D-195.md): 14 of its 26 gaps close; the answers and the order of sources stand
 - [D-196](decisions/D-196.md) supersedes [D-145](decisions/D-145.md): its four bounded Corolla rows only: the Corolla is one row, and a Corolla Cross has its own name

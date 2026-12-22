@@ -1322,17 +1322,17 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   the other lists, and the maker last. Every row was read again under it in D-197. The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
-  nameplates the file had as sports cars: 147 names today, all Passenger cars. The tag is checked by the build (a word config does not list in
+  nameplates the file had as sports cars, and for longer spellings of them: 158 names today, all Passenger cars. The tag is checked by the build (a word config does not list in
   `tag_values`, an empty or repeated name, stops it) and is read by nothing: no dimension publishes it, and a segment of a vehicle is its
-  class. A name added since is not tagged.
+  class. Any other name added since is not tagged.
 - **Confidence and evidence.** `high` and `medium` need the page the class rests on (`evidence_url`), the day it was read (`date_read`) and its
   words in `basis`, and may not say the class is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a
   recorded judgement. An address never ends in the punctuation of the sentence it was copied from. `pipeline/tests/test_passenger_segment.py`
   holds the form.
-- **Measured** on the file as committed: 1,353 rows for 2,332 names: 1,535 are Passenger cars, 570 SUVs and 202 People movers, and 25 are two
+- **Measured** on the file as committed: 1,323 rows for 2,332 names: 1,539 are Passenger cars, 567 SUVs and 200 People movers, and 26 are two
   kinds, told apart by year or by body. `docs/VEHICLE_CLASSES.md`, "What the list rests on today", counts them by source.
 
-**Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, nineteen ordered rules
+**Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, twenty ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
 registers it under, its body and, for a passenger-registered vehicle, the class its nameplate has in the list above (the column
 `passenger_class`). The file is named for the dimension and not, as first asked, for the commercial vehicles, because one ordered file
@@ -1379,7 +1379,7 @@ move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 
 2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
-**With the list re-read (D-197), measured** on the register of 30 November 2026: all 111,037 new passenger vehicles first registered in the 12
+**With the list re-read (D-197), measured** on the register of 30 November 2026, before its review moved seven models: all 111,037 new passenger vehicles first registered in the 12
 months to November 2026 and still registered are placed, and all but 48 of 90,669 used imports. Of every vehicle on the register, about 2,101,200
 are Passenger cars, 1,375,600 SUVs and 209,100 People movers, and 16,200 are Unknown (130,335 before).
 

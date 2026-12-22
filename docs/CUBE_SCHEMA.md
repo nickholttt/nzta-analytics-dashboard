@@ -1508,15 +1508,16 @@ Mapping:
   or an import status that does not exist, or thresholds out of order aborts before anything is counted.
 - A rule file read in order (`market_type_map.csv`, `section_map.csv`, `section_segment_map.csv`) is malformed: rule numbers that do not rise down the file, a result that is blank
   or one of the cube's reserved values, a list that names a thing twice or a vehicle type, NZTA class or model class its reference
-  file does not hold, a bound that is not a whole number or whose lower end is above its upper, a field bounded and also said not to
+  file does not hold, a bound that is not a whole number or whose lower end is above its upper, a field asked for and also said not to
   be recorded, or a row longer or shorter than the header.
 - `passenger_segment.csv`, the one nameplate list, which the build joins onto every vehicle (`model_classes`; it also stops on a class or a tag its block does not list), has a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
   model that overlap in the vehicle year, the gross vehicle mass and the body types (D-183); and a build whose joined vehicles meet two rows stops too.
 - `name_corrections.csv` (D-196) is malformed: what stops an ordered rule file, above; a row that names no make or no models, asks nothing but the
   name, gives a make the brand registry does not hold or a name, a body or a code not in capitals, or gives a vehicle the name it has; or a source, its
-  words, its address or its date missing. A row no vehicle on the register meets makes one warning, naming every such row; a row that asks no model code
-  is there for a source that records none (D-197), and is named only when no vehicle shown under its name holds the rest of what it asks.
+  words, its address or its date missing. A row no vehicle on the register meets makes one warning, naming every such row; a row for vehicles with no model code
+  recorded (`model_code_recorded` is `false`, D-197) serves a source that has none, and is named only when no vehicle recorded under its name, and shown as
+  its model because of its code, holds the rest of what it asks.
 - A known answer is not given (`known_classes.csv`, D-195): more than `stop_share` (0.5%) of the vehicles a row means, and at least `stop_vehicles`
   (10), get another section or segment than the row says. It is asked of the whole register before any dataset is cut from it. Fewer are counted in one
   warning, and so are the answers a row marks as a gap. A file that is malformed stops the build too: a row that names no vehicles, an answer the
