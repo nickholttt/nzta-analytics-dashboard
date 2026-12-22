@@ -378,8 +378,9 @@ def correction_problems(cfg, rows: list[dict[str, str]]) -> list[str]:
             found.append(f"{label}: asks nothing but the name; a name that is always wrong is an alias ({b['model_registry']})")
         if row[shown[0]] not in makes:
             found.append(f"{label}: {shown[0]} {row[shown[0]]!r} is not a make in {b['registry']}")
-        if row[shown[1]] != row[shown[1]].upper():
-            found.append(f"{label}: {shown[1]} {row[shown[1]]!r} must be in capitals, as the register writes a model")
+        for column in (*(t["column"] for t in spec["tests"] if "separator" in t and "values_from" not in t), shown[1]):
+            if row[column] != row[column].upper():
+                found.append(f"{label}: {column} {row[column]!r} must be in capitals, as the register writes it")
         if row[shown[0]] == make and row[shown[1]] in models:
             found.append(f"{label}: corrects {make} {row[shown[1]]} to itself")
         found += evidence_problems(row, evidence, label)

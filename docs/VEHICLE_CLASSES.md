@@ -110,8 +110,9 @@ kind of hybrid and every count by model then use that name.
 - **A row must ask something besides the name.** A name that is always wrong is an alias, and belongs in `model_registry.csv`.
 - **Where the register says too little, the recorded name stands.** 5,316 Legacys imported used have the code `BR9`, which the Outback has too, at the
   same mass and with the same body. Of the 1,247 whose variant October's register gives, 666 are Outbacks. All of them stay Legacy: nothing is guessed.
-- **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes the
-  Corolla Cross by its own name already.
+- **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
+  most of these models by their own names already, but not all: a Corolla Cross sold new is one there, and about four in ten of those imported used
+  are called Corolla and counted as one.
 - `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met.
 
 **To add one:** find the code on a page that shows the model's codes, such as a grade page of the CarSensor catalogue or a list of Japan's transport
@@ -140,7 +141,7 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-The list was written under the earlier rule, that the maker's word decides between car and SUV (D-177, D-185). It has 912 rows for 1,114 names.
+The list was written under the earlier rule, that the maker's word decides between car and SUV (D-177, D-185). It has 913 rows for 1,115 names.
 310 of the rows have no address, and many of the others rest on a maker's page or an encyclopedia. The audit of 22 December 2026
 (`docs/CHECKPOINT.md`) found that most of its classes stand all the same: 98.8% of the passenger vehicles registered in the 12 months to November
 2026 are in the class the sources above give. The names the register records wrongly have been corrected since D-196.

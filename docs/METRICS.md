@@ -1188,8 +1188,9 @@ page may be named in a row's basis as supporting evidence only. Where the maker'
 holds small cars, against a model page's wording), the model page decides and the note says so.
 
 **A name that is another model's is put right first (D-196).** The register records the Corolla Cross as `COROLLA`, and the dashboard records it as
-`COROLLA CROSS`. `name_corrections.csv` shows such a vehicle under its own name before this file is read, so a row here means one model in either
-dataset (`docs/VEHICLE_CLASSES.md`, "When the register has the wrong name"). The Prado is still `LANDCRUISER` on the register and `LANDCRUISER PRADO`
+`COROLLA CROSS`, or as `COROLLA` for about four in ten of those imported used. `name_corrections.csv` shows such a vehicle under its own name before
+this file is read, wherever the dataset records what tells the two apart (`docs/VEHICLE_CLASSES.md`, "When the register has the wrong name"). The
+dashboard has no model code, so those used ones stay Corollas there, and cars. The Prado is still `LANDCRUISER` on the register and `LANDCRUISER PRADO`
 on the dashboard; both are SUVs.
 
 **How a Corolla Cross is told from a Corolla.** One sold new here is a station wagon of 1,925 kg gross or more, of vehicle year 2022 on, and that holds

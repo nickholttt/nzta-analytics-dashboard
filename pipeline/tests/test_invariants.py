@@ -36,6 +36,7 @@ VOCABULARY_COLUMNS = {
     "section_segment_map.csv": ["vehicle_types", "body_types", "segment"],
     "passenger_segment.csv": ["models", "match_body_types"],
     "known_classes.csv": ["make", "models", "body_types", "section", "segment"],
+    "name_corrections.csv": ["make", "models", "body_types", "model_codes", "make_shown", "model_shown"],
 }
 
 

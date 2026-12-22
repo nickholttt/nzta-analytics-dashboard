@@ -67,6 +67,21 @@ def test_a_vehicle_of_which_nothing_else_is_recorded_keeps_its_name(tmp_path):
     assert given == [(make, model, None) for make, model in names]
 
 
+def test_every_name_shown_is_one_the_files_after_it_know():
+    """A shown name that is mistyped, is an alias of another, or is itself corrected by a row would leave its vehicles under a name
+    nothing else uses."""
+    cfg = config.load()
+    p = cfg.pipeline
+    live, classes = reference.name_corrections(cfg), p["model_classes"]
+    listed = {(r["make"], m) for r in reference.read(cfg.reference(classes["file"])) for m in reference.split(r["models"], "|")}
+    aliases = {(r["make"], a) for r in reference.read(cfg.reference(p["brand"]["model_registry"])) for a in reference.split(r["aliases"], "|")}
+    recorded = {(r["make"], m) for r in live for m in reference.split(r["models"], "|")}
+    shown = {(r["make_shown"], r["model_shown"]) for r in live}
+    assert shown - listed == set(), "no class in the nameplate list"
+    assert shown & aliases == set(), "an alias in the model registry"
+    assert shown & recorded == set(), "corrected by another row"
+
+
 def test_no_correction_rests_on_a_trade_body_s_sales_tables():
     cfg = config.load()
     assert [r for r in reference.name_corrections(cfg) if FORBIDDEN_SOURCE in " ".join(r.values()).lower()] == []
@@ -112,7 +127,9 @@ def two_makes(cfg) -> list[str]:
     ({"model_codes": ""}, "asks nothing but the name"),
     ({"make": "NO SUCH MAKE"}, "is not held by"),
     ({"make_shown": "NO SUCH MAKE"}, "is not a make in"),
-    ({"model_shown": "Long Name"}, "must be in capitals"),
+    ({"model_shown": "Long Name"}, "model_shown 'Long Name' must be in capitals"),
+    ({"models": "Short"}, "models 'Short' must be in capitals"),
+    ({"model_codes": "ZZ1|zz2"}, "must be in capitals"),
     ({"model_shown": "SHORT"}, "to itself"),
     ({"model_shown": ""}, "must be a trimmed, non-empty word"),
     ({"import_statuses": "NO SUCH STATUS"}, "does not hold"),
