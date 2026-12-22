@@ -15,6 +15,7 @@ from .errors import GuardrailError
 # value that must be equal.
 YEAR_FROM, YEAR_TO = "vehicle_year_min", "vehicle_year_max"
 RANGE_CONDITIONS = {YEAR_FROM: ">=", YEAR_TO: "<="}
+WEB_ADDRESS = re.compile(r"https://[^\s;,)]*[^\s;,).:]")
 
 
 def read(path: Path) -> list[dict[str, str]]:
@@ -28,6 +29,10 @@ def register(con, table: str, columns: list[str], rows: list[tuple]) -> None:
     con.execute(f"CREATE OR REPLACE TABLE {table} ({', '.join(f'{quote(c)} VARCHAR' for c in columns)})")
     if rows:
         con.executemany(f"INSERT INTO {table} VALUES ({', '.join('?' for _ in columns)})", rows)
+
+
+def lit(value) -> str:
+    return "'" + str(value).replace("'", "''") + "'"
 
 
 def quote(name: str) -> str:
@@ -306,6 +311,90 @@ def ordered_rules(cfg, spec: dict, who: str) -> list[dict[str, str]]:
     problems = rule_problems(rows, spec, rule_vocabularies(cfg, spec["tests"]), {UNDEFINED, UNMAPPED, OTHER})
     if problems:
         raise GuardrailError("reference", f"{who}: {spec['reference']}: " + "; ".join(problems))
+    return rows
+
+
+def rule_condition(rule: dict[str, str], tests: list[dict], columns: dict[str, str] | None = None) -> str:
+    """One rule of an ordered rule file as a condition: every column the rule fills in must hold, and a column it leaves empty asks
+    nothing. A test that cannot be answered (a field with no value) is false, so a bound on a field a vehicle has no value for is never
+    met. The file has been validated (rule_problems), so every cell is a name or a whole number. A field is a column of `rows`, read as
+    `r`; `columns` gives the SQL of each field where the rule is asked before `rows` is made."""
+    parts = []
+    for t in tests:
+        cell, kind = rule[t["column"]], t["test"]
+        if cell == "":
+            continue
+        column = f"r.{quote(t['field'])}" if columns is None else columns[t["field"]]
+        if kind == ANY_OF:
+            parts.append(f"{column} IN ({', '.join(lit(v) for v in cell.split(t['separator']))})")
+        elif kind == STARTS_WITH:
+            parts.append(f"({' OR '.join(f'starts_with({column}, {lit(v)})' for v in cell.split(t['separator']))})")
+        elif kind == AT_LEAST:
+            parts.append(f"{column} >= {int(cell)}")
+        elif kind == AT_MOST:
+            parts.append(f"{column} <= {int(cell)}")
+        elif kind == RECORDED:
+            parts.append(f"{column} IS {'NOT ' if cell == RECORDED_CELLS[0] else ''}NULL")
+        else:
+            parts.append(f"{column} = {lit(cell)}")
+    return f"coalesce({' AND '.join(parts) or 'TRUE'}, FALSE)"
+
+
+def evidence_problems(row: dict[str, str], evidence: dict[str, str], label: str) -> list[str]:
+    """What is missing or malformed in the cells that say what a row of a reference file rests on: the source, its words, its web
+    address and the day it was read (`evidence`: each of those four, with the file's column)."""
+    found = [f"{label}: every row needs a {evidence[k]}" for k in ("source", "words") if not row[evidence[k]].strip()]
+    if not WEB_ADDRESS.fullmatch(row[evidence["url"]]):
+        found.append(f"{label}: {evidence['url']} {row[evidence['url']]!r} is not a web address")
+    try:
+        date.fromisoformat(row[evidence["date"]])
+    except ValueError:
+        found.append(f"{label}: {evidence['date']} {row[evidence['date']]!r} is not a date (YYYY-MM-DD)")
+    return found
+
+
+def correction_problems(cfg, rows: list[dict[str, str]]) -> list[str]:
+    """Everything wrong with the name corrections file, one line each, empty when it is well formed. It is an ordered rule file
+    (rule_problems) whose answer is two columns, a make and a model."""
+    spec, b = cfg.pipeline["name_corrections"], cfg.pipeline["brand"]
+    if not rows:
+        return []
+    evidence, shown = spec["evidence"], (spec["make_shown"], spec["model_shown"])
+    absent = [f"the file has no column {c!r}" for c in (*shown, *evidence.values()) if c not in rows[0]]
+    found = absent or rule_problems(rows, {"order": spec["order"], "value": shown[1], "tests": spec["tests"]},
+                                    rule_vocabularies(cfg, spec["tests"]), {UNDEFINED, UNMAPPED, OTHER})
+    if found:
+        return found
+    makes = {r[b["canonical"]] for r in read(cfg.reference(b["registry"]))}
+    named = {t["field"]: t for t in spec["tests"] if t["field"] in spec["names"].values()}
+    make_test, model_test = (named[spec["names"][k]] for k in ("make", "model"))
+    others = [t["column"] for t in spec["tests"] if t not in (make_test, model_test)]
+    for row in rows:
+        label = f"correction {row[spec['order']]}"
+        make, models = row[make_test["column"]], split(row[model_test["column"]], model_test["separator"])
+        if not make or not models:
+            found.append(f"{label}: must say which make and which recorded models it corrects")
+        if not any(row[c] for c in others):
+            found.append(f"{label}: asks nothing but the name; a name that is always wrong is an alias ({b['model_registry']})")
+        if row[shown[0]] not in makes:
+            found.append(f"{label}: {shown[0]} {row[shown[0]]!r} is not a make in {b['registry']}")
+        for column in (*(t["column"] for t in spec["tests"] if "separator" in t and "values_from" not in t), shown[1]):
+            if row[column] != row[column].upper():
+                found.append(f"{label}: {column} {row[column]!r} must be in capitals, as the register writes it")
+        if row[shown[0]] == make and row[shown[1]] in models:
+            found.append(f"{label}: corrects {make} {row[shown[1]]} to itself")
+        found += evidence_problems(row, evidence, label)
+    return found
+
+
+def name_corrections(cfg) -> list[dict[str, str]]:
+    """The rows of the name corrections file, in order, validated: a file that breaks a rule of correction_problems stops the build,
+    naming each fault."""
+    spec = cfg.pipeline["name_corrections"]
+    rows = read(cfg.reference(spec["file"]))
+    problems = correction_problems(cfg, rows)
+    if problems:
+        raise GuardrailError("reference", f"{spec['file']}: " + "; ".join(problems))
     return rows
 
 

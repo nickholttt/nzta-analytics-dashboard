@@ -556,7 +556,10 @@ mark MAKE and MODEL as free text. NZTA has cleaned them algorithmically,
 but about 165,000 distinct MODEL strings remain across the register, and
 22,666 distinct make-and-model pairs in scope. Sub-brands are sometimes
 recorded as models (MODEL = ORA under MAKE = GWM); `model_registry.csv`
-corrects the known cases. Never aggregate on submodel.
+corrects the known cases. Some models are recorded cut short or under
+another model's name (the Corolla Cross as `COROLLA`), which only another
+field gives away; `name_corrections.csv` corrects those, mostly by the maker's
+model code (D-196). Never aggregate on submodel.
 
 **Vehicle year** changed meaning in 2007, and the data confirms it. NZTA's
 field description page says "year of manufacture or model year – if

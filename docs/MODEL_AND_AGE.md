@@ -328,6 +328,10 @@ What the pipeline applies today:
   vehicle, and a Pajero otherwise. An unknown value, a year range that ends
   before it starts, or a match column on any other row type aborts the
   build.
+- A name that is right for some vehicles and wrong for others (the Corolla
+  Cross recorded as `COROLLA`) does not live here either: `name_corrections.csv`
+  tells them apart by the maker's model code and other recorded fields, once
+  this file has been read (D-196, `docs/VEHICLE_CLASSES.md`).
 - Which hybrids are mild is not a nameplate exception and does not live
   here: see `mild_hybrid_models.csv` and `DATA_SOURCES.md` (motive power).
 - `not_promoted` is never applied. It records vehicles that must stay where

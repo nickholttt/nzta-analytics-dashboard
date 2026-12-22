@@ -11,7 +11,6 @@ No make, model, body or class is written in this file (invariant 1): the vehicle
 
 from __future__ import annotations
 
-import itertools
 import json
 
 import duckdb
@@ -20,12 +19,10 @@ import pytest
 from pipeline import build, config, known_classes, normalise, reference, schema
 from pipeline.errors import GuardrailError
 
-from .conftest import NOW, load_rows, make_cfg, source_for, write_pages
+from .conftest import NOW, load_rows, make_cfg, source_for, vehicles_of, write_pages
 
 # A trade body's own sales tables are never the source of a class (D-117, D-177); test_passenger_segment.py holds the list to the same.
 FORBIDDEN_SOURCE = "vfacts"
-# The year of a made-up vehicle whose row asks nothing of it.
-ANY_YEAR = 2020
 
 
 def live():
@@ -38,27 +35,6 @@ def dimension(cfg, dim_id: str) -> dict:
 
 
 # --- the live file and the rules ----------------------------------------------------------------------------------------------
-
-def vehicles_of(cfg, row: dict[str, str], plain: dict) -> list[dict]:
-    """Register rows that carry what an answer names: one for every model, body and model code it lists, at the lower end of its
-    bounds and again at the upper end."""
-    f = cfg.pipeline["fields"]
-    status = cfg.pipeline["scope"]["status"]
-    recorded_as = {r[status["label"]]: r[status["key"]] for r in reversed(reference.read(cfg.reference(status["file"])))}
-    statuses = [recorded_as[s] for s in reference.split(row["import_statuses"], "|")] or [plain[f["import_status"]]]
-    found = []
-    for model, body, code, end in itertools.product(
-            reference.split(row["models"], "|") or [plain[f["model"]]], reference.split(row["body_types"], "|") or [plain[f["body_type"]]],
-            reference.split(row["model_codes"], "|") or [None], ("min", "max")):
-        bound = {name: row[f"{name}_{end}{unit}"] or row[f"{name}_{'max' if end == 'min' else 'min'}{unit}"]
-                 for name, unit in (("seats", ""), ("gvm", "_kg"), ("year", ""))}
-        found.append({**plain, f["make"]: row["make"] or plain[f["make"]], f["model"]: model, f["body_type"]: body,
-                      f["vehicle_type"]: reference.split(row["vehicle_types"], "|")[0], f["import_status"]: statuses[0],
-                      f["industry_model_code"]: code, f["mvma_model_code"]: None,
-                      f["seats"]: int(bound["seats"]) if bound["seats"] else None, f["gvm"]: int(bound["gvm"]) if bound["gvm"] else None,
-                      f["vehicle_year"]: int(bound["year"]) if bound["year"] else ANY_YEAR})
-    return found
-
 
 @pytest.fixture(scope="module")
 def asked(tmp_path_factory):
@@ -110,8 +86,8 @@ def test_no_answer_rests_on_a_trade_body_s_sales_tables():
 # --- the file's own rules -----------------------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("change, said", [
-    ({"source": ""}, "every answer needs a source"),
-    ({"source_words": " "}, "every answer needs a source_words"),
+    ({"source": ""}, "every row needs a source"),
+    ({"source_words": " "}, "every row needs a source_words"),
     ({"evidence_url": "http://example.org/a"}, "is not a web address"),
     ({"evidence_url": "https://example.org/a, https://example.org/b"}, "is not a web address"),
     ({"date_read": "22/12/2026"}, "is not a date"),

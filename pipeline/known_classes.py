@@ -9,15 +9,11 @@ rules without the register, on every pull request.
 
 from __future__ import annotations
 
-import re
-from datetime import date
-
 from . import derive, reference
 from .contract import OTHER, UNDEFINED, UNMAPPED
 from .errors import GuardrailError
 from .reference import quote
 
-URL = re.compile(r"https://[^\s;,)]*[^\s;,).:]")
 # Answers named one by one in a warning, those with the most vehicles first; the rest are counted.
 NAMED = 10
 
@@ -56,13 +52,7 @@ def problems(cfg, rows: list[dict[str, str]]) -> list[str]:
         elif row[spec["name"]] in names:
             found.append(f"{label}: answer {names[row[spec['name']]]} has the same {spec['name']}")
         names.setdefault(row[spec["name"]], row[spec["order"]])
-        found += [f"{label}: every answer needs a {evidence[k]}" for k in ("source", "words") if not row[evidence[k]].strip()]
-        if not URL.fullmatch(row[evidence["url"]]):
-            found.append(f"{label}: {evidence['url']} {row[evidence['url']]!r} is not a web address")
-        try:
-            date.fromisoformat(row[evidence["date"]])
-        except ValueError:
-            found.append(f"{label}: {evidence['date']} {row[evidence['date']]!r} is not a date (YYYY-MM-DD)")
+        found += reference.evidence_problems(row, evidence, label)
     return found
 
 
@@ -87,7 +77,7 @@ def compare(con, cfg, rows: list[dict[str, str]], snapshot_year: int) -> list[di
     given = [quote(f"given_{i}") for i in range(len(derived))]
     joins = " ".join(j for d in derived for j in d.joins)
     fields = ", ".join(f"r.{quote(f)}" for f in dict.fromkeys(t["field"] for t in spec["tests"]))
-    counts = ", ".join(f"count(*) FILTER (WHERE {derive.rule_condition(row, spec['tests'])})" for row in rows)
+    counts = ", ".join(f"count(*) FILTER (WHERE {reference.rule_condition(row, spec['tests'])})" for row in rows)
     placed = con.execute(f"""
         SELECT {', '.join(given)}, {counts}
         FROM (SELECT {fields}, {', '.join(f'{d.expr} AS {g}' for d, g in zip(derived, given))} FROM rows r {joins}) r

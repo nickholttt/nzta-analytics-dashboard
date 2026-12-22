@@ -31,7 +31,7 @@ Topics:
 
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
-- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md)
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first, tests only before a build, and is tried on the 1st to the 20th
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
@@ -107,6 +107,7 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
+- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
 - [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
@@ -145,7 +146,8 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
-- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
+- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md)
 - [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
@@ -157,7 +159,7 @@ Brands and their owners, models, powertrains and mild hybrids, segments, market 
 - [D-157](decisions/D-157.md) 2026-11-25 — The vehicles still registered count the five vehicle types of the wider scope
 - [D-155](decisions/D-155.md) 2026-11-25 — Market type: the owner's answers to D-154 (motor caravans, special purpose, "Not yet classified"). Later: [D-161](decisions/D-161.md)
 - [D-154](decisions/D-154.md) 2026-11-25 — Market type: an ordered rule table for Passenger, SUV, Light commercial, Heavy commercial and Other, not built. Later: [D-155](decisions/D-155.md)
-- [D-145](decisions/D-145.md) 2026-11-18 — SUV or car per nameplate: third slice of `model_segment.csv`, #84 leftovers, next nameplates, retries
+- [D-145](decisions/D-145.md) 2026-11-18 — SUV or car per nameplate: third slice of `model_segment.csv`, #84 leftovers, next nameplates, retries. Later: [D-196](decisions/D-196.md)
 - [D-128](decisions/D-128.md) 2026-11-17 — Power in bands and the gearbox in four groups: two fields recorded for NZ-new vehicles only
 - [D-124](decisions/D-124.md) 2026-11-17 — Hybrids, full or mild, as one figure: the powertrain group as a roll-up dimension
 - [D-123](decisions/D-123.md) 2026-11-17 — SUV or car, per nameplate: the second slice of `model_segment.csv`, 25 rows raised to `high` on makers' pages. Later: [D-145](decisions/D-145.md)
@@ -494,6 +496,8 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-196](decisions/D-196.md) extends [D-195](decisions/D-195.md): 14 of its 26 gaps close; the answers and the order of sources stand
+- [D-196](decisions/D-196.md) supersedes [D-145](decisions/D-145.md): its four bounded Corolla rows only: the Corolla is one row, and a Corolla Cross has its own name
 - [D-195](decisions/D-195.md) supersedes [D-177](decisions/D-177.md): which source decides car or SUV only: independent published lists in one order, the maker's word last
 - [D-195](decisions/D-195.md) supersedes [D-185](decisions/D-185.md): the maker's page, New Zealand's or Australia's, now comes last
 - [D-195](decisions/D-195.md) extends [D-193](decisions/D-193.md): the ruling of 11 December that kept the maker's word is replaced; the rule on an unlisted name's body stands

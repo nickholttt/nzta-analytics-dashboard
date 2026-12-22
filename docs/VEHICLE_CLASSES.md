@@ -68,12 +68,17 @@ How to read them:
 ## How the build places a vehicle
 
 ```
+recorded make + model                                 ->  the name  (data/reference/brand_registry.csv, model_registry.csv,
+                                                                       name_corrections.csv)
 NZTA vehicle type + body + gross vehicle mass (GVM)   ->  section   (data/reference/section_map.csv)
 section's vehicle + nameplate (canonical make, model)  ->  segment   (data/reference/section_segment_map.csv,
                                                                        data/reference/passenger_segment.csv)
 ```
 
-Both are dimensions (`section`, `section_segment`) of the vehicles still registered, of the vehicles registered today and, since its store gained
+**The name** comes first, because the class is looked up by it. The register writes some models cut short, or as another model: every new Corolla
+Cross is `COROLLA`, the Hilux Surf is `HILUX`. The section after next says how those are told apart (D-196).
+
+Section and segment are dimensions (`section`, `section_segment`) of the vehicles still registered, of the vehicles registered today and, since its store gained
 the GVM (D-180), of New registrations, by the same rule files. Every rule is a row of a file, read in order: the first a vehicle meets wins. The
 code names no type, body or class. Market type (D-161) reads the same nameplate list, so a nameplate is an SUV in both or in neither (D-190).
 
@@ -93,6 +98,29 @@ year, mass or body bounds where one name is two kinds. A name with no row is a P
 
 **The segment of every other vehicle** comes from its type and body (`section_segment_map.csv`): Ute, Van, Truck, Bus, Motor caravan and the rest.
 
+## When the register has the wrong name
+
+`data/reference/name_corrections.csv` gives a vehicle its own name when the register has it cut short or under another model's (D-196). It is read in
+order, once the brand and model registries have been: the first row a vehicle meets gives the make and model it is shown under. The class, the
+kind of hybrid and every count by model then use that name.
+
+- **What a row can ask** is what the register records: the make and model, new or used, the body, the first letters of the maker's model code, the
+  seats, the gross vehicle mass and the vehicle year. The code does most of the work: most models approved in Japan have a code
+  of their own, so a `COROLLA` whose code begins `ZVG1` is a Corolla Cross.
+- **A row must ask something besides the name.** A name that is always wrong is an alias, and belongs in `model_registry.csv`.
+- **Where the register says too little, the recorded name stands.** 5,316 Legacys imported used have the code `BR9`, which the Outback has too, at the
+  same mass and with the same body. Of the 1,247 whose variant October's register gives, 666 are Outbacks. All of them stay Legacy: nothing is guessed.
+- **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
+  most of these models by their own names already, but not all: a Corolla Cross sold new is one there, and about four in ten of those imported used
+  are called Corolla and counted as one.
+- `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met.
+
+**To add one:** find the code on a page that shows the model's codes, such as a grade page of the CarSensor catalogue or a list of Japan's transport
+ministry. Write the make, the recorded models with `|` between, what the row asks, the name to show in capitals, and the source with its words,
+address and the day it was read. Then see that the vehicles the row takes are described as that model in the register's own variant text, which is
+looked at and never used in a rule. Give the name a row in `passenger_segment.csv` and, if it is sold as a hybrid, in
+`mild_hybrid_models.csv`. Run `pipeline/tests/test_name_corrections.py` and `test_known_classes.py`.
+
 ## Known answers
 
 `data/reference/known_classes.csv` holds vehicles whose class an independent source settles: the RAV4 is an SUV, the Corolla saloon a car, the
@@ -100,7 +128,8 @@ Serena a people mover, the Hilux a ute, the Hiace a van. Each row says which veh
 segment they must get, and the source with its own words, its address and the day it was read.
 
 Every build asks them of the whole register before it publishes anything (`pipeline/known_classes.py`), and every pull request asks them of made-up
-vehicles (`pipeline/tests/test_known_classes.py`). So a new row, rule or name correction that moves a well-known model is caught at once.
+vehicles (`pipeline/tests/test_known_classes.py`). The vehicles are named by what the register records, before any
+correction, so an answer also tests that a wrong name is put right. A new row, rule or correction that moves a well-known model is caught at once.
 
 - **A build stops** when more than one in 200 of the vehicles a row means, and at least ten of them, get another answer. Fewer warn: a few vehicles
   are recorded wrongly. The two limits are `stop_share` and `stop_vehicles` in `config/pipeline.json`, `known_classes`.
@@ -112,11 +141,11 @@ vehicles (`pipeline/tests/test_known_classes.py`). So a new row, rule or name co
 
 ## What the list rests on today
 
-The list was written under the earlier rule, that the maker's word decides between car and SUV (D-177, D-185). It has 886 rows for 1,097 nameplates.
-311 of the rows have no address, and many of the others rest on a maker's page or an encyclopedia. The audit of 22 December 2026
+The list was written under the earlier rule, that the maker's word decides between car and SUV (D-177, D-185). It has 913 rows for 1,115 names.
+310 of the rows have no address, and many of the others rest on a maker's page or an encyclopedia. The audit of 22 December 2026
 (`docs/CHECKPOINT.md`) found that most of its classes stand all the same: 98.8% of the passenger vehicles registered in the 12 months to November
-2026 are in the class the sources above give. (Planned: the rows are re-based on the order above, and the names the register records wrongly are
-corrected by the maker's model code, in the pull requests that follow D-195.)
+2026 are in the class the sources above give. The names the register records wrongly have been corrected since D-196.
+(Planned: the rows are re-based on the order above, in the pull requests that follow.)
 
 ## Checked against the trade's own count
 

@@ -8,14 +8,10 @@ from pathlib import Path
 
 from . import reference
 from .errors import GuardrailError
-from .reference import quote
+from .reference import lit, quote
 
 # Suffix of the column in `rows` that keeps a value as NZTA recorded it, beside the overridden one.
 SOURCE_SUFFIX = "__source"
-
-
-def lit(value) -> str:
-    return "'" + str(value).replace("'", "''") + "'"
 
 
 def ingest(con, pages_glob: str, types: dict[str, str]) -> int:
@@ -164,28 +160,35 @@ def build_rows(con, cfg) -> None:
     # A vehicle with no vehicle year matches no row that bounds it.
     condition_values = {
         "motive_power": f"s.{quote(engine['field'])}",
-        "import_status": "st.label",
         "vehicle_type": f"s.{quote(vehicle['field'])}",
         reference.YEAR_FROM: "s.vehicle_year",
         reference.YEAR_TO: "s.vehicle_year",
     }
 
-    def matches(alias: str) -> str:
-        parts = []
+    def matches(alias: str, status_label: str) -> str:
+        parts, values = [], {**condition_values, "import_status": status_label}
         for c in b["model_registry_conditions"]:
             column = f"{alias}.{quote(c)}"
             if c in reference.RANGE_CONDITIONS:
-                parts.append(f"({column} IS NULL OR {condition_values[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
+                parts.append(f"({column} IS NULL OR {values[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
             else:
-                parts.append(f"({column} IS NULL OR {column} = {condition_values[c]})")
+                parts.append(f"({column} IS NULL OR {column} = {values[c]})")
         return " AND ".join(parts)
 
     # Hybrid classification applies only to vehicles recorded under a hybrid code, keyed on the make and model after brand
     # aliases and model overrides. Its override replaces the motive power every later lookup sees; the recorded value
     # stays alongside.
     motive = quote(engine["field"])
-    make_final = "coalesce(pr.target_make, bk.canonical)"
-    model_final = f"coalesce(pr.model_canonical, ma.model_canonical, {model})"
+    # A name correction asks what the vehicle is called once the brand files have been read, and what else the register says of it: the
+    # first row whose tests hold gives the make and model everything below uses (config/pipeline.json, name_corrections). The names and
+    # the model code are worked out once for each vehicle (`named` in the query), and every correction reads them from there.
+    names, corrections = p["name_corrections"], reference.name_corrections(cfg)
+    asked = {t["field"]: f"s.{quote(t['field'])}" for t in names["tests"]}
+    asked |= {names["names"]["make"]: "s.named_make", names["names"]["model"]: "s.named_model"}
+    met = " ".join(f"WHEN {reference.rule_condition(c, names['tests'], asked)} THEN {lit(c[names['order']])}" for c in corrections)
+    reference.register(con, "ref_name_correction", ["rule", "make", "model"],
+                       [(c[names["order"]], c[names["make_shown"]], c[names["model_shown"]]) for c in corrections])
+    make_final, model_final = "coalesce(nc.make, s.named_make)", "coalesce(nc.model, s.named_model)"
     source_hybrid = ", ".join(lit(k) for k in sorted(hybrids["source_hybrid"])) or "NULL"
     resolved = f"coalesce(hy.target, s.{motive})"
     # The model's class (passenger_segment.csv, pipeline.json model_classes): a row of the file applies when the vehicle's year and
@@ -206,23 +209,34 @@ def build_rows(con, cfg) -> None:
         ])
 
     class_columns = "".join(f"mc{i}.value AS {quote(mc['column'])},\n            " for i, mc in enumerate(classes))
-    class_joins = "\n        ".join(f"LEFT JOIN {reference.model_class_table(mc)} mc{i} ON {model_class_match(i, mc)}" for i, mc in enumerate(classes))
+    class_joins = "\n        ".join(f"LEFT JOIN LATERAL (SELECT * FROM {reference.model_class_table(mc)} mc{i} WHERE {model_class_match(i, mc)}) mc{i} ON TRUE" for i, mc in enumerate(classes))
+    # The hybrid and class lists are joined LATERAL: their conditions are more than equalities, and a plain LEFT JOIN on them tries every
+    # row of the list on every vehicle. This way a vehicle meets only the rows of its own make and model.
     # One flag per scope config lists, each in a column of its own name: the vehicle type is counted by that scope and the
     # import status is in scope.
-    scope_sql = " ".join(f"(vs.{quote(name)} = {true} AND st.in_scope = {true}) AS {quote(name)}," for name in scopes)
+    scope_sql = " ".join(f"(vs.{quote(name)} = {true} AND s.status_in_scope = {true}) AS {quote(name)}," for name in scopes)
     con.execute(f"""
         CREATE OR REPLACE TABLE rows AS
-        SELECT s.* REPLACE ({resolved} AS {motive}),
+        WITH named AS (
+            SELECT s.*, st.in_scope AS status_in_scope, st.fleet_entry AS status_fleet_entry, st.label AS status_label, bk.canonical AS make_key,
+                {model_code_sql(cfg, 's')} AS {quote(p['model_code']['column'])},
+                coalesce(pr.target_make, bk.canonical) AS named_make,
+                coalesce(pr.model_canonical, ma.model_canonical, {model}) AS named_model
+            FROM src s
+            JOIN ref_status st ON s.{quote(status['field'])} = st.key
+            LEFT JOIN ref_brand_keys bk ON {make} = bk.key
+            LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
+            LEFT JOIN ref_promotion pr ON pr.make = bk.canonical AND pr.model_key = {model} AND {matches('pr', 'st.label')}
+        )
+        SELECT s.* EXCLUDE (status_in_scope, status_fleet_entry, named_make, named_model) REPLACE ({resolved} AS {motive}),
             s.{motive} AS {quote(engine['field'] + SOURCE_SUFFIX)},
             hy.hybrid_type AS hybrid_class,
             hy.confidence AS hybrid_confidence,
             {class_columns}{scope_sql}
-            (st.fleet_entry = {true}) AS fleet_entry,
-            st.label AS status_label,
+            (s.status_fleet_entry = {true}) AS fleet_entry,
             CASE WHEN s.registration_year IS NOT NULL AND s.registration_month BETWEEN 1 AND 12
                  THEN make_date(CAST(s.registration_year AS INTEGER), CAST(s.registration_month AS INTEGER), 1) END AS reg_month,
-            bk.canonical AS make_key,
-            {model_code_sql(cfg, 's')} AS {quote(p['model_code']['column'])},
+            nc.rule AS {quote(names['column'])},
             {make_final} AS make_final,
             {model_final} AS model_final,
             CASE WHEN eng.key IS NULL THEN NULL ELSE eng.flag = {true} END AS has_engine,
@@ -231,14 +245,11 @@ def build_rows(con, cfg) -> None:
                  WHEN {number} IS NULL THEN 'parse_failure'
                  WHEN {number} <= {float(fc['valid_min_exclusive'])} OR {number} > {float(fc['valid_max_inclusive'])} THEN 'out_of_range'
                  ELSE 'valid' END AS fc_status
-        FROM src s
+        FROM named s
         JOIN ref_vehicle_scope vs ON s.{quote(vehicle['field'])} = vs.key
-        JOIN ref_status st ON s.{quote(status['field'])} = st.key
-        LEFT JOIN ref_brand_keys bk ON {make} = bk.key
-        LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
-        LEFT JOIN ref_promotion pr ON pr.make = bk.canonical AND pr.model_key = {model} AND {matches('pr')}
-        LEFT JOIN ref_hybrid hy ON hy.make = {make_final} AND hy.model_key = {model_final}
-            AND s.{motive} IN ({source_hybrid}) AND {matches('hy')}
+        LEFT JOIN ref_name_correction nc ON nc.rule = {f'CASE {met} END' if met else 'NULL'}
+        LEFT JOIN LATERAL (SELECT * FROM ref_hybrid hy WHERE hy.make = {make_final} AND hy.model_key = {model_final}
+            AND s.{motive} IN ({source_hybrid}) AND {matches('hy', 's.status_label')}) hy ON TRUE
         {class_joins}
         LEFT JOIN ref_engine eng ON {resolved} = eng.key
     """)
@@ -248,3 +259,12 @@ def build_rows(con, cfg) -> None:
     repeated = con.execute("SELECT (SELECT count(*) FROM rows) - (SELECT count(*) FROM src)").fetchone()[0]
     if repeated:
         raise GuardrailError("reference", f"{repeated:,} vehicles meet more than one row of one of {', '.join(c['file'] for c in classes)}: it has overlapping rows")
+
+
+def unmet_corrections(con, cfg) -> list[str]:
+    """One warning naming the name corrections no vehicle of `rows` met, or nothing: a row that corrects nothing is a mistyped name or
+    code, or a model that has left the register. Asked of the register only; an export that lacks a field meets fewer rows."""
+    names = cfg.pipeline["name_corrections"]
+    met = {rule for (rule,) in con.execute(f"SELECT DISTINCT {quote(names['column'])} FROM rows").fetchall()}
+    unmet = [c[names["order"]] for c in reference.name_corrections(cfg) if c[names["order"]] not in met]
+    return [f"{names['file']}: corrections {', '.join(unmet)} name no vehicle on the register"] if unmet else []

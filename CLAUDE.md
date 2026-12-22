@@ -266,6 +266,7 @@ data/reference/
   vehicle_scope.csv   # which NZTA vehicle types count (in_scope; trade_scope for the trade's wider total), and each type's readable label
   sentinels.csv       # raw values that mean "undefined", per field
   model_registry.csv  # EXCEPTIONS ONLY - renames, badge twins, match traps
+  name_corrections.csv  # ordered rows: a vehicle whose recorded model is cut short or another model's -> its own make and model, told apart by the maker's model code and at times body, seats, mass or year, with the source's words, address and date read; asked after the two registries and before the hybrid and class lists (D-196)
   mild_hybrid_models.csv  # which hybrid nameplates are mild or full, with basis and confidence
   events.csv          # 54 policy/macro/OEM events for the annotation layer
   class_map.csv       # NZTA vehicle class code -> label (D-116)
