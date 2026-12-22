@@ -4,7 +4,7 @@ before a build reads it, shown failing on made-up files.
 The file's own words are not here (invariant 1): the tests use a made-up file, made-up names and made-up column names, and
 hold the rules that make a file safe to apply: the numbers rise down the file, a result is a plain word and never one of the
 cube's reserved values, a list names each thing once and only things the vocabulary it points at holds, a bound is a whole
-number and its lower end is not above its upper end, and a field cannot be bounded and also said not to be recorded.
+number and its lower end is not above its upper end, and a field cannot be asked for and also said not to be recorded.
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ def test_a_well_formed_file_has_no_problem_and_numbers_may_leave_gaps():
     ([rule(no="1", size_max="-1")], "is not a whole number"),
     ([rule(no="1", size_min="400", size_max="300")], "lower bound on size is above the upper bound"),
     ([rule(no="1", size_known="yes")], "must be empty or one of"),
-    ([rule(no="1", size_min="10", size_known="false")], "a bound needs a recorded value"),
+    ([rule(no="1", size_min="10", size_known="false")], "size is asked for and also said not to be recorded"),
     ([rule(no="1", tag="east")], "is not held by tags.csv"),
 ])
 def test_each_fault_is_named(rows, said):
