@@ -126,7 +126,7 @@ kind of hybrid and every count by model then use that name.
   same mass and with the same body. Of the 1,247 whose variant October's register gives, 666 are Outbacks. All of them stay Legacy: nothing is guessed.
 - **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
   most of these models by their own names already, but not all.
-- **The rows at the end of the file are for vehicles with no code recorded** (D-197): the column `model_code_recorded` says `false` on them, and a
+- **28 rows are for vehicles with no code recorded** (D-197): the column `model_code_recorded` says `false` on them, and a
   vehicle that has a code never meets them. They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg is an XV. Each
   was measured on the register, which has the code: of the vehicles that hold what the row asks and have a code, from 92% to all are the model
   it shows, and the row says how many. Where another model under the recorded name weighs the same, the row asks only the masses its model has to
@@ -134,6 +134,8 @@ kind of hybrid and every count by model then use that name.
   name: 100 of the 313 Corolla Crosses imported used are Corollas there.
 - **Two models can share a code.** Then the seats tell them apart (the Freed+ has five), or the mass: every Exiga Crossover 7 weighs 2,005 kg gross, and no
   Exiga with its code does.
+- **A code can be mistyped.** Then another field may settle it: a wagon called `MARKX` that weighs 1,860 kg gross or more is a Mark X Zio, since no Mark X
+  is over 1,855 kg.
 - `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met. A row for
   vehicles with no code is not named in that warning while a vehicle recorded under its name, and shown as its model because of its code, holds the
   rest of what it asks.
