@@ -1107,7 +1107,7 @@ their figures depend on it. A maintainer reads its coverage with `scripts/segmen
 holds its form.
 
 **Which source decides** is D-195's order, set out in `docs/VEHICLE_CLASSES.md`: ANCAP, Monash University, the published definitions, the
-majority of the other lists, and the maker's word last. Every row was read again under it on 22 and 23 December 2026 (D-197). Until then the
+majority of the other lists, and the maker's word last. Every name was looked up again under it on 22 and 23 December 2026 (D-197). Until then the
 maker's own page decided between car and SUV. That rule, its levels of confidence and what the list covered under it are in D-117, D-123,
 D-145, D-177 and D-185.
 
@@ -1319,7 +1319,7 @@ rules of "When a build reads the file" above. A row may also bound NZTA's body t
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
 `section_segment` and `market_type` read that column (below and above).
 - **Which source decides a class is D-195's order** (`docs/VEHICLE_CLASSES.md`): ANCAP, Monash University, the published definitions, the majority of
-  the other lists, and the maker last. Every row was read again under it in D-197. The
+  the other lists, and the maker last. Every name was looked up again under it in D-197. The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
   nameplates the file had as sports cars, and for longer spellings of them: 158 names today, all Passenger cars. The tag is checked by the build (a word config does not list in
@@ -1329,7 +1329,7 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   words in `basis`, and may not say the class is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a
   recorded judgement. An address never ends in the punctuation of the sentence it was copied from. `pipeline/tests/test_passenger_segment.py`
   holds the form.
-- **Measured** on the file as committed: 1,325 rows for 2,320 names: 1,530 are Passenger cars, 568 SUVs and 195 People movers, and 27 are two
+- **Measured** on the file as committed: 1,324 rows for 2,320 names: 1,530 are Passenger cars, 568 SUVs and 195 People movers, and 27 are two
   kinds, told apart by year or by body. `docs/VEHICLE_CLASSES.md`, "What the list rests on today", counts them by source.
 
 **Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, twenty ordered rules
