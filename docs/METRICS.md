@@ -1152,8 +1152,8 @@ Passenger.
 
 A name whose vehicles are all saloons, sports cars or convertibles may have no row, because the body settles its class (D-193). Most of the
 101,016 are of that kind: Market type leaves them Not yet classified, and Segment calls them Passenger cars. 16,221 have no class in
-either. Of the new ones still registered, 58% of those first registered in 1995 have no row, 5% of those from 1996, 6% of those from 2000
-and 1% of those from 2010: before 1996 the register writes many models with their version in the name (`CORONA SED AUTO`), which the list
+either. Of the new ones still registered, 58% of those first registered in 1995 have no row, 5% of those of 1996, 6% of those of 2000
+and 1% of those of 2010: before 1996 the register writes many models with their version in the name (`CORONA SED AUTO`), which the list
 does not carry.
 
 **Nothing from a trade body's sales report is in the file** (D-117). A test fails a row whose basis, address or note names one.
@@ -1266,7 +1266,8 @@ dimensions are worked out, and what they measured.
 **Held to known answers (D-195).** `data/reference/known_classes.csv` names vehicles whose section and segment an independent source settles, by what
 the register records of them. Every build works the two dimensions out for them and compares. Where more than 0.5% of the vehicles of a row, and at
 least ten, get another answer, the build stops; fewer are counted in one warning, and a row marked as a gap, an answer the rules do not give yet, only
-warns. On the register of 30 November 2026 the 186 rows that must hold mean 4,074,436 vehicles, of which 29 get another answer; the 5 gaps mean 4,367 (D-197).
+warns. On the register of 30 November 2026 the 186 rows that must hold mean 4,074,436 vehicles (one that two rows mean counts
+twice), of which 29 get another answer; the 5 gaps mean 4,367 (D-197).
 
 **Section** is the dimension `section`, four values from `data/reference/section_map.csv`, nine ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields (the type NZTA registers the vehicle under, its body and its gross vehicle
