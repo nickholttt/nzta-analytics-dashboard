@@ -15,15 +15,16 @@ audit's plan, which takes in what was left of the steering review's six pull req
   `registrations_cars_long_run`. The dashboard store holds January 2021 to November 2026 with the weight (D-180, #194);
   Buyer type is published (D-159); section and segment were due in the cube at the November build (inferred — confirm). Every build sets 389 published figures beside ours (D-149 to D-153).
 - **The site's code is on `main`; nothing in `src/` is deployed.** The canvas reads the narrow fact tables (#172).
-- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
-  for search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207,
-  #209; `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed).
-  The builds before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **The development copy is ahead of it and
-  of these notes:** since the evening of 3 December it serves gemini's "UX exploration waves" (preview commit 42ec2b4, data from
-  gemini's unmerged engine v2, #214). A claude session committed fixes fitting those waves to engine v2's data on 7 December
-  (d54dca2), not uploaded; the preview folder also holds uncommitted data files (`data/data.js`, `data/expected.json`,
-  `build/dist-names.json`) and the main folder's `public/data` is gemini's engine v2 build (the copy before it,
-  `public/data.before-engine-v2`). Nothing of the preview is rebuilt on November: which source and data is the user's call.
+- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not for
+  search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207, #209;
+  `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed). The builds
+  before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **The development copy is ahead of it and of these
+  notes:** since the evening of 3 December it serves gemini's "UX exploration waves" (preview commit 42ec2b4, data from gemini's
+  unmerged engine v2, #214). A claude session committed fixes fitting those waves to engine v2's data on 7 December (d54dca2), not
+  uploaded. **Neither commit is in the preview's private repository** (checked 23 December); the preview folder also holds uncommitted
+  data files (`data/data.js`, `data/expected.json`, `build/dist-names.json`) and the main folder's `public/data` is gemini's engine v2
+  build (the copy before it, `public/data.before-engine-v2`). Nothing of the preview is rebuilt on November: which source and data is
+  the user's call.
 
 ## In progress (claude and gemini)
 
@@ -84,8 +85,8 @@ audit's plan, which takes in what was left of the steering review's six pull req
 ## Blocked or waiting on the user
 
 Web Analytics on the development copy; the NZTA email; the Existing fleet licence line; the housekeeping deletions in
-`CHECKPOINT.md`; the words of hard rule 3 and of the brief about `src/` (above). The preview's source is in the private
-repository the user made (3 December, one commit; built output, backups and review evidence stay out of it).
+`CHECKPOINT.md`; the words of hard rule 3 and of the brief about `src/` (above). The preview's source as of 3 December is in the
+private repository the user made (one commit; built output, backups and review evidence stay out of it).
 
 ## How to run
 

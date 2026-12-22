@@ -58,10 +58,10 @@ The details of B1 and of the monthly queue (faults to fix, guards) are in this f
 
 ## Housekeeping (the user's word for every deletion)
 
-Check every local copy, worktree and saved pull against GitHub before using it (Claude's private notes of 23 December say why). Then, safe to
-remove: worktrees `nzta-audit`, `-firstload`, `-lane-a`, `-b`, `-c`, `-lane-b-site`, `-suv`, `-lane-e`, `-notes`; look first at `nzta-screens`,
-`-segments`, `-wt-buyer`, `-seat-bound`. About 60 merged remote branches; the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and
-`dist-before-promote-2026-12-02`.
+First, the preview's commits since 3 December go to its private repository. Check every local copy, worktree and saved pull against GitHub before
+using it (Claude's private notes of 23 December say why). Then, safe to remove: worktrees `nzta-audit`, `-firstload`, `-lane-a`, `-b`, `-c`,
+`-lane-b-site`, `-suv`, `-lane-e`, `-notes`; look first at `nzta-screens`, `-segments`, `-wt-buyer`, `-seat-bound`. About 60 merged remote branches;
+the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and `dist-before-promote-2026-12-02`.
 
 ## Questions for the user
 
