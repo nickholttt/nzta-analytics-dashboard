@@ -165,16 +165,16 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 ## What the list rests on today
 
 Every name was looked up again in the sources on 22 and 23 December 2026, in the order above (D-197); 12 names keep the row they had. The list has
-1,324 rows for 2,332 names. A row quotes the line of the source that decides, and at times others that agree, with the address and the day it was
+1,325 rows for 2,320 names. A row quotes the line of the source that decides, and at times others that agree, with the address and the day it was
 read, and every name that rests on that line is in it. 60 rows name sources that say otherwise.
 
 | What decides | Names |
 |---|---|
 | ANCAP | 926 |
 | Monash University (for two, against ANCAP) | 533 |
-| The published definitions: by the body 293, by the seats 119 | 412 |
+| The published definitions: by the body 284, by the seats 114 | 398 |
 | The other lists and the motoring press | 416 |
-| An encyclopedia's article, for an old or rare model that no list has | 38 |
+| An encyclopedia's article, for an old or rare model that no list has | 40 |
 | The maker's own page | 5 |
 | A recorded judgement | 2 |
 
@@ -211,6 +211,8 @@ alone). To add one, in `passenger_segment.csv`:
 
 1. One row: `make` (as in `brand_registry.csv`), `models` (canonical names, `|` between), `class` (one of the three), and `tags` (empty,
    or `Sports` for a two-door sports car, roadster or supercar, which is still a Passenger car unless a source calls it an SUV).
+   The name must be a model's. A maker's name, or a word such as `MISC`, gets a row only where everything sold under it, in the years or with the
+   body the row gives, is of one class.
 2. Evidence. Take the sources in the order above and stop at the first that has the model. Put its address in `evidence_url`, the day you
    read it in `date_read`, and what it says, in its own words, in `basis`. Confidence is `high` for ANCAP or Monash, and `medium` for any other
    source, the maker's page included. Name the sources that say otherwise in `note`.
