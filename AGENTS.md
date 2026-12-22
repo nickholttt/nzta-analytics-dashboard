@@ -110,7 +110,7 @@ Setup, **not re-run this session** (the environment already existed):
   with `data/state/last_good.json`) → `outputs.py`. It writes to `data/staging/` and promotes to
   `public/data/` only if every guardrail passes. Exit codes: 2 guardrail, 3 source, 4 DuckDB.
 - `pipeline/first_read.py` (D-186, D-194): the month as first read, frozen. The build writes the snapshot month's counts at the grain a classification
-  needs (`first_read` in `config/pipeline.json`: make, model, body, NZTA's class, mass, seats, vehicle year, motive power, country built, the two model codes; no owner, place or VIN field,
+  needs (`first_read` in `config/pipeline.json`: import status, vehicle type, NZTA's class, make, model, body, mass, seats, vehicle year, motive power, country built, the two model codes; no owner, place or VIN field,
   held to the data map by `pipeline/privacy.py`) to `data/first_read/YYYY-MM.parquet` once and never again, with the file's hash in
   `data/first_read/ledger.json`; a file that differs from its hash, or is gone, stops the build. The Action commits the folder beside
   `data/snapshots/` and `data/state/`; a dry run writes `data/staging/first_read/` only. Nothing in it is published (`docs/CUBE_SCHEMA.md`, First-read files).

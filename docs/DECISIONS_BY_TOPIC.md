@@ -111,7 +111,7 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
-- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field. Later: [D-194](decisions/D-194.md)
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
@@ -212,7 +212,7 @@ What a measure or a field means, its coverage and what it may be used for.
 Owner fields, buyer type and usage, small counts, what is never published or pulled.
 
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
-- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field
+- [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field. Later: [D-194](decisions/D-194.md)
 - [D-179](decisions/D-179.md) 2026-12-01 — NZTA's dashboard is exported by a saved script in the user's browser, counts only
 - [D-176](decisions/D-176.md) 2026-11-30 — The user's rules of 30 November: sections the trade's way, a place's makeup on the map, no count left out
 - [D-174](decisions/D-174.md) 2026-11-30 — The user's answers of 29 November: true brand figures under All, a card of recorded use, old uploads removed. Later: [D-176](decisions/D-176.md)
