@@ -300,7 +300,7 @@
         "warn_below": 0.75,
         "live_at": 0.70
       },
-      "help": "What kind of vehicle it is, from its type, body and weight; SUV and Passenger are the nameplates a list marks, and it marks about half of the vehicles from before 1996. Not the same split as Vehicle class.",
+      "help": "What kind of vehicle it is, from its type, body and weight; SUV and Passenger are the nameplates a list marks, and it marks about half of those from before 1996. Not the same split as Vehicle class.",
       "$comment": "Read from market_type_map.csv, ordered rules of which the first that a vehicle meets wins (D-154, D-155, D-161). The derive block says which column asks what of which field: any_of is a list of names separated by `separator`, at_least and at_most are bounds in kilograms (a vehicle with no recorded mass meets none), recorded says the field is (true) or is not (false) recorded, any_of on the column `passenger_class` is a test of the model's class, which the build joins onto every vehicle from passenger_segment.csv (pipeline.json, model_classes), the one nameplate list that the dimension section_segment reads too (D-190). values_from names the file and column the names must come from. A vehicle no rule takes reads __UNMAPPED__ and stops the build."
     },
     {
