@@ -10,8 +10,8 @@ from typing import NamedTuple
 
 import duckdb
 
-from . import (association, derive, events, first_read, guardrails, metrics, normalise, outputs, pair_cells, privacy, reconcile, schema,
-               series, small_cells, supplied)
+from . import (association, derive, events, first_read, guardrails, known_classes, metrics, normalise, outputs, pair_cells, privacy,
+               reconcile, schema, series, small_cells, supplied)
 from .contract import (FACT_COUNT, FACT_MONTH, FACT_ROW_ORDER, FACTS_DIR, NARROW_DIR, PAIR_COLUMNS, PAIR_SEPARATOR,
                        SLICE_COLUMNS)
 from .normalise import lit
@@ -691,6 +691,10 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     window_start = metrics.month_add(snapshot_month, -(window - 1))
     in_scope_rows = con.execute("SELECT count(*) FROM rows WHERE in_scope").fetchone()[0]
     previous_live = (state or {}).get("live_dimensions", {})
+    # Before any dataset is cut from `rows`: the vehicles whose class a published source settles must be given it (D-195).
+    known_aborts, known_warnings = known_classes.check(con, cfg, snapshot_month.year)
+    aborts += known_aborts
+    warnings += known_warnings
 
     staging = cfg.path("staging") / "build"
     if staging.exists():

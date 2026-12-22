@@ -244,4 +244,5 @@ Every entry states its **basis**:
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
 <!-- end of the index by number -->

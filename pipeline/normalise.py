@@ -112,6 +112,19 @@ def scope_flags(cfg) -> dict:
     return flags
 
 
+def model_code_sql(cfg, alias: str) -> str:
+    """The maker's model code as one value (config/pipeline.json, model_code): the first of its fields the register holds, in upper
+    case, without the prefix that field drops. A placeholder counts as not recorded."""
+    m = cfg.pipeline["model_code"]
+    codes = []
+    for source in m["fields"]:
+        value = f"upper(trim({alias}.{quote(source['field'])}))"
+        if "drop" in source:
+            value = f"regexp_replace({value}, {lit(source['drop'])}, '')"
+        codes.append(f"CASE WHEN {value} NOT IN ({', '.join(lit(v) for v in ['', *m['not_a_code']])}) THEN {value} END")
+    return f"coalesce({', '.join(codes)})"
+
+
 def build_rows(con, cfg) -> None:
     p = cfg.pipeline
     true = lit(p["boolean_true"])
@@ -209,6 +222,7 @@ def build_rows(con, cfg) -> None:
             CASE WHEN s.registration_year IS NOT NULL AND s.registration_month BETWEEN 1 AND 12
                  THEN make_date(CAST(s.registration_year AS INTEGER), CAST(s.registration_month AS INTEGER), 1) END AS reg_month,
             bk.canonical AS make_key,
+            {model_code_sql(cfg, 's')} AS {quote(p['model_code']['column'])},
             {make_final} AS make_final,
             {model_final} AS model_final,
             CASE WHEN eng.key IS NULL THEN NULL ELSE eng.flag = {true} END AS has_engine,

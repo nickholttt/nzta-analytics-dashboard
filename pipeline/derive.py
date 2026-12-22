@@ -193,6 +193,8 @@ def rule_condition(rule: dict[str, str], tests: list[dict]) -> str:
             continue
         if kind == reference.ANY_OF:
             parts.append(f"{column} IN ({', '.join(lit(v) for v in cell.split(t['separator']))})")
+        elif kind == reference.STARTS_WITH:
+            parts.append(f"({' OR '.join(f'starts_with({column}, {lit(v)})' for v in cell.split(t['separator']))})")
         elif kind == reference.AT_LEAST:
             parts.append(f"{column} >= {int(cell)}")
         elif kind == reference.AT_MOST:

@@ -31,6 +31,7 @@ Topics:
 
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first, tests only before a build, and is tried on the 1st to the 20th
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
@@ -107,15 +108,15 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
-- [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car
+- [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-189](decisions/D-189.md) 2026-12-02 — Market type and the three older class fields leave the published cube once Section and Segment carry the split
 - [D-186](decisions/D-186.md) 2026-12-02 — The month as first read is kept in the repository at a grain of single vehicles, with no owner, place or VIN field. Later: [D-194](decisions/D-194.md)
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
-- [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification
+- [D-185](decisions/D-185.md) 2026-12-02 — The maker's Australian page counts as the maker's own classification. Later: [D-195](decisions/D-195.md)
 - [D-182](decisions/D-182.md) 2026-12-02 — The buyer table carries section and segment, so buyer type can be crossed with them
-- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file. Later: [D-195](decisions/D-195.md)
 - [D-159](decisions/D-159.md) 2026-11-26 — Buyer type is published on New registrations in full; never put beside where the owner lives
 - [D-158](decisions/D-158.md) 2026-11-25 — One dataset, "New registrations": five vehicle types, new and used; both older datasets retired
 - [D-157](decisions/D-157.md) 2026-11-25 — The vehicles still registered count the five vehicle types of the wider scope
@@ -144,12 +145,13 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
-- [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
+- [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
 - [D-183](decisions/D-183.md) 2026-12-02 — A row of the passenger nameplate list may be bounded by NZTA body type, so one name can be two classes
 - [D-180](decisions/D-180.md) 2026-12-01 — The dashboard store keeps the gross vehicle mass; New registrations gain section and segment
-- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file. Later: [D-195](decisions/D-195.md)
 - [D-165](decisions/D-165.md) 2026-11-27 — The user confirms GWM as one brand; the stakeholder preview goes to a Cloudflare Pages project of its own. Later: [D-166](decisions/D-166.md)
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-157](decisions/D-157.md) 2026-11-25 — The vehicles still registered count the five vehicle types of the wider scope
@@ -181,7 +183,7 @@ Brands and their owners, models, powertrains and mild hybrids, segments, market 
 
 What a measure or a field means, its coverage and what it may be used for.
 
-- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file
+- [D-177](decisions/D-177.md) 2026-11-30 — Sections and segments the trade's way, beside Market type: two dimensions, a nameplate list, one rule file. Later: [D-195](decisions/D-195.md)
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
 - [D-144](decisions/D-144.md) 2026-11-18 — Colour is bound, and it sits in a second, narrower fact table of its own, not in the wide one
 - [D-140](decisions/D-140.md) 2026-11-18 — Vehicle use in two forms: "Current use" over today's register, and "Registered as", use at first registration
@@ -492,6 +494,9 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-195](decisions/D-195.md) supersedes [D-177](decisions/D-177.md): which source decides car or SUV only: independent published lists in one order, the maker's word last
+- [D-195](decisions/D-195.md) supersedes [D-185](decisions/D-185.md): the maker's page, New Zealand's or Australia's, now comes last
+- [D-195](decisions/D-195.md) extends [D-193](decisions/D-193.md): the ruling of 11 December that kept the maker's word is replaced; the rule on an unlisted name's body stands
 - [D-194](decisions/D-194.md) extends [D-186](decisions/D-186.md): three more fields in the first-read files from 2026-12 on; 2026-11's file is unchanged
 - [D-183](decisions/D-183.md) extends [D-177](decisions/D-177.md): a row of the nameplate list may be bounded by body type; no row, class or published figure but the Polestar 4's changes
 - [D-185](decisions/D-185.md) amends [D-177](decisions/D-177.md): the maker's Australian page counts as its own; another market's and Wikipedia stay medium

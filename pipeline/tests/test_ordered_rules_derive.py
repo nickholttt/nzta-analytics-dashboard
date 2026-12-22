@@ -66,6 +66,12 @@ def test_a_bound_needs_a_recorded_value_and_a_test_that_cannot_be_answered_is_no
     assert got == [("unknown", False), ("rest", False), ("rest", False), ("south", False), ("north", False)]
 
 
+def test_a_list_of_beginnings_takes_a_value_that_starts_with_any_of_them(tmp_path):
+    spec = {**SPEC, "tests": [{"column": "tag", "field": "tag", "test": "starts_with", "separator": "|"}]}
+    got = evaluate(tmp_path, [(None, None, t) for t in ("AB12", "AC", "AB", "XAB1", "ab1", None)], "no,tag,result\n1,AB1|AC,yes\n2,,no\n", spec)
+    assert [value for value, _ in got] == ["yes", "yes", "no", "no", "no", "no"]
+
+
 def test_a_vehicle_no_rule_takes_reads_unmapped_and_is_counted_as_unmapped(tmp_path):
     without_last = FILE.rsplit("6,", 1)[0]
     got = evaluate(tmp_path, [("alpha", 10, None), ("delta", 5, None), (None, None, None)], text=without_last)

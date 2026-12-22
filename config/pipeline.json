@@ -158,6 +158,40 @@
     "body_types": "match_body_types",
     "body_separator": "|"
   },
+  "model_code": {
+    "$comment": "The maker's model code of each vehicle, as one column the build adds to `rows` (D-195) and never publishes: the first of `fields` the register holds, in upper case. The first is the code Japan approves a model under, and `drop` takes off the emissions prefix written before it (DBA-, E-, 6AA-); the second is the code a maker gives a vehicle sold new here. A value in `not_a_code` is a placeholder and counts as not recorded: every form config/data_map.json lists for the two fields, and a few misspelt ones. A code is asked what it starts with (the test `starts_with`), because the register holds the same code at different lengths.",
+    "column": "model_code",
+    "fields": [
+      { "field": "industry_model_code", "drop": "^[A-Z0-9]{1,3}-" },
+      { "field": "mvma_model_code" }
+    ],
+    "not_a_code": ["NONE", "N0NE", "UNKNOWN", "UNKNOW", "UNKN0WN", "UNK", "NOT AVAILABLE", "N/A", "NA", "NIL", "0", "00", "0000", "999", ".", "-", "X", "XX", "XXX", "XXXX", "XXXXX", "XXXXXX", "????", "??????"]
+  },
+  "known_classes": {
+    "$comment": "The known answers every build is held to (D-195, pipeline/known_classes.py, docs/VEHICLE_CLASSES.md): vehicles whose section and segment an independent published source settles. Each row of `file` says which vehicles it means by what the register records of them (`tests`, read as the ordered rule files read theirs: every cell a row fills must hold, and an empty cell asks nothing; `field` is a column of `rows`, before any model name is corrected), the answer each dimension of `answers` must give them (the file's column, then the dimension's id), and the source (`evidence`). A build stops when more than `stop_share` of the vehicles a row means, and at least `stop_vehicles` of them, are given another answer; fewer than that warns, because one vehicle may be recorded wrongly. A row with a reason in `gap` is an answer the rules do not give yet: it warns and never stops a build. `rows` are numbered by `order`.",
+    "file": "known_classes.csv",
+    "order": "answer",
+    "name": "vehicles",
+    "answers": { "section": "section", "segment": "section_segment" },
+    "gap": "gap",
+    "evidence": { "source": "source", "words": "source_words", "url": "evidence_url", "date": "date_read" },
+    "stop_share": 0.005,
+    "stop_vehicles": 10,
+    "tests": [
+      { "column": "make", "field": "make_key", "test": "equals", "values_from": { "reference": "brand_registry.csv", "column": "make_canonical" } },
+      { "column": "models", "field": "model", "test": "any_of", "separator": "|" },
+      { "column": "vehicle_types", "field": "vehicle_type", "test": "any_of", "separator": "|", "values_from": { "reference": "vehicle_scope.csv", "column": "vehicle_type" } },
+      { "column": "body_types", "field": "body_type", "test": "any_of", "separator": "|" },
+      { "column": "import_statuses", "field": "status_label", "test": "any_of", "separator": "|", "values_from": { "reference": "import_status_map.csv", "column": "import_status" } },
+      { "column": "model_codes", "field": "model_code", "test": "starts_with", "separator": "|" },
+      { "column": "seats_min", "field": "seats", "test": "at_least" },
+      { "column": "seats_max", "field": "seats", "test": "at_most" },
+      { "column": "gvm_min_kg", "field": "gvm", "test": "at_least" },
+      { "column": "gvm_max_kg", "field": "gvm", "test": "at_most" },
+      { "column": "year_min", "field": "vehicle_year", "test": "at_least" },
+      { "column": "year_max", "field": "vehicle_year", "test": "at_most" }
+    ]
+  },
   "vin_series": {
     "$comment": "How scripts/vin_series.py reads a vehicle's series from the maker's VIN (docs/VEHICLE_CLASSES.md, Variant names and the VIN series). A maintainer script, never run by the build: the register file that carries the VIN is private and no VIN or field derived from it is published. The series key is the characters `wmi` of the VIN, a bar, then the characters `key`; where those equal `filler` (a maker that writes a filler there) the characters `filler_key` stand in their place. A VIN whose first characters are one of `skip_prefixes` (the ones NZ assigns to a used import, which say nothing about the vehicle), or that is shorter than the last position the key reads, has no key. The vehicles looked at are the passenger section: those whose value in the dimension `section_dimension` is `section_value`, and that the `require` flags count (as a dataset's require does). Positions count from 1.",
     "field": "VIN11",

@@ -83,6 +83,17 @@ def test_a_bound_on_both_sides_that_meet_is_allowed_and_a_recorded_field_may_be_
     assert problems(rows) == []
 
 
+def test_a_list_of_beginnings_is_held_to_the_rules_of_a_list_of_names():
+    spec = {"order": "no", "value": "result", "tests": [{"column": "codes", "field": "code", "test": "starts_with", "separator": "|"}]}
+
+    def faults(codes: str) -> list[str]:
+        return reference.rule_problems([{"no": "1", "codes": codes, "result": "one"}], spec, {}, RESERVED)
+
+    assert faults("AB1|AB2") == faults("") == []
+    for codes in ("AB1|", "AB1|AB1", "AB1| AB2"):
+        assert any("none repeated" in p for p in faults(codes)), codes
+
+
 def test_a_row_longer_or_shorter_than_the_header_is_named_and_the_others_are_still_read(tmp_path):
     text = "\n".join([",".join(COLUMNS), "1,,,,,,,one,extra", "2,,,,,,", "3,,,,,,,three", ""])
     (tmp_path / "rules.csv").write_text(text, encoding="utf-8", newline="")
