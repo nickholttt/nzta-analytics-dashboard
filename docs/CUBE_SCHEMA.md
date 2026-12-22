@@ -253,8 +253,8 @@ engine.
 
 ### Model dimension
 
-`dim_value` is `MAKE|MODEL` after brand aliases and `model_registry.csv`
-overrides. The `cap` values (config: 300) with the most in-scope volume
+`dim_value` is `MAKE|MODEL` after brand aliases, `model_registry.csv`
+overrides and `name_corrections.csv` (D-196). The `cap` values (config: 300) with the most in-scope volume
 over the **trailing 12 months** keep their value; everything else becomes
 `__OTHER__`. The manifest records the cap, its basis, and the share of
 trailing and all-time volume the kept values cover.
@@ -1513,6 +1513,9 @@ Mapping:
 - `passenger_segment.csv`, the one nameplate list, which the build joins onto every vehicle (`model_classes`; it also stops on a class or a tag its block does not list), has a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
   model that overlap in the vehicle year, the gross vehicle mass and the body types (D-183); and a build whose joined vehicles meet two rows stops too.
+- `name_corrections.csv` (D-196) is malformed: what stops an ordered rule file, above; a row that names no make or no models, asks nothing but the
+  name, gives a make the brand registry does not hold or a name not in capitals, or gives a vehicle the name it has; or a source, its words, its address or
+  its date missing. A row no vehicle on the register meets makes one warning, naming every such row.
 - A known answer is not given (`known_classes.csv`, D-195): more than `stop_share` (0.5%) of the vehicles a row means, and at least `stop_vehicles`
   (10), get another section or segment than the row says. It is asked of the whole register before any dataset is cut from it. Fewer are counted in one
   warning, and so are the answers a row marks as a gap. A file that is malformed stops the build too: a row that names no vehicles, an answer the

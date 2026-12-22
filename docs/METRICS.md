@@ -1157,7 +1157,7 @@ changed from now on follows D-195. The match columns, and what is said of the re
   bounds the year, as for `model_registry.csv`; a vehicle with no recorded gross vehicle mass (missing, or NZTA's placeholder
   0) matches no row that bounds the mass, and a dataset with no gross vehicle mass (the dashboard's, before D-180) matches none. Two rows for
   one nameplate may not overlap: the test treats the year range and the mass range together, and two rows conflict only when
-  both ranges overlap, an open bound being open. The nameplates that use them are Corolla (below) and Leaf (the third
+  both ranges overlap, an open bound being open. The first nameplates to use them were the Corolla (until D-196) and the Leaf (the third
   generation, a crossover, is 2025 on; the years from there are `unresolved`).
 
 **Which source decides (the tie-break rule).** A passenger model the file does not classify, with no row or an `unresolved`
@@ -1187,38 +1187,17 @@ A class is never taken from memory, and a review, dealer, press or reference pag
 page may be named in a row's basis as supporting evidence only. Where the maker's own pages differ (a menu group that
 holds small cars, against a model page's wording), the model page decides and the note says so.
 
-**A register spelling the dashboard does not share.** The register records the Corolla Cross as `COROLLA` and the Prado as
-`LANDCRUISER`; the dashboard records `COROLLA CROSS` and `LANDCRUISER PRADO` (the register's trailing `COROLLA` is 11,305
-vehicles, the dashboard's `COROLLA` 6,600 plus `COROLLA CROSS` 4,651, to within 0.5%). A row is keyed on the make and model as the
-pipeline derives them for either dataset, so one file serves both.
+**A name that is another model's is put right first (D-196).** The register records the Corolla Cross as `COROLLA`, and the dashboard records it as
+`COROLLA CROSS`. `name_corrections.csv` shows such a vehicle under its own name before this file is read, so a row here means one model in either
+dataset (`docs/VEHICLE_CLASSES.md`, "When the register has the wrong name"). The Prado is still `LANDCRUISER` on the register and `LANDCRUISER PRADO`
+on the dashboard; both are SUVs.
 
-**The register's COROLLA is split on gross vehicle mass.** For NZ-new vehicles of vehicle year 2022 or later (20,366 in the
-2026-10 pull, measured 2026-11-25) the register's gross vehicle mass separates the Corolla from the Corolla Cross with no
-exception: every one has a recorded mass; the 9,533 at 1,925 kg or more (1,930 kg: 8,512; 2,005 kg: 1,020; one at 2,640 kg) are
-station wagons and all carry the submodel engine token of the Cross (2.0PH), and the 10,833 lighter ones (1,735 to 1,915 kg:
-hatchbacks, saloons, the GR Corolla at 1,915 kg and station wagons of 1,735 and 1,785 kg) none does. The first such NZ-new
-vehicle was registered in September 2022. The submodel is free text and was looked at as a check, never used as a basis. The file
-has four COROLLA rows: car up to vehicle year 2019 (the older Corolla, from Wikipedia and Toyota Japan); car for vehicle years
-2020 and 2021 (of the 7,110 NZ-new vehicles of those years one saloon is at 1,925 kg or more); car for vehicle year 2022 on at
-1,700 to 1,924 kg; and suv for vehicle year 2022 on at 1,925 kg or more. Toyota New Zealand's SUV range page lists the Corolla
-Cross and not the Corolla, and its hatchback page lists the Corolla Hatch. The three newer rows are `medium`: the New Zealand
-pages speak for the NZ-new vehicles, 60% of the register's trailing COROLLA vehicles (6,783 of 11,307).
-
-*Used imports.* The rows cannot tell a used import from a NZ-new vehicle (the file has no column for it), and the mass rule does
-not hold for used imports: the Japanese-market Cross weighs 1,605 to 1,805 kg and overlaps the wagons. Of the 1,004 used imports
-and re-registrations of vehicle year 2022 or later, 815 weigh under 1,700 kg or have no mass and match no row (not classified),
-175 are called car (16 of the 526 whose submodel says Corolla, 72 of the 231 that say Cross, 87 of the 247 that say neither) and
-13 are called suv (1 that says Cross, 12 that say neither). Of the 275 used imports whose submodel says Cross, 158 match no
-row, 116 are miscalled car (44 of vehicle year 2021, 72 of 2022 on) and 1 is called suv. Used imports of vehicle year 2020 and
-2021 are called car, 44 of them Crosses. So the used-import Corolla is partly not classified and partly miscalled; the lower
-bound of 1,700 kg is the lightest NZ-new vehicle (1,735 kg) rounded down, so that it keeps the lighter Japanese-market vehicles
-out rather than call them car. New registrations, the owner's target, are classified completely. The dashboard has no gross
-vehicle mass, so its COROLLA of vehicle year 2022 or later matches no row (it was `unresolved`) and its COROLLA CROSS has the row
-of its own; a per-dataset rule is a later piece (D-117).
-
-*Body type.* Every vehicle at 1,925 kg or more is a station wagon, so a station-wagon condition on the `suv` row would change no
-call today. It would make the row safer against a heavier hatchback or sports body (the GR Corolla is 10 kg under the line and
-the Cross 5 kg over it), but the file cannot express it: that needs a `match_body_type` column, which is proposed and not added.
+**How a Corolla Cross is told from a Corolla.** One sold new here is a station wagon of 1,925 kg gross or more, of vehicle year 2022 on, and that holds
+with no exception (20,366 new vehicles in the 2026-10 pull, measured 2026-11-25): the 9,533 at 1,925 kg or more (1,930 kg: 8,512; 2,005 kg: 1,020; one
+at 2,640 kg) are station wagons and all carry the submodel engine token of the Cross (2.0PH), and the 10,833 lighter ones (1,735 to 1,915 kg:
+hatchbacks, saloons, the GR Corolla at 1,915 kg and station wagons of 1,735 and 1,785 kg) none does. The submodel is free text and was looked at as a
+check, never used as a basis. A Cross made for Japan weighs 1,605 to 1,805 kg, as the wagons do, so Japan's type code tells those apart. Until D-196 this
+file held four COROLLA rows bounded by year and mass, which left most used Corollas of 2022 on unclassified; it now has one.
 
 *When a build reads the file.* A build that joins this file on canonical make and model must apply the year bounds and the mass
 bounds together, inclusively; treat a vehicle with no recorded mass as matching no row that bounds the mass; and take the
@@ -1397,7 +1376,7 @@ dimensions are worked out, and what they measured.
 **Held to known answers (D-195).** `data/reference/known_classes.csv` names vehicles whose section and segment an independent source settles, by what
 the register records of them. Every build works the two dimensions out for them and compares. Where more than 0.5% of the vehicles of a row, and at
 least ten, get another answer, the build stops; fewer are counted in one warning, and a row marked as a gap, an answer the rules do not give yet, only
-warns. On the register of 30 November 2026 the 165 rows that must hold mean 4,040,292 vehicles, of which 15 get another answer; the 26 gaps mean 37,491.
+warns. On the register of 30 November 2026 the 179 rows that must hold mean 4,058,488 vehicles, of which 29 get another answer; the 12 gaps mean 19,295 (D-196).
 
 **Section** is the dimension `section`, four values from `data/reference/section_map.csv`, nine ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields (the type NZTA registers the vehicle under, its body and its gross vehicle

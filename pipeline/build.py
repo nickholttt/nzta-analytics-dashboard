@@ -683,6 +683,7 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     normalise.build_src(con, cfg, types, {f["name"] for f in expected["fields"]})
     con.execute("DROP TABLE raw")
     normalise.build_rows(con, cfg)
+    warnings += normalise.unmet_corrections(con, cfg)
 
     latest_snapshot = source["change_key"]["snapshot"]
     snapshot_month = date.fromisoformat(latest_snapshot).replace(day=1)

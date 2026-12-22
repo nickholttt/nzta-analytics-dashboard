@@ -70,7 +70,7 @@ def references_for(cfg, spec: dict) -> list[str]:
     if spec["kind"] == ORDERED_RULES:
         return [spec["reference"], *sorted({t["values_from"]["reference"] for t in spec["tests"] if t.get("values_from")})]
     if spec["kind"] in ("brand", "model"):
-        return [cfg.pipeline["brand"]["registry"], cfg.pipeline["brand"]["model_registry"]]
+        return [cfg.pipeline["brand"]["registry"], cfg.pipeline["brand"]["model_registry"], cfg.pipeline["name_corrections"]["file"]]
     if spec["kind"] == SERIES_KIND:
         return sorted({v["label"]["from"] for v in spec["values"]})
     return []
@@ -182,30 +182,6 @@ def _field(name: str) -> str:
     return f"r.{quote(name)}"
 
 
-def rule_condition(rule: dict[str, str], tests: list[dict]) -> str:
-    """One rule of an ordered rule file as a condition on `rows`: every column the rule fills in must hold, and a column it leaves
-    empty asks nothing. A test that cannot be answered (a field with no value) is false, so a bound on a field a vehicle has no
-    value for is never met. The file has been validated (reference.rule_problems), so every cell is a name or a whole number."""
-    parts = []
-    for t in tests:
-        cell, kind, column = rule[t["column"]], t["test"], _field(t["field"])
-        if cell == "":
-            continue
-        if kind == reference.ANY_OF:
-            parts.append(f"{column} IN ({', '.join(lit(v) for v in cell.split(t['separator']))})")
-        elif kind == reference.STARTS_WITH:
-            parts.append(f"({' OR '.join(f'starts_with({column}, {lit(v)})' for v in cell.split(t['separator']))})")
-        elif kind == reference.AT_LEAST:
-            parts.append(f"{column} >= {int(cell)}")
-        elif kind == reference.AT_MOST:
-            parts.append(f"{column} <= {int(cell)}")
-        elif kind == reference.RECORDED:
-            parts.append(f"{column} IS {'NOT ' if cell == reference.RECORDED_CELLS[0] else ''}NULL")
-        else:
-            parts.append(f"{column} = {lit(cell)}")
-    return f"coalesce({' AND '.join(parts) or 'TRUE'}, FALSE)"
-
-
 def derive(con, cfg, dim: dict, index: int, snapshot_year: int) -> Derived:
     spec, dim_id, alias = dim["derive"], dim["id"], f"j{index}"
     kind = spec["kind"]
@@ -262,7 +238,7 @@ def derive(con, cfg, dim: dict, index: int, snapshot_year: int) -> Derived:
 
     if kind == ORDERED_RULES:
         rules = reference.ordered_rules(cfg, spec, f"dimension {dim_id}")
-        conditions = [rule_condition(rule, spec["tests"]) for rule in rules]
+        conditions = [reference.rule_condition(rule, spec["tests"]) for rule in rules]
         whens = " ".join(f"WHEN {c} THEN {lit(rule[spec['value']])}" for c, rule in zip(conditions, rules))
         return Derived(dim_id, kind, f"CASE {whens} ELSE {lit(UNMAPPED)} END", f"NOT ({' OR '.join(conditions)})", [],
                        {rule[spec["value"]] for rule in rules})
