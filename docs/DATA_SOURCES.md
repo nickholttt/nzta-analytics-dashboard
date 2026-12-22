@@ -468,15 +468,16 @@ What it holds (for January 2025 to October 2026): 389 rows, 336 read on 2026-11-
 | `statsnz` | New Cars/Stat'n Wags Prev Reg'd Ovrseas (series TPTM.S22JZ) | `passenger` | 22 | the same, used imports only | 1% |
 | `mta_vstat` | new passenger cars | `passenger` | 22 | new registrations, new passenger cars and vans | 1% |
 | `mta_vstat` | used import passenger cars | `passenger` | 22 | the same, used imports | 1% |
-| `mta_vstat` | new light commercial vehicles | `commercial` | 22 | new registrations, new goods vans, trucks and utes | 12%, with a known difference (exempt from the one-figure rule) |
+| `mta_vstat` | new light commercial vehicles | `commercial` | 22 | new registrations, new, the section Commercial (3,500 kg or less) | 1% (since D-193's pull request; before it, every new goods van, truck and ute at 12%, with a known difference and exempt from the one-figure rule) |
 | `mta_vstat` | each of the ten largest new models of the month | `model` | 22, ten rows each | new registrations, new, that model | 3% |
 | `mia` | total new vehicle registrations | `total` | 21 | new registrations, new | 1% |
 | `mia` | light passenger registrations, including SUVs | `passenger` | 19 | new registrations, new passenger cars and vans | 1% |
 | `mia` | light commercial plus heavy commercial registrations | `commercial` | 19 | new registrations, new, commercial | 2% |
 
-The config lists `passenger`, `commercial` and `total` for the one-figure rule, so it applies to 147 of the 389 rows (a count
-made with the real functions on the committed rows: 59 of the MIA's, 44 of vstat's, 44 of Stats NZ's); the 220 `model` rows
-and the 22 exempt light commercial rows are not subject to it.
+The config lists `passenger`, `commercial` and `total` for the one-figure rule, so it applies to 169 of the 389 rows (a count
+made with the real functions on the committed rows: 59 of the MIA's, 66 of vstat's, 44 of Stats NZ's); the 220 `model` rows
+are not subject to it. (Before vstat's light commercial rows were set beside the section Commercial, they were exempt and the
+rule applied to 147.)
 
 How each was read, and what that means for a row:
 

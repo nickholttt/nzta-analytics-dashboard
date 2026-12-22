@@ -86,6 +86,37 @@ def test_a_passenger_registered_vehicle_takes_the_class_of_its_nameplate_and_is_
     assert unknown == dim["coverage"]["not_known"]
 
 
+def test_a_body_settles_the_class_only_where_the_list_has_no_row_and_every_other_passenger_body_is_unknown():
+    """The owner's ruling of 11 December 2026 (D-193): a passenger-registered vehicle whose nameplate the list has no row for takes a
+    class from its body only where the body settles it, and that rule comes after every rule that reads the list, so the maker's word
+    decides wherever the list has a row. Every other passenger body the register uses (read from market_type's rules, which name them
+    all) stays Unknown when the list has no row: it is not guessed. Which bodies the rule names is held by the golden, not here: no
+    body is written in this file (invariant 1). When market_type leaves the cube (D-189), the passenger bodies must be read from
+    another file."""
+    cfg, dim, rules = live()
+    classes = cfg.pipeline["model_classes"]["classes"]
+    own = passenger_rules(rules)
+    provisional = [r for r in own if r["body_types"] and not r[COLUMN] and r["segment"] in classes]
+    assert len(provisional) == 1, "one rule places an unlisted nameplate by its body"
+    rule = provisional[0]
+    reading = [int(r["rule_order"]) for r in own if r[COLUMN] and not r["body_types"]]
+    assert int(rule["rule_order"]) > max(reading), "the body rule comes after every rule that reads the nameplate list"
+    kind = reference.split(own[0]["vehicle_types"], "|")[0]
+    at = lambda body, cls: written_out(dim, rules, {"vehicle_type": kind, "body_type": body, "gvm": 1800, COLUMN: cls})[0]
+    settled = reference.split(rule["body_types"], "|")
+    for body in settled:
+        assert [at(body, c) for c in classes] == list(classes), (body, "the list's class wins on the body the rule names")
+        assert at(body, None) == at(body, "no such class") == rule["segment"], body
+    market = next(d for d in cfg.dimensions["dimensions"] if d["id"] == "market_type")
+    market_rules = reference.ordered_rules(cfg, market["derive"], market["id"])
+    passenger_bodies = {n for r in market_rules if r["vehicle_types"] == own[0]["vehicle_types"] for n in reference.split(r["body_types"], "|") if n}
+    assert set(settled) < passenger_bodies, "the rule names bodies the register uses, and not all of them"
+    for body in sorted(passenger_bodies - set(settled)) + ["no such body", None]:
+        if any(body in reference.split(r["body_types"], "|") for r in own if r["body_types"] and r is not rule):
+            continue
+        assert at(body, None) == dim["coverage"]["not_known"], body
+
+
 def test_the_coverage_pool_is_every_value_a_passenger_registered_vehicle_can_take():
     cfg, dim, rules = live()
     own = passenger_rules(rules)
