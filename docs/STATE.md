@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-22 (the classification audit is finished; its plan is the queue; nothing of it is built)
+Last updated by claude on 2026-12-23 (the classification plan is being built: its first three pull requests are merged, a fourth is a reviewed draft)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`: since 22 December, the classification
@@ -15,45 +15,45 @@ audit's plan, which takes in what was left of the steering review's six pull req
   `registrations_cars_long_run`. The dashboard store holds January 2021 to November 2026 with the weight (D-180, #194);
   Buyer type is published (D-159); section and segment were due in the cube at the November build (inferred — confirm). Every build sets 389 published figures beside ours (D-149 to D-153).
 - **The site's code is on `main`; nothing in `src/` is deployed.** The canvas reads the narrow fact tables (#172).
-- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not
-  for search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207,
-  #209; `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed).
-  The builds before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **The development copy is ahead of it and
-  of these notes:** since the evening of 3 December it serves gemini's "UX exploration waves" (preview commit 42ec2b4, data from
-  gemini's unmerged engine v2, #214). A claude session committed fixes fitting those waves to engine v2's data on 7 December
-  (d54dca2), not uploaded; the preview folder also holds uncommitted data files (`data/data.js`, `data/expected.json`,
-  `build/dist-names.json`) and the main folder's `public/data` is gemini's engine v2 build (the copy before it,
-  `public/data.before-engine-v2`). Nothing of the preview is rebuilt on November: which source and data is the user's call.
+- **The stakeholder preview** (D-164) is built outside the repository: vcore.co.nz and a development copy (D-166), open, not for
+  search results. **Promoted 3 December on the user's word:** both serve `main`'s October build at ef67513 (#206, #207, #209;
+  `dist-verified` and `dist-dev`; 100 live checks passed on each; verify 55,386 comparisons and interact 991 passed). The builds
+  before are `dist-verified.2026-12-02` and `dist-before-promote-2026-12-02`. **The development copy is ahead of it and of these
+  notes:** since the evening of 3 December it serves gemini's "UX exploration waves" (preview commit 42ec2b4, data from gemini's
+  unmerged engine v2, #214). A claude session committed fixes fitting those waves to engine v2's data on 7 December (d54dca2), not
+  uploaded. **Neither commit is in the preview's private repository** (checked 23 December); the preview folder also holds uncommitted
+  data files (`data/data.js`, `data/expected.json`, `build/dist-names.json`) and the main folder's `public/data` is gemini's engine v2
+  build (the copy before it, `public/data.before-engine-v2`). Nothing of the preview is rebuilt on November: which source and data is
+  the user's call.
 
 ## In progress (claude and gemini)
 
-- **PR 3, batch 4: merged (#215, 10 December, on the user's word).** 269 rows; trailing-12-month passenger vehicles with no row
-  1,420 to 1,040 (October register), all time 12.70% to 7.90%. Left: 19 rows whose quotes differ, 35 rows of makes the brand
-  registry lacks, blocked makers' pages. #212 closed (superseded).
-- **The classification audit (22 December; its files and sources are private, outside the repository): finished, nothing built.** The
-  user, that day: their earlier classification answers are not truth, "it needs to be based on facts of the automotive industry". Every
-  rule was tested against published definitions and independent model lists, then by nine independent AI reviewers. On the 30 November
-  register, with #218 counted as in, the class stands for 98.8% of passenger vehicles registered in the last 12 months and 95.2% of all
-  of them; 0.8% and 0.7% are wrong; 0.4% and 4.0% have none. The numbers, the method, the order of sources and the plan are in
-  `CHECKPOINT.md`. The code and D-177 still follow the maker's word for car against SUV, which the audit found unsound, until queue
-  items 2 and 3 merge.
-- **#218 (`claude/provisional-class`, D-193), open:** an unlisted saloon, sports car or convertible is a Passenger car (154,876
-  of the register's vehicles leave Unknown); the CR-V alias; vstat's light commercial beside the section Commercial (1%). A dry
-  run of `main` on the November pull is staged in the `nzta-batch4` worktree (gitignored), B1's baseline.
+- **The classification plan (from the audit of 22 December, whose files and sources are private, outside the repository).** The user, that
+  day: their earlier classification answers are not truth, "it needs to be based on facts of the automotive industry"; and "yes, merge 217
+  and 218 and start the plan". Merged that evening: #217 (notes) and #218 (D-193: an unlisted saloon, sports car or convertible is a car; the
+  CR-V alias; vstat's light commercial beside the section Commercial). Merged on 23 December, on "yes, merge 219, 220, 221 and 223 and download
+  the register": **#219** (seats, NZTA's class and the country built in the frozen monthly file, D-194), **#220** (definitions, order of
+  sources, known answers, D-195) and **#221** (name corrections by model code, D-196). **Open: #222**, a draft, reviewed: every row of the
+  class list read again from the sources (D-197); it waits for a trial build on the register.
+  Until #222 merges, `main` follows the maker's word for car against SUV (D-177). No published figure has changed since the November build;
+  #218 to #221 reach them at the next one. The queue is in `CHECKPOINT.md`.
+- **B1's baseline:** a dry run of `main` on the November pull, from before #218, is staged in the `nzta-batch4` worktree (gitignored).
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
   committed); a full edition (35 pages) and a brand-list edition (22 pages), sent to the user. Its README records the steps.
 - **gemini, #213 and #214 (D-192), open, green.** On the user's word of 10 December (keep what is worth keeping) Claude carries
-  the kept parts onto `main` through its own branches (#218, then B1); gemini's branches themselves are not touched.
+  the kept parts onto `main` through its own branches (#218, #219, then B1); gemini's branches themselves are not touched.
 - **Private material, outside the repository, surfaced only in chat and never published:** the September 2026 MIA comparison and the
   industry reports. The MIA's classes are never a source (a test refuses VFACTS).
 - **Preview features parked** (the steering review): the map's makeup view, rare brands named, brand logos.
-- Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings` and `nzta-batch4`.
+- Worktrees: as listed in `CHECKPOINT.md` housekeeping, plus `nzta-first-read`, `nzta-class-rulings`, `nzta-batch4`, `nzta-step2`, `nzta-step3`
+  and `nzta-step3b`. **Check any local copy against GitHub before using it (23 December).**
 
 ## Raw files on this computer (gitignored)
 
-- The October pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the
-  dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. `public/data`: see the preview above.
+- The register as pulled on 23 December (snapshot 2026-11, at the 26 fields the pipeline reads), outside the project folder. In it: the October
+  pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the dashboard exports and
+  Stats NZ's series. None holds `VIN11` or `POSTCODE`. `public/data`: see the preview above. Check them before use too.
 
 ## Known issues
 
@@ -87,8 +87,8 @@ audit's plan, which takes in what was left of the steering review's six pull req
 ## Blocked or waiting on the user
 
 Web Analytics on the development copy; the NZTA email; the Existing fleet licence line; the housekeeping deletions in
-`CHECKPOINT.md`; the words of hard rule 3 and of the brief about `src/` (above). The preview's source is in the private
-repository the user made (3 December, one commit; built output, backups and review evidence stay out of it).
+`CHECKPOINT.md`; the words of hard rule 3 and of the brief about `src/` (above). The preview's source as of 3 December is in the
+private repository the user made (one commit; built output, backups and review evidence stay out of it).
 
 ## How to run
 
