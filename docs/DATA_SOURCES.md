@@ -596,9 +596,10 @@ snapshots gives new registrations and scrappage from our own observations,
 and is the input to cohort survival.
 
 **The first-read files keep the snapshot month at a finer grain, in git.** Beside the aggregate, each run commits the vehicles first
-registered in the snapshot month, counted by import status, vehicle type, make, model, body type, gross vehicle mass, vehicle year, motive
-power and the two model codes, to `data/first_read/YYYY-MM.parquet`, once: NZTA restates a month afterwards and only downwards, and
-the file keeps the month as it first read (`docs/CUBE_SCHEMA.md`, First-read files; D-186). No owner field, place or `VIN11` is in it.
+registered in the snapshot month, counted by import status, vehicle type, NZTA's class, make, model, body type, gross vehicle mass, seats,
+vehicle year, motive power, country of manufacture and the two model codes, to `data/first_read/YYYY-MM.parquet`, once: NZTA restates a
+month afterwards and only downwards, and the file keeps the month as it first read (`docs/CUBE_SCHEMA.md`, First-read files; D-186). The
+class, the seats and the country are in every file after 2026-11's (D-194). No owner field, place or `VIN11` is in it.
 
 **The register archive keeps the whole snapshot, outside git.** The
 committed aggregate holds five dimensions; everything finer is gone once
