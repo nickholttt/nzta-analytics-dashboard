@@ -1142,17 +1142,16 @@ bounds together, inclusively; treat a vehicle with no recorded mass as matching 
 rules 7 to 9), a vehicle that meets no row reads Not yet classified (rule 9), and one whose row is a Passenger car or a People mover reads
 Passenger.
 
-**Coverage** (passenger-registered cars and vans on the register of 30 November 2026, measured 2026-12-23, before the review of
-D-197 moved seven models; before D-197 in brackets):
+**Coverage** (passenger-registered cars and vans on the register of 30 November 2026, measured 2026-12-23; before D-197 in brackets):
 
 | Vehicles | Number | With no row |
 |---|---|---|
 | New, first registered in the 12 months to November 2026 | 110,996 | none (1) |
-| Used imports, first registered here in the same months | 90,667 | 206 (370) |
-| Every one on the register | 3,701,955 | 100,705 (285,125) |
+| Used imports, first registered here in the same months | 90,667 | 212 (370) |
+| Every one on the register | 3,701,959 | 101,016 (285,125) |
 
 A name whose vehicles are all saloons, sports cars or convertibles may have no row, because the body settles its class (D-193). Most of the
-100,705 are of that kind: Market type leaves them Not yet classified, and Segment calls them Passenger cars. About 16,200 have no class in
+101,016 are of that kind: Market type leaves them Not yet classified, and Segment calls them Passenger cars. 16,221 have no class in
 either. Of the new ones still registered, 58% of those first registered in 1995 have no row, 5% of those from 1996, 6% of those from 2000
 and 1% of those from 2010: before 1996 the register writes many models with their version in the name (`CORONA SED AUTO`), which the list
 does not carry.
@@ -1237,8 +1236,8 @@ config. The figure is published in each dataset's manifest entry under `dimensio
 month (`docs/CUBE_SCHEMA.md`). Measured on the 2026-10 pull: the pool of the trailing 12 months holds 110,606 new vehicles, of which
 1,454 are Not yet classified, so 98.69% are placed; of every month's new vehicles, 1,963,621 and 630,929 (67.87% placed, which is why
 the guard looks at the trailing window); of the trailing window's used imports (not what the guard judges), 89,713 and 8,742 (90.26%).
-On the register of 30 November 2026, with the list of D-197 before its review moved seven models, all 110,996 new vehicles of the trailing window are placed, and
-90,461 of its 90,667 used imports (99.77%).
+On the register of 30 November 2026, with the list of D-197, all 110,996 new vehicles of the trailing window are placed, and
+90,455 of its 90,667 used imports (99.77%).
 
 Trailing 12 months (first registered November 2025 to October 2026), vehicles still registered, five types, as counted on the
 2026-10 pull:
@@ -1380,9 +1379,9 @@ move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 
 2 December and is a People mover again, as when the list was measured. The Polestar 4 was two rows from D-183 to D-197, which makes it an SUV in every body: its hatchbacks (the coupé) were Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
-**With the list re-read (D-197), measured** on the register of 30 November 2026, before its review moved seven models: all 111,037 new passenger vehicles first registered in the 12
-months to November 2026 and still registered are placed, and all but 48 of 90,669 used imports. Of every vehicle on the register, about 2,101,200
-are Passenger cars, 1,375,600 SUVs and 209,100 People movers, and 16,200 are Unknown (130,335 before).
+**With the list re-read (D-197), measured** on the register of 30 November 2026: all 111,037 new passenger vehicles first registered in the 12
+months to November 2026 and still registered are placed, and all but 49 of 90,669 used imports. Of every vehicle on the register, 2,101,661
+are Passenger cars, 1,374,979 SUVs and 209,098 People movers, and 16,221 are Unknown (130,335 before).
 
 **The class rulings of 2 December 2026 (D-190), measured.** A dry run of the branch on the saved 2026-10 pull (5,926,990 rows, the
 dashboard store read from a copy trimmed to October; exit 0, 115 staged files, the same two warnings as a dry run of the branch's base) against
