@@ -1329,7 +1329,7 @@ that bounds body. Two rows for one nameplate conflict only when their years, mas
   words in `basis`, and may not say the class is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a
   recorded judgement. An address never ends in the punctuation of the sentence it was copied from. `pipeline/tests/test_passenger_segment.py`
   holds the form.
-- **Measured** on the file as committed: 1,349 rows for 2,331 names: 1,538 are Passenger cars, 569 SUVs and 203 People movers, and 21 are two
+- **Measured** on the file as committed: 1,353 rows for 2,332 names: 1,535 are Passenger cars, 570 SUVs and 202 People movers, and 25 are two
   kinds, told apart by year or by body. `docs/VEHICLE_CLASSES.md`, "What the list rests on today", counts them by source.
 
 **Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, nineteen ordered rules

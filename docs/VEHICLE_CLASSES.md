@@ -157,17 +157,17 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,349 rows for 2,331 names. A row is
-one line of one source, with its words, its address and the day it was read, and every name that rests on that line is in it. 53 rows name
+Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,353 rows for 2,332 names. A row is
+one line of one source, with its words, its address and the day it was read, and every name that rests on that line is in it. 44 rows name
 sources that say otherwise.
 
 | What decides | Names |
 |---|---|
 | ANCAP | 855 |
-| Monash University (for one, against ANCAP) | 287 |
+| Monash University (for one, against ANCAP) | 284 |
 | The published definitions: by the body 393, by the seats 136 | 529 |
 | The majority of the other lists | 554 |
-| Read one by one: a name that is two kinds, an old off-roader, a name the lists spell another way | 85 |
+| Read one by one: a name that is two kinds, an old off-roader, a name the lists spell another way | 89 |
 | The row as it stood: no list above the maker's word has the model | 21 |
 
 Three rows, for four names, are of low confidence: the Ford Tourneo and the two Courier vans, which wait for the rules on vans, and the GAC M8.
