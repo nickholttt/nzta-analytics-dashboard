@@ -127,15 +127,15 @@ kind of hybrid and every count by model then use that name.
 - **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
   most of these models by their own names already, but not all.
 - **28 rows are for vehicles with no code recorded** (D-197): the column `model_code_recorded` says `false` on them, and a
-  vehicle that has a code never meets them. They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg is an XV. Each
-  was measured on the register, which has the code: of the vehicles that hold what the row asks and have a code, from 92% to all are the model
-  it shows, and the row says how many. Where another model under the recorded name weighs the same, the row asks only the masses its model has to
-  itself (the Freed+, 1,695 and 1,705 kg), or its years end before the other. What still weighs the same as its plainer namesake keeps the recorded
-  name: 100 of the 313 Corolla Crosses imported used are Corollas there.
-- **Two models can share a code.** Then the seats tell them apart (the Freed+ has five), or the mass: every Exiga Crossover 7 weighs 2,005 kg gross, and no
-  Exiga with its code does.
-- **A code can be mistyped.** Then another field may settle it: a wagon called `MARKX` that weighs 1,860 kg gross or more is a Mark X Zio, since no Mark X
-  is over 1,855 kg.
+  vehicle that has a code never meets them. They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg is an XV. All
+  but one were measured on the register, which has the code: of the vehicles that hold what the row asks and have a code, from 92% to all are the
+  model it shows, and the row says how many. The one for the Exiga Crossover 7 goes by the catalogue's masses. Where another model under the recorded
+  name weighs the same, the row asks only the masses its model has to itself (the Freed+, 1,695 and 1,705 kg), or its years end before the other. What
+  still weighs the same as its plainer namesake keeps the recorded name: 100 of the 313 Corolla Crosses imported used are Corollas there.
+- **Two models can share a code.** Then the seats tell them apart (the Freed+ has five), or the mass and the year: every Exiga Crossover 7 weighs 2,005 kg
+  gross, and by the catalogue no other Exiga of 2015 with its code does.
+- **A code can be mistyped.** Then another field may settle it: a wagon or hatchback called `MARKX` that weighs 1,860 kg gross or more is a Mark X Zio,
+  since the Mark X is a saloon and no grade of it in the catalogue is over 1,855 kg.
 - `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met. A row for
   vehicles with no code is not named in that warning while a vehicle recorded under its name, and shown as its model because of its code, holds the
   rest of what it asks.
