@@ -114,6 +114,9 @@ Setup, **not re-run this session** (the environment already existed):
   held to the data map by `pipeline/privacy.py`) to `data/first_read/YYYY-MM.parquet` once and never again, with the file's hash in
   `data/first_read/ledger.json`; a file that differs from its hash, or is gone, stops the build. The Action commits the folder beside
   `data/snapshots/` and `data/state/`; a dry run writes `data/staging/first_read/` only. Nothing in it is published (`docs/CUBE_SCHEMA.md`, First-read files).
+- `pipeline/known_classes.py` (D-195): every build works out the section and segment of vehicles whose class an independent published source settles
+  (`data/reference/known_classes.csv`), over the whole register and before any dataset is cut from it, and stops when one of them is not what its row says.
+  Which source decides a model's class, and how to add an answer, is `docs/VEHICLE_CLASSES.md`.
 - `pipeline/reconcile.py` (D-149): every build sets figures other organisations publish (`data/reference/published_figures.csv`, one row a figure, each with
   the dataset and filters it is set beside and a tolerance) beside the same figures read from the files it is about to publish, and writes
   `reconciliation.json`. A row past its tolerance warns; two independent sources each well past theirs in one month, on the same side, and more than half of those compared that month, stop the build; and so does one figure of a kind `reconciliation.single_figure_limit` lists (`figure_kind` in the figures file) that is 5% or more from ours (D-150); a source restating its own figure by 5% or more (`restated_from`) warns and is listed on `/status` and does not stop it (D-153).

@@ -79,10 +79,11 @@ _FROZEN_REFERENCE: list[Path] = []
 
 
 def frozen_published_reference() -> Path:
-    """The live reference folder with the two published-figures files header-only. A test builds a cube of a few fixture
+    """The live reference folder with the two published-figures files and the known answers header-only. A test builds a cube of a few fixture
     vehicles, and the live rows (data/reference/published_figures.csv) are real figures for real months: set beside a fixture
     cube they would be hundreds of times its size, and the hard limit (D-149) would stop every build that has a dataset those
-    rows name. test_reconcile.py holds the step's own behaviour, and the live files are validated by its own test."""
+    rows name. test_reconcile.py holds the step's own behaviour, and the live files are validated by its own test. The known answers
+    (D-195) are facts about real vehicles, and a fixture gives a real name to a vehicle it makes up; test_known_classes.py holds them."""
     if not _FROZEN_REFERENCE:
         live = config.load()
         folder = Path(tempfile.mkdtemp(prefix="reference-"))
@@ -92,6 +93,9 @@ def frozen_published_reference() -> Path:
             name = live.pipeline["reconciliation"][key]
             header = live.reference(name).read_text(encoding="utf-8").splitlines()[0]
             (folder / name).write_text(header + "\n", encoding="utf-8", newline="\n")
+        name = live.pipeline["known_classes"]["file"]
+        header = live.reference(name).read_text(encoding="utf-8").splitlines()[0]
+        (folder / name).write_text(header + "\n", encoding="utf-8", newline="\n")
         _FROZEN_REFERENCE.append(folder)
     return _FROZEN_REFERENCE[0]
 
@@ -104,7 +108,11 @@ def make_cfg(workspace: dict, **extra) -> config.Config:
     # into the committed folder.
     if "first_read" not in merged and "snapshots" in merged:
         merged["first_read"] = Path(merged["snapshots"]).parent / "first_read"
-    return config.load(overrides={k: str(v) for k, v in merged.items()})
+    cfg = config.load(overrides={k: str(v) for k, v in merged.items()})
+    # Whatever reference folder a test makes for itself, no fixture build is held to the live answers.
+    known = cfg.pipeline["known_classes"]
+    known["file"] = str(frozen_published_reference() / known["file"])
+    return cfg
 
 
 def with_dimension_change(cfg: config.Config, dim_id: str, **changes) -> config.Config:

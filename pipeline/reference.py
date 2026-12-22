@@ -220,8 +220,8 @@ def validate_ranges(rows: list[dict], key_cols: list[str], lo_col: str, hi_col: 
 
 # What a column of an ordered rule file can ask of a row (config/dimensions.json, `tests` of a derive block of kind ordered_rules).
 # The file's own words are read from config; these are only the kinds of question.
-ANY_OF, AT_LEAST, AT_MOST, RECORDED, EQUALS = "any_of", "at_least", "at_most", "recorded", "equals"
-RULE_TESTS = (ANY_OF, AT_LEAST, AT_MOST, RECORDED, EQUALS)
+ANY_OF, AT_LEAST, AT_MOST, RECORDED, EQUALS, STARTS_WITH = "any_of", "at_least", "at_most", "recorded", "equals", "starts_with"
+RULE_TESTS = (ANY_OF, AT_LEAST, AT_MOST, RECORDED, EQUALS, STARTS_WITH)
 # What a `recorded` column may hold besides nothing: the field is recorded, or it is not.
 RECORDED_CELLS = ("true", "false")
 WHOLE_NUMBER = re.compile(r"[0-9]+")
@@ -273,7 +273,7 @@ def rule_problems(rows: list[dict], spec: dict, vocabularies: dict[str, set[str]
             if cell == "":
                 continue
             known = vocabularies.get(t["column"])
-            if kind == ANY_OF:
+            if kind in (ANY_OF, STARTS_WITH):
                 names = cell.split(t["separator"])
                 if any(n == "" or n != n.strip() for n in names) or len(set(names)) != len(names):
                     problems.append(f"{label}: {t['column']} must be trimmed, non-empty names with none repeated")

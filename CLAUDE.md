@@ -274,7 +274,8 @@ data/reference/
   vehicle_usage_map.csv  # NZTA's vehicle usage value -> readable label; an owner field, read only by the stock dataset fleet (D-135)
   buyer_type_map.csv  # NZTA dashboard owner type + usage at registration -> Private, Company, Rental or Other; read by the dimension buyer_type of new_registrations (D-159)
   statsnz_series.csv  # Stats NZ's table headers -> series, group and role (D-094)
-  passenger_segment.csv  # canonical make + model -> Passenger car, SUV or People mover (and a tag column, Sports, which nothing reads yet, D-190), with basis, evidence address, date read and confidence; read by the build into a column of the rows, `passenger_class`, which the `section_segment` and `market_type` dimensions both read, and `section` for a passenger-registered ute (D-191) (D-190 folded the older `model_segment.csv` into it); for car or SUV the maker's own New Zealand classification decides (D-177)
+  passenger_segment.csv  # canonical make + model -> Passenger car, SUV or People mover (and a tag column, Sports, which nothing reads yet, D-190), with basis, evidence address, date read and confidence; read by the build into a column of the rows, `passenger_class`, which the `section_segment` and `market_type` dimensions both read, and `section` for a passenger-registered ute (D-191) (D-190 folded the older `model_segment.csv` into it); which source decides a class is in docs/VEHICLE_CLASSES.md: independent published lists first, the maker's word last (D-195)
+  known_classes.csv  # vehicles whose section and segment an independent published source settles, each named by what the register records of it, with the source's words, address and date read; every build is held to it, and a row marked as a gap only warns (D-195)
   market_type_map.csv  # ordered rules: NZTA vehicle type + body + NZTA class + GVM (+ the nameplate list) -> Passenger, SUV, Not yet classified, Light commercial, Heavy commercial, Other or Other vehicle types (the nine types outside the five, D-161); read by the `market_type` dimension of `registrations_surviving` and `fleet`, with a coverage guard on the nameplate list (D-154, D-155, D-161, D-190)
   section_map.csv  # ordered rules: NZTA vehicle type + body + GVM -> Passenger, Commercial (3,500 kg or less), Heavy (over) or Other; read by the `section` dimension of `registrations_surviving`, `fleet` and `new_registrations`, from register fields, and the nameplate list's class for a passenger-registered ute (D-177, D-191)
   section_segment_map.csv  # ordered rules: NZTA vehicle type + body + GVM + the nameplate list's class -> the segment within a section (Passenger car, SUV, People mover, Unknown for a passenger vehicle, Ute for a passenger-registered ute; Ute, Van, Truck, Bus, Motor caravan and the like for the rest); read by the `section_segment` dimension (D-177)
@@ -287,7 +288,7 @@ docs/
   CUBE_SCHEMA.md      # the precomputed output contract
   EVENTS_LAYER.md     # annotation, mechanism classes, pull-forward design
   MODEL_AND_AGE.md    # age-at-registration + derived model launch dates
-  VEHICLE_CLASSES.md  # sections and segments: how a vehicle is placed in passenger, commercial, heavy or other, and in a segment within it; how a passenger model is added (D-177)
+  VEHICLE_CLASSES.md  # sections and segments: what each class means in published words, which source decides, how the build places a vehicle, the known answers, and how a passenger model is added (D-177, D-195)
   NARRATIVE.md        # planned (D-062): facts, phrase sets, neutrality rules, tests
   DATA_MAP.md         # every source field: meaning, coverage, uses, privacy class, relations (D-090)
   brief/MASTER_BRIEF.md  # direction and order of work for the current stage

@@ -1109,7 +1109,12 @@ under the rules of "When a build reads the file" below, and a build whose vehicl
 ("Market type" below) and `section_segment` ("Section and segment" below) read that column, and their figures depend on it. A maintainer
 reads its coverage with `scripts/segment_coverage.py`; `pipeline/tests/test_passenger_segment.py` holds its form.
 
-**The rule.**
+**Which source decides a class changed on 22 December 2026 (D-195).** ANCAP, Monash University's ratings and the published definitions now come
+first and the maker's word last: `docs/VEHICLE_CLASSES.md`, "Which source decides". **The rule, the confidence and the tie-break rule below are the
+earlier ones (D-117 to D-185).** They stay here because the list's rows were written under them, until the rows are re-based; a row added or
+changed from now on follows D-195. The match columns, and what is said of the register's own fields, still hold.
+
+**The rule the present rows were written under.**
 - A nameplate is `suv` when its maker, or its maker's New Zealand distributor, places it in its SUV range or calls it an SUV on
   its own page, for the market the vehicles come from: the New Zealand site for NZ-new vehicles, the maker's Japanese or global
   site for used imports. It is `car` when the maker's own page places it among its hatchbacks, sedans, wagons, coupes,
@@ -1386,7 +1391,13 @@ reconciled here.
 
 The trade divides the market the way the MTA's vstat does: passenger vehicles, commercial vehicles, heavy vehicles, and the rest.
 The owner asked for that split on 2026-11-30, kept simple, beside Market type and not instead of it: nothing about `market_type` or its
-files changed. `docs/VEHICLE_CLASSES.md` is the short reading of it; this is the definition.
+files changed. `docs/VEHICLE_CLASSES.md` says what each class means in published words, and which source decides (D-195); this is how the two
+dimensions are worked out, and what they measured.
+
+**Held to known answers (D-195).** `data/reference/known_classes.csv` names vehicles whose section and segment an independent source settles, by what
+the register records of them. Every build works the two dimensions out for them and compares. Where more than 0.5% of the vehicles of a row, and at
+least ten, get another answer, the build stops; fewer are counted in one warning, and a row marked as a gap, an answer the rules do not give yet, only
+warns. On the register of 30 November 2026 the 165 rows that must hold mean 4,040,292 vehicles, of which 15 get another answer; the 26 gaps mean 37,491.
 
 **Section** is the dimension `section`, four values from `data/reference/section_map.csv`, nine ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields (the type NZTA registers the vehicle under, its body and its gross vehicle
@@ -1438,8 +1449,9 @@ rules of "When a build reads the file" above. A row may also bound NZTA's body t
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
 `section_segment` and `market_type` read that column (below and above).
-- **The owner's ruling: for car or SUV, the maker's own classification decides, on its New Zealand or Australian page** (the rule of
-  "SUV or car, by nameplate"; Australia added on 2026-12-02, D-185). The
+- **Which source decides a class is D-195's order** (`docs/VEHICLE_CLASSES.md`): ANCAP, Monash University, the published definitions, the majority of
+  the other lists, and the maker last. The rows as committed were written under the earlier rule, that the maker's own page decides between car
+  and SUV (D-177, D-185), and are not re-based yet. The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
   nameplates the file had as a sports car: 63 rows, naming 85 nameplates. Each of them took a base class from its own evidence, Passenger

@@ -982,8 +982,8 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 - **Meaning.** NZTA: "Model code is assigned by the manufacturer at the time of VIN allocation to NZ
   new vehicles".
 - **Kind and values.** Identifier. 24,866 values on S, 30,633 on W.
-- **Uses.** None as a breakdown. A possible key for a model-level lookup (the work order's package I),
-  with care.
+- **Uses.** None as a breakdown. Read with `INDUSTRY_MODEL_CODE` as one column the build never publishes, `model_code`
+  (`config/pipeline.json`, D-195), to name the vehicles of a known answer (`known_classes.csv`).
 - **Coverage.** **NZ-new only**: NEW 92.6%, USED 131 vehicles; nothing before 1990. S 56.0%, W 46.2%.
 - **Not recorded.** NULL, covered.
 - **Traps.** **Not a clean key.** On S, 96 codes hold more than one make (253 vehicles off the
@@ -997,7 +997,9 @@ The questions this map put to the user were answered on 2026-11-16 (D-096).
 - **Meaning.** NZTA: "Non-validated field used by vehicle manufacturers to describe model code on
   imported used vehicles particularly from Japan".
 - **Kind and values.** Identifier. 47,961 values on S (30,352 once), 61,555 on W.
-- **Uses.** None as a breakdown; a possible lookup key.
+- **Uses.** None as a breakdown. Read with `MVMA_MODEL_CODE` as one column the build never publishes, `model_code`
+  (`config/pipeline.json`, D-195), to name the vehicles of a known answer (`known_classes.csv`): this code comes first, without the
+  emissions prefix written before it (`DBA-`, `E-`, `6AA-`).
 - **Coverage.** **Used imports**: USED 92.3%, NEW 0.8%; nothing before 1990. S 37.0%, W 29.7%.
 - **Not recorded.** NULL, covered. Not covered, about twenty forms of nothing: `NONE` (W 18,443;
   S 15,389), `UNKNOWN` (S 295), `UNK` (79), `0` (43), `N/A` (20), `NA` (9), `XXXX` (8), `XXX` (5),
@@ -1513,10 +1515,10 @@ then the rest. Each is bound with its sentinels and guards in the same commit as
 | `INDUSTRY_CLASS` | Bound, and kept out of every published file until the owner has been shown the field's first table (D-120). Add `UNKNOWN`; join `VEHICLE DEALER` to `VEHICLE TRADER` by lookup once confirmed. Labels do not say "when first registered" |
 | `MODEL` (already bound) | Add the clear forms of nothing (`UNKNOWN`, `NOT KNOWN`, `UNK`, `N/A`, `-`, `.`, `0`, `000`); look at `X`, `XX`, `OTHER` and `NA` by make first. Trim stray spaces |
 
-**Bound for the first-read file only:** `MVMA_MODEL_CODE` and `INDUSTRY_MODEL_CODE` (D-186), so that the
+**Bound for the first-read file and the known answers:** `MVMA_MODEL_CODE` and `INDUSTRY_MODEL_CODE` (D-186, D-195), so that the
 build's pull takes them and the committed first-read file (`docs/CUBE_SCHEMA.md`) holds each as NZTA records it.
-No dimension reads either yet, and neither is a breakdown; their forms of nothing are still pending (see their
-sections), so no sentinel is applied and a later lookup on them meets the raw forms.
+No dimension reads either yet, and neither is a breakdown. Their forms of nothing are still pending as sentinels (see their
+sections), so the first-read file holds the raw forms; the column `model_code` reads them as not recorded (`not_a_code`).
 
 **Not bound as fields:** `SUBMODEL` (never a breakdown);
 `POSTCODE` (not published for now, D-096); `VIN11`, `CHASSIS7`, `ENGINE_NUMBER`, `OBJECTID`.

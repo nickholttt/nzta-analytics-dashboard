@@ -1513,6 +1513,10 @@ Mapping:
 - `passenger_segment.csv`, the one nameplate list, which the build joins onto every vehicle (`model_classes`; it also stops on a class or a tag its block does not list), has a make the brand registry does not hold, a row
   without models or a class, a bound that is not a whole number or whose lower end is above its upper, or two rows for one make and
   model that overlap in the vehicle year, the gross vehicle mass and the body types (D-183); and a build whose joined vehicles meet two rows stops too.
+- A known answer is not given (`known_classes.csv`, D-195): more than `stop_share` (0.5%) of the vehicles a row means, and at least `stop_vehicles`
+  (10), get another section or segment than the row says. It is asked of the whole register before any dataset is cut from it. Fewer are counted in one
+  warning, and so are the answers a row marks as a gap. A file that is malformed stops the build too: a row that names no vehicles, an answer the
+  dimension cannot give, or a source, its words, its address or its date missing.
 
 The two bases catch different failures. The whole run tolerates old makes
 nobody will map: months before 1990 run 3–30% unmapped, and a per-month
