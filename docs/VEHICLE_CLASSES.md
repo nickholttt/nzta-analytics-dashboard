@@ -164,18 +164,18 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-Every name was looked up again in the sources on 22 and 23 December 2026, in the order above (D-197); 15 names keep the row they had. The list has
-1,323 rows for 2,332 names. A row quotes the line of the source that decides, and at times others that agree, with the address and the day it was
-read, and every name that rests on that line is in it. 59 rows name sources that say otherwise.
+Every name was looked up again in the sources on 22 and 23 December 2026, in the order above (D-197); 12 names keep the row they had. The list has
+1,324 rows for 2,332 names. A row quotes the line of the source that decides, and at times others that agree, with the address and the day it was
+read, and every name that rests on that line is in it. 60 rows name sources that say otherwise.
 
 | What decides | Names |
 |---|---|
 | ANCAP | 926 |
-| Monash University (for two, against ANCAP) | 523 |
-| The published definitions: by the body 293, by the seats 130 | 423 |
-| The other lists and the motoring press | 412 |
-| An encyclopedia's article, for an old or rare model that no list has | 40 |
-| The maker's own page | 6 |
+| Monash University (for two, against ANCAP) | 533 |
+| The published definitions: by the body 293, by the seats 119 | 412 |
+| The other lists and the motoring press | 416 |
+| An encyclopedia's article, for an old or rare model that no list has | 38 |
+| The maker's own page | 5 |
 | A recorded judgement | 2 |
 
 A name that is two kinds is counted once, by its first row. Two rows, for three names, are of low confidence: the two Ford Courier vans, which wait for
