@@ -161,9 +161,9 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,323 rows for 2,332 names. A row
-quotes the line of the source that decides, and at times others that agree, with the address and the day it was read, and every name that rests on
-that line is in it. 58 rows name sources that say otherwise.
+Every name was looked up again in the sources on 22 and 23 December 2026, in the order above (D-197); 15 names keep the row they had. The list has
+1,323 rows for 2,332 names. A row quotes the line of the source that decides, and at times others that agree, with the address and the day it was
+read, and every name that rests on that line is in it. 59 rows name sources that say otherwise.
 
 | What decides | Names |
 |---|---|
@@ -178,9 +178,9 @@ that line is in it. 58 rows name sources that say otherwise.
 A name that is two kinds is counted once, by its first row. Two rows, for three names, are of low confidence: the two Ford Courier vans, which wait for
 the rules on vans, and the GAC M8.
 
-On the register of 30 November 2026 every new passenger vehicle of the last 12 months has a class, and all but 48 of the 90,669 used imports. Of all
-3.7 million passenger vehicles about 16,200 have none. Most are of before 1996, when the register wrote many models with their version in
-the name (`CORONA SED AUTO`). (Planned: the longest listed name at the front of such a name places it, in a pull request that follows.)
+On the register of 30 November 2026, measured before the review of D-197 moved seven models, every new passenger vehicle of the last 12 months has a
+class, and all but 48 of the 90,669 used imports. Of all 3.7 million passenger vehicles about 16,200 have none. Most are of before 1996, when the
+register wrote many models with their version in the name (`CORONA SED AUTO`). (Planned: the longest listed name at the front of such a name places it, in a pull request that follows.)
 
 ## Checked against the trade's own count
 

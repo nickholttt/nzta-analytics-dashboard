@@ -1142,7 +1142,8 @@ bounds together, inclusively; treat a vehicle with no recorded mass as matching 
 rules 7 to 9), a vehicle that meets no row reads Not yet classified (rule 9), and one whose row is a Passenger car or a People mover reads
 Passenger.
 
-**Coverage** (passenger-registered cars and vans on the register of 30 November 2026, measured 2026-12-23; before D-197 in brackets):
+**Coverage** (passenger-registered cars and vans on the register of 30 November 2026, measured 2026-12-23, before the review of
+D-197 moved seven models; before D-197 in brackets):
 
 | Vehicles | Number | With no row |
 |---|---|---|
@@ -1236,7 +1237,7 @@ config. The figure is published in each dataset's manifest entry under `dimensio
 month (`docs/CUBE_SCHEMA.md`). Measured on the 2026-10 pull: the pool of the trailing 12 months holds 110,606 new vehicles, of which
 1,454 are Not yet classified, so 98.69% are placed; of every month's new vehicles, 1,963,621 and 630,929 (67.87% placed, which is why
 the guard looks at the trailing window); of the trailing window's used imports (not what the guard judges), 89,713 and 8,742 (90.26%).
-On the register of 30 November 2026, with the list as D-197 left it, all 110,996 new vehicles of the trailing window are placed, and
+On the register of 30 November 2026, with the list of D-197 before its review moved seven models, all 110,996 new vehicles of the trailing window are placed, and
 90,461 of its 90,667 used imports (99.77%).
 
 Trailing 12 months (first registered November 2025 to October 2026), vehicles still registered, five types, as counted on the
@@ -1376,7 +1377,7 @@ Sports 25,207; Other 5,898; Special purpose 3,384. A third of the passenger sect
 few of the older vehicles. This list was measured before the Toyota Sienta moved from Passenger car to People mover (2,913: 1 new,
 2,912 used); the October table above is corrected for it from the published fact table (75 used Sienta), and the guard's figures do not
 move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
-2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
+2 December and is a People mover again, as when the list was measured. The Polestar 4 was two rows from D-183 to D-197, which makes it an SUV in every body: its hatchbacks (the coupé) were Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
 
 **With the list re-read (D-197), measured** on the register of 30 November 2026, before its review moved seven models: all 111,037 new passenger vehicles first registered in the 12
