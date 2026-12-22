@@ -1,6 +1,6 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-23 (steps 1, 2 and 3a of the classification plan are merged; 3b is a reviewed draft)
+Last updated by claude on 2026-12-23 (steps 1, 2 and 3a of the classification plan are merged; 3b is ready and waits for the user's word)
 
 ## Where we left off
 
@@ -15,7 +15,8 @@ the automotive industry" (the user, 22 December), not on earlier answers. Its de
 | the class is wrong | 1,702 (0.8%) | 27,720 (0.7%) |
 | no class | 760 | 149,123 |
 
-With #221 and #222, about 50 and about 16,200 have no class; in New registrations, 62 of the last 12 months' 202,380 (192 before #222).
+Since then #221 has brought those with no class to 138 and 130,335, and #222 brings them to 49 and 16,221. In New registrations 63 of the last 12
+months' vehicles whose model is named would have none (192 before #222).
 
 ## Merged on 23 December, and what is open
 
@@ -23,17 +24,17 @@ With #221 and #222, about 50 and about 16,200 have no class; in New registration
 join the frozen monthly file), #220 (D-195: the definitions, the order of sources, and 191 known answers every build is held to) and #221
 (D-196: 65 corrections of a recorded name, by the maker's model code). These decisions and D-197 are Claude's and unreviewed, as are D-148 to D-193.
 
-**Open: #222** (D-197), a draft: every row of the class list read again from the sources, and 30 more name corrections. Reviewed, and what the
-review and a second check found is put right. Still to do, all with the register pulled on 23 December (snapshot 2026-11, kept outside the
-repository): a trial build beside one of `main`; its register totals measured again; a look at the names that rest on little (Chevrolet Sierra,
-GMC 1500, Renault Rimor, Toyota ambulance, Ford Custom, Isuzu Irmscher).
+**Open: #222** (D-197), ready, waiting for the user's word: every name in the class list looked up again in the sources, and 31 more name
+corrections. Reviewed, checked a second time, its figures counted again by readers who had not seen the work, and tried on the register pulled on 23
+December (snapshot 2026-11, kept outside the repository): a trial build of it and one of `main` both finish with no known answer that stops a build. Its
+figures are in D-197. Merge it before the first January build (first try 1 January), so that December is classed by it.
 
 #213 and #214 (gemini): #213's first-read fields are in #219 and its engine is B1 below; #214's class rules are not carried (D-193). Both are
 closed with a note once B1 is in.
 
 ## The queue, in order (one pull request each)
 
-1. **Finish #222** (above).
+1. **Merge #222** (above), on the user's word.
 2. **3c: vans, utes and trucks.** It closes the five gaps left in `known_classes.csv` (187 to 191: 4,367 vehicles). Counts are after #221.
    - A passenger-registered van with five seats or fewer is a **Van** (today 2,473 are people movers, 6,852 SUVs and 1,892 have no class); with
      more, a people mover (2,274 have no class). It is asked after the car and SUV names: 6,401 Honda CR-Vs are recorded as light vans. This
@@ -41,10 +42,11 @@ closed with a note once B1 is in.
    - A goods flat-deck with a bonnet is a **Ute** (Hilux: 2,260 flat-deck and 1,858 other truck; Land Cruiser: 633 and 1,033), a small cab-over
      a **Truck**. Goods station wagons (3,997) count as Other today.
    - NZTA's class MC with a station wagon body is an SUV (1,159 have no class).
-   - The longest listed name at the front of a recorded name, for old vehicle years only: the share with no row is 57.8% for 1995, 5.1% for 1996.
+   - The longest listed name at the front of a recorded name, for old vehicle years only: the share with no row is 58% for 1995, 5% for 1996.
    - A row that asks the seats or the class is never met in a dataset without the field. New registrations has neither, and shows five-seat
      Transits and Hiaces as people movers.
-   - `brand_registry.csv` has no Saab, Daewoo, Seat, Hummer or Proton, so the list can hold no row for them, though ANCAP and Monash class them.
+   - `brand_registry.csv` has no Saab, Daewoo, Hummer or Proton, so the list can hold no row for them, though ANCAP and Monash class them. The four
+     `C4 PICASSO` with seven seats are C4 Grand Picassos: correction 48, which goes by the seats, reads only the name `C4`.
 3. **Headline figures from the register as first read** (D-187), so the corrections reach them: the export has no model code, and four in
    five of the last year's wrong classes need it. The export's months stay as history. Waits on question 1 for buyer type.
 4. **A monthly queue and an alarm** for names and model-code families with no class, drafted from the sources for the user to merge.
@@ -67,8 +69,8 @@ the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and `dist-b
 ## Questions for the user
 
 1. **Buyer type when the export stops:** (a) keep its months as history and end it (recommended); (b) keep exporting for it alone. Default: (b).
-2. **Merge #222** once it is out of draft? Recommended: yes, before the first January build, so December's figures are classed by it. Default: it
-   waits, and December is classed as `main` does it.
+2. **Merge #222?** Recommended: yes, before the first January build, so December's figures are classed by it. Default: it waits, and December is
+   classed as `main` does it.
 
 ## Prompt for the next session
 
