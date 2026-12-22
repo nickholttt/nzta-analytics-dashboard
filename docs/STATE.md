@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-23 (the classification plan is being built: three pull requests wait for the word to merge, a fourth is a reviewed draft)
+Last updated by claude on 2026-12-23 (the classification plan is being built: its first three pull requests are merged, a fourth is a reviewed draft)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`: since 22 December, the classification
@@ -31,12 +31,12 @@ audit's plan, which takes in what was left of the steering review's six pull req
 - **The classification plan (from the audit of 22 December, whose files and sources are private, outside the repository).** The user, that
   day: their earlier classification answers are not truth, "it needs to be based on facts of the automotive industry"; and "yes, merge 217
   and 218 and start the plan". Merged that evening: #217 (notes) and #218 (D-193: an unlisted saloon, sports car or convertible is a car; the
-  CR-V alias; vstat's light commercial beside the section Commercial). **Open and green, waiting for the user's word, in this order: #219**
-  (seats, NZTA's class and the country built in the frozen monthly file, D-194), **#220** (definitions, order of sources, known answers,
-  D-195), **#221** (name corrections by model code, D-196). **#222**, a draft, reviewed: every row of the class list read again from the
-  sources (D-197); it waits for a trial build on the register.
-  `main` still follows the maker's word for car against SUV (D-177), and no published figure has changed since the November build; #218
-  reaches them at the next one. The queue is in `CHECKPOINT.md`.
+  CR-V alias; vstat's light commercial beside the section Commercial). Merged on 23 December, on "yes, merge 219, 220, 221 and 223 and download
+  the register": **#219** (seats, NZTA's class and the country built in the frozen monthly file, D-194), **#220** (definitions, order of
+  sources, known answers, D-195) and **#221** (name corrections by model code, D-196). **Open: #222**, a draft, reviewed: every row of the
+  class list read again from the sources (D-197); it waits for a trial build on the register.
+  Until #222 merges, `main` follows the maker's word for car against SUV (D-177). No published figure has changed since the November build;
+  #218 to #221 reach them at the next one. The queue is in `CHECKPOINT.md`.
 - **B1's baseline:** a dry run of `main` on the November pull, from before #218, is staged in the `nzta-batch4` worktree (gitignored).
 - **Industry analysis (private, outside the repository) rebuilt on November** (10 December): `main` at 361efec on the register as
   pulled that day (snapshot 2026-11, 5,933,525 rows, pulled into the `nzta-batch4` worktree's `data/raw` with nothing built or
@@ -51,8 +51,9 @@ audit's plan, which takes in what was left of the steering review's six pull req
 
 ## Raw files on this computer (gitignored)
 
-- The October pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the
-  dashboard exports and Stats NZ's series; none holds `VIN11` or `POSTCODE`. `public/data`: see the preview above. Check them before use too.
+- The register as pulled on 23 December (snapshot 2026-11, at the 26 fields the pipeline reads), outside the project folder. In it: the October
+  pull and `data/raw/2026-08/` in the main folder, the November pull (10 December) in the `nzta-batch4` worktree, the dashboard exports and
+  Stats NZ's series. None holds `VIN11` or `POSTCODE`. `public/data`: see the preview above. Check them before use too.
 
 ## Known issues
 

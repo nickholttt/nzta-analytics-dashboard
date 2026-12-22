@@ -1,13 +1,13 @@
 # Checkpoint
 
-Last updated by claude on 2026-12-23 (steps 1, 2 and 3a of the classification plan wait for the word to merge; 3b is a reviewed draft)
+Last updated by claude on 2026-12-23 (steps 1, 2 and 3a of the classification plan are merged; 3b is a reviewed draft)
 
 ## Where we left off
 
-On 22 December the user said "yes, merge 217 and 218 and start the plan", to a question that also named the three fields of step 1. Both are
-merged. The plan is the classification audit's: a class rests on "facts of the automotive industry" (the user, that day), not on earlier answers.
-Its definitions, method and order of sources are in `docs/VEHICLE_CLASSES.md` on #220 (D-195). What the audit found, for passenger
-vehicles on the 30 November register with #218 counted as in:
+On 22 December the user said "yes, merge 217 and 218 and start the plan", and on 23 December "yes, merge 219, 220, 221 and 223 and download the
+register". All are merged, and the register is on the user's computer again. The plan is the classification audit's: a class rests on "facts of
+the automotive industry" (the user, 22 December), not on earlier answers. Its definitions, method and order of sources are in
+`docs/VEHICLE_CLASSES.md` (D-195). What the audit found, for passenger vehicles on the 30 November register with #218 counted as in:
 
 | | registered in the last 12 months (201,766) | all (3,701,719) |
 |---|---|---|
@@ -17,18 +17,16 @@ vehicles on the 30 November register with #218 counted as in:
 
 With #221 and #222, about 50 and about 16,200 have no class; in New registrations, 62 of the last 12 months' 202,380 (192 before #222).
 
-## Open pull requests, in the order they merge
+## Merged on 23 December, and what is open
 
-Each holds the ones before it and shows their changes until they merge. Checks have passed on all four. Their decisions, D-194 to D-197, are
-Claude's and unreviewed, as are D-148 to D-193.
+**Merged; they reach the published figures at the next build, first tried on 1 January:** #219 (D-194: seats, NZTA's class and the country built
+join the frozen monthly file), #220 (D-195: the definitions, the order of sources, and 191 known answers every build is held to) and #221
+(D-196: 65 corrections of a recorded name, by the maker's model code). These decisions and D-197 are Claude's and unreviewed, as are D-148 to D-193.
 
-1. **#219** (D-194): seats, NZTA's class and the country built join the frozen monthly file. **Before the first January build:** a month is
-   frozen once, and the build cannot add a field to it later (the private archive holds every field, so a missed month could be made by hand).
-2. **#220** (D-195): the definitions, the order of sources, and 191 known answers every build is held to.
-3. **#221** (D-196): 65 corrections of a recorded name, by the maker's model code.
-4. **#222** (D-197), a draft: every row of the class list read again from the sources, and 30 more name corrections. Reviewed, and what the
-   review and a second check found is put right. Still to do, all with the register: a trial build beside #221's; its register totals measured
-   again; a look at the names that rest on little (Chevrolet Sierra, GMC 1500, Renault Rimor, Toyota ambulance, Ford Custom, Isuzu Irmscher).
+**Open: #222** (D-197), a draft: every row of the class list read again from the sources, and 30 more name corrections. Reviewed, and what the
+review and a second check found is put right. Still to do, all with the register pulled on 23 December (snapshot 2026-11, kept outside the
+repository): a trial build beside one of `main`; its register totals measured again; a look at the names that rest on little (Chevrolet Sierra,
+GMC 1500, Renault Rimor, Toyota ambulance, Ford Custom, Isuzu Irmscher).
 
 #213 and #214 (gemini): #213's first-read fields are in #219 and its engine is B1 below; #214's class rules are not carried (D-193). Both are
 closed with a note once B1 is in.
@@ -48,7 +46,7 @@ closed with a note once B1 is in.
      Transits and Hiaces as people movers.
    - `brand_registry.csv` has no Saab, Daewoo, Seat, Hummer or Proton, so the list can hold no row for them, though ANCAP and Monash class them.
 3. **Headline figures from the register as first read** (D-187), so the corrections reach them: the export has no model code, and four in
-   five of the last year's wrong classes need it. The export's months stay as history. Waits on question 2 for buyer type.
+   five of the last year's wrong classes need it. The export's months stay as history. Waits on question 1 for buyer type.
 4. **A monthly queue and an alarm** for names and model-code families with no class, drafted from the sources for the user to merge.
 5. **Clean-up:** retire `market_type`, `segment`, `segment_group`, `trade_group` (D-189); GWM's four brands, Prado apart from Land Cruiser,
    engine codes as names, mild and full hybrids; one model under two names (New registrations since 2021: `CANNON` 1,400 beside `GWM CANNON`
@@ -68,10 +66,9 @@ the preview's `backup/` and `dist-*` copies, keeping `dist-verified` and `dist-b
 
 ## Questions for the user
 
-1. **Merge #219, #220 and #221, in that order, before the first January build?** Recommended: yes. Default: nothing is merged, and December's
-   month is frozen without the seats, NZTA's class and the country built.
-2. **Buyer type when the export stops:** (a) keep its months as history and end it (recommended); (b) keep exporting for it alone. Default: (b).
-3. **A new pull of the register** from NZTA's open data (nothing published) for #222's trial build? Recommended: yes. Default: it waits for a saved one.
+1. **Buyer type when the export stops:** (a) keep its months as history and end it (recommended); (b) keep exporting for it alone. Default: (b).
+2. **Merge #222** once it is out of draft? Recommended: yes, before the first January build, so December's figures are classed by it. Default: it
+   waits, and December is classed as `main` does it.
 
 ## Prompt for the next session
 
