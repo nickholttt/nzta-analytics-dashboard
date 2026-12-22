@@ -12,6 +12,7 @@ from .reference import quote
 
 # Suffix of the column in `rows` that keeps a value as NZTA recorded it, beside the overridden one.
 SOURCE_SUFFIX = "__source"
+INGEST_BATCH_SIZE = 16
 
 
 def lit(value) -> str:
@@ -19,21 +20,23 @@ def lit(value) -> str:
 
 
 def ingest(con, pages_glob: str, types: dict[str, str]) -> int:
-    """Load saved pages one at a time: a page is one large JSON object, and reading them all in one
-    query holds every page's nested feature list in memory at once."""
+    """Load saved pages in bounded batches so DuckDB parallelises gzip decompression and JSON
+    parsing across cores without holding every page's nested feature list in memory at once."""
     pages = sorted(glob.glob(pages_glob))
     if not pages:
         raise GuardrailError("pull", f"no saved pages match {pages_glob}")
     struct = ", ".join(f"{quote(name)} {typ}" for name, typ in types.items())
     features_type = f"STRUCT(attributes STRUCT({struct}))[]"
     con.execute(f"CREATE OR REPLACE TABLE raw ({', '.join(f'{quote(n)} {t}' for n, t in types.items())})")
-    for page in pages:
+    for i in range(0, len(pages), INGEST_BATCH_SIZE):
+        batch = pages[i:i + INGEST_BATCH_SIZE]
+        files = "[" + ", ".join(lit(Path(p).as_posix()) for p in batch) + "]"
         con.execute(f"""
             INSERT INTO raw
             SELECT unnest(feature.attributes)
             FROM (
                 SELECT unnest(features) AS feature
-                FROM read_json({lit(Path(page).as_posix())},
+                FROM read_json({files},
                                columns = {{'features': {lit(features_type)}}},
                                maximum_object_size = 268435456)
             )
@@ -55,13 +58,27 @@ def sentinel_values(cfg, schema_fields: set[str]) -> dict[str, list[str]]:
     return by_field
 
 
-def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: list[str] | None = None) -> None:
-    """Logical column names; empty and sentinel values become NULL, with flags recording which it was. `extra` names columns
-    of `raw` that are not register fields (a supplied export's extra_fields that a dimension reads): each is kept under its own
-    name as text, empty as NULL. A sentinel list is a register notion, so none applies to them."""
+def band_source_fields(cfg) -> set[str]:
+    """The logical fields whose `__missing` and `__sentinel` flags are read by a banded dimension."""
+    fields = set()
+    for dim in cfg.dimensions.get("dimensions", []):
+        spec = dim.get("derive") or {}
+        if spec.get("kind") == "band":
+            fields.add(spec["field"] if "field" in spec else spec["minus"])
+    return fields
+
+
+def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: list[str] | None = None,
+              weight_col: str | None = None) -> None:
+    """Logical column names; empty and sentinel values become NULL, with missing/sentinel flags emitted for fields
+    that banded dimensions inspect. `extra` names columns of `raw` that are not register fields (a supplied export's
+    extra_fields that a dimension reads): each is kept under its own name as text, empty as NULL. `weight_col` names
+    a count column on `raw` for pre-aggregated sources (so supplied stores run without unnesting into per-vehicle rows);
+    when omitted every row carries weight 1."""
     by_field = sentinel_values(cfg, schema_fields)
     any_values = by_field.get(cfg.pipeline["sentinels"]["any_field"], [])
-    columns = []
+    flag_fields = band_source_fields(cfg)
+    columns = [f"CAST({quote(weight_col)} AS BIGINT) AS weight" if weight_col else "CAST(1 AS BIGINT) AS weight"]
     for logical, source in cfg.pipeline["fields"].items():
         col = quote(source)
         text = f"trim(CAST({col} AS VARCHAR))"
@@ -69,11 +86,12 @@ def build_src(con, cfg, types: dict[str, str], schema_fields: set[str], extra: l
         values = by_field.get(source, []) + any_values
         sentinel = f"coalesce({text} IN ({', '.join(lit(v) for v in values)}), FALSE)" if values else "FALSE"
         value = f"trim({col})" if types[source] == "VARCHAR" else col
-        columns += [
-            f"CASE WHEN {missing} OR {sentinel} THEN NULL ELSE {value} END AS {quote(logical)}",
-            f"{missing} AS {quote(logical + '__missing')}",
-            f"(NOT {missing} AND {sentinel}) AS {quote(logical + '__sentinel')}",
-        ]
+        columns.append(f"CASE WHEN {missing} OR {sentinel} THEN NULL ELSE {value} END AS {quote(logical)}")
+        if logical in flag_fields:
+            columns += [
+                f"{missing} AS {quote(logical + '__missing')}",
+                f"(NOT {missing} AND {sentinel}) AS {quote(logical + '__sentinel')}",
+            ]
     columns += [f"NULLIF(trim(CAST({quote(name)} AS VARCHAR)), '') AS {quote(name)}" for name in extra or []]
     con.execute(f"CREATE OR REPLACE TABLE src AS SELECT {', '.join(columns)} FROM raw")
 
@@ -149,30 +167,27 @@ def build_rows(con, cfg) -> None:
     number = f"TRY_CAST({fuel} AS DOUBLE)"
     # Match columns compare against the raw motive power, vehicle type and vehicle year, and the import status label.
     # A vehicle with no vehicle year matches no row that bounds it.
-    condition_values = {
-        "motive_power": f"s.{quote(engine['field'])}",
-        "import_status": "st.label",
-        "vehicle_type": f"s.{quote(vehicle['field'])}",
-        reference.YEAR_FROM: "s.vehicle_year",
-        reference.YEAR_TO: "s.vehicle_year",
-    }
-
-    def matches(alias: str) -> str:
+    def matches(alias: str, row_alias: str, status_expr: str) -> str:
+        cond_vals = {
+            "motive_power": f"{row_alias}.{quote(engine['field'])}",
+            "import_status": status_expr,
+            "vehicle_type": f"{row_alias}.{quote(vehicle['field'])}",
+            reference.YEAR_FROM: f"{row_alias}.vehicle_year",
+            reference.YEAR_TO: f"{row_alias}.vehicle_year",
+        }
         parts = []
         for c in b["model_registry_conditions"]:
             column = f"{alias}.{quote(c)}"
             if c in reference.RANGE_CONDITIONS:
-                parts.append(f"({column} IS NULL OR {condition_values[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
+                parts.append(f"({column} IS NULL OR {cond_vals[c]} {reference.RANGE_CONDITIONS[c]} CAST({column} AS BIGINT))")
             else:
-                parts.append(f"({column} IS NULL OR {column} = {condition_values[c]})")
+                parts.append(f"({column} IS NULL OR {column} = {cond_vals[c]})")
         return " AND ".join(parts)
 
     # Hybrid classification applies only to vehicles recorded under a hybrid code, keyed on the make and model after brand
     # aliases and model overrides. Its override replaces the motive power every later lookup sees; the recorded value
     # stays alongside.
     motive = quote(engine["field"])
-    make_final = "coalesce(pr.target_make, bk.canonical)"
-    model_final = f"coalesce(pr.model_canonical, ma.model_canonical, {model})"
     source_hybrid = ", ".join(lit(k) for k in sorted(hybrids["source_hybrid"])) or "NULL"
     resolved = f"coalesce(hy.target, s.{motive})"
     # The model's class (passenger_segment.csv, pipeline.json model_classes): a row of the file applies when the vehicle's year and
@@ -180,37 +195,84 @@ def build_rows(con, cfg) -> None:
     # mass or body meets no row that bounds it, as in the match columns above. Each file has a join and a column of its own.
     classes = reference.model_class_blocks(cfg)
 
-    def model_class_match(i: int, mc: dict) -> str:
-        year, mass, a = f"s.{quote(mc['year_field'])}", f"s.{quote(mc['gvm_field'])}", f"mc{i}"
-        # A file that bounds body (the block names body_field) applies a row only when the vehicle's body is one of the row's; with
-        # no recorded body the test is NULL and the row is not met.
-        body = [f"({a}.body_types IS NULL OR list_contains(string_split({a}.body_types, {lit(mc['body_separator'])}), s.{quote(mc['body_field'])}))"] if "body_field" in mc else []
-        return " AND ".join([
-            f"{a}.make = {make_final} AND {a}.model_key = {model_final}",
-            f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))", f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
-            f"({a}.gvm_min IS NULL OR {mass} >= CAST({a}.gvm_min AS BIGINT))", f"({a}.gvm_max IS NULL OR {mass} <= CAST({a}.gvm_max AS BIGINT))",
+    # Collect the slim set of `src` columns needed by the conditional reference lookups.
+    # Running promotion, hybrid and model_class as INNER HASH JOINs on (make, model_key) with residual predicates in
+    # WHERE — then LEFT JOINing back by `src.rowid` — prevents DuckDB from falling back to O(N*M) BLOCKWISE_NL_JOINs
+    # when LEFT JOINs carry OR/range predicates, while preserving duplicate-row detection identically.
+    key_fields = list(dict.fromkeys([
+        engine["field"],
+        vehicle["field"],
+        "vehicle_year",
+        *(f for mc in classes for f in (mc["year_field"], mc["gvm_field"], *([mc["body_field"]] if "body_field" in mc else []))),
+    ]))
+    key_select = ", ".join(f"s.{quote(f)}" for f in key_fields)
+
+    def model_class_cte(i: int, mc: dict) -> str:
+        year, mass, a = f"k.{quote(mc['year_field'])}", f"k.{quote(mc['gvm_field'])}", f"mc{i}"
+        body = [f"({a}.body_type IS NULL OR {a}.body_type = k.{quote(mc['body_field'])})"] if "body_field" in mc else []
+        where = " AND ".join([
+            f"({a}.year_min IS NULL OR {year} >= CAST({a}.year_min AS BIGINT))",
+            f"({a}.year_max IS NULL OR {year} <= CAST({a}.year_max AS BIGINT))",
+            f"({a}.gvm_min IS NULL OR {mass} >= CAST({a}.gvm_min AS BIGINT))",
+            f"({a}.gvm_max IS NULL OR {mass} <= CAST({a}.gvm_max AS BIGINT))",
             *body,
         ])
+        return (
+            f"mc{i}_m AS (\n"
+            f"            SELECT k.__rid, {a}.value\n"
+            f"            FROM keys k\n"
+            f"            JOIN {reference.model_class_table(mc)} {a} ON {a}.make = k.make_final AND {a}.model_key = k.model_final\n"
+            f"            WHERE {where}\n"
+            f"        )"
+        )
 
+    class_ctes = "".join(f",\n        {model_class_cte(i, mc)}" for i, mc in enumerate(classes))
     class_columns = "".join(f"mc{i}.value AS {quote(mc['column'])},\n            " for i, mc in enumerate(classes))
-    class_joins = "\n        ".join(f"LEFT JOIN {reference.model_class_table(mc)} mc{i} ON {model_class_match(i, mc)}" for i, mc in enumerate(classes))
+    class_joins = "\n        ".join(f"LEFT JOIN mc{i}_m mc{i} ON s.rowid = mc{i}.__rid" for i in range(len(classes)))
     # One flag per scope config lists, each in a column of its own name: the vehicle type is counted by that scope and the
     # import status is in scope.
     scope_sql = " ".join(f"(vs.{quote(name)} = {true} AND st.in_scope = {true}) AS {quote(name)}," for name in scopes)
     con.execute(f"""
         CREATE OR REPLACE TABLE rows AS
+        WITH pr_m AS (
+            SELECT s2.rowid AS __rid, pr.target_make, pr.model_canonical
+            FROM src s2
+            JOIN ref_status st2 ON s2.{quote(status['field'])} = st2.key
+            JOIN ref_brand_keys bk2 ON s2.{quote(b['make_field'])} = bk2.key
+            JOIN ref_promotion pr ON pr.make = bk2.canonical AND pr.model_key = s2.{quote(b['model_field'])}
+            WHERE {matches('pr', 's2', 'st2.label')}
+        ),
+        keys AS MATERIALIZED (
+            SELECT s.rowid AS __rid,
+                {key_select},
+                st.label AS status_label,
+                bk.canonical AS make_key,
+                coalesce(pr.target_make, bk.canonical) AS make_final,
+                coalesce(pr.model_canonical, ma.model_canonical, {model}) AS model_final
+            FROM src s
+            JOIN ref_status st ON s.{quote(status['field'])} = st.key
+            LEFT JOIN ref_brand_keys bk ON {make} = bk.key
+            LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
+            LEFT JOIN pr_m pr ON s.rowid = pr.__rid
+        ),
+        hy_m AS (
+            SELECT k.__rid, hy.target, hy.hybrid_type, hy.confidence
+            FROM keys k
+            JOIN ref_hybrid hy ON hy.make = k.make_final AND hy.model_key = k.model_final
+            WHERE k.{motive} IN ({source_hybrid}) AND {matches('hy', 'k', 'k.status_label')}
+        ){class_ctes}
         SELECT s.* REPLACE ({resolved} AS {motive}),
             s.{motive} AS {quote(engine['field'] + SOURCE_SUFFIX)},
             hy.hybrid_type AS hybrid_class,
             hy.confidence AS hybrid_confidence,
             {class_columns}{scope_sql}
             (st.fleet_entry = {true}) AS fleet_entry,
-            st.label AS status_label,
+            k.status_label AS status_label,
             CASE WHEN s.registration_year IS NOT NULL AND s.registration_month BETWEEN 1 AND 12
                  THEN make_date(CAST(s.registration_year AS INTEGER), CAST(s.registration_month AS INTEGER), 1) END AS reg_month,
-            bk.canonical AS make_key,
-            {make_final} AS make_final,
-            {model_final} AS model_final,
+            k.make_key AS make_key,
+            k.make_final AS make_final,
+            k.model_final AS model_final,
             CASE WHEN eng.key IS NULL THEN NULL ELSE eng.flag = {true} END AS has_engine,
             {number} AS fc_value,
             CASE WHEN {fuel} IS NULL THEN 'missing'
@@ -220,11 +282,8 @@ def build_rows(con, cfg) -> None:
         FROM src s
         JOIN ref_vehicle_scope vs ON s.{quote(vehicle['field'])} = vs.key
         JOIN ref_status st ON s.{quote(status['field'])} = st.key
-        LEFT JOIN ref_brand_keys bk ON {make} = bk.key
-        LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
-        LEFT JOIN ref_promotion pr ON pr.make = bk.canonical AND pr.model_key = {model} AND {matches('pr')}
-        LEFT JOIN ref_hybrid hy ON hy.make = {make_final} AND hy.model_key = {model_final}
-            AND s.{motive} IN ({source_hybrid}) AND {matches('hy')}
+        JOIN keys k ON s.rowid = k.__rid
+        LEFT JOIN hy_m hy ON s.rowid = hy.__rid
         {class_joins}
         LEFT JOIN ref_engine eng ON {resolved} = eng.key
     """)

@@ -338,6 +338,7 @@ def build_dims(con, cfg, derived: list[Derived], scope: str | None = None, stock
     # The alternative fuel is compared with the motive power NZTA recorded, before any model_registry override.
     primary = alt["primary"] + (SOURCE_SUFFIX if alt["primary"] == p["engine"]["field"] else "")
     columns = [
+        "r.weight",
         *(f"r.{quote(flag)}" for flag in scopes), "r.fleet_entry", "r.status_label",
         "r.reg_month" if stock_month is None else f"DATE {lit(stock_month.isoformat())} AS reg_month",
         "r.registration_year", "r.vehicle_year",
@@ -376,19 +377,22 @@ def undivide_hybrids(con, cfg, derived: list[Derived]) -> list[str]:
 def apply_model_cap(con, d: Derived, dataset_filter: str, window_start, snapshot_month) -> dict:
     # `key` in the ORDER BY breaks a tie at the cap, and sorts as bytes: DuckDB's default collation, which no code here
     # changes and a test holds (docs/CUBE_SCHEMA.md, Ties at the cap).
+    from .outputs import weight_expr
     col = d.column
     undefined = lit(UNDEFINED)
+    w = weight_expr(con, "dims")
     con.execute(f"""
         CREATE OR REPLACE TABLE model_keep AS
         SELECT {col} AS key FROM dims
         WHERE {dataset_filter} AND reg_month BETWEEN ? AND ? AND {col} <> {undefined}
-        GROUP BY 1 ORDER BY count(*) DESC, key LIMIT {d.cap}
+        GROUP BY 1 ORDER BY sum({w}) DESC, key LIMIT {d.cap}
     """, [window_start, snapshot_month])
     trailing, all_time = con.execute(f"""
         SELECT
-            count(*) FILTER (WHERE reg_month BETWEEN ? AND ? AND {col} IN (SELECT key FROM model_keep))
-                / nullif(count(*) FILTER (WHERE reg_month BETWEEN ? AND ?), 0),
-            count(*) FILTER (WHERE {col} IN (SELECT key FROM model_keep)) / nullif(count(*), 0)
+            CAST(coalesce(sum({w}) FILTER (WHERE reg_month BETWEEN ? AND ? AND {col} IN (SELECT key FROM model_keep)), 0) AS DOUBLE)
+                / nullif(sum({w}) FILTER (WHERE reg_month BETWEEN ? AND ?), 0),
+            CAST(coalesce(sum({w}) FILTER (WHERE {col} IN (SELECT key FROM model_keep)), 0) AS DOUBLE)
+                / nullif(sum({w}), 0)
         FROM dims WHERE {dataset_filter}
     """, [window_start, snapshot_month, window_start, snapshot_month]).fetchone()
     con.execute(f"UPDATE dims SET {col} = {lit(OTHER)} WHERE {col} <> {undefined} AND {col} NOT IN (SELECT key FROM model_keep)")

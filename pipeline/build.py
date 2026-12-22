@@ -117,7 +117,7 @@ def listed_dimensions_problem(dataset: str, label: str, configured, known: set[s
 
 
 def write_listed_table(con, dataset: str, noun: str, configured: list[str], live: list, ds: str, directory, aborts: list[str],
-                       warnings: list[str]) -> dict:
+                       warnings: list[str], keep_table: bool = False) -> dict:
     """One fact table of the listed dimensions that are live, written to `directory`, and its manifest entry. A dimension not
     live this run waits, with a warning, and the table is written without it. Its counts must total the dataset's vehicles."""
     by_id = {d.dim_id: d for d in live}
@@ -125,10 +125,10 @@ def write_listed_table(con, dataset: str, noun: str, configured: list[str], live
     for dim_id in waiting:
         warnings.append(f"{dataset}: {noun} is written without {dim_id}, which is not live")
     columns = [by_id[d] for d in configured if d in by_id]
-    fact_rows, total = outputs.write_facts(con, columns, ds, directory)
+    fact_rows, total = outputs.write_facts(con, columns, ds, directory, keep_table=keep_table)
     # Counted from rows, the vehicles before the dimension lookups are joined on. The table is grouped from dims, so a
     # count of dims would agree with it even where one of those joins had repeated or lost a vehicle.
-    vehicles = con.execute(f"SELECT count(*) FROM rows WHERE {ds}").fetchone()[0]
+    vehicles = con.execute(f"SELECT CAST(coalesce(sum(weight), 0) AS BIGINT) FROM rows WHERE {ds}").fetchone()[0]
     if total != vehicles:
         aborts.append(f"{dataset}: {noun} counts {total:,} vehicles, but the dataset has {vehicles:,}")
     return {"rows": fact_rows, "dimensions": [d.dim_id for d in columns], "not_live": waiting}
@@ -175,7 +175,7 @@ def write_narrow_tables(con, cfg, dataset: str, tables, live: list, ds: str, sta
 
 
 def write_fact_table(con, cfg, dataset: str, dataset_cfg: dict, live: list, ds: str, staging,
-                     aborts: list[str], warnings: list[str]) -> dict | None:
+                     aborts: list[str], warnings: list[str], keep_wide: bool = False) -> dict | None:
     """The fact table config/pipeline.json names for this dataset, and its narrow tables. A list that is not distinct dimension
     ids, or names a dimension the dataset cannot derive, aborts; a dimension not live this run waits, with a warning, and the
     table is written without it. Its counts must total the dataset's vehicles, or the run aborts."""
@@ -190,9 +190,12 @@ def write_fact_table(con, cfg, dataset: str, dataset_cfg: dict, live: list, ds: 
     if problem:
         aborts.append(problem)
         return None
-    entry = write_listed_table(con, dataset, "the fact table", configured, live, ds, staging / FACTS_DIR / dataset, aborts, warnings)
     if narrow is not None:
-        entry["narrow"] = write_narrow_tables(con, cfg, dataset, narrow, live, ds, staging, aborts, warnings)
+        narrow_written = write_narrow_tables(con, cfg, dataset, narrow, live, ds, staging, aborts, warnings)
+    entry = write_listed_table(con, dataset, "the fact table", configured, live, ds, staging / FACTS_DIR / dataset,
+                               aborts, warnings, keep_table=keep_wide)
+    if narrow is not None:
+        entry["narrow"] = narrow_written
     return entry
 
 
@@ -322,7 +325,7 @@ def stock_problems(con, staging, dataset: str, snapshot_month: date, counts: dic
     month, and every slice and pair file has the contract's columns and that month alone, so that no vehicle's own month or
     year of first registration is a column or a value of any file (D-135)."""
     found = []
-    held = con.execute("SELECT count(*) FROM rows").fetchone()[0]
+    held = con.execute("SELECT CAST(coalesce(sum(weight), 0) AS BIGINT) FROM rows").fetchone()[0]
     if sum(counts.values()) != held:
         found.append(f"counts {sum(counts.values()):,} vehicles, but the register holds {held:,} and a stock counts every vehicle")
     if set(counts) != {snapshot_month.strftime("%Y-%m")}:
@@ -470,12 +473,15 @@ def build_dataset(con, cfg, dataset: str, dataset_cfg: dict, snapshot_month: dat
                                                            protected, pair_rule)
 
     counts = metrics.month_counts(con, ds)
-    facts = write_fact_table(con, cfg, dataset, dataset_cfg, live, ds, staging, aborts, warnings)
-    # From the same counts as the fact table, so only its live dimensions: a table that did not get written has no pairs.
+    facts = write_fact_table(con, cfg, dataset, dataset_cfg, live, ds, staging, aborts, warnings, keep_wide=bool(counts))
+    # Reuse the already-aggregated wide fact table instead of scanning dims again.
     associations = None
     if facts is not None and counts:
         associations = association.write(con, cfg, dataset, facts["dimensions"], {d.dim_id: d for d in live}, ds, window_start,
                                          snapshot_month, date.fromisoformat(min(counts) + "-01"), protected, staging, aborts)
+        con.execute("DROP TABLE IF EXISTS facts")
+    elif facts is not None:
+        con.execute("DROP TABLE IF EXISTS facts")
     if counts.get(snapshot_key, 0) == 0:
         aborts.append(f"{dataset}: the snapshot month {snapshot_key} has no rows")
     deviation = metrics.latest_month_deviation(counts, snapshot_month, window)
@@ -537,8 +543,9 @@ def supplied_sources(p: dict) -> list[str]:
 
 
 def supplied_raw(con, cfg, source_id: str, types: dict[str, str]) -> None:
-    """`raw` in the register's shape from the store: one row per vehicle, the register's column names and types, NULL for
-    a field the source does not carry, the registration year and month from the store's month, and a running row id."""
+    """`raw` in the register's shape from the store: one grouped row per store entry carrying its count in
+    `__weight` (no unnesting into per-vehicle rows), the register's column names and types, NULL for a field
+    the source does not carry, the registration year and month from the store's month, and a running row id."""
     s = cfg.supplied(source_id)
     month = quote(supplied.STORE_MONTH)
     special = {
@@ -558,12 +565,8 @@ def supplied_raw(con, cfg, source_id: str, types: dict[str, str]) -> None:
     # The source's own extra columns that a dimension reads (derive.extra_fields_read), under their logical names: they are
     # not register fields, so they have no source name or type of the register's.
     columns += [f"{quote(name)}" for name in derive.extra_fields_read(cfg, source_id)]
-    # unnest(range(n)) repeats each store row n times: a vehicle each.
-    con.execute(f"""
-        CREATE OR REPLACE TABLE raw AS
-        SELECT {', '.join(columns)}
-        FROM (SELECT *, unnest(range({quote(supplied.STORE_COUNT)})) AS repeat_index FROM supplied_store)
-    """)
+    columns.append(f"CAST({quote(supplied.STORE_COUNT)} AS BIGINT) AS __weight")
+    con.execute(f"CREATE OR REPLACE TABLE raw AS SELECT {', '.join(columns)} FROM supplied_store")
 
 
 def excused_months(ledger: dict, replaced_key: str, since: str, files_before: dict[str, str]) -> set[str]:
@@ -618,7 +621,7 @@ def build_supplied(con, cfg, source_id: str, types: dict[str, str], schema_names
         extra = series.manifest_facts(ledger, s)
     else:
         supplied_raw(con, cfg, source_id, types)
-        normalise.build_src(con, cfg, types, schema_names, derive.extra_fields_read(cfg, source_id))
+        normalise.build_src(con, cfg, types, schema_names, derive.extra_fields_read(cfg, source_id), weight_col="__weight")
         con.execute("DROP TABLE raw")
         normalise.build_rows(con, cfg)
         built = {d: build_dataset(con, cfg, d, p["datasets"][d], latest, previous_live, staging, aborts, warnings) for d in names}
@@ -666,13 +669,11 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
 
     expected = json.loads(cfg.path("expected_schema").read_text(encoding="utf-8"))
     types = schema.pull_types(expected, list(p["fields"].values()))
-    # A disk-backed working database: the full register does not have to fit in memory.
+    # In-memory working database with automatic spill to temp_directory when RAM is tight:
+    # avoids checkpointing 850+ MB of transient tables to disk on every build and test run.
     work = cfg.path("staging")
     work.mkdir(parents=True, exist_ok=True)
-    database = work / "work.duckdb"
-    for stale in (database, work / "work.duckdb.wal"):
-        stale.unlink(missing_ok=True)
-    con = duckdb.connect(str(database))
+    con = duckdb.connect(":memory:")
     con.execute(f"SET temp_directory = {normalise.lit((work / 'duckdb_tmp').as_posix())}")
     pulled = normalise.ingest(con, pages_glob, types)
     if pulled != source["row_count"]:
@@ -689,7 +690,7 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     snapshot_key = snapshot_month.strftime("%Y-%m")
     window = int(p["trailing_window_months"])
     window_start = metrics.month_add(snapshot_month, -(window - 1))
-    in_scope_rows = con.execute("SELECT count(*) FROM rows WHERE in_scope").fetchone()[0]
+    in_scope_rows = con.execute("SELECT CAST(coalesce(sum(weight), 0) AS BIGINT) FROM rows WHERE in_scope").fetchone()[0]
     previous_live = (state or {}).get("live_dimensions", {})
 
     staging = cfg.path("staging") / "build"
@@ -726,6 +727,10 @@ def build(cfg, source: dict, pages_glob: str, state: dict | None, now: datetime 
     # Before a supplied source replaces `src`: the register's own vehicles of the snapshot month, as first read (D-186).
     first = first_read.stage(con, cfg, snapshot_month, source, staged_archive, staging.parent / "first_read", publish,
                              not archive_path.exists(), aborts, warnings)
+    # Free the register's large tables from memory before building supplied datasets.
+    con.execute("DROP TABLE IF EXISTS dims")
+    con.execute("DROP TABLE IF EXISTS rows")
+    con.execute("DROP TABLE IF EXISTS src")
 
     supplied_totals: dict[str, dict[str, int]] = {}
     supplied_files: dict[str, dict[str, str]] = {}

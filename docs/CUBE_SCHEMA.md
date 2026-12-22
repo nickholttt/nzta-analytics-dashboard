@@ -89,8 +89,8 @@ golden contract does not see it.
 
 - **What a file holds.** One row for each group of vehicles first registered in the snapshot month (the registration year and month equal
   the file's month), of every vehicle type and import status the register holds, whatever the scope: the year and month of first
-  registration, then the fields `first_read.fields` lists (the import status, vehicle type, make, model, body type, gross vehicle mass,
-  vehicle year, motive power, and the two model codes), and `vehicles`, the group's count (a 32-bit integer). Values are as the build
+  registration, then the fields `first_read.fields` lists (the import status, vehicle type, NZTA class, make, model, body type, gross vehicle mass,
+  seats, vehicle year, motive power, country of manufacture, and the two model codes), and `vehicles`, the group's count (a 32-bit integer). Values are as the build
   reads them from `src`: trimmed, an empty value null, and a value that `data/reference/sentinels.csv` lists for the field null (a mass of 0 and
   a vehicle year of 0 among them, which the classification rules read as not recorded). No lookup, brand rule or scope is applied, so a later
   classification can be made from the file with the reference files that stand then. The gross vehicle mass is exact, not banded, because the reference files bound it

@@ -322,7 +322,7 @@ def write_protected_pair(con, cfg, a, b, ds: str, path: Path, rule: SmallCellRul
     on the first real table, D-135). A period that is not broken down is one row with the reserved value in both value columns,
     `n` and `denominator` both the period's total."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    con.execute(f"CREATE OR REPLACE TEMP TABLE pair_raw AS {outputs.counts_sql(cfg, [(a.column, 'a_value'), (b.column, 'b_value')], ds)}")
+    con.execute(f"CREATE OR REPLACE TEMP TABLE pair_raw AS {outputs.counts_sql(cfg, [(a.column, 'a_value'), (b.column, 'b_value')], ds, weight=outputs.weight_expr(con))}")
     by_month: dict = {}
     for month, a_value, b_value, n in con.execute("SELECT month, a_value, b_value, n FROM pair_raw ORDER BY month, a_value, b_value").fetchall():
         by_month.setdefault(month, {})[(a_value, b_value)] = n
@@ -369,9 +369,13 @@ def write_protected_pair(con, cfg, a, b, ds: str, path: Path, rule: SmallCellRul
     con.execute("CREATE OR REPLACE TEMP TABLE pair_hidden (month DATE, a_value VARCHAR, b_value VARCHAR)")
     con.execute("CREATE OR REPLACE TEMP TABLE pair_unbroken (month DATE)")
     if hidden_cells:
-        con.executemany("INSERT INTO pair_hidden VALUES (?, ?, ?)", hidden_cells)
+        for i in range(0, len(hidden_cells), 500):
+            vals = ", ".join(f"(DATE {lit(m.isoformat())}, {lit(a)}, {lit(b)})" for m, a, b in hidden_cells[i:i + 500])
+            con.execute(f"INSERT INTO pair_hidden VALUES {vals}")
     if unbroken:
-        con.executemany("INSERT INTO pair_unbroken VALUES (?)", unbroken)
+        for i in range(0, len(unbroken), 500):
+            vals = ", ".join(f"(DATE {lit(m.isoformat())})" for (m,) in unbroken[i:i + 500])
+            con.execute(f"INSERT INTO pair_unbroken VALUES {vals}")
     reserved = lit(NOT_BROKEN_DOWN)
     con.execute(f"""
         COPY (

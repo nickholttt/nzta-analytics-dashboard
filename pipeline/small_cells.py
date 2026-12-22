@@ -69,7 +69,7 @@ def write_protected_slice(con, cfg, derived, ds: str, path: Path, rule: SmallCel
     `n` and `denominator` both the month's total, and null fuel columns. `fuel` False nulls them on every row, as a slice that
     a protected pair stands on is written (pair_cells.py): its fuel-eligible counts would bound the pair's hidden cells."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    con.execute(f"CREATE OR REPLACE TEMP TABLE cells_raw AS {outputs.counts_sql(cfg, [(derived.column, 'dim_value')], ds)}")
+    con.execute(f"CREATE OR REPLACE TEMP TABLE cells_raw AS {outputs.counts_sql(cfg, [(derived.column, 'dim_value')], ds, weight=outputs.weight_expr(con))}")
     by_month: dict = {}
     for month, value, n in con.execute("SELECT month, dim_value, n FROM cells_raw ORDER BY month, dim_value").fetchall():
         by_month.setdefault(month, []).append((value, n))
@@ -103,9 +103,13 @@ def write_protected_slice(con, cfg, derived, ds: str, path: Path, rule: SmallCel
     con.execute("CREATE OR REPLACE TEMP TABLE cells_hidden (month DATE, dim_value VARCHAR)")
     con.execute("CREATE OR REPLACE TEMP TABLE cells_unbroken (month DATE)")
     if hidden_cells:
-        con.executemany("INSERT INTO cells_hidden VALUES (?, ?)", hidden_cells)
+        for i in range(0, len(hidden_cells), 500):
+            vals = ", ".join(f"(DATE {lit(m.isoformat())}, {lit(v)})" for m, v in hidden_cells[i:i + 500])
+            con.execute(f"INSERT INTO cells_hidden VALUES {vals}")
     if not_broken_down:
-        con.executemany("INSERT INTO cells_unbroken VALUES (?)", not_broken_down)
+        for i in range(0, len(not_broken_down), 500):
+            vals = ", ".join(f"(DATE {lit(m.isoformat())})" for (m,) in not_broken_down[i:i + 500])
+            con.execute(f"INSERT INTO cells_unbroken VALUES {vals}")
     keep = "TRUE" if fuel else "FALSE"
     con.execute(f"""
         COPY (
