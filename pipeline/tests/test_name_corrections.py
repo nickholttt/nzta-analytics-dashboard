@@ -125,6 +125,8 @@ def two_makes(cfg) -> list[str]:
     ({"make": ""}, "must say which make and which recorded models"),
     ({"models": ""}, "must say which make and which recorded models"),
     ({"model_codes": ""}, "asks nothing but the name"),
+    ({"model_codes": "", "model_code_recorded": "false"}, "asks nothing but the name"),
+    ({"model_code_recorded": "false"}, "model_code is asked for and also said not to be recorded"),
     ({"make": "NO SUCH MAKE"}, "is not held by"),
     ({"make_shown": "NO SUCH MAKE"}, "is not a make in"),
     ({"model_shown": "Long Name"}, "model_shown 'Long Name' must be in capitals"),
@@ -163,6 +165,33 @@ def test_the_first_row_met_wins_and_a_row_nothing_meets_is_named(tmp_path, works
     assert named(con, cfg) == [(first, "SHORT WAGON", "1"), (first, "SHORT TALL", "2"), (first, "SHORT TALL", "2"), (second, "SECOND NAME", "3"),
                                (first, "SHORT", None), (first, "LONG", None)]
     assert [text for text in normalise.unmet_corrections(con, cfg) if "corrections 4 name no vehicle" in text]
+
+
+def test_a_row_for_a_source_with_no_codes_leaves_a_vehicle_whose_code_is_recorded(tmp_path, workspace):
+    """The code tells models apart wherever it is recorded: such a row takes a vehicle that has none, and no other."""
+    cfg = make_cfg(workspace)
+    f, make = cfg.pipeline["fields"], two_makes(cfg)[0]
+    with_corrections(cfg, tmp_path, [{"make": make, "models": "SHORT", "make_shown": make, "model_shown": "SHORT TALL", "model_code_recorded": "false", "gvm_min_kg": 1800}])
+    plain = {**load_rows()[0], f["make"]: make, f["model"]: "SHORT", f["mvma_model_code"]: None, f["gvm"]: 1850}
+    con = rows_of(cfg, [{**plain, f["industry_model_code"]: None}, {**plain, f["industry_model_code"]: "QQ1"}], tmp_path / "pages")
+    assert named(con, cfg) == [(make, "SHORT TALL", "1"), (make, "SHORT", None)]
+
+
+def test_a_row_that_asks_no_code_is_sound_while_a_code_gives_its_name_to_what_it_asks(tmp_path, workspace):
+    """It serves a source that records no code. On the register the row that asks the code takes the vehicles first, so what is checked is
+    that those vehicles, by the name they were recorded under, hold what the row asks: here the second row's masses, and neither the
+    third's masses nor the fourth's name. The last vehicle was recorded under the right name, which says nothing for any row."""
+    cfg = make_cfg(workspace)
+    f, make = cfg.pipeline["fields"], two_makes(cfg)[0]
+    same = {"make": make, "models": "SHORT", "make_shown": make, "model_shown": "SHORT TALL"}
+    no_code = {**same, "model_code_recorded": "false"}
+    with_corrections(cfg, tmp_path, [{**same, "model_codes": "ZZ"}, {**no_code, "gvm_min_kg": 1800, "gvm_max_kg": 1900}, {**no_code, "gvm_min_kg": 2000},
+                                     {**no_code, "models": "SHORTT", "gvm_min_kg": 1800, "gvm_max_kg": 1900}])
+    plain = {**load_rows()[0], f["make"]: make, f["model"]: "SHORT", f["mvma_model_code"]: None}
+    con = rows_of(cfg, [{**plain, f["industry_model_code"]: "ZZ10", f["gvm"]: 1850}, {**plain, f["industry_model_code"]: "QQ1", f["gvm"]: 1500},
+                        {**plain, f["model"]: "SHORT TALL", f["industry_model_code"]: "ZZ10", f["gvm"]: 2050}], tmp_path / "pages")
+    assert named(con, cfg) == [(make, "SHORT TALL", "1"), (make, "SHORT", None), (make, "SHORT TALL", None)]
+    assert [text.split(": ")[1] for text in normalise.unmet_corrections(con, cfg)] == ["corrections 3, 4 name no vehicle on the register"]
 
 
 def test_the_class_and_the_hybrid_type_are_those_of_the_corrected_name(tmp_path, workspace):

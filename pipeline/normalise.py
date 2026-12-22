@@ -181,7 +181,8 @@ def build_rows(con, cfg) -> None:
     motive = quote(engine["field"])
     # A name correction asks what the vehicle is called once the brand files have been read, and what else the register says of it: the
     # first row whose tests hold gives the make and model everything below uses (config/pipeline.json, name_corrections). The names and
-    # the model code are worked out once for each vehicle (`named` in the query), and every correction reads them from there.
+    # the model code are worked out once for each vehicle (`named` in the query), and every correction reads them from there. The two names
+    # stay in `rows` as named_make and named_model, beside the corrected ones, for the check on the corrections (unmet_corrections).
     names, corrections = p["name_corrections"], reference.name_corrections(cfg)
     asked = {t["field"]: f"s.{quote(t['field'])}" for t in names["tests"]}
     asked |= {names["names"]["make"]: "s.named_make", names["names"]["model"]: "s.named_model"}
@@ -228,7 +229,7 @@ def build_rows(con, cfg) -> None:
             LEFT JOIN ref_model_alias ma ON ma.make = bk.canonical AND ma.model_key = {model}
             LEFT JOIN ref_promotion pr ON pr.make = bk.canonical AND pr.model_key = {model} AND {matches('pr', 'st.label')}
         )
-        SELECT s.* EXCLUDE (status_in_scope, status_fleet_entry, named_make, named_model) REPLACE ({resolved} AS {motive}),
+        SELECT s.* EXCLUDE (status_in_scope, status_fleet_entry) REPLACE ({resolved} AS {motive}),
             s.{motive} AS {quote(engine['field'] + SOURCE_SUFFIX)},
             hy.hybrid_type AS hybrid_class,
             hy.confidence AS hybrid_confidence,
@@ -263,8 +264,19 @@ def build_rows(con, cfg) -> None:
 
 def unmet_corrections(con, cfg) -> list[str]:
     """One warning naming the name corrections no vehicle of `rows` met, or nothing: a row that corrects nothing is a mistyped name or
-    code, or a model that has left the register. Asked of the register only; an export that lacks a field meets fewer rows."""
-    names = cfg.pipeline["name_corrections"]
+    code, or a model that has left the register. A row that asks no model code serves a source that records none and stands behind the
+    rows that ask it, which take the register's vehicles first; it is sound while one of those, by the name it was recorded under, holds
+    all the row asks but the missing code. Asked of the register only; an export that lacks a field meets fewer rows."""
+    names, code = cfg.pipeline["name_corrections"], cfg.pipeline["model_code"]["column"]
     met = {rule for (rule,) in con.execute(f"SELECT DISTINCT {quote(names['column'])} FROM rows").fetchall()}
-    unmet = [c[names["order"]] for c in reference.name_corrections(cfg) if c[names["order"]] not in met]
+    tests = [t for t in names["tests"] if t["test"] != reference.RECORDED]
+    asked = {t["field"]: f"r.{quote(t['field'])}" for t in tests} | {names["names"]["make"]: "r.named_make", names["names"]["model"]: "r.named_model"}
+
+    def sound(c: dict[str, str]) -> bool:
+        if any(c[t["column"]] for t in tests if t["field"] == code):
+            return False
+        return con.execute(f"""SELECT EXISTS (SELECT 1 FROM rows r WHERE r.make_final = {lit(c[names['make_shown']])}
+            AND r.model_final = {lit(c[names['model_shown']])} AND {reference.rule_condition(c, tests, asked)})""").fetchone()[0]
+
+    unmet = [c[names["order"]] for c in reference.name_corrections(cfg) if c[names["order"]] not in met and not sound(c)]
     return [f"{names['file']}: corrections {', '.join(unmet)} name no vehicle on the register"] if unmet else []

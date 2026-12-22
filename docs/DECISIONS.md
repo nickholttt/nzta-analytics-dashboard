@@ -246,4 +246,5 @@ Every entry states its **basis**:
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
 - [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers
 - [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code
+- [D-197](decisions/D-197.md) 2026-12-23 — Every passenger model's class is read again from the sources in their order, with the source's words on the row
 <!-- end of the index by number -->

@@ -516,6 +516,29 @@ October rows: ours is below the MIA's in all 53, by 0.11% to 0.56% of its total 
 
 ---
 
+## G. The published lists a vehicle's class rests on (D-195, D-197)
+
+Whether a passenger model is a car, an SUV or a people mover is read from lists that other organisations publish.
+`data/reference/passenger_segment.csv` holds the answers: a row quotes the line of the source that decides, and at times others that agree, with the
+address and the day it was read.
+`known_classes.csv` and `name_corrections.csv` quote the same sources in the same way. They were read by hand. The build never fetches them.
+Which of them decides is in `docs/VEHICLE_CLASSES.md`.
+
+| Source | What it gives | Terms, and how it is used |
+|---|---|---|
+| [ANCAP safety ratings](https://www.ancap.com.au/safety-ratings) | A category for each model it has rated: Small Car, Medium SUV, People Mover, Utility, Van. | One line quoted per model, linked to the rating it is on. |
+| [Monash University Accident Research Centre, report 390](https://www.tmr.qld.gov.au/_/media/safety/vehicle-standards-and-modifications/vehicle-standards/used-car-safety-ratings/2026-evaluation-australian-and-new-zealand-crashes-1987-2024.pdf) | A market group for the cars in Australian and New Zealand crashes, 1987 to 2024. | One line quoted per model. |
+| [FCAI Segmentation Criteria](https://www.fcai.com.au/wp-content/uploads/2024/10/FCAI_Segmentation_doc.pdf) | Written definitions of a car, an SUV, a people mover and a ute. | The definitions only. The same body's sales tables (VFACTS) are never a source (D-117). |
+| [Germany's vehicle registry, table FZ 12](https://www.kba.de/DE/Statistik/Produktkatalog/produkte/Fahrzeuge/fz12_b_uebersicht.html) | A segment for each model series registered in Germany. | © Kraftfahrt-Bundesamt, Flensburg. [Data licence Germany, attribution, version 2.0](https://www.govdata.de/dl-de/by-2-0). The words are quoted in German; the reading into our classes is ours. |
+| [CarSensor](https://www.carsensor.net/catalog/) and [Gulliver](https://221616.com/catalog/) | The body style under which Japan's catalogues of used cars list a model. CarSensor's grade pages also print each version's model code, mass and seats. | One line quoted per model, in the page's own Japanese words. CarSensor's have a translation beside them, and Gulliver's few headings are read below. |
+| Euro NCAP, the US Environmental Protection Agency (its fuel economy table, and through Energy Star), and the motoring press (AA New Zealand, Australian Car Reviews, Auto Express, Autotrader, CarExpert, carsales, CarsGuide, Driven Car Guide, EVDB New Zealand, GoAuto, What Car?) | A category or a description of the model. | One line quoted, with the address of the one that decides. |
+| ADAC, Germany's motoring club | What a version sold in Europe weighs. | One figure quoted, in the note of a correction. |
+| [ISO 3833](https://cdn.standards.iteh.ai/samples/9389/8bdd39d509914b09a530d9b3ece0af63/SIST-ISO-3833-2000.pdf), Road vehicles, types (the sample its seller shows) | What a limousine is. | One phrase quoted. |
+| Wikipedia | What an old or rare model was, where no list has it. | A short quotation, linked to the article (CC BY-SA). |
+
+Gulliver's headings read: セダン saloon; ミニバン/ワゴン/１ＢＯＸ minivan, wagon or one-box; ステーションワゴン estate; クーペ/オープン coupe or open
+car; コンパクト/ハッチバック compact or hatchback; SUV/クロカン SUV or off-roader.
+
 ## Field notes that will bite you
 
 **Country of origin** is where the vehicle was *principally manufactured*.

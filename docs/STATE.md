@@ -1,6 +1,6 @@
 # State
 
-Last updated by claude on 2026-12-23 (the classification plan is being built: its first three pull requests are merged, a fourth is a reviewed draft)
+Last updated by claude on 2026-12-23 (the classification plan is being built: its first three pull requests are merged, the fourth is ready)
 
 A snapshot of now. History is in git and the decision records (`docs/DECISIONS.md` lists them by number,
 `docs/DECISIONS_BY_TOPIC.md` by topic); the queue is in `docs/CHECKPOINT.md`: since 22 December, the classification
@@ -33,8 +33,8 @@ audit's plan, which takes in what was left of the steering review's six pull req
   and 218 and start the plan". Merged that evening: #217 (notes) and #218 (D-193: an unlisted saloon, sports car or convertible is a car; the
   CR-V alias; vstat's light commercial beside the section Commercial). Merged on 23 December, on "yes, merge 219, 220, 221 and 223 and download
   the register": **#219** (seats, NZTA's class and the country built in the frozen monthly file, D-194), **#220** (definitions, order of
-  sources, known answers, D-195) and **#221** (name corrections by model code, D-196). **Open: #222**, a draft, reviewed: every row of the
-  class list read again from the sources (D-197); it waits for a trial build on the register.
+  sources, known answers, D-195) and **#221** (name corrections by model code, D-196). **Open: #222**, ready: every name in the class
+  list looked up again in the sources (D-197), reviewed, counted again and tried on the register; it waits for the user's word.
   Until #222 merges, `main` follows the maker's word for car against SUV (D-177). No published figure has changed since the November build;
   #218 to #221 reach them at the next one. The queue is in `CHECKPOINT.md`.
 - **B1's baseline:** a dry run of `main` on the November pull, from before #218, is staged in the `nzta-batch4` worktree (gitignored).

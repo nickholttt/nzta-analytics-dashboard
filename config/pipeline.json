@@ -168,7 +168,7 @@
     "not_a_code": ["NONE", "N0NE", "UNKNOWN", "UNKNOW", "UNKN0WN", "UNK", "NOT AVAILABLE", "N/A", "NA", "NIL", "0", "00", "0000", "999", ".", "-", "X", "XX", "XXX", "XXXX", "XXXXX", "XXXXXX", "????", "??????"]
   },
   "name_corrections": {
-    "$comment": "name_corrections.csv: a vehicle whose recorded model is cut short, or is another model's, shown under its own name (D-196, docs/VEHICLE_CLASSES.md). Read as the ordered rule files are: the first row whose filled cells all hold gives the vehicle the make and model in `make_shown` and `model_shown`, and everything after it (hybrids, classes, every count by model) uses those. `field` is a column of `rows`; the two in `names` hold what the brand files (brand_registry.csv, model_registry.csv) call the vehicle before a correction. `column` is where `rows` keeps the number of the row that was met. A field an export lacks is never recorded there, so a row that asks for it corrects nothing in that dataset. A name that is always wrong is an alias and belongs in model_registry.csv.",
+    "$comment": "name_corrections.csv: a vehicle whose recorded model is cut short, or is another model's, shown under its own name (D-196, docs/VEHICLE_CLASSES.md). Read as the ordered rule files are: the first row whose filled cells all hold gives the vehicle the make and model in `make_shown` and `model_shown`, and everything after it (hybrids, classes, every count by model) uses those. `field` is a column of `rows`; the two in `names` hold what the brand files (brand_registry.csv, model_registry.csv) call the vehicle before a correction. `column` is where `rows` keeps the number of the row that was met. A field an export lacks is never recorded there, so a row that asks for it corrects nothing in that dataset. The rows that say no model code is recorded (`model_code_recorded` is false) are there for New registrations, whose export has none; a vehicle that has a code is told apart by it. A name that is always wrong is an alias and belongs in model_registry.csv.",
     "file": "name_corrections.csv",
     "order": "correction",
     "column": "name_correction",
@@ -182,6 +182,7 @@
       { "column": "import_statuses", "field": "status_label", "test": "any_of", "separator": "|", "values_from": { "reference": "import_status_map.csv", "column": "import_status" } },
       { "column": "body_types", "field": "body_type", "test": "any_of", "separator": "|" },
       { "column": "model_codes", "field": "model_code", "test": "starts_with", "separator": "|" },
+      { "column": "model_code_recorded", "field": "model_code", "test": "recorded" },
       { "column": "seats_min", "field": "seats", "test": "at_least" },
       { "column": "seats_max", "field": "seats", "test": "at_most" },
       { "column": "gvm_min_kg", "field": "gvm", "test": "at_least" },

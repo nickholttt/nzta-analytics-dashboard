@@ -244,8 +244,9 @@ def rule_problems(rows: list[dict], spec: dict, vocabularies: dict[str, set[str]
     `order` and `value` name the file's rule number and result columns, `tests` the other columns and what each asks.
 
     The first rule a vehicle meets wins, so the order is part of the definition: rule numbers must rise down the file, so that
-    the order a person reads is the order the build applies. A bound needs a recorded value (a vehicle with none meets no
-    rule that bounds it), so a rule that bounds a field and also says it is not recorded could never be met."""
+    the order a person reads is the order the build applies. Whatever a rule asks of a field needs a recorded value (a vehicle
+    with none meets no rule that asks it), so a rule that asks something of a field and also says it is not recorded could never
+    be met."""
     order, value, tests = spec["order"], spec["value"], spec["tests"]
     if not rows:
         return ["the file has no rules"]
@@ -273,10 +274,13 @@ def rule_problems(rows: list[dict], spec: dict, vocabularies: dict[str, set[str]
             problems.append(f"{label}: {value} {row[value]!r} is a reserved value of the cube")
         bounds: dict[str, dict[str, int]] = {}
         not_recorded: set[str] = set()
+        asked: dict[str, None] = {}
         for t in tests:
             cell, kind, field = row[t["column"]], t["test"], t["field"]
             if cell == "":
                 continue
+            if kind != RECORDED:
+                asked[field] = None
             known = vocabularies.get(t["column"])
             if kind in (ANY_OF, STARTS_WITH):
                 names = cell.split(t["separator"])
@@ -299,8 +303,7 @@ def rule_problems(rows: list[dict], spec: dict, vocabularies: dict[str, set[str]
         for field, pair in bounds.items():
             if AT_LEAST in pair and AT_MOST in pair and pair[AT_LEAST] > pair[AT_MOST]:
                 problems.append(f"{label}: the lower bound on {field} is above the upper bound")
-            if field in not_recorded:
-                problems.append(f"{label}: {field} is bounded and also said not to be recorded, and a bound needs a recorded value")
+        problems += [f"{label}: {field} is asked for and also said not to be recorded, so no vehicle could meet it" for field in asked if field in not_recorded]
     return problems
 
 
@@ -368,7 +371,8 @@ def correction_problems(cfg, rows: list[dict[str, str]]) -> list[str]:
     makes = {r[b["canonical"]] for r in read(cfg.reference(b["registry"]))}
     named = {t["field"]: t for t in spec["tests"] if t["field"] in spec["names"].values()}
     make_test, model_test = (named[spec["names"][k]] for k in ("make", "model"))
-    others = [t["column"] for t in spec["tests"] if t not in (make_test, model_test)]
+    # That a field is recorded, or is not, tells no model from another.
+    others = [t["column"] for t in spec["tests"] if t not in (make_test, model_test) and t["test"] != RECORDED]
     for row in rows:
         label = f"correction {row[spec['order']]}"
         make, models = row[make_test["column"]], split(row[model_test["column"]], model_test["separator"])

@@ -31,7 +31,7 @@ Topics:
 
 Stages, the checks that stop a build, the GitHub Action, snapshots and state, the raw archive.
 
-- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md)
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md), [D-197](decisions/D-197.md)
 - [D-181](decisions/D-181.md) 2026-12-01 — The monthly run checks first, tests only before a build, and is tried on the 1st to the 20th
 - [D-167](decisions/D-167.md) 2026-11-27 — The set-and-forget design after review: its figures hold, and four of its six changes cannot be built
 - [D-161](decisions/D-161.md) 2026-11-26 — Market type is built on the register datasets: an ordered-rules derive kind, a seventh value, a coverage guard. Later: [D-177](decisions/D-177.md)
@@ -107,7 +107,8 @@ Where data comes from and what each dataset counts: the register, NZTA's dashboa
 
 The cube and fact-table schema, slices, the golden test, the manifest, size limits on published data.
 
-- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code
+- [D-197](decisions/D-197.md) 2026-12-23 — Every passenger model's class is read again from the sources in their order, with the source's words on the row
+- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code. Later: [D-197](decisions/D-197.md)
 - [D-194](decisions/D-194.md) 2026-12-22 — The first-read files gain NZTA's class, the number of seats and the country of manufacture, from December 2026's file on
 - [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
@@ -146,8 +147,9 @@ The cube and fact-table schema, slices, the golden test, the manifest, size limi
 
 Brands and their owners, models, powertrains and mild hybrids, segments, market type, SUV or car, vehicle scope, display names.
 
-- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code
-- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md)
+- [D-197](decisions/D-197.md) 2026-12-23 — Every passenger model's class is read again from the sources in their order, with the source's words on the row
+- [D-196](decisions/D-196.md) 2026-12-23 — A vehicle recorded under another model's name is shown under its own, mostly by the maker's model code. Later: [D-197](decisions/D-197.md)
+- [D-195](decisions/D-195.md) 2026-12-22 — A vehicle's class rests on published definitions and independent lists, in one order with the maker's word last, and every build is held to known answers. Later: [D-196](decisions/D-196.md), [D-197](decisions/D-197.md)
 - [D-193](decisions/D-193.md) 2026-12-11 — A nameplate with no row takes a class from its body where the body settles it: a saloon, sports car or convertible is a Passenger car. Later: [D-195](decisions/D-195.md)
 - [D-191](decisions/D-191.md) 2026-12-03 — The owner's two answers on utes: a utility-bodied SUV stays an SUV, and a goods-registered ute over 3,500 kg stays Heavy
 - [D-190](decisions/D-190.md) 2026-12-03 — The owner's class rulings, and one nameplate list: every passenger-registered ute is Commercial and a Ute, Sports is a tag, and Market type reads the list Segment reads
@@ -496,6 +498,9 @@ Work orders, lanes, reviews, tests and CI, sub-agents, branches and merges, the 
 Taken from what each record says of earlier records, by number. The newest record is first. A record
 that only builds on another is not listed.
 
+- [D-197](decisions/D-197.md) extends [D-195](decisions/D-195.md): the list's rows are re-read under its order, with how to read a list that pools models or gives only a size; seven more gaps close
+- [D-197](decisions/D-197.md) extends [D-196](decisions/D-196.md): 28 more corrections, 27 of them for a source with no model code
+- [D-197](decisions/D-197.md) supersedes [D-177](decisions/D-177.md), [D-185](decisions/D-185.md): what the list's rows rest on; its three classes and its columns stand
 - [D-196](decisions/D-196.md) extends [D-195](decisions/D-195.md): 14 of its 26 gaps close; the answers and the order of sources stand
 - [D-196](decisions/D-196.md) supersedes [D-145](decisions/D-145.md): its four bounded Corolla rows only: the Corolla is one row, and a Corolla Cross has its own name
 - [D-195](decisions/D-195.md) supersedes [D-177](decisions/D-177.md): which source decides car or SUV only: independent published lists in one order, the maker's word last
