@@ -159,10 +159,10 @@
     "body_separator": "|"
   },
   "model_code": {
-    "$comment": "The maker's model code of each vehicle, as one column the build adds to `rows` (D-195) and never publishes: the first of `fields` the register holds, in upper case. The first is the code Japan approves a model under, and `drop` takes off the emissions prefix written before it (DBA-, E-, 6AA-); the second is the code a maker gives a vehicle sold new here. A value in `not_a_code` is a placeholder and counts as not recorded: every form config/data_map.json lists for the two fields, and a few misspelt ones. A code is asked what it starts with (the test `starts_with`), because the register holds the same code at different lengths.",
+    "$comment": "The maker's model code of each vehicle, as one column the build adds to `rows` (D-195) and never publishes: the first of `fields` the register holds, in upper case. The first is the code Japan approves a model under, and `drop` takes off the emissions prefix written before it (DBA-, E-, 6AA-), with or without spaces round the hyphen (a prefix written with a space and no hyphen stays: about 320 vehicles); the second is the code a maker gives a vehicle sold new here. A value in `not_a_code` is a placeholder and counts as not recorded: every form config/data_map.json lists for the two fields, and a few misspelt ones. A code is asked what it starts with (the test `starts_with`), because the register holds the same code at different lengths.",
     "column": "model_code",
     "fields": [
-      { "field": "industry_model_code", "drop": "^[A-Z0-9]{1,3}-" },
+      { "field": "industry_model_code", "drop": "^[A-Z0-9]{1,3} *-" },
       { "field": "mvma_model_code" }
     ],
     "not_a_code": ["NONE", "N0NE", "UNKNOWN", "UNKNOW", "UNKN0WN", "UNK", "NOT AVAILABLE", "N/A", "NA", "NIL", "0", "00", "0000", "999", ".", "-", "X", "XX", "XXX", "XXXX", "XXXXX", "XXXXXX", "????", "??????"]

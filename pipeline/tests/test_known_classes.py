@@ -208,7 +208,7 @@ def test_every_word_the_data_map_reads_as_no_code_is_read_as_none_here():
 
 
 @pytest.mark.parametrize("industry, mvma, code", [
-    ("DBA-ZZ10", None, "ZZ10"), ("zz10", None, "ZZ10"), ("E-ZZ10", "YY20", "ZZ10"), (None, "YY20", "YY20"), (None, "YY-20", "YY-20"),
+    ("DBA-ZZ10", None, "ZZ10"), ("DBA - ZZ10", None, "ZZ10"), ("DBA ZZ10", None, "DBA ZZ10"), ("zz10", None, "ZZ10"), ("E-ZZ10", "YY20", "ZZ10"), (None, "YY20", "YY20"), (None, "YY-20", "YY-20"),
     (PLACEHOLDER, "YY20", "YY20"), (f"DBA-{PLACEHOLDER}", None, None), (" ", PLACEHOLDER, None), (None, None, None),
 ])
 def test_the_model_code_is_the_first_the_register_holds_without_its_prefix(industry, mvma, code):

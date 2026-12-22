@@ -1397,7 +1397,7 @@ dimensions are worked out, and what they measured.
 **Held to known answers (D-195).** `data/reference/known_classes.csv` names vehicles whose section and segment an independent source settles, by what
 the register records of them. Every build works the two dimensions out for them and compares. Where more than 0.5% of the vehicles of a row, and at
 least ten, get another answer, the build stops; fewer are counted in one warning, and a row marked as a gap, an answer the rules do not give yet, only
-warns. On the register of 30 November 2026 the 165 rows that must hold mean 4,042,443 vehicles, of which 15 get another answer; the 26 gaps mean 37,487.
+warns. On the register of 30 November 2026 the 165 rows that must hold mean 4,040,324 vehicles, of which 15 get another answer; the 26 gaps mean 37,491.
 
 **Section** is the dimension `section`, four values from `data/reference/section_map.csv`, nine ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields (the type NZTA registers the vehicle under, its body and its gross vehicle

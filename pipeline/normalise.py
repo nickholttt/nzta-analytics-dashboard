@@ -114,13 +114,13 @@ def scope_flags(cfg) -> dict:
 
 def model_code_sql(cfg, alias: str) -> str:
     """The maker's model code as one value (config/pipeline.json, model_code): the first of its fields the register holds, in upper
-    case, without the prefix that field drops. A placeholder counts as not recorded."""
+    case, without the prefix that field drops or the spaces round it. A placeholder counts as not recorded."""
     m = cfg.pipeline["model_code"]
     codes = []
     for source in m["fields"]:
         value = f"upper(trim({alias}.{quote(source['field'])}))"
         if "drop" in source:
-            value = f"regexp_replace({value}, {lit(source['drop'])}, '')"
+            value = f"trim(regexp_replace({value}, {lit(source['drop'])}, ''))"
         codes.append(f"CASE WHEN {value} NOT IN ({', '.join(lit(v) for v in ['', *m['not_a_code']])}) THEN {value} END")
     return f"coalesce({', '.join(codes)})"
 

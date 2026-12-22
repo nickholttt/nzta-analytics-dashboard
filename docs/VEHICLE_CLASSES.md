@@ -43,10 +43,12 @@ records a height for heavy goods vehicles only. So the class of a passenger mode
 The first of these that has the model decides it:
 
 1. **[ANCAP](https://www.ancap.com.au/safety-ratings)**, which puts every model it rates in a category: Small Car, Medium SUV, People Mover,
-   Utility, Van. Its newest category for a model counts for all the model's years, unless the body changed.
+   Utility, Van. Its newest category for a model counts for all the model's years, unless the body changed. A line that pools models of
+   different kinds counts for none of them: "Kia Rio (inc. Stonic)", a Small Car, says nothing of the Stonic.
 2. **Monash University's used car safety ratings**
    ([report 390](https://www.tmr.qld.gov.au/_/media/safety/vehicle-standards-and-modifications/vehicle-standards/used-car-safety-ratings/2026-evaluation-australian-and-new-zealand-crashes-1987-2024.pdf)),
-   which puts the cars in Australian and New Zealand crashes in market groups. A line that pools models of different kinds does not count.
+   which puts the cars in Australian and New Zealand crashes in market groups. Its pooled lines ("Impreza/XV") count for none
+   of their models either.
 3. **The definitions above**, where a plain fact settles it. A vehicle with five seats or fewer is never a people mover. A passenger wagon or van
    with more than five is, unless the lists at 4 call it an SUV: the seats say nothing of the ride height.
 4. **The majority of** Germany's vehicle registry (KBA), Euro NCAP, the US EPA, the Japanese used car catalogues and the trade press. Most used
@@ -58,6 +60,8 @@ How to read them:
 
 - A class belongs to a model, or to a named version of one. It never belongs to one vehicle.
 - A list at 1 or 2 that has the model comes before the count of seats: the Dodge Journey seats seven and is an SUV.
+- A van that is also sold as a wagon for people is listed at 1 and 2 as a Van. One registered to carry passengers is a people mover by the
+  definition when it has more than five seats, and a van when it has five or fewer.
 - One name can be two kinds. The first Suzuki Ignis was a small car and the later one is an SUV, so each gets its own years.
 - Where the sources disagree, the row says so in its note.
 
