@@ -140,7 +140,7 @@ for label, where in ((f"trailing {window} months", trailing), ("all time", "TRUE
     for cls, confidence, n in con.execute(
             f"SELECT cls, confidence, count(*) FROM pv WHERE {where} GROUP BY cls, confidence ORDER BY cls = 'no row', cls, confidence").fetchall():
         print(f"{n:>9,}  {n / total:>7.2%}  {cls}{' at ' + confidence if confidence else ''}")
-    # A class at low confidence is a recorded judgement (docs/METRICS.md, the tie-break rule): it counts as classified, and its share is shown apart.
+    # A class at low confidence is a recorded judgement (docs/METRICS.md, "SUV or car, by nameplate"): it counts as classified, and its share is shown apart.
     split = dict(con.execute(
         f"SELECT confidence, count(*) FROM pv WHERE {where} AND cls NOT IN ('no row', 'unresolved') GROUP BY confidence").fetchall())
     classified = sum(split.values())

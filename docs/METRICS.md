@@ -1095,189 +1095,76 @@ a line can move with how each source classes a car.
 subnational population estimates. Population is a separate reference file
 with its own vintage; label the estimate year on the chart.
 
-## SUV or car, by nameplate (D-117, D-123, D-145; the list is `passenger_segment.csv` since D-190)
+## SUV or car, by nameplate (D-117, D-195, D-197; the list is `passenger_segment.csv`)
 
 The register records most SUVs as station wagons (`BODY_TYPE`), so no register field says whether a vehicle is an SUV. A
-nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). **One list holds it:**
-`data/reference/passenger_segment.csv` (D-190). It began as `model_segment.csv`, a lookup for the nameplates that make up most recent
-passenger registrations, whose rows were carried into the passenger segment list on 2026-11-30 (D-177) and which Market type read until
-D-190 deleted it; **everything below that names `model_segment.csv`, its classes `suv`, `car` and `unresolved`, or the column `model_class`
-describes that file as it was measured**, and the same rules and the same evidence now govern `passenger_segment.csv` (SUV, Passenger car,
-and no `unresolved` rows: a nameplate with no row is Unknown). **The build reads the list** (D-161): every vehicle is joined to it on its
-canonical make and model and takes the row's class in the column `passenger_class` of `rows` (`config/pipeline.json`, `model_classes`),
-under the rules of "When a build reads the file" below, and a build whose vehicles meet two rows stops. The dimensions `market_type`
-("Market type" below) and `section_segment` ("Section and segment" below) read that column, and their figures depend on it. A maintainer
-reads its coverage with `scripts/segment_coverage.py`; `pipeline/tests/test_passenger_segment.py` holds its form.
+nameplate does: the class of a make and model is a lookup, not a measurement (invariant 4). **One list holds it**,
+`data/reference/passenger_segment.csv` (D-190), in three classes: Passenger car, SUV and People mover. Every vehicle is joined to it on its
+canonical make and model, after the name corrections (D-196), and takes the row's class in the column `passenger_class` of `rows`
+(`config/pipeline.json`, `model_classes`; D-161), under the rules of "When a build reads the file" below. A build whose vehicles meet two
+rows stops. The dimensions `market_type` ("Market type" below) and `section_segment` ("Section and segment" below) read that column, and
+their figures depend on it. A maintainer reads its coverage with `scripts/segment_coverage.py`; `pipeline/tests/test_passenger_segment.py`
+holds its form.
 
-**Which source decides a class changed on 22 December 2026 (D-195).** ANCAP, Monash University's ratings and the published definitions now come
-first and the maker's word last: `docs/VEHICLE_CLASSES.md`, "Which source decides". **The rule, the confidence and the tie-break rule below are the
-earlier ones (D-117 to D-185).** They stay here because the list's rows were written under them, until the rows are re-based; a row added or
-changed from now on follows D-195. The match columns, and what is said of the register's own fields, still hold.
+**Which source decides** is D-195's order, set out in `docs/VEHICLE_CLASSES.md`: ANCAP, Monash University, the published definitions, the
+majority of the other lists, and the maker's word last. Every row was read again under it on 22 and 23 December 2026 (D-197). Until then the
+maker's own page decided between car and SUV. That rule, its levels of confidence and what the list covered under it are in D-117, D-123,
+D-145, D-177 and D-185.
 
-**The rule the present rows were written under.**
-- A nameplate is `suv` when its maker, or its maker's New Zealand distributor, places it in its SUV range or calls it an SUV on
-  its own page, for the market the vehicles come from: the New Zealand site for NZ-new vehicles, the maker's Japanese or global
-  site for used imports. It is `car` when the maker's own page places it among its hatchbacks, sedans, wagons, coupes,
-  convertibles or people movers and does not call it an SUV. A maker's word that names no body, such as "compact car"
-  (コンパクトカー), does not place a nameplate: such a page is not the row's `high` source, and the body comes from another
-  source at the confidence it earns (D-145). "Sports car" (スポーツカー), and a maker's "sports" heading, is read as naming
-  the coupe and convertible bodies that the file will group as sports cars (D-117's planned class); it differs from "compact
-  car" because a sports car is never an SUV body, while a compact car can be either (D-145).
-- **`car` means "not an SUV" in this file so far.** It includes people movers (a minivan or wagon body for more than five
-  seats) and sports cars (coupes, convertibles and roadsters), which the FCAI's criteria put in their Passenger class beside
-  hatchbacks and sedans, not in SUV. A finer class for them is a later piece. Utes, vans, trucks and buses are not in the file:
-  `segment_map.csv` already separates them from register fields. A commercial van that NZTA registers as a passenger vehicle
-  is `unresolved`, not `car`.
-- **Why the maker's own categorisation.** A model's class in the trade (the FCAI's VFACTS classification in Australia, the
-  Motor Industry Association's segments here) is a committee's judgement. The FCAI's criteria are indicative ("a 2/4 door wagon
-  body style and elevated ride height", no ride height published, "exceptions do occur based on market focus and other
-  subjective criteria"); the MIA publishes only its top five segments each month and no model-by-model list. So this file does
-  not claim to reproduce either body's placement of any model. It states a rule the project can cite.
-- **Confidence.** `high`: a primary page, a maker's or its distributor's, read in the session with its URL and the date read in
-  the row's `basis`, covering the markets that make up at least 80% of the nameplate's vehicles in the trailing 12 months.
-  `medium`: a review, a trade or reference source (Wikipedia is used and named as such), a maker's page found by search but
-  not read (a number of makers' sites refuse automated readers), or a primary page that covers under 80% of the nameplate's
-  vehicles. `low`: a recorded judgement (step 3 of the tie-break rule below), which gives the nameplate a class (`suv` or
-  `car`) with the ground it rests on, or `unresolved`. An `unresolved` row is always `low`. A `low` row that names a class says
-  "judgement" in its `basis`, and a test checks that. `unresolved` is for a nameplate where no judgement can honestly be made:
-  one name covers both kinds, across generations that the match columns cannot separate or in one model year, or a van body
-  that NZTA registers as a passenger vehicle, or nothing read or measured points either way. A large count never raises a
-  row's confidence.
-- **Market cover is measured on the register** (D-123): a row's markets are its NZ-new vehicles and its used imports by
-  `PREVIOUS_COUNTRY`, in the register's trailing 12 months, since the dashboard has no previous country. Japan is the
-  previous country of 98.2% (88,089 of 89,733) of passenger used imports in that window. A row's note gives the shares its
-  `high` rests on. A maker's current page is taken to speak for earlier generations of the same name unless it says
-  otherwise; where it does not cover them, the note says so.
-- **Match columns.** `match_vehicle_year_min` and `match_vehicle_year_max`, as in the other reference files, and
-  `match_gvm_min` and `match_gvm_max`, a vehicle's gross vehicle mass in kilograms (the register's `GROSS_VEHICLE_MASS`). All
-  four are inclusive and optional, and used only where a nameplate changed kind between generations or models under one name and
-  the field can be defended. The year can be defended under `docs/MODEL_AND_AGE.md` §1 (for NZ-new vehicles from 2007
-  `VEHICLE_YEAR` is the registration year; for used imports it is a year from the vehicle's life overseas, so a bound on it is a
-  bound on when the generation could have been first registered anywhere). A vehicle with no vehicle year matches no row that
-  bounds the year, as for `model_registry.csv`; a vehicle with no recorded gross vehicle mass (missing, or NZTA's placeholder
-  0) matches no row that bounds the mass, and a dataset with no gross vehicle mass (the dashboard's, before D-180) matches none. Two rows for
-  one nameplate may not overlap: the test treats the year range and the mass range together, and two rows conflict only when
-  both ranges overlap, an open bound being open. The first nameplates to use them were the Corolla (until D-196) and the Leaf (the third
-  generation, a crossover, is 2025 on; the years from there are `unresolved`).
+**Confidence.** `high`: ANCAP or Monash University. `medium`: any other source, read, with its address and the day it was read. `low`: no source
+was read, or the row is a recorded judgement, and its `basis` says which. A large count never raises a row's confidence.
 
-**Which source decides (the tie-break rule).** A passenger model the file does not classify, with no row or an `unresolved`
-row, is shown as its own value, "Not yet classified". A nameplate's class is taken from the first of these that settles it,
-and the row's `basis` names what was read or measured:
+**Match columns.** `match_vehicle_year_min` and `match_vehicle_year_max`, as in the other reference files; `match_gvm_min` and
+`match_gvm_max`, a vehicle's gross vehicle mass in kilograms (the register's `GROSS_VEHICLE_MASS`); and `match_body_types`, the
+register's body types with `|` between (D-183). All are optional and the bounds are inclusive. They are used only where one name is two
+kinds, across generations or models, and the field can be defended. The year can be defended under `docs/MODEL_AND_AGE.md` §1 (for NZ-new
+vehicles from 2007 `VEHICLE_YEAR` is the registration year; for used imports it is a year from the vehicle's life overseas, so a bound on it
+is a bound on when the generation could have been first registered anywhere). A vehicle with no vehicle year matches no row that bounds the
+year, as for `model_registry.csv`; one with no recorded gross vehicle mass (missing, or NZTA's placeholder 0) matches no row that bounds the
+mass; and one with no recorded body matches no row that bounds the body. Two rows for one nameplate may not overlap: they conflict only when
+their years, their masses and their bodies all overlap, an open bound being open. No row bounds the mass today.
 
-1. **The maker's own New Zealand or Australian site** (D-185): the category it lists the model under, such as an "SUV" range
-   page, a body-style menu or the model page's own wording. Where neither gives a class (no site, a model not sold new here), the
-   maker's Japanese or global site. `high` when the page was read and covers at least 80% of the nameplate's vehicles (the
-   rule above); `medium` when the page was found by search and not read, covers less, or is another market's (outside New
-   Zealand and Australia), and for a Wikipedia article.
-2. **The register's own fields**: body type and NZTA class (`MC` against `MA`), with the measured shares in the row's note.
-   `medium`. Station wagons that are nearly all `MC` are `suv`; saloon, coupe, convertible and sports bodies are `car`; a
-   hatchback body alone is taken as `car` and is the weakest case, because the register records some SUVs as hatchbacks (the
-   Stonic and the Juke above, the Mercedes-Benz GLA in the 2026-10 pull). Where the fields are mixed, as with `MA` station
-   wagons, which hold SUVs and wagons alike, or a van body, they do not settle it and the nameplate goes to step 3.
-3. **A recorded low-confidence judgement**: when neither step settles it, the judgement is made and the nameplate is given a
-   class (`suv` or `car`) at `low` confidence, with the ground it rests on in the `basis`, which says plainly that it is a
-   judgement: what the maker's own pages say (a "crossover" that does not say SUV, a hatchback and SUV wording together), what
-   the maker's own range groups it with, and the register's body type and class. It counts as classified, and the review
-   queue's low-confidence list shows it for the owner to approve or change. `unresolved` is left only where no judgement can
-   honestly be made: one register name that covers two different vehicles no row can separate (a brand name such as BMW's `I`
-   that covers several models), a van body registered as a passenger vehicle, or a nameplate where nothing read or measured
-   points either way.
-
-A class is never taken from memory, and a review, dealer, press or reference page is never copied in as the maker's: such a
-page may be named in a row's basis as supporting evidence only. Where the maker's own pages differ (a menu group that
-holds small cars, against a model page's wording), the model page decides and the note says so.
-
-**A name that is another model's is put right first (D-196).** The register records the Corolla Cross as `COROLLA`, and the dashboard records it as
-`COROLLA CROSS`, or as `COROLLA` for about four in ten of those imported used. `name_corrections.csv` shows such a vehicle under its own name before
-this file is read, wherever the dataset records what tells the two apart (`docs/VEHICLE_CLASSES.md`, "When the register has the wrong name"). The
-dashboard has no model code, so those used ones stay Corollas there, and cars. The Prado is still `LANDCRUISER` on the register and `LANDCRUISER PRADO`
-on the dashboard; both are SUVs.
+**A name that is another model's is put right first (D-196, D-197).** The register records every Corolla Cross sold new as `COROLLA`.
+`name_corrections.csv` shows such a vehicle under its own name before this file is read, wherever the dataset records what tells the two apart
+(`docs/VEHICLE_CLASSES.md`, "When the register has the wrong name"). NZTA's dashboard, the source of New registrations, names a new one itself
+but calls 127 of the 313 imported used `COROLLA`. It has no model code, so only the 27 whose mass no other Corolla has are put right; the other
+100 stay Corollas there, and cars. The Prado is still `LANDCRUISER` on the register and `LANDCRUISER PRADO` on the dashboard; both are SUVs.
 
 **How a Corolla Cross is told from a Corolla.** One sold new here is a station wagon of 1,925 kg gross or more, of vehicle year 2022 on, and that holds
 with no exception (20,366 new vehicles in the 2026-10 pull, measured 2026-11-25): the 9,533 at 1,925 kg or more (1,930 kg: 8,512; 2,005 kg: 1,020; one
 at 2,640 kg) are station wagons and all carry the submodel engine token of the Cross (2.0PH), and the 10,833 lighter ones (1,735 to 1,915 kg:
 hatchbacks, saloons, the GR Corolla at 1,915 kg and station wagons of 1,735 and 1,785 kg) none does. The submodel is free text and was looked at as a
-check, never used as a basis. A Cross made for Japan weighs 1,605 to 1,805 kg, as the wagons do, so Japan's type code tells those apart. Until D-196 this
-file held four COROLLA rows bounded by year and mass, which left most used Corollas of 2022 on unclassified; it now has one.
+check, never used as a basis. A Cross made for Japan weighs 1,605 to 1,805 kg, as the wagons do, so Japan's type code tells those apart.
 
-*When a build reads the file.* A build that joins this file on canonical make and model must apply the year bounds and the mass
+*When a build reads the file.* A build that joins this file on canonical make and model must apply the year, mass and body
 bounds together, inclusively; treat a vehicle with no recorded mass as matching no row that bounds the mass; and take the
 `gvm` the `rows` table holds after sentinel handling, never the raw field. For the Market type rules (`market_type_map.csv`
-rules 7 to 9), a vehicle that meets no row, or one whose row is `unresolved`, reads Not yet classified (rule 9), and one whose row is
-`car` reads Passenger; a vehicle with no recorded mass meets no row that bounds the mass, so it takes the row (if any) that does
-not.
+rules 7 to 9), a vehicle that meets no row reads Not yet classified (rule 9), and one whose row is a Passenger car or a People mover reads
+Passenger.
 
-**Coverage reached** (measured 2026-11-25; passenger vehicles, the `passenger` scope group of `vehicle_scope.csv`, each
-dataset's own filter; the 2026-10 snapshot; trailing is November 2025 to October 2026; "has a row" counts `unresolved` rows,
-"classified" does not).
+**Coverage** (passenger-registered cars and vans on the register of 30 November 2026, measured 2026-12-23; before D-197 in brackets):
 
-| Dataset | Window | Vehicles | Has a row | Classified | `suv` | `car` | `unresolved` | no row |
-|---|---|---|---|---|---|---|---|---|
-| `registrations_flow` | trailing | 201,088 | 189,428 (94.20%) | 188,503 (93.74%) | 114,006 (56.69%) | 74,497 (37.05%) | 925 (0.46%) | 11,660 (5.80%) |
-| `registrations_flow` | all time | 1,218,768 | 1,074,620 (88.17%) | 1,068,976 (87.71%) | 580,863 (47.66%) | 488,113 (40.05%) | 5,644 (0.46%) | 144,148 (11.83%) |
-| `registrations_surviving` | trailing | 200,387 | 191,052 (95.34%) | 190,129 (94.88%) | 113,728 (56.75%) | 76,401 (38.13%) | 923 (0.46%) | 9,335 (4.66%) |
-| `registrations_surviving` | all time | 3,617,895 | 2,425,110 (67.03%) | 2,411,107 (66.64%) | 1,096,702 (30.31%) | 1,314,405 (36.33%) | 14,003 (0.39%) | 1,192,785 (32.97%) |
+| Vehicles | Number | With no row |
+|---|---|---|
+| New, first registered in the 12 months to November 2026 | 110,996 | none (1) |
+| Used imports, first registered here in the same months | 90,667 | 206 (370) |
+| Every one on the register | 3,701,955 | 100,705 (285,125) |
 
-"Classified" is a class at any confidence. In the trailing window the flow dataset's classified vehicles are 37.22% at `high`,
-55.74% at `medium` and 0.78% at `low` (the recorded judgements); the register's are 34.23%, 59.87% and 0.78%. The script prints
-the three shares apart. The flow dataset's trailing `no row` rose from 9,018 to 11,660 with the Corolla split: its COROLLA of
-vehicle year 2022 or later has no mass and matches no row (it was `unresolved`).
+A name whose vehicles are all saloons, sports cars or convertibles may have no row, because the body settles its class (D-193). Most of the
+100,705 are of that kind: Market type leaves them Not yet classified, and Segment calls them Passenger cars. About 16,200 have no class in
+either. Of the new ones still registered, 58% of those first registered in 1995 have no row, 5% of those from 1996, 6% of those from 2000
+and 1% of those from 2010: before 1996 the register writes many models with their version in the name (`CORONA SED AUTO`), which the list
+does not carry.
 
-The file has 223 rows for 298 entries (294 distinct make-and-model pairs; Corolla has four rows and Leaf two): 89 rows at
-`high` (60 `suv`, 29 `car`), 122 at `medium` (57 `suv`, 65 `car`) and 12 at `low` (4 `suv`, 1 `car`, 7 `unresolved`). By entries:
-`suv` 89 high, 82 medium and 4 low; `car` 33 high, 81 medium and 1 low; `unresolved` 8. The first slice's 169 pairs were the 150
-largest passenger nameplates of the two datasets' trailing windows combined and 19 more, to the rank where the register's
-cumulative share reached 90% (D-117); the second slice added the ten largest still without a row (D-123), and the third the
-next ten and the Suzuki e VITARA (D-145). The fourth, the first batch of the classification review (2026-11-25), took the
-passenger nameplates with the most NZ-new vehicles in the trailing window, every one with 20 or more in the last three months:
-it added or changed 98 rows for 117 nameplates (the maker's own site for 81 of them, the register's fields for 27, a recorded
-judgement for 5 classed at `low`, and 4 left `unresolved`). The largest nameplates still without a row (trailing, flow): Mazda
-Biante 159, Nissan Sylphy 152, Mitsubishi Mirage 151, Honda Jade 143, Lexus RX450H 137, Subaru Exiga 121, Lexus GS450H 118,
-Nissan Teana 118, BMW 320D 110, BMW 420I 108. The register's all-time figure is low because the file lists current
-nameplates, not the many that were registered earlier and have since gone.
+**Nothing from a trade body's sales report is in the file** (D-117). A test fails a row whose basis, address or note names one.
 
-**Measured on new passenger vehicles** (the register: NZ-new vehicles of passenger type, first registered November 2025 to
-October 2026, in the bodies the SUV-or-car rules cover: station wagon, hatchback, saloon, sports car, convertible, light and
-heavy van; 110,606 vehicles; measured 2026-11-25). Before the fourth slice: `suv` 73.38%, `car` 7.47%, `unresolved` 12.57%, no
-row 6.58%, so 80.85% classified. After the first batch and the recorded judgements: 92.55% classified, with the register's
-COROLLA (6,783, 6.13%) the largest `unresolved` name. After the Corolla split: `suv` 93,720 (84.73%), `car` 15,432 (13.95%),
-`unresolved` 581 (0.53%: the Ford Transit and Transit Courier, Hiace, Vito, BMW `I` and Yukon), no row 873 (0.79%), so 109,152
-(98.69%) classified: 47.68% at `high`, 49.60% at `medium` and 1.40% (1,553 vehicles) at `low`.
-`scripts/segment_coverage.py` prints these figures for either dataset.
-
-**Set beside the trade's own placement, privately.** The file's first slice was set beside the FCAI's published sample of its
-VFACTS report as a private check (D-117). Nothing from that report is in the file or in this repository, and no row's class,
-basis or confidence rests on it. The check was not repeated for the second or third slice (D-120, D-123, D-145).
-
-**The register's `CLASS` as a cross-check, not an input.** `MC` is the register's off-road passenger class. Measured on every
-passenger vehicle in the register (all time, the 2026-10 snapshot), for each make-and-model pair of the first two slices
-(D-117, D-123) with at least 30 of them; not re-measured for D-145: no `car` pair has a majority `MC`; one has over a
-quarter (Mitsubishi Delica, 29%). `MC` is weak evidence for an SUV:
-among the `suv` pairs it runs from under 1% (Mazda CX-5, Mitsubishi ASX, BYD Atto 3) to 99% or more (Ford Everest, Mitsubishi
-Pajero Sport). Among passenger vehicles first registered in the trailing window and still registered, 11.2% of NZ-new
-vehicles are `MC` and 1.7% of used imports, so it says little about recent used imports. The `suv` pairs with almost no `MC`
-that the register records mostly as hatchbacks: BAIC X55 (all 186), BAIC B30 (all 457), Jaecoo J5 (all 724), Chery Tiggo 9
-(all 289), Kia Stonic (85% hatchback), Nissan Juke (75%), Nissan Kicks (75%). The file follows the makers (for the Nissan
-Juke and Kicks, Wikipedia) here, not the register's body type, which records a body shape and not a kind of vehicle.
-
-**Set beside published figures** (new registrations of NZ-new vehicles: passenger vehicles for
-April 2025, every type for June 2026, in what were `registrations_flow` and `registrations_flow_wider` and are `new_registrations` since D-158; measured 2026-11-18; reported, nothing adjusted to
-match). The share is a range: the lowest counts only `suv` rows, the highest adds every `unresolved` and
-no-row passenger vehicle.
-
-| Month | Our NZ-new vehicles | Our SUV share | Published |
-|---|---|---|---|
-| April 2025 | 6,073 passenger (SUV 4,501; unresolved 347; no row 724) | 74.1% to 91.8% of passenger | MIA, light passenger vehicles: SUV Compact 34.3%, Medium 32.2%, Large 12.6%, at least 79.1% (its top five segments only) |
-| June 2026, whole market | 13,411 of all types (SUV 8,007, of which 51 are recorded as goods vehicles; passenger unresolved 654; passenger no row 607) | 59.7% to 69.1% of all | AfMA: Medium SUV 4,292, Compact SUV 2,787, Large SUV 1,083 of 13,438, at least 60.7% |
-
-The published figure lies inside our range at both dates. The range is 18 points wide in April 2025 and 9 in June 2026, so
-the comparison tests the file's coverage and nothing finer. In April 2025 the MIA's three SUV segments held 4,820 vehicles
-(2,087 + 1,963 + 770, read from a search result's quotation of the release; the PDF itself could not be read); our `suv` rows
-alone hold 4,501, 319 fewer, and our unresolved and no-row passenger vehicles number 1,071. In June 2026 AfMA's three held
-8,162 (read from the page); our `suv` rows hold 8,007, 155 fewer, against 1,261 unresolved and no-row passenger vehicles.
-Our totals are within 0.2% of the published ones (6,073 passenger vehicles against about 6,085 light passenger vehicles,
-derived from the MIA's quoted counts and shares (2,087 at 34.3%), not read from the release; 13,411 against 13,438). These are different definitions (the MIA's and AfMA's segments are a
-committee's placements; here a vehicle's class is its nameplate's, whole), so the figures are not expected to match.
+**The register's `CLASS` as a cross-check, not an input.** `MC` is the register's off-road passenger class. It is weak evidence for an SUV.
+Measured on every passenger vehicle in the register (all time, the 2026-10 snapshot), over the make-and-model pairs of the list's first two
+slices (D-117, D-123) with at least 30 of them: no car had a majority `MC`, and one had over a quarter (Mitsubishi Delica, 29%); among
+the SUVs the share ran from under 1% (Mazda CX-5, Mitsubishi ASX, BYD Atto 3) to 99% or more (Ford Everest, Mitsubishi Pajero Sport). Among
+passenger vehicles first registered in the 12 months to October 2026 and still registered, 11.2% of NZ-new vehicles are `MC` and 1.7% of used
+imports, so it says little about recent used imports. The register's body type is no better: it records some SUVs mostly as hatchbacks (all 186
+BAIC X55 and all 724 Jaecoo J5, 85% of the Kia Stonic, 75% of the Nissan Juke). It records a body shape and not a kind of vehicle.
 
 ## Market type (D-154, D-155)
 
@@ -1303,7 +1190,7 @@ Not yet classified and settles motor caravans and special purpose vehicles:
   before it, `model_segment.csv` marked `suv`); and a passenger-registered vehicle with the body UTILITY whose nameplate the list marks
   SUV, within its row's bounds (rule 2, ahead of the ute rule: the owner's answer of 3 December 2026, D-191).
 - **Passenger**: a passenger-registered car or van whose make and model `passenger_segment.csv` marks Passenger car or People mover, at
-  any confidence; sports cars (a tag, not a class) are Passenger cars unless the maker calls them SUVs. A passenger-registered van is a
+  any confidence; sports cars (a tag, not a class) are Passenger cars unless a source calls them SUVs. A passenger-registered van is a
   people mover, not light commercial. Passenger means only models the list marks.
 - **Not yet classified**: every other passenger-registered car or van: a model the list has no
   row for, and one whose vehicle year, mass or body is outside the bounds of its row. It is not known to be a car or an SUV, so it is
@@ -1349,6 +1236,8 @@ config. The figure is published in each dataset's manifest entry under `dimensio
 month (`docs/CUBE_SCHEMA.md`). Measured on the 2026-10 pull: the pool of the trailing 12 months holds 110,606 new vehicles, of which
 1,454 are Not yet classified, so 98.69% are placed; of every month's new vehicles, 1,963,621 and 630,929 (67.87% placed, which is why
 the guard looks at the trailing window); of the trailing window's used imports (not what the guard judges), 89,713 and 8,742 (90.26%).
+On the register of 30 November 2026, with the list as D-197 left it, all 110,996 new vehicles of the trailing window are placed, and
+90,461 of its 90,667 used imports (99.77%).
 
 Trailing 12 months (first registered November 2025 to October 2026), vehicles still registered, five types, as counted on the
 2026-10 pull:
@@ -1377,7 +1266,7 @@ dimensions are worked out, and what they measured.
 **Held to known answers (D-195).** `data/reference/known_classes.csv` names vehicles whose section and segment an independent source settles, by what
 the register records of them. Every build works the two dimensions out for them and compares. Where more than 0.5% of the vehicles of a row, and at
 least ten, get another answer, the build stops; fewer are counted in one warning, and a row marked as a gap, an answer the rules do not give yet, only
-warns. On the register of 30 November 2026 the 179 rows that must hold mean 4,058,488 vehicles, of which 29 get another answer; the 12 gaps mean 19,295 (D-196).
+warns. On the register of 30 November 2026 the 186 rows that must hold mean 4,074,436 vehicles, of which 29 get another answer; the 5 gaps mean 4,367 (D-197).
 
 **Section** is the dimension `section`, four values from `data/reference/section_map.csv`, nine ordered rules read by the generic
 `ordered_rules` kind (D-161) from register fields (the type NZTA registers the vehicle under, its body and its gross vehicle
@@ -1423,57 +1312,25 @@ stops the build before any vehicle is read. Exactly 3,500 kg: 29,052 vehicles of
 
 **The nameplate list** is `data/reference/passenger_segment.csv` (D-177; the only one since D-190, which deleted `model_segment.csv`, the older list beside it).
 It says which segment a passenger-registered nameplate belongs to, in three classes: **Passenger car**, **SUV** and **People mover**,
-and it may tag a nameplate **Sports** (below). It is a lookup on the canonical make and model, with the year and GVM bounds a row states where one name changed kind, and the
+and it may tag a nameplate **Sports** (below). It is a lookup on the canonical make and model, with the year, GVM and body bounds a row states where one name is two kinds, and the
 build joins it to every vehicle as the column `passenger_class` of `rows` (`model_classes` in `config/pipeline.json`), by the
 rules of "When a build reads the file" above. A row may also bound NZTA's body type: `match_body_types` lists body types separated by `|`
 (empty: any body), and the row applies only to a vehicle whose `BODY_TYPE` is one of them; a vehicle with no recorded body meets no row
 that bounds body. Two rows for one nameplate conflict only when their years, masses and body sets all overlap (D-183). The dimension
 `section_segment` and `market_type` read that column (below and above).
 - **Which source decides a class is D-195's order** (`docs/VEHICLE_CLASSES.md`): ANCAP, Monash University, the published definitions, the majority of
-  the other lists, and the maker last. The rows as committed were written under the earlier rule, that the maker's own page decides between car
-  and SUV (D-177, D-185), and are not re-based yet. The
+  the other lists, and the maker last. Every row was read again under it in D-197. The
   file reads nothing from any trade body's sales report, VFACTS or other: a test fails a row whose basis, address or note names one.
 - **Sports is a tag, not a class** (the owner's ruling of 2 December 2026, D-190). The column `tags` holds `Sports` (or nothing) for the
-  nameplates the file had as a sports car: 63 rows, naming 85 nameplates. Each of them took a base class from its own evidence, Passenger
-  car unless the maker itself calls the nameplate an SUV; none of the 63 rows' evidence says SUV, so all 63 are Passenger cars (the one
-  mention of an SUV is the Mitsubishi Eclipse row's note, which says the Eclipse Cross is one and is a different nameplate; the row is
-  bounded to vehicle years up to 2012, the coupe). The tag is checked by the build (a word config does not list in `tag_values`, an
-  empty or repeated name, stops it) and is read by nothing: no dimension publishes it, and a segment of a vehicle is its class. The file
-  has 617 rows naming 828 nameplates after the change: 329 SUV, 438 Passenger car (85 tagged Sports) and 61 People mover.
-- **Seeded from `model_segment.csv`**: each `suv` row is an SUV and each `car` row a Passenger car, with its basis, confidence,
-  bounds and note; its `unresolved` rows are not carried, so those nameplates stay Unknown. The address and the day it was read, which
-  that file keeps inside its basis, are columns of their own here (`evidence_url`, `date_read`).
-- **Refined to People mover and Sports**, which the older file keeps inside `car` (Sports became a tag on 2 December: see the next item). A people mover is a wagon or van body with more than five
-  seats (a five-seat tall wagon such as the Spade, Porte or Solio is a Passenger car); a sports car is a coupe, convertible or roadster, and
-  a faster hatchback stays a Passenger car. These calls, and every nameplate of a new vehicle the older file had no row for, come from a
-  private draft review of the model classes written on 2026-11-30 (not in the repository) whose calls were the agent's own knowledge:
-  their basis says "Claude's knowledge, not checked against a source" and their confidence is `low`. A nameplate refined from a `car` row
-  keeps the older row's page, date and basis, which show it is not an SUV, and its basis adds that the finer class is the agent's knowledge;
-  a new nameplate carries no address and no date, since none was read. An SUV the older file reads from a maker's page at high or medium
-  confidence is not changed by them. Where that review's call split one name by vehicle year, weight or body, no row is written and the
-  older file's row, or none, stands. Five passenger-registered van nameplates (Ford Transit, Toyota Hiace, Mercedes-Benz Sprinter, Fiat
-  Scudo, Volkswagen Crafter) are People movers by my own inference, marked as such in their note. The Toyota Sienta, which Toyota's
-  Japanese page calls a seven-seat minivan, is a People mover on the same rule. The Kia Carnival, which Kia New Zealand lists under
-  its SUVs, was an SUV from 25 November; since 2 December it is a People mover, because Kia's own page for the model calls it "our
-  flagship MPV" with eight seats, and a model's own page outweighs a menu heading (`docs/VEHICLE_CLASSES.md`).
-- **Confidence and evidence.** An address and a date read are given only where the page text itself was read. A call that rests on a
-  page the site refused to a reader, on a search result or its summary alone, on a page that names no body, or on the register's body or
-  class, has no address and no date, is `low`, and its basis says so ("the maker's page text was not read" or "no maker page text that
-  places this nameplate was read", with the reason). `high` and `medium` need the page the call rests on (`evidence_url`) and the day it
-  was read (`date_read`), and may not say the call is the agent's own knowledge; `low` with no page must say its basis is that knowledge
-  or a recorded judgement. An address never ends in the punctuation of the sentence it was copied from. A large count never raises a row's
-  confidence. `pipeline/tests/test_passenger_segment.py` holds the form.
-- **Measured** on the file as committed: 294 rows naming 402 nameplates (218 SUV, 117 Passenger car, 38 Sports, 29 People mover);
-  by nameplate 126 at high confidence, 114 at medium and 162 at low, of which 98 are calls of the agent's own knowledge (23 replace a
-  `car` row of the older file by a finer class and 75 are nameplates the older file had no row for) and the rest are the older file's
-  low rows and the calls above whose page text was not read; 136 nameplates have no address and no date. On 2026-11-30 the maker's
-  page was read for 41 nameplates that had none, at `high` only where a New Zealand page covers most of the nameplate's
-  passenger-registered vehicles (each row's note gives the share, November 2025 to October 2026); five rows whose nameplates were
-  only partly read were split; the XPENG L03 moved from Passenger car to SUV, the maker's NZ page calling it an "AI SUV Coupe"
-  (9 new vehicles in October 2026, which the register records as hatchbacks, so the October figures below move by 9 at the next
-  build). Pages were read but left unchanged where the wording did not decide the class: the Fiat Scudo and Toyota Hiace (listed as
-  vans), the Polestar 5 (a "sports car" and a "Grand Tourer") and the Lotus Emeya ("hyper-GT"). 71 nameplates of the review were
-  left out because their make is not in `brand_registry.csv` (122 new vehicles in the last 12 months).
+  nameplates the file had as sports cars: 147 names today, all Passenger cars. The tag is checked by the build (a word config does not list in
+  `tag_values`, an empty or repeated name, stops it) and is read by nothing: no dimension publishes it, and a segment of a vehicle is its
+  class. A name added since is not tagged.
+- **Confidence and evidence.** `high` and `medium` need the page the class rests on (`evidence_url`), the day it was read (`date_read`) and its
+  words in `basis`, and may not say the class is the agent's own knowledge; `low` with no page must say its basis is that knowledge or a
+  recorded judgement. An address never ends in the punctuation of the sentence it was copied from. `pipeline/tests/test_passenger_segment.py`
+  holds the form.
+- **Measured** on the file as committed: 1,349 rows for 2,331 names: 1,538 are Passenger cars, 569 SUVs and 203 People movers, and 21 are two
+  kinds, told apart by year or by body. `docs/VEHICLE_CLASSES.md`, "What the list rests on today", counts them by source.
 
 **Segment** is the dimension `section_segment`, fourteen values from `data/reference/section_segment_map.csv`, nineteen ordered rules
 read by the same kind, and held to a coverage threshold (invariant 4). It places a vehicle within its section by the type NZTA
@@ -1521,6 +1378,10 @@ few of the older vehicles. This list was measured before the Toyota Sienta moved
 move. The Kia Carnival (5,745 still registered: 5,650 new, 95 used; 142 new and 1 used in October) was an SUV from 25 November to
 2 December and is a People mover again, as when the list was measured. The Polestar 4 is two rows from D-183: its hatchbacks (the coupé) are Passenger cars and its station
 wagons SUVs, which moves 3 new vehicles of October from SUV to Passenger car in the table above (not applied there) and 86 in this list.
+
+**With the list re-read (D-197), measured** on the register of 30 November 2026: all 111,037 new passenger vehicles first registered in the 12
+months to November 2026 and still registered are placed, and all but 48 of 90,669 used imports. Of every vehicle on the register, about 2,101,200
+are Passenger cars, 1,375,600 SUVs and 209,100 People movers, and 16,200 are Unknown (130,335 before).
 
 **The class rulings of 2 December 2026 (D-190), measured.** A dry run of the branch on the saved 2026-10 pull (5,926,990 rows, the
 dashboard store read from a copy trimmed to October; exit 0, 115 staged files, the same two warnings as a dry run of the branch's base) against

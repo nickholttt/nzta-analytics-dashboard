@@ -67,7 +67,7 @@ def test_a_well_formed_file_has_no_problem_and_numbers_may_leave_gaps():
     ([rule(no="1", kinds="alpha||beta")], "none repeated"),
     ([rule(no="1", shapes="round|round")], "none repeated"),
     ([rule(no="1", shapes="round| flat")], "none repeated"),
-    ([rule(no="1", size_min="3.5")], "is not a whole number"),
+    ([rule(no="1", size_min="0.5")], "is not a whole number"),
     ([rule(no="1", size_max="-1")], "is not a whole number"),
     ([rule(no="1", size_min="400", size_max="300")], "lower bound on size is above the upper bound"),
     ([rule(no="1", size_known="yes")], "must be empty or one of"),

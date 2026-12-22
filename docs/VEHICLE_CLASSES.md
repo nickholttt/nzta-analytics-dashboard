@@ -43,13 +43,11 @@ records a height for heavy goods vehicles only. So the class of a passenger mode
 The first of these that has the model decides it:
 
 1. **[ANCAP](https://www.ancap.com.au/safety-ratings)**, which puts every model it rates in a category: Small Car, Medium SUV, People Mover,
-   Utility, Van. Its newest category for a model counts for all the model's years, unless the body changed. A line that pools models of
-   different kinds counts for none of them: "Kia Rio (inc. Stonic)", a Small Car, says nothing of the Stonic.
+   Utility, Van. Its newest category for a model counts for all the model's years, unless the body changed.
 2. **Monash University's used car safety ratings**
    ([report 390](https://www.tmr.qld.gov.au/_/media/safety/vehicle-standards-and-modifications/vehicle-standards/used-car-safety-ratings/2026-evaluation-australian-and-new-zealand-crashes-1987-2024.pdf)),
-   which puts the cars in Australian and New Zealand crashes in market groups. Its pooled lines ("Impreza/XV") count for none
-   of their models either.
-3. **The definitions above**, where a plain fact settles it. A vehicle with five seats or fewer is never a people mover. A passenger wagon or van
+   which puts the cars in Australian and New Zealand crashes in market groups.
+3. **The definitions above**, where a plain fact settles it. A model with five seats or fewer is never a people mover. A passenger wagon or van
    with more than five is, unless the lists at 4 call it an SUV: the seats say nothing of the ride height.
 4. **The majority of** Germany's vehicle registry (KBA), Euro NCAP, the US EPA, the Japanese used car catalogues and the trade press. Most used
    imports that were never sold new here are settled by this step.
@@ -59,10 +57,24 @@ The first of these that has the model decides it:
 How to read them:
 
 - A class belongs to a model, or to a named version of one. It never belongs to one vehicle.
-- A list at 1 or 2 that has the model comes before the count of seats: the Dodge Journey seats seven and is an SUV.
+- Where 1 and 2 disagree on a model, the one that most of the lists at 4 agree with decides, and ANCAP where they settle nothing. Today this
+  decides one model against ANCAP: the Suzuki S-Cross is an SUV.
+- A line at 1 or 2 that pools several models counts for none of them when they are of different kinds: "Kia Rio (inc. Stonic)", a Small Car, says
+  nothing of the Stonic, and "V70/XC70", a Large car, nothing of the XC70.
+- A list at 1 or 2 that has the model comes before the count of seats: the Dodge Journey seats seven and is an SUV. But a people mover listing says
+  nothing of a model whose vehicles here have five seats: the Skoda Roomster, a "Mini-van" in Germany's list, is a car.
+- The seats that count are the model's, not those of a few records. The Citroen C8 was sold with seven seats or eight: it is a people mover, though
+  the one here is recorded with five or fewer.
+- A Japanese listing that says only 軽自動車 (kei car) gives the size and not the class, and is not counted.
+- A model that no list has is a car when at least eight in ten of its vehicles are recorded as saloons, sports cars or convertibles, which is the
+  published definition; six in ten are enough where the list had it as a car already, or where its only safety listing is for a ute of the
+  same name. The model's hatchbacks and wagons are then cars too.
 - A van that is also sold as a wagon for people is listed at 1 and 2 as a Van. One registered to carry passengers is a people mover by the
   definition when it has more than five seats, and a van when it has five or fewer.
-- One name can be two kinds. The first Suzuki Ignis was a small car and the later one is an SUV, so each gets its own years.
+- One name can be two kinds. The first Suzuki Ignis was a small car and the later one is an SUV, so each gets its own years. The Mercedes-Benz EQE
+  saloon is a car and the EQE wagon an SUV, so each gets its own bodies.
+- A wagon that was also sold as a pick-up under one name (the Land Rover Defender, the KGM Musso) is an SUV in every body but the pick-up, which
+  is a ute.
 - Where the sources disagree, the row says so in its note.
 
 ## How the build places a vehicle
@@ -111,9 +123,13 @@ kind of hybrid and every count by model then use that name.
 - **Where the register says too little, the recorded name stands.** 5,316 Legacys imported used have the code `BR9`, which the Outback has too, at the
   same mass and with the same body. Of the 1,247 whose variant October's register gives, 666 are Outbacks. All of them stay Legacy: nothing is guessed.
 - **A field a dataset lacks corrects nothing there.** New registrations comes from NZTA's dashboard, which has no model code and no seats. It writes
-  most of these models by their own names already, but not all: a Corolla Cross sold new is one there, and about four in ten of those imported used
-  are called Corolla and counted as one.
-- `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met.
+  most of these models by their own names already, but not all.
+- **The rows at the end of the file ask no code** (D-197). They serve New registrations: a used Impreza of 2012 to 2014 that weighs 1,655 to 1,740 kg
+  is an XV. Each was measured on the register, which has the code: of the vehicles that meet the row and have a code, from 92% to all have
+  the code of the model it shows, and the row says how many. What weighs the same as its plainer namesake keeps the recorded name: 100 of the 313 Corolla
+  Crosses imported used are still Corollas there. On the register these rows change little, because the rows with codes come first.
+- `rows` keeps the number of the row each vehicle met (`name_correction`, never published), and the build warns of a row no vehicle met. A row
+  that asks no code is not named in that warning while vehicles already shown under its name hold everything it asks.
 
 **To add one:** find the code on a page that shows the model's codes, such as a grade page of the CarSensor catalogue or a list of Japan's transport
 ministry. Write the make, the recorded models with `|` between, what the row asks, the name to show in capitals, and the source with its words,
@@ -141,11 +157,24 @@ correction, so an answer also tests that a wrong name is put right. A new row, r
 
 ## What the list rests on today
 
-The list was written under the earlier rule, that the maker's word decides between car and SUV (D-177, D-185). It has 913 rows for 1,115 names.
-310 of the rows have no address, and many of the others rest on a maker's page or an encyclopedia. The audit of 22 December 2026
-(`docs/CHECKPOINT.md`) found that most of its classes stand all the same: 98.8% of the passenger vehicles registered in the 12 months to November
-2026 are in the class the sources above give. The names the register records wrongly have been corrected since D-196.
-(Planned: the rows are re-based on the order above, in the pull requests that follow.)
+Every row was read again from the sources on 22 and 23 December 2026, in the order above (D-197). The list has 1,349 rows for 2,331 names. A row is
+one line of one source, with its words, its address and the day it was read, and every name that rests on that line is in it. 53 rows name
+sources that say otherwise.
+
+| What decides | Names |
+|---|---|
+| ANCAP | 855 |
+| Monash University (for one, against ANCAP) | 287 |
+| The published definitions: by the body 393, by the seats 136 | 529 |
+| The majority of the other lists | 554 |
+| Read one by one: a name that is two kinds, an old off-roader, a name the lists spell another way | 85 |
+| The row as it stood: no list above the maker's word has the model | 21 |
+
+Three rows, for four names, are of low confidence: the Ford Tourneo and the two Courier vans, which wait for the rules on vans, and the GAC M8.
+
+On the register of 30 November 2026 every new passenger vehicle of the last 12 months has a class, and all but 48 of the 90,669 used imports. Of all
+3.7 million passenger vehicles about 16,200 have none. Most are of before 1996, when the register wrote many models with their version in
+the name (`CORONA SED AUTO`). (Planned: the longest listed name at the front of such a name places it, in a pull request that follows.)
 
 ## Checked against the trade's own count
 
@@ -175,7 +204,7 @@ alone). To add one, in `passenger_segment.csv`:
    or `Sports` for a two-door sports car, roadster or supercar, which is still a Passenger car unless a source calls it an SUV).
 2. Evidence. Take the sources in the order above and stop at the first that has the model. Put its address in `evidence_url`, the day you
    read it in `date_read`, and what it says, in its own words, in `basis`. Confidence is `high` for ANCAP or Monash, and `medium` for any other
-   source, the maker's page included.
+   source, the maker's page included. Name the sources that say otherwise in `note`.
 3. If nothing was read, the row may still be added: `confidence` is `low` and `basis` is "Claude's knowledge, not checked against a
    source" (or a recorded judgement), with no address and no date. Never invent either. Replace it when a source is read.
 4. If one name covers two kinds, one row for each with `match_vehicle_year_min`/`max`, `match_gvm_min`/`max` or `match_body_types`
